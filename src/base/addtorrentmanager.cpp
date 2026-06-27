@@ -177,14 +177,14 @@ void AddTorrentManager::handleAddTorrentFailed(const QString &source, const QStr
 void AddTorrentManager::handleDuplicateTorrent(const QString &source
         , const BitTorrent::TorrentDescriptor &torrentDescr, BitTorrent::Torrent *existingTorrent)
 {
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
     if (hasMetadata)
     {
         // Trying to set metadata to existing torrent in case if it has none
-        existingTorrent->setMetadata(*torrentDescr.info());
+        existingTorrent->setMetadata(*torrentDescr.torrentInfo());
     }
 
-    const bool isPrivate = existingTorrent->isPrivate() || (hasMetadata && torrentDescr.info()->isPrivate());
+    const bool isPrivate = existingTorrent->isPrivate() || (hasMetadata && torrentDescr.torrentInfo()->isPrivate());
     QString message;
     if (!btSession()->isMergeTrackersEnabled())
     {

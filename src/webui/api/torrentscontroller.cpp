@@ -526,7 +526,7 @@ namespace
 
     QJsonObject serializeTorrentInfo(const BitTorrent::TorrentDescriptor &torrentDescr)
     {
-        QJsonObject info = serializeTorrentInfo(torrentDescr.info().value());
+        QJsonObject info = serializeTorrentInfo(torrentDescr.torrentInfo().value());
 
         QJsonArray trackers;
         for (const BitTorrent::TrackerEntry &tracker : asConst(torrentDescr.trackers()))
@@ -1274,11 +1274,11 @@ void TorrentsController::addAction()
             infoHash = sourceTorrentDescr.value().infoHash();
 
         const BitTorrent::TorrentID torrentID = infoHash.toTorrentID();
-        if (const BitTorrent::TorrentDescriptor &torrentDescr = m_torrentMetadataCache.value(torrentID); torrentDescr.info().has_value())
+        if (const BitTorrent::TorrentDescriptor &torrentDescr = m_torrentMetadataCache.value(torrentID); torrentDescr.torrentInfo().has_value())
         {
             if (!filePriorities.isEmpty())
             {
-                const BitTorrent::TorrentInfo &info = torrentDescr.info().value();
+                const BitTorrent::TorrentInfo &info = torrentDescr.torrentInfo().value();
                 if (filePriorities.size() != info.filesCount())
                     throw APIError(APIErrorType::BadParams, tr("Length of filePriorities must equal number of files in torrent"));
 
@@ -2313,7 +2313,7 @@ void TorrentsController::fetchMetadataAction()
     {
         // check metadata cache
         if (const BitTorrent::TorrentDescriptor &torrentDescr = m_torrentMetadataCache.value(torrentID);
-                torrentDescr.info().has_value())
+                torrentDescr.torrentInfo().has_value())
         {
             setResult(serializeTorrentInfo(torrentDescr));
         }
@@ -2469,7 +2469,7 @@ void TorrentsController::saveMetadataAction()
 
     const BitTorrent::TorrentID torrentID = infoHash.toTorrentID();
     const BitTorrent::TorrentDescriptor &torrentDescr = m_torrentMetadataCache.value(torrentID);
-    if (!torrentDescr.info().has_value())
+    if (!torrentDescr.torrentInfo().has_value())
         throw APIError(APIErrorType::Conflict, tr("Metadata is not yet available"));
 
     const nonstd::expected<QByteArray, QString> result = torrentDescr.saveToBuffer();

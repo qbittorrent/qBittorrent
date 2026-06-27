@@ -194,13 +194,13 @@ void GUIAddTorrentManager::onMetadataDownloaded(const BitTorrent::TorrentInfo &m
 bool GUIAddTorrentManager::processTorrent(const QString &source
         , const BitTorrent::TorrentDescriptor &torrentDescr, const BitTorrent::AddTorrentParams &params)
 {
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
     const BitTorrent::InfoHash infoHash = torrentDescr.infoHash();
 
     if (AddNewTorrentDialog *dialog = m_dialogs.value(infoHash))
     {
         if (hasMetadata)
-            dialog->updateMetadata(*torrentDescr.info());
+            dialog->updateMetadata(*torrentDescr.torrentInfo());
 
         dialog->setWindowState(dialog->windowState() & ~Qt::WindowMinimized);
         dialog->show();
@@ -217,10 +217,10 @@ bool GUIAddTorrentManager::processTorrent(const QString &source
             if (hasMetadata)
             {
                 // Trying to set metadata to existing torrent in case if it has none
-                torrent->setMetadata(*torrentDescr.info());
+                torrent->setMetadata(*torrentDescr.torrentInfo());
             }
 
-            const bool isPrivate = torrent->isPrivate() || (hasMetadata && torrentDescr.info()->isPrivate());
+            const bool isPrivate = torrent->isPrivate() || (hasMetadata && torrentDescr.torrentInfo()->isPrivate());
             const QString dialogCaption = tr("Torrent is already present");
             if (isPrivate)
             {
