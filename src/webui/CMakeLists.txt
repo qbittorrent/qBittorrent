@@ -16,6 +16,7 @@ add_library(qbt_webui STATIC
     api/torrentscontroller.h
     api/transfercontroller.h
     api/serialize/serialize_torrent.h
+    api/serialize/serialize_trackerentry.h
     clientdatastorage.h
     requestorigin.h
     searchjobmanager.h
@@ -39,6 +40,7 @@ add_library(qbt_webui STATIC
     api/torrentscontroller.cpp
     api/transfercontroller.cpp
     api/serialize/serialize_torrent.cpp
+    api/serialize/serialize_trackerentry.cpp
     clientdatastorage.cpp
     requestorigin.cpp
     searchjobmanager.cpp
