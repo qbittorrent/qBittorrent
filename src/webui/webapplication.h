@@ -66,6 +66,7 @@ class APIController;
 class AuthController;
 class ClientDataStorage;
 class SearchJobManager;
+class SerializedTorrentsCache;
 class WebSession;
 
 enum class WebSessionType : qint8;
@@ -289,6 +290,7 @@ private:
     BitTorrent::TorrentCreationManager *m_torrentCreationManager = nullptr;
     SearchJobManager *m_searchJobManager = nullptr;
     ClientDataStorage *m_clientDataStorage = nullptr;
+    SerializedTorrentsCache *m_serializedTorrentsCache = nullptr;
 
     struct FailedLogin
     {
