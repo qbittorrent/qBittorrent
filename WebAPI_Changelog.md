@@ -27,6 +27,9 @@
   * Changing the WebUI password via `app/setPreferences` now terminates all other cookie-based sessions \
     The session that initiates the password change remains active. \
     API-key-based sessions are unaffected.
+* [#24952](https://github.com/qbittorrent/qBittorrent/pull/24952)
+  * `torrents/add` endpoint explains in the response body why the torrents couldn't be added
+  * When all torrents fail to be added, response code 409 is used only if they are already in the transfer list, otherwise response code 400 is used
 
 ## 2.16.2
 
