@@ -14,6 +14,10 @@ set(minLibtorrent1Version 1.2.19)
 set(minLibtorrentVersion 2.0.10)
 set(minZlibVersion 1.2.11)
 
+# User scripts may require migration for newer version of Lua. Only one Lua version is supported at a time
+set(luaVersionMajor 5)
+set(luaVersionMinor 5)
+
 include(GNUInstallDirs)
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules)
@@ -24,6 +28,7 @@ include(FeatureOptionsSetup)
 feature_option(GUI "Build GUI application" ON)
 feature_option(WEBUI "Enable built-in HTTP server for remote control" ON)
 feature_option(PLUGINS "Enable built-in Lua plugins engine" ON)
+feature_option_dependent(SYSTEM_LUA "Build against the system-provided Lua instead of the bundled copy" OFF "PLUGINS AND NOT WIN32" OFF)
 feature_option(STACKTRACE "Enable stacktrace support" ON)
 feature_option(TESTING "Build internal testing suite" OFF)
 feature_option(VERBOSE_CONFIGURE "Show information about PACKAGES_FOUND and PACKAGES_NOT_FOUND in the configure output (only useful for debugging the CMake build scripts)" OFF)
