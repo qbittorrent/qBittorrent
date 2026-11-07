@@ -3610,6 +3610,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 }
                 else {
                     // keep window open so user can reattempt saving
+                    const error = results.findLast((result) => result.status === "rejected").reason;
                     if (error.name === "ServerError")
                         alert(`QBT_TR_JS(Error:)QBT_TR[CONTEXT=HttpServer] ${error.message}`);
                     else
