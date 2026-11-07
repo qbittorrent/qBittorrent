@@ -2455,6 +2455,19 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
         };
 
         // Advanced Tab
+        const alertInterfaceListFailure = (() => {
+            const interfaceListAlerts = new WeakSet();
+
+            return () => {
+                const combobox = document.getElementById("networkInterface");
+                if ((combobox === null) || interfaceListAlerts.has(combobox))
+                    return;
+
+                interfaceListAlerts.add(combobox);
+                alert("QBT_TR_JS(Could not contact qBittorrent.)QBT_TR[CONTEXT=OptionsDialog]");
+            };
+        })();
+
         const updateNetworkInterfaces = (default_iface, default_iface_name) => {
             for (const el of [...document.getElementById("networkInterface").children])
                 el.remove();
@@ -2465,7 +2478,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 })
                 .then(async (response) => {
                     if (!response.ok) {
-                        alert("Could not contact qBittorrent");
+                        alertInterfaceListFailure();
                         return;
                     }
 
@@ -2481,7 +2494,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     for (const item of ifaces)
                         document.getElementById("networkInterface").options.add(new Option(item.name, item.value));
                     document.getElementById("networkInterface").value = default_iface;
-                });
+                })
+                .catch(alertInterfaceListFailure);
         };
 
         const updateInterfaceAddresses = (iface, default_addr) => {
@@ -2498,7 +2512,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 })
                 .then(async (response) => {
                     if (!response.ok) {
-                        alert("Could not contact qBittorrent");
+                        alertInterfaceListFailure();
                         return;
                     }
 
@@ -2512,7 +2526,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     for (const item of addresses)
                         document.getElementById("optionalIPAddressToBind").options.add(new Option(item, item));
                     document.getElementById("optionalIPAddressToBind").value = default_addr;
-                });
+                })
+                .catch(alertInterfaceListFailure);
         };
 
         const updateWebuiLocaleSelect = (selected) => {
