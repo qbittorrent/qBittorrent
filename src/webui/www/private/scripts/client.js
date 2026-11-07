@@ -1862,8 +1862,16 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             }
         },
         onContentLoaded: function() {
+            const updateFilesFilter = () => {
+                const showFilesFilter = document.getElementById("propFilesLink").classList.contains("selected") && !this.isCollapsed;
+                document.getElementById("torrentFilesFilterToolbar").classList.toggle("invisible", !showFilesFilter);
+            };
+
             this.panelHeaderCollapseBoxEl.addEvent("click", (event) => {
                 localPreferences.set("properties_panel_collapsed", this.isCollapsed.toString());
+                updateFilesFilter();
+                if (!this.isCollapsed)
+                    updatePropertiesPanel();
             });
 
             const togglePropertiesPanel = () => {
@@ -1900,16 +1908,15 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 if (!selectedTab)
                     return;
 
+                const wasCollapsed = this.isCollapsed;
                 selectTab(selectedTab.id);
-                updatePropertiesPanel();
+                if (!wasCollapsed)
+                    updatePropertiesPanel();
 
-                const showFilesFilter = (selectedTab.id === "propFilesLink") && !this.isCollapsed;
-                document.getElementById("torrentFilesFilterToolbar").classList.toggle("invisible", !showFilesFilter);
+                updateFilesFilter();
             });
 
-            const showFilesFilter = (lastUsedTab === "propFilesLink") && !this.isCollapsed;
-            if (showFilesFilter)
-                document.getElementById("torrentFilesFilterToolbar").classList.remove("invisible");
+            updateFilesFilter();
         },
         column: "mainColumn",
         height: prop_h
