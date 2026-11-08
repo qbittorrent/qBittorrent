@@ -45,10 +45,10 @@ public:
     TorrentCreatorController(BitTorrent::TorrentCreationManager *torrentCreationManager, IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult addTaskAction(const APIParams &params);
-    APIResult statusAction(const APIParams &params);
-    APIResult torrentFileAction(const APIParams &params);
-    APIResult deleteTaskAction(const APIParams &params);
+    APIResultVariant addTaskAction(const APIParams &params);
+    APIResultVariant statusAction(const APIParams &params);
+    APIResultVariant torrentFileAction(const APIParams &params);
+    APIResultVariant deleteTaskAction(const APIParams &params);
 
     BitTorrent::TorrentCreationManager *m_torrentCreationManager = nullptr;
 };

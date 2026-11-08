@@ -133,7 +133,7 @@ TorrentCreatorController::TorrentCreatorController(BitTorrent::TorrentCreationMa
     });
 }
 
-APIResult TorrentCreatorController::addTaskAction(const APIParams &params)
+APIResultVariant TorrentCreatorController::addTaskAction(const APIParams &params)
 {
     const BitTorrent::TorrentCreatorParams createTorrentParams
     {
@@ -163,7 +163,7 @@ APIResult TorrentCreatorController::addTaskAction(const APIParams &params)
     return makeAPIResult(QJsonObject {{KEY_TASK_ID, task->id()}});
 }
 
-APIResult TorrentCreatorController::statusAction(const APIParams &params)
+APIResultVariant TorrentCreatorController::statusAction(const APIParams &params)
 {
     const QString id = params[KEY_TASK_ID];
 
@@ -236,7 +236,7 @@ APIResult TorrentCreatorController::statusAction(const APIParams &params)
     return makeAPIResult(statusArray);
 }
 
-APIResult TorrentCreatorController::torrentFileAction(const APIParams &params)
+APIResultVariant TorrentCreatorController::torrentFileAction(const APIParams &params)
 {
     const QString id = params[KEY_TASK_ID];
 
@@ -262,7 +262,7 @@ APIResult TorrentCreatorController::torrentFileAction(const APIParams &params)
     return makeAPIResult(readResult.value(), u"application/x-bittorrent"_s, filename);
 }
 
-APIResult TorrentCreatorController::deleteTaskAction(const APIParams &params)
+APIResultVariant TorrentCreatorController::deleteTaskAction(const APIParams &params)
 {
     const QString id = params[KEY_TASK_ID];
 

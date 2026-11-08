@@ -69,7 +69,7 @@ RSSController::RSSController(IApplication *app, QObject *parent)
     });
 }
 
-APIResult RSSController::addFolderAction(const APIParams &params)
+APIResultVariant RSSController::addFolderAction(const APIParams &params)
 {
     const QString path = params[u"path"_s];
     const nonstd::expected<RSS::Folder *, QString> result = RSS::Session::instance()->addFolder(path);
@@ -79,7 +79,7 @@ APIResult RSSController::addFolderAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::addFeedAction(const APIParams &params)
+APIResultVariant RSSController::addFeedAction(const APIParams &params)
 {
     const QString url = params[u"url"_s];
     const QString path = params[u"path"_s];
@@ -91,7 +91,7 @@ APIResult RSSController::addFeedAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::setFeedURLAction(const APIParams &params)
+APIResultVariant RSSController::setFeedURLAction(const APIParams &params)
 {
     const QString path = params[u"path"_s];
     const QString url = params[u"url"_s];
@@ -102,7 +102,7 @@ APIResult RSSController::setFeedURLAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::setFeedRefreshIntervalAction(const APIParams &params)
+APIResultVariant RSSController::setFeedRefreshIntervalAction(const APIParams &params)
 {
     bool ok = false;
     const auto refreshInterval = params[u"refreshInterval"_s].toLongLong(&ok);
@@ -119,7 +119,7 @@ APIResult RSSController::setFeedRefreshIntervalAction(const APIParams &params)
     return {};
 }
 
-APIResult RSSController::removeItemAction(const APIParams &params)
+APIResultVariant RSSController::removeItemAction(const APIParams &params)
 {
     const QString path = params[u"path"_s];
     const nonstd::expected<void, QString> result = RSS::Session::instance()->removeItem(path);
@@ -129,7 +129,7 @@ APIResult RSSController::removeItemAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::moveItemAction(const APIParams &params)
+APIResultVariant RSSController::moveItemAction(const APIParams &params)
 {
     const QString itemPath = params[u"itemPath"_s];
     const QString destPath = params[u"destPath"_s];
@@ -140,7 +140,7 @@ APIResult RSSController::moveItemAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::itemsAction(const APIParams &params)
+APIResultVariant RSSController::itemsAction(const APIParams &params)
 {
     const bool withData {parseBool(params[u"withData"_s]).value_or(false)};
 
@@ -148,7 +148,7 @@ APIResult RSSController::itemsAction(const APIParams &params)
     return makeAPIResult(jsonVal.toObject());
 }
 
-APIResult RSSController::markAsReadAction(const APIParams &params)
+APIResultVariant RSSController::markAsReadAction(const APIParams &params)
 {
     const QString itemPath {params[u"itemPath"_s]};
     const QString articleId {params[u"articleId"_s]};
@@ -175,7 +175,7 @@ APIResult RSSController::markAsReadAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::refreshItemAction(const APIParams &params)
+APIResultVariant RSSController::refreshItemAction(const APIParams &params)
 {
     const QString itemPath {params[u"itemPath"_s]};
     RSS::Item *item = RSS::Session::instance()->itemByPath(itemPath);
@@ -185,7 +185,7 @@ APIResult RSSController::refreshItemAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::setRuleAction(const APIParams &params)
+APIResultVariant RSSController::setRuleAction(const APIParams &params)
 {
     const QString ruleName {params[u"ruleName"_s]};
     const QByteArray ruleDef {params[u"ruleDef"_s].toUtf8()};
@@ -196,14 +196,14 @@ APIResult RSSController::setRuleAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::exportRulesAction(const APIParams &)
+APIResultVariant RSSController::exportRulesAction(const APIParams &)
 {
     return makeAPIResult(RSS::AutoDownloader::instance()->exportRules(
         RSS::AutoDownloader::RulesFileFormat::JSON), u"application/json"_s
         , u"rss-downloader-rules.json"_s);
 }
 
-APIResult RSSController::importRulesAction(const APIParams &params)
+APIResultVariant RSSController::importRulesAction(const APIParams &params)
 {
     if (params.data.size() != 1)
         return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("Exactly one rules file is required")));
@@ -221,7 +221,7 @@ APIResult RSSController::importRulesAction(const APIParams &params)
     return {};
 }
 
-APIResult RSSController::renameRuleAction(const APIParams &params)
+APIResultVariant RSSController::renameRuleAction(const APIParams &params)
 {
     const QString ruleName {params[u"ruleName"_s]};
     const QString newRuleName {params[u"newRuleName"_s]};
@@ -231,7 +231,7 @@ APIResult RSSController::renameRuleAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::cloneRuleAction(const APIParams &params)
+APIResultVariant RSSController::cloneRuleAction(const APIParams &params)
 {
     const QString sourceName {params[u"sourceName"_s]};
     const QString cloneName {params[u"cloneName"_s]};
@@ -241,7 +241,7 @@ APIResult RSSController::cloneRuleAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::removeRuleAction(const APIParams &params)
+APIResultVariant RSSController::removeRuleAction(const APIParams &params)
 {
     const QString ruleName {params[u"ruleName"_s]};
     RSS::AutoDownloader::instance()->removeRule(ruleName);
@@ -249,7 +249,7 @@ APIResult RSSController::removeRuleAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::rulesAction(const APIParams &)
+APIResultVariant RSSController::rulesAction(const APIParams &)
 {
     const QList<RSS::AutoDownloadRule> rules {RSS::AutoDownloader::instance()->rules()};
     QJsonObject jsonObj;
@@ -259,7 +259,7 @@ APIResult RSSController::rulesAction(const APIParams &)
     return makeAPIResult(jsonObj);
 }
 
-APIResult RSSController::matchingArticlesAction(const APIParams &params)
+APIResultVariant RSSController::matchingArticlesAction(const APIParams &params)
 {
     const QString ruleName {params[u"ruleName"_s]};
     const RSS::AutoDownloadRule rule = RSS::AutoDownloader::instance()->ruleByName(ruleName);

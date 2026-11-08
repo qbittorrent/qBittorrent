@@ -50,7 +50,7 @@ ClientDataController::ClientDataController(ClientDataStorage *clientDataStorage,
     });
 }
 
-APIResult ClientDataController::loadAction(const APIParams &params)
+APIResultVariant ClientDataController::loadAction(const APIParams &params)
 {
     const QString keysParam {params[u"keys"_s]};
     if (keysParam.isEmpty())
@@ -76,7 +76,7 @@ APIResult ClientDataController::loadAction(const APIParams &params)
     return makeAPIResult(m_clientDataStorage->loadData(keys));
 }
 
-APIResult ClientDataController::storeAction(const APIParams &params)
+APIResultVariant ClientDataController::storeAction(const APIParams &params)
 {
     QJsonParseError jsonError;
     const auto dataJsonDocument = QJsonDocument::fromJson(params[u"data"_s].toUtf8(), &jsonError);

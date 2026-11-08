@@ -42,8 +42,8 @@ public:
     ClientDataController(ClientDataStorage *clientDataStorage, IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult loadAction(const APIParams &params);
-    APIResult storeAction(const APIParams &params);
+    APIResultVariant loadAction(const APIParams &params);
+    APIResultVariant storeAction(const APIParams &params);
 
     ClientDataStorage *m_clientDataStorage = nullptr;
 };

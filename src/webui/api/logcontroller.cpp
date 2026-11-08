@@ -66,7 +66,7 @@ LogController::LogController(IApplication *app, QObject *parent)
 //   - warning (bool): include warning messages (default true)
 //   - critical (bool): include critical messages (default true)
 //   - last_known_id (int): exclude messages with id <= 'last_known_id' (default -1)
-APIResult LogController::mainAction(const APIParams &params)
+APIResultVariant LogController::mainAction(const APIParams &params)
 {
     using Utils::String::parseBool;
 
@@ -113,7 +113,7 @@ APIResult LogController::mainAction(const APIParams &params)
 //   - "reason": reason of the block
 // GET params:
 //   - last_known_id (int): exclude messages with id <= 'last_known_id' (default -1)
-APIResult LogController::peersAction(const APIParams &params)
+APIResultVariant LogController::peersAction(const APIParams &params)
 {
     bool ok = false;
     int lastKnownId = params[u"last_known_id"_s].toInt(&ok);

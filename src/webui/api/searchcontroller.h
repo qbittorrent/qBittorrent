@@ -49,17 +49,17 @@ public:
     SearchController(SearchJobManager *searchJobManager, IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult startAction(const APIParams &params);
-    APIResult stopAction(const APIParams &params);
-    APIResult statusAction(const APIParams &params);
-    APIResult resultsAction(const APIParams &params);
-    APIResult deleteAction(const APIParams &params);
-    APIResult downloadTorrentAction(const APIParams &params);
-    APIResult pluginsAction(const APIParams &params);
-    APIResult installPluginAction(const APIParams &params);
-    APIResult uninstallPluginAction(const APIParams &params);
-    APIResult enablePluginAction(const APIParams &params);
-    APIResult updatePluginsAction(const APIParams &params);
+    APIResultVariant startAction(const APIParams &params);
+    APIResultVariant stopAction(const APIParams &params);
+    APIResultVariant statusAction(const APIParams &params);
+    APIResultVariant resultsAction(const APIParams &params);
+    APIResultVariant deleteAction(const APIParams &params);
+    APIResultVariant downloadTorrentAction(const APIParams &params);
+    APIResultVariant pluginsAction(const APIParams &params);
+    APIResultVariant installPluginAction(const APIParams &params);
+    APIResultVariant uninstallPluginAction(const APIParams &params);
+    APIResultVariant enablePluginAction(const APIParams &params);
+    APIResultVariant updatePluginsAction(const APIParams &params);
 
     void checkForUpdatesFinished(const QHash<QString, SearchPluginVersion> &updateInfo);
     void checkForUpdatesFailed(const QString &reason);

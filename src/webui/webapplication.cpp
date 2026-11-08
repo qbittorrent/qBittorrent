@@ -179,6 +179,28 @@ namespace
                     , Log::WARNING);
         }
     }
+
+    [[noreturn]] void throwHTTPError(const APIError &apiError)
+    {
+        switch (apiError.type)
+        {
+        case APIErrorType::AccessDenied:
+            throw ForbiddenHTTPError(apiError.message);
+        case APIErrorType::BadData:
+            throw UnsupportedMediaTypeHTTPError(apiError.message);
+        case APIErrorType::BadParams:
+            throw BadRequestHTTPError(apiError.message);
+        case APIErrorType::Conflict:
+            throw ConflictHTTPError(apiError.message);
+        case APIErrorType::NotFound:
+            throw NotFoundHTTPError(apiError.message);
+        case APIErrorType::Unauthorized:
+            throw UnauthorizedHTTPError(apiError.message);
+        default:
+            Q_UNREACHABLE();
+            throw;
+        }
+    }
 }
 
 WebApplication::WebApplication(IApplication *app, QObject *parent)
@@ -264,6 +286,15 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
     }
 
     sendFile(localPath, commonHeaders, responseWriter);
+}
+
+void WebApplication::sendHTTPError(const HTTPError &error, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
+{
+    const Http::ResponseStatus &errorStatus = error.status();
+    Http::Response response {.status = errorStatus, .headers = commonHeaders};
+    response.headers.insert(Http::HEADER_CONTENT_TYPE, Http::CONTENT_TYPE_TXT);
+    response.content = (!error.message().isEmpty() ? error.message() : errorStatus.text).toUtf8();
+    responseWriter.setResponse(response);
 }
 
 void WebApplication::translateDocument(QString &data) const
@@ -398,28 +429,34 @@ void WebApplication::processAPIRequest(const QString &endpoint, const Http::Head
         params = m_request.posts;
     }
 
-    const APIResult apiResult = controller->run(action, APIParams(params, request().files));
+    APIResultVariant apiResultVariant = controller->run(action, APIParams(params, request().files));
+    if (std::holds_alternative<APIResult>(apiResultVariant))
+    {
+        const auto apiResult = std::get<APIResult>(apiResultVariant);
+        processAPIResult(apiResult, commonHeaders, responseWriter);
+        return;
+    }
+
+    std::get<APIResultFuture>(apiResultVariant).then(this, [this, commonHeaders, &responseWriter](const APIResult &apiResult)
+    {
+        try
+        {
+            processAPIResult(apiResult, commonHeaders, responseWriter);
+        }
+        catch (const HTTPError &error)
+        {
+            sendHTTPError(error, commonHeaders, responseWriter);
+        }
+    });
+}
+
+void WebApplication::processAPIResult(const nonstd::expected<std::variant<RegularAPIResult, StreamFileAPIResult>, APIError> &apiResult
+        , const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
+{
     if (!apiResult)
     {
         // re-throw as HTTPError
-        switch (apiResult.error().type)
-        {
-        case APIErrorType::AccessDenied:
-            throw ForbiddenHTTPError(apiResult.error().message);
-        case APIErrorType::BadData:
-            throw UnsupportedMediaTypeHTTPError(apiResult.error().message);
-        case APIErrorType::BadParams:
-            throw BadRequestHTTPError(apiResult.error().message);
-        case APIErrorType::Conflict:
-            throw ConflictHTTPError(apiResult.error().message);
-        case APIErrorType::NotFound:
-            throw NotFoundHTTPError(apiResult.error().message);
-        case APIErrorType::Unauthorized:
-            throw UnauthorizedHTTPError(apiResult.error().message);
-        default:
-            Q_UNREACHABLE();
-            break;
-        }
+        throwHTTPError(apiResult.error());
     }
 
     if (std::holds_alternative<StreamFileAPIResult>(apiResult.value()))
@@ -766,11 +803,7 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
     }
     catch (const HTTPError &error)
     {
-        const Http::ResponseStatus &errorStatus = error.status();
-        Http::Response response {.status = errorStatus, .headers = commonHeaders};
-        response.headers.insert(Http::HEADER_CONTENT_TYPE, Http::CONTENT_TYPE_TXT);
-        response.content = (!error.message().isEmpty() ? error.message() : errorStatus.text).toUtf8();
-        responseWriter.setResponse(response);
+        sendHTTPError(error, commonHeaders, responseWriter);
     }
 }
 

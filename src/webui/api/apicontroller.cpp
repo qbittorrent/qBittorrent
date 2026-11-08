@@ -39,7 +39,7 @@ APIController::APIController(IApplication *app, QObject *parent)
 {
 }
 
-APIResult APIController::run(const QString &action, const APIParams &params)
+APIResultVariant APIController::run(const QString &action, const APIParams &params)
 {
     const std::optional<ActionDescriptor> actionDescr = Utils::Dict::get(m_actions, action);
     if (actionDescr)
