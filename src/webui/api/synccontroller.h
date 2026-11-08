@@ -53,8 +53,8 @@ public slots:
     void updateFreeDiskSpace(qint64 freeDiskSpace);
 
 private:
-    APIResult maindataAction(const APIParams &params);
-    APIResult torrentPeersAction(const APIParams &params);
+    APIResultVariant maindataAction(const APIParams &params);
+    APIResultVariant torrentPeersAction(const APIParams &params);
 
     void makeMaindataSnapshot();
     QJsonObject generateMaindataSyncData(int id, bool fullUpdate);

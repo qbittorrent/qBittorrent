@@ -499,7 +499,7 @@ void SyncController::updateFreeDiskSpace(const qint64 freeDiskSpace)
 //  - "free_space_on_disk": Free space on the default save path
 // GET param:
 //   - rid (int): last response id
-APIResult SyncController::maindataAction(const APIParams &params)
+APIResultVariant SyncController::maindataAction(const APIParams &params)
 {
     if (m_maindataAcceptedID < 0)
     {
@@ -548,8 +548,10 @@ APIResult SyncController::maindataAction(const APIParams &params)
     }
 
     const int id = (m_maindataLastSentID % 1000000) + 1;  // cycle between 1 and 1000000
-    return makeAPIResult(generateMaindataSyncData(id, fullUpdate));
+    const QJsonObject syncData = generateMaindataSyncData(id, fullUpdate);
     m_maindataLastSentID = id;
+
+    return makeAPIResult(syncData);
 }
 
 void SyncController::makeMaindataSnapshot()
@@ -812,7 +814,7 @@ QJsonObject SyncController::generateMaindataSyncData(const int id, const bool fu
 // GET param:
 //   - hash (string): torrent hash (ID)
 //   - rid (int): last response id
-APIResult SyncController::torrentPeersAction(const APIParams &params)
+APIResultVariant SyncController::torrentPeersAction(const APIParams &params)
 {
     const auto id = BitTorrent::TorrentID::fromString(params[u"hash"_s]);
     const BitTorrent::Torrent *torrent = BitTorrent::Session::instance()->getTorrent(id);

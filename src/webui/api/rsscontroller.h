@@ -39,21 +39,21 @@ public:
     explicit RSSController(IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult addFolderAction(const APIParams &params);
-    APIResult addFeedAction(const APIParams &params);
-    APIResult setFeedURLAction(const APIParams &params);
-    APIResult setFeedRefreshIntervalAction(const APIParams &params);
-    APIResult removeItemAction(const APIParams &params);
-    APIResult moveItemAction(const APIParams &params);
-    APIResult itemsAction(const APIParams &params);
-    APIResult markAsReadAction(const APIParams &params);
-    APIResult refreshItemAction(const APIParams &params);
-    APIResult setRuleAction(const APIParams &params);
-    APIResult exportRulesAction(const APIParams &params);
-    APIResult importRulesAction(const APIParams &params);
-    APIResult renameRuleAction(const APIParams &params);
-    APIResult removeRuleAction(const APIParams &params);
-    APIResult cloneRuleAction(const APIParams &params);
-    APIResult rulesAction(const APIParams &params);
-    APIResult matchingArticlesAction(const APIParams &params);
+    APIResultVariant addFolderAction(const APIParams &params);
+    APIResultVariant addFeedAction(const APIParams &params);
+    APIResultVariant setFeedURLAction(const APIParams &params);
+    APIResultVariant setFeedRefreshIntervalAction(const APIParams &params);
+    APIResultVariant removeItemAction(const APIParams &params);
+    APIResultVariant moveItemAction(const APIParams &params);
+    APIResultVariant itemsAction(const APIParams &params);
+    APIResultVariant markAsReadAction(const APIParams &params);
+    APIResultVariant refreshItemAction(const APIParams &params);
+    APIResultVariant setRuleAction(const APIParams &params);
+    APIResultVariant exportRulesAction(const APIParams &params);
+    APIResultVariant importRulesAction(const APIParams &params);
+    APIResultVariant renameRuleAction(const APIParams &params);
+    APIResultVariant removeRuleAction(const APIParams &params);
+    APIResultVariant cloneRuleAction(const APIParams &params);
+    APIResultVariant rulesAction(const APIParams &params);
+    APIResultVariant matchingArticlesAction(const APIParams &params);
 };

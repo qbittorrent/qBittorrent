@@ -111,17 +111,17 @@ AppController::AppController(IApplication *app, QObject *parent)
     });
 }
 
-APIResult AppController::webapiVersionAction(const APIParams &)
+APIResultVariant AppController::webapiVersionAction(const APIParams &)
 {
     return makeAPIResult(API_VERSION.toString());
 }
 
-APIResult AppController::versionAction(const APIParams &)
+APIResultVariant AppController::versionAction(const APIParams &)
 {
     return makeAPIResult(QStringLiteral(QBT_VERSION));
 }
 
-APIResult AppController::buildInfoAction(const APIParams &)
+APIResultVariant AppController::buildInfoAction(const APIParams &)
 {
     const QString platformName =
 #ifdef Q_OS_LINUX
@@ -147,7 +147,7 @@ APIResult AppController::buildInfoAction(const APIParams &)
     return makeAPIResult(versions);
 }
 
-APIResult AppController::processInfoAction(const APIParams &)
+APIResultVariant AppController::processInfoAction(const APIParams &)
 {
     const QJsonObject info =
     {
@@ -156,7 +156,7 @@ APIResult AppController::processInfoAction(const APIParams &)
     return makeAPIResult(info);
 }
 
-APIResult AppController::shutdownAction(const APIParams &)
+APIResultVariant AppController::shutdownAction(const APIParams &)
 {
     // Special handling for shutdown, we
     // need to reply to the WebUI before
@@ -168,7 +168,7 @@ APIResult AppController::shutdownAction(const APIParams &)
     return makeAPIResult(QString());
 }
 
-APIResult AppController::preferencesAction(const APIParams &)
+APIResultVariant AppController::preferencesAction(const APIParams &)
 {
     const auto *pref = Preferences::instance();
     const auto *session = BitTorrent::Session::instance();
@@ -565,7 +565,7 @@ APIResult AppController::preferencesAction(const APIParams &)
     return makeAPIResult(data);
 }
 
-APIResult AppController::setPreferencesAction(const APIParams &params)
+APIResultVariant AppController::setPreferencesAction(const APIParams &params)
 {
     auto *pref = Preferences::instance();
     auto *session = BitTorrent::Session::instance();
@@ -1306,18 +1306,18 @@ APIResult AppController::setPreferencesAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult AppController::defaultSavePathAction(const APIParams &)
+APIResultVariant AppController::defaultSavePathAction(const APIParams &)
 {
     return makeAPIResult(BitTorrent::Session::instance()->savePath().toString());
 }
 
-APIResult AppController::sendTestEmailAction(const APIParams &)
+APIResultVariant AppController::sendTestEmailAction(const APIParams &)
 {
     app()->sendTestEmail();
     return makeAPIResult(QString());
 }
 
-APIResult AppController::getDirectoryContentAction(const APIParams &params)
+APIResultVariant AppController::getDirectoryContentAction(const APIParams &params)
 {
     const QString dirPath = params.value(u"dirPath"_s);
     if (dirPath.isEmpty() || dirPath.startsWith(u':'))
@@ -1386,14 +1386,14 @@ APIResult AppController::getDirectoryContentAction(const APIParams &params)
     return makeAPIResult(ret);
 }
 
-APIResult AppController::getFreeSpaceAtPathAction(const APIParams &params)
+APIResultVariant AppController::getFreeSpaceAtPathAction(const APIParams &params)
 {
     const Path path {params.value(u"path"_s)};
     const qint64 freeSpace = Utils::Fs::freeDiskSpaceOnPath(path);
     return makeAPIResult(QString::number(freeSpace));
 }
 
-APIResult AppController::cookiesAction(const APIParams &)
+APIResultVariant AppController::cookiesAction(const APIParams &)
 {
     const QList<QNetworkCookie> cookies = Net::DownloadManager::instance()->allCookies();
     QJsonArray ret;
@@ -1411,7 +1411,7 @@ APIResult AppController::cookiesAction(const APIParams &)
     return makeAPIResult(ret);
 }
 
-APIResult AppController::setCookiesAction(const APIParams &params)
+APIResultVariant AppController::setCookiesAction(const APIParams &params)
 {
     const QString cookiesParam {params[u"cookies"_s].trimmed()};
 
@@ -1451,7 +1451,7 @@ APIResult AppController::setCookiesAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult AppController::rotateAPIKeyAction(const APIParams &)
+APIResultVariant AppController::rotateAPIKeyAction(const APIParams &)
 {
     const QString key = Utils::APIKey::generate();
 
@@ -1462,7 +1462,7 @@ APIResult AppController::rotateAPIKeyAction(const APIParams &)
     return makeAPIResult(QJsonObject {{u"apiKey"_s, key}});
 }
 
-APIResult AppController::deleteAPIKeyAction(const APIParams &)
+APIResultVariant AppController::deleteAPIKeyAction(const APIParams &)
 {
     auto *preferences = Preferences::instance();
     preferences->setWebUIApiKey({});
@@ -1471,7 +1471,7 @@ APIResult AppController::deleteAPIKeyAction(const APIParams &)
     return {};
 }
 
-APIResult AppController::networkInterfaceListAction(const APIParams &)
+APIResultVariant AppController::networkInterfaceListAction(const APIParams &)
 {
     QJsonArray ifaceList;
     for (const QNetworkInterface &iface : asConst(QNetworkInterface::allInterfaces()))
@@ -1489,7 +1489,7 @@ APIResult AppController::networkInterfaceListAction(const APIParams &)
     return makeAPIResult(ifaceList);
 }
 
-APIResult AppController::networkInterfaceAddressListAction(const APIParams &params)
+APIResultVariant AppController::networkInterfaceAddressListAction(const APIParams &params)
 {
     const QString ifaceName = params.value(u"iface"_s);
     QJsonArray addressList;

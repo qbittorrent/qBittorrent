@@ -110,7 +110,7 @@ SearchController::SearchController(SearchJobManager *searchJobManager, IApplicat
     });
 }
 
-APIResult SearchController::startAction(const APIParams &params)
+APIResultVariant SearchController::startAction(const APIParams &params)
 {
     if (!Utils::ForeignApps::pythonInfo().isValid())
         return nonstd::unexpected(APIError(APIErrorType::Conflict, tr("Python must be installed to use the Search Engine.")));
@@ -143,7 +143,7 @@ APIResult SearchController::startAction(const APIParams &params)
     return makeAPIResult(result);
 }
 
-APIResult SearchController::stopAction(const APIParams &params)
+APIResultVariant SearchController::stopAction(const APIParams &params)
 {
     const int id = params[u"id"_s].toInt();
 
@@ -153,7 +153,7 @@ APIResult SearchController::stopAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::statusAction(const APIParams &params)
+APIResultVariant SearchController::statusAction(const APIParams &params)
 {
     const int id = params[u"id"_s].toInt();
 
@@ -174,7 +174,7 @@ APIResult SearchController::statusAction(const APIParams &params)
     return makeAPIResult(statusArray);
 }
 
-APIResult SearchController::resultsAction(const APIParams &params)
+APIResultVariant SearchController::resultsAction(const APIParams &params)
 {
     const int id = params[u"id"_s].toInt();
     int limit = params[u"limit"_s].toInt();
@@ -204,7 +204,7 @@ APIResult SearchController::resultsAction(const APIParams &params)
         return makeAPIResult(getResults(searchResults, jobInfo->active, size));
 }
 
-APIResult SearchController::deleteAction(const APIParams &params)
+APIResultVariant SearchController::deleteAction(const APIParams &params)
 {
     const int id = params[u"id"_s].toInt();
 
@@ -214,7 +214,7 @@ APIResult SearchController::deleteAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::downloadTorrentAction(const APIParams &params)
+APIResultVariant SearchController::downloadTorrentAction(const APIParams &params)
 {
     const QString torrentUrl = params[u"torrentUrl"_s];
     const QString pluginName = params[u"pluginName"_s];
@@ -237,13 +237,13 @@ APIResult SearchController::downloadTorrentAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::pluginsAction(const APIParams &)
+APIResultVariant SearchController::pluginsAction(const APIParams &)
 {
     const QStringList allPlugins = SearchPluginManager::instance()->allPlugins();
     return makeAPIResult(getPluginsInfo(allPlugins));
 }
 
-APIResult SearchController::installPluginAction(const APIParams &params)
+APIResultVariant SearchController::installPluginAction(const APIParams &params)
 {
     const QStringList sources = params[u"sources"_s].split(u'|');
     for (const QString &source : sources)
@@ -252,7 +252,7 @@ APIResult SearchController::installPluginAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::uninstallPluginAction(const APIParams &params)
+APIResultVariant SearchController::uninstallPluginAction(const APIParams &params)
 {
     const QStringList names = params[u"names"_s].split(u'|');
     for (const QString &name : names)
@@ -261,7 +261,7 @@ APIResult SearchController::uninstallPluginAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::enablePluginAction(const APIParams &params)
+APIResultVariant SearchController::enablePluginAction(const APIParams &params)
 {
     const QStringList names = params[u"names"_s].split(u'|');
     const bool enable = Utils::String::parseBool(params[u"enable"_s].trimmed()).value_or(false);
@@ -272,7 +272,7 @@ APIResult SearchController::enablePluginAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::updatePluginsAction(const APIParams &)
+APIResultVariant SearchController::updatePluginsAction(const APIParams &)
 {
     SearchPluginManager *const pluginManager = SearchPluginManager::instance();
 

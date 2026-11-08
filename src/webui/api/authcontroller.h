@@ -43,8 +43,8 @@ public:
     explicit AuthController(ISessionManager *sessionManager, IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult loginAction(const APIParams &params);
-    APIResult logoutAction(const APIParams &params);
+    APIResultVariant loginAction(const APIParams &params);
+    APIResultVariant logoutAction(const APIParams &params);
 
     ISessionManager *m_sessionManager = nullptr;
 };

@@ -49,10 +49,10 @@ class APIController : public ApplicationComponent<QObject>
 public:
     explicit APIController(IApplication *app, QObject *parent = nullptr);
 
-    APIResult run(const QString &action, const APIParams &params);
+    APIResultVariant run(const QString &action, const APIParams &params);
 
 protected:
-    using ActionMethod = std::function<APIResult (const APIParams &)>;
+    using ActionMethod = std::function<APIResultVariant (const APIParams &)>;
 
     struct ActionDescriptor
     {
@@ -61,7 +61,7 @@ protected:
     };
 
     template <typename T> requires std::derived_from<T, APIController>
-    static ActionDescriptor makeActionDescriptor(T *controller, APIResult (T::* method)(const APIParams &), const QStringList &requiredParams = {})
+    static ActionDescriptor makeActionDescriptor(T *controller, APIResultVariant (T::* method)(const APIParams &), const QStringList &requiredParams = {})
     {
         return {.method = std::bind_front(method, controller), .requiredParams = requiredParams};
     }

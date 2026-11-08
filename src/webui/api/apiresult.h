@@ -31,6 +31,7 @@
 #include <variant>
 
 #include <QByteArray>
+#include <QFuture>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QString>
@@ -54,6 +55,8 @@ struct StreamFileAPIResult
 };
 
 using APIResult = nonstd::expected<std::variant<RegularAPIResult, StreamFileAPIResult>, APIError>;
+using APIResultFuture = QFuture<APIResult>;
+using APIResultVariant = std::variant<APIResult, APIResultFuture>;
 
 RegularAPIResult makeAPIResult(const QString &result, APIStatus status = APIStatus::Ok);
 RegularAPIResult makeAPIResult(const QJsonArray &result, APIStatus status = APIStatus::Ok);

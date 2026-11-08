@@ -39,6 +39,6 @@ public:
     explicit LogController(IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult mainAction(const APIParams &params);
-    APIResult peersAction(const APIParams &params);
+    APIResultVariant mainAction(const APIParams &params);
+    APIResultVariant peersAction(const APIParams &params);
 };

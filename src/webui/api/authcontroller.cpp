@@ -45,7 +45,7 @@ AuthController::AuthController(ISessionManager *sessionManager, IApplication *ap
     });
 }
 
-APIResult AuthController::loginAction(const APIParams &params)
+APIResultVariant AuthController::loginAction(const APIParams &params)
 {
     if (m_sessionManager->session())
         return {};
@@ -59,7 +59,7 @@ APIResult AuthController::loginAction(const APIParams &params)
     return nonstd::unexpected(APIError(APIErrorType::Unauthorized));
 }
 
-APIResult AuthController::logoutAction(const APIParams &)
+APIResultVariant AuthController::logoutAction(const APIParams &)
 {
     m_sessionManager->sessionEnd();
     return makeAPIResult(QString());

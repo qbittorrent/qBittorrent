@@ -41,22 +41,22 @@ public:
     explicit AppController(IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult webapiVersionAction(const APIParams &params);
-    APIResult versionAction(const APIParams &params);
-    APIResult buildInfoAction(const APIParams &params);
-    APIResult processInfoAction(const APIParams &params);
-    APIResult shutdownAction(const APIParams &params);
-    APIResult preferencesAction(const APIParams &params);
-    APIResult setPreferencesAction(const APIParams &params);
-    APIResult defaultSavePathAction(const APIParams &params);
-    APIResult sendTestEmailAction(const APIParams &params);
-    APIResult getDirectoryContentAction(const APIParams &params);
-    APIResult getFreeSpaceAtPathAction(const APIParams &params);
-    APIResult cookiesAction(const APIParams &params);
-    APIResult setCookiesAction(const APIParams &params);
-    APIResult rotateAPIKeyAction(const APIParams &params);
-    APIResult deleteAPIKeyAction(const APIParams &params);
+    APIResultVariant webapiVersionAction(const APIParams &params);
+    APIResultVariant versionAction(const APIParams &params);
+    APIResultVariant buildInfoAction(const APIParams &params);
+    APIResultVariant processInfoAction(const APIParams &params);
+    APIResultVariant shutdownAction(const APIParams &params);
+    APIResultVariant preferencesAction(const APIParams &params);
+    APIResultVariant setPreferencesAction(const APIParams &params);
+    APIResultVariant defaultSavePathAction(const APIParams &params);
+    APIResultVariant sendTestEmailAction(const APIParams &params);
+    APIResultVariant getDirectoryContentAction(const APIParams &params);
+    APIResultVariant getFreeSpaceAtPathAction(const APIParams &params);
+    APIResultVariant cookiesAction(const APIParams &params);
+    APIResultVariant setCookiesAction(const APIParams &params);
+    APIResultVariant rotateAPIKeyAction(const APIParams &params);
+    APIResultVariant deleteAPIKeyAction(const APIParams &params);
 
-    APIResult networkInterfaceListAction(const APIParams &params);
-    APIResult networkInterfaceAddressListAction(const APIParams &params);
+    APIResultVariant networkInterfaceListAction(const APIParams &params);
+    APIResultVariant networkInterfaceAddressListAction(const APIParams &params);
 };

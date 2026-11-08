@@ -39,17 +39,17 @@ public:
     explicit TransferController(IApplication *app, QObject *parent = nullptr);
 
 private:
-    APIResult infoAction(const APIParams &params);
-    APIResult speedLimitsModeAction(const APIParams &params);
-    APIResult setSpeedLimitsModeAction(const APIParams &params);
-    APIResult toggleSpeedLimitsModeAction(const APIParams &params);
-    APIResult uploadLimitAction(const APIParams &params);
-    APIResult downloadLimitAction(const APIParams &params);
-    APIResult setUploadLimitAction(const APIParams &params);
-    APIResult setDownloadLimitAction(const APIParams &params);
-    APIResult getSpeedLimitsAction(const APIParams &params);
-    APIResult setSpeedLimitsAction(const APIParams &params);
-    APIResult banPeersAction(const APIParams &params);
-    APIResult pauseSessionAction(const APIParams &params);
-    APIResult resumeSessionAction(const APIParams &params);
+    APIResultVariant infoAction(const APIParams &params);
+    APIResultVariant speedLimitsModeAction(const APIParams &params);
+    APIResultVariant setSpeedLimitsModeAction(const APIParams &params);
+    APIResultVariant toggleSpeedLimitsModeAction(const APIParams &params);
+    APIResultVariant uploadLimitAction(const APIParams &params);
+    APIResultVariant downloadLimitAction(const APIParams &params);
+    APIResultVariant setUploadLimitAction(const APIParams &params);
+    APIResultVariant setDownloadLimitAction(const APIParams &params);
+    APIResultVariant getSpeedLimitsAction(const APIParams &params);
+    APIResultVariant setSpeedLimitsAction(const APIParams &params);
+    APIResultVariant banPeersAction(const APIParams &params);
+    APIResultVariant pauseSessionAction(const APIParams &params);
+    APIResultVariant resumeSessionAction(const APIParams &params);
 };

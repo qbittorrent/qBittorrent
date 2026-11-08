@@ -89,7 +89,7 @@ TransferController::TransferController(IApplication *app, QObject *parent)
 //   - "last_external_address_v6": external IPv6 address
 //   - "dht_nodes": DHT nodes connected to
 //   - "connection_status": Connection status
-APIResult TransferController::infoAction(const APIParams &)
+APIResultVariant TransferController::infoAction(const APIParams &)
 {
     const auto *btSession = BitTorrent::Session::instance();
     const BitTorrent::SessionStatus &sessionStatus = btSession->status();
@@ -113,17 +113,17 @@ APIResult TransferController::infoAction(const APIParams &)
     return makeAPIResult(dict);
 }
 
-APIResult TransferController::uploadLimitAction(const APIParams &)
+APIResultVariant TransferController::uploadLimitAction(const APIParams &)
 {
     return makeAPIResult(QString::number(BitTorrent::Session::instance()->uploadSpeedLimit()));
 }
 
-APIResult TransferController::downloadLimitAction(const APIParams &)
+APIResultVariant TransferController::downloadLimitAction(const APIParams &)
 {
     return makeAPIResult(QString::number(BitTorrent::Session::instance()->downloadSpeedLimit()));
 }
 
-APIResult TransferController::setUploadLimitAction(const APIParams &params)
+APIResultVariant TransferController::setUploadLimitAction(const APIParams &params)
 {
     qlonglong limit = params[u"limit"_s].toLongLong();
     if (limit == 0) limit = -1;
@@ -133,7 +133,7 @@ APIResult TransferController::setUploadLimitAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::setDownloadLimitAction(const APIParams &params)
+APIResultVariant TransferController::setDownloadLimitAction(const APIParams &params)
 {
     qlonglong limit = params[u"limit"_s].toLongLong();
     if (limit == 0) limit = -1;
@@ -143,7 +143,7 @@ APIResult TransferController::setDownloadLimitAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::getSpeedLimitsAction(const APIParams &)
+APIResultVariant TransferController::getSpeedLimitsAction(const APIParams &)
 {
     const auto *session = BitTorrent::Session::instance();
 
@@ -157,7 +157,7 @@ APIResult TransferController::getSpeedLimitsAction(const APIParams &)
     return makeAPIResult(dict);
 }
 
-APIResult TransferController::setSpeedLimitsAction(const APIParams &params)
+APIResultVariant TransferController::setSpeedLimitsAction(const APIParams &params)
 {
     BitTorrent::Session *const session = BitTorrent::Session::instance();
 
@@ -169,7 +169,7 @@ APIResult TransferController::setSpeedLimitsAction(const APIParams &params)
     return {};
 }
 
-APIResult TransferController::toggleSpeedLimitsModeAction(const APIParams &)
+APIResultVariant TransferController::toggleSpeedLimitsModeAction(const APIParams &)
 {
     BitTorrent::Session *const session = BitTorrent::Session::instance();
     session->setAltGlobalSpeedLimitEnabled(!session->isAltGlobalSpeedLimitEnabled());
@@ -177,12 +177,12 @@ APIResult TransferController::toggleSpeedLimitsModeAction(const APIParams &)
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::speedLimitsModeAction(const APIParams &)
+APIResultVariant TransferController::speedLimitsModeAction(const APIParams &)
 {
     return makeAPIResult(QString::number(BitTorrent::Session::instance()->isAltGlobalSpeedLimitEnabled()));
 }
 
-APIResult TransferController::setSpeedLimitsModeAction(const APIParams &params)
+APIResultVariant TransferController::setSpeedLimitsModeAction(const APIParams &params)
 {
     const std::optional<int> mode = Utils::String::parseInt(params.value(u"mode"_s));
     if (!mode)
@@ -194,7 +194,7 @@ APIResult TransferController::setSpeedLimitsModeAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::banPeersAction(const APIParams &params)
+APIResultVariant TransferController::banPeersAction(const APIParams &params)
 {
     const QStringList peers = params[u"peers"_s].split(u'|');
     for (const QString &peer : peers)
@@ -207,13 +207,13 @@ APIResult TransferController::banPeersAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::pauseSessionAction(const APIParams &)
+APIResultVariant TransferController::pauseSessionAction(const APIParams &)
 {
     BitTorrent::Session::instance()->pause();
     return {};
 }
 
-APIResult TransferController::resumeSessionAction(const APIParams &)
+APIResultVariant TransferController::resumeSessionAction(const APIParams &)
 {
     BitTorrent::Session::instance()->resume();
     return {};
