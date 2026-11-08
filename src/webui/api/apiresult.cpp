@@ -34,9 +34,9 @@
 
 namespace
 {
-    RegularAPIResult makeAPIResultFromJSON(const QJsonDocument &jsonDoc, const APIStatus status)
+    APIResult makeAPIResultFromJSON(const QJsonDocument &jsonDoc, const APIStatus status)
     {
-        return {
+        return RegularAPIResult {
             .data = jsonDoc.toJson(QJsonDocument::Compact),
             .mimeType = Http::CONTENT_TYPE_JSON,
             .status = status
@@ -44,28 +44,28 @@ namespace
     }
 }
 
-RegularAPIResult makeAPIResult(const QString &result, const APIStatus status)
+APIResult makeAPIResult(const QString &result, const APIStatus status)
 {
-    return {.data = result.toUtf8(), .mimeType = Http::CONTENT_TYPE_TXT, .status = status};
+    return RegularAPIResult {.data = result.toUtf8(), .mimeType = Http::CONTENT_TYPE_TXT, .status = status};
 }
 
-RegularAPIResult makeAPIResult(const QJsonArray &result, const APIStatus status)
-{
-    return makeAPIResultFromJSON(QJsonDocument(result), status);
-}
-
-RegularAPIResult makeAPIResult(const QJsonObject &result, const APIStatus status)
+APIResult makeAPIResult(const QJsonArray &result, const APIStatus status)
 {
     return makeAPIResultFromJSON(QJsonDocument(result), status);
 }
 
-RegularAPIResult makeAPIResult(const QByteArray &result, const QString &mimeType
+APIResult makeAPIResult(const QJsonObject &result, const APIStatus status)
+{
+    return makeAPIResultFromJSON(QJsonDocument(result), status);
+}
+
+APIResult makeAPIResult(const QByteArray &result, const QString &mimeType
         , const QString &filename, const APIStatus status)
 {
-    return {.data = result, .mimeType = mimeType, .filename = filename, .status = status};
+    return RegularAPIResult {.data = result, .mimeType = mimeType, .filename = filename, .status = status};
 }
 
-StreamFileAPIResult makeAPIResult(const Path &filePath)
+APIResult makeAPIResult(const Path &filePath)
 {
-    return {.filePath = filePath};
+    return StreamFileAPIResult {.filePath = filePath};
 }

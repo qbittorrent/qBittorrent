@@ -30,7 +30,9 @@
 
 #include <concepts>
 #include <functional>
+#include <variant>
 
+#include <QFuture>
 #include <QHash>
 #include <QObject>
 #include <QString>
@@ -41,6 +43,8 @@
 #include "apiparams.h"
 #include "apiresult.h"
 
+using APIResultVariant = std::variant<APIResult, QFuture<APIResult>>;
+
 class APIController : public ApplicationComponent<QObject>
 {
     Q_OBJECT
@@ -49,21 +53,27 @@ class APIController : public ApplicationComponent<QObject>
 public:
     explicit APIController(IApplication *app, QObject *parent = nullptr);
 
-    APIResult run(const QString &action, const APIParams &params);
+    APIResultVariant run(const QString &action, const APIParams &params);
 
 protected:
-    using ActionMethod = std::function<APIResult (const APIParams &)>;
-
     struct ActionDescriptor
     {
-        ActionMethod method;
+        using Func = std::function<APIResultVariant (const APIParams &)>;
+
+        Func func;
         QStringList requiredParams;
     };
 
     template <typename T> requires std::derived_from<T, APIController>
     static ActionDescriptor makeActionDescriptor(T *controller, APIResult (T::* method)(const APIParams &), const QStringList &requiredParams = {})
     {
-        return {.method = std::bind_front(method, controller), .requiredParams = requiredParams};
+        return {.func = std::bind_front(method, controller), .requiredParams = requiredParams};
+    }
+
+    template <typename T> requires std::derived_from<T, APIController>
+    static ActionDescriptor makeActionDescriptor(T *controller, QFuture<APIResult> (T::* method)(const APIParams &), const QStringList &requiredParams = {})
+    {
+        return {.func = std::bind_front(method, controller), .requiredParams = requiredParams};
     }
 
     void registerActions(QHash<QString, ActionDescriptor> actions);

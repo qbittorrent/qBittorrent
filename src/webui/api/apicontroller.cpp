@@ -39,7 +39,7 @@ APIController::APIController(IApplication *app, QObject *parent)
 {
 }
 
-APIResult APIController::run(const QString &action, const APIParams &params)
+APIResultVariant APIController::run(const QString &action, const APIParams &params)
 {
     const std::optional<ActionDescriptor> actionDescr = Utils::Dict::get(m_actions, action);
     if (actionDescr)
@@ -50,7 +50,7 @@ APIResult APIController::run(const QString &action, const APIParams &params)
                     , tr("Missing required parameters: %1").arg(checkResult.error().join(u", "))));
         }
 
-        return std::invoke(actionDescr->method, params);
+        return std::invoke(actionDescr->func, params);
     }
 
     return nonstd::unexpected(APIError(APIErrorType::NotFound, tr("Endpoint does not exist")));

@@ -37,6 +37,7 @@
 #include <QMimeDatabase>
 #include <QMimeType>
 #include <QNetworkCookie>
+#include <QPointer>
 #include <QRegularExpression>
 #include <QScopeGuard>
 #include <QThread>
@@ -178,6 +179,27 @@ namespace
                     , Log::WARNING);
         }
     }
+
+    [[noreturn]] void throwHTTPError(const APIError &apiError)
+    {
+        switch (apiError.type)
+        {
+        case APIErrorType::AccessDenied:
+            throw ForbiddenHTTPError(apiError.message);
+        case APIErrorType::BadData:
+            throw UnsupportedMediaTypeHTTPError(apiError.message);
+        case APIErrorType::BadParams:
+            throw BadRequestHTTPError(apiError.message);
+        case APIErrorType::Conflict:
+            throw ConflictHTTPError(apiError.message);
+        case APIErrorType::NotFound:
+            throw NotFoundHTTPError(apiError.message);
+        case APIErrorType::Unauthorized:
+            throw UnauthorizedHTTPError(apiError.message);
+        default:
+            Q_UNREACHABLE();
+        }
+    }
 }
 
 WebApplication::WebApplication(IApplication *app, QObject *parent)
@@ -260,6 +282,15 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
     }
 
     sendFile(localPath, commonHeaders, responseWriter);
+}
+
+void WebApplication::sendHTTPError(const HTTPError &error, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
+{
+    const Http::ResponseStatus &errorStatus = error.status();
+    Http::Response response {.status = errorStatus, .headers = commonHeaders};
+    response.headers.insert(Http::HEADER_CONTENT_TYPE, Http::CONTENT_TYPE_TXT);
+    response.content = (!error.message().isEmpty() ? error.message() : errorStatus.text).toUtf8();
+    responseWriter.setResponse(response);
 }
 
 void WebApplication::translateDocument(QString &data) const
@@ -394,28 +425,44 @@ void WebApplication::processAPIRequest(const QString &endpoint, const Http::Head
         return;
     }
 
-    const APIResult apiResult = controller->run(action, APIParams(params, request().files));
+    APIResultVariant apiResultVariant = controller->run(action, APIParams(params, request().files));
+    if (std::holds_alternative<APIResult>(apiResultVariant))
+    {
+        const auto apiResult = std::get<APIResult>(apiResultVariant);
+        processAPIResult(apiResult, commonHeaders, responseWriter);
+        return;
+    }
+
+    std::get<QFuture<APIResult>>(apiResultVariant).then(this
+            , [this, commonHeaders, responseWriterPtr = QPointer(&responseWriter)](const APIResult &apiResult)
+    {
+        if (!responseWriterPtr)
+            return;
+
+        try
+        {
+            processAPIResult(apiResult, commonHeaders, *responseWriterPtr);
+        }
+        catch (const HTTPError &error)
+        {
+            sendHTTPError(error, commonHeaders, *responseWriterPtr);
+        }
+    }).onCanceled(this, [this, commonHeaders, responseWriterPtr = QPointer(&responseWriter)]
+    {
+        if (!responseWriterPtr)
+            return;
+
+        sendHTTPError(ForbiddenHTTPError(), commonHeaders, *responseWriterPtr);
+    });
+}
+
+void WebApplication::processAPIResult(const nonstd::expected<std::variant<RegularAPIResult, StreamFileAPIResult>, APIError> &apiResult
+        , const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
+{
     if (!apiResult)
     {
         // re-throw as HTTPError
-        switch (apiResult.error().type)
-        {
-        case APIErrorType::AccessDenied:
-            throw ForbiddenHTTPError(apiResult.error().message);
-        case APIErrorType::BadData:
-            throw UnsupportedMediaTypeHTTPError(apiResult.error().message);
-        case APIErrorType::BadParams:
-            throw BadRequestHTTPError(apiResult.error().message);
-        case APIErrorType::Conflict:
-            throw ConflictHTTPError(apiResult.error().message);
-        case APIErrorType::NotFound:
-            throw NotFoundHTTPError(apiResult.error().message);
-        case APIErrorType::Unauthorized:
-            throw UnauthorizedHTTPError(apiResult.error().message);
-        default:
-            Q_UNREACHABLE();
-            break;
-        }
+        throwHTTPError(apiResult.error());
     }
 
     if (std::holds_alternative<StreamFileAPIResult>(apiResult.value()))
@@ -791,11 +838,7 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
     }
     catch (const HTTPError &error)
     {
-        const Http::ResponseStatus &errorStatus = error.status();
-        Http::Response response {.status = errorStatus, .headers = commonHeaders};
-        response.headers.insert(Http::HEADER_CONTENT_TYPE, Http::CONTENT_TYPE_TXT);
-        response.content = (!error.message().isEmpty() ? error.message() : errorStatus.text).toUtf8();
-        responseWriter.setResponse(response);
+        sendHTTPError(error, commonHeaders, responseWriter);
     }
 }
 

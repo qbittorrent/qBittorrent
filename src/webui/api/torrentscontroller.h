@@ -58,17 +58,17 @@ public:
 
 private:
     APIResult countAction(const APIParams &params);
-    APIResult infoAction(const APIParams &params);
+    QFuture<APIResult> infoAction(const APIParams &params);
     APIResult propertiesAction(const APIParams &params);
-    APIResult trackersAction(const APIParams &params);
+    QFuture<APIResult> trackersAction(const APIParams &params);
     APIResult webseedsAction(const APIParams &params);
     APIResult addWebSeedsAction(const APIParams &params);
     APIResult editWebSeedAction(const APIParams &params);
     APIResult removeWebSeedsAction(const APIParams &params);
-    APIResult filesAction(const APIParams &params);
+    QFuture<APIResult> filesAction(const APIParams &params);
     APIResult pieceHashesAction(const APIParams &params);
-    APIResult pieceStatesAction(const APIParams &params);
-    APIResult pieceAvailabilityAction(const APIParams &params);
+    QFuture<APIResult> pieceStatesAction(const APIParams &params);
+    QFuture<APIResult> pieceAvailabilityAction(const APIParams &params);
     APIResult startAction(const APIParams &params);
     APIResult stopAction(const APIParams &params);
     APIResult recheckAction(const APIParams &params);

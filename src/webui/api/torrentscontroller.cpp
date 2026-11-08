@@ -39,6 +39,7 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QList>
+#include <QPointer>
 #include <QRegularExpression>
 #include <QUrl>
 
@@ -249,7 +250,7 @@ namespace
         {
             const std::optional<int> minSeedCountLimit = parseInt(*value);
             if (!minSeedCountLimit || (*minSeedCountLimit < BitTorrent::DEFAULT_MIN_SEED_COUNT_LIMIT))
-                throw APIError(APIErrorType::BadParams, TorrentsController::tr("'%1' parameter has invalid value").arg(PARAM_MIN_SEED_COUNT_LIMIT));
+                return nonstd::unexpected(TorrentsController::tr("'%1' parameter has invalid value").arg(PARAM_MIN_SEED_COUNT_LIMIT));
 
             shareLimits.minSeedCountLimit = *minSeedCountLimit;
         }
@@ -277,10 +278,9 @@ namespace
         return {};
     }
 
-    QJsonArray getStickyTrackers(const BitTorrent::Torrent *const torrent)
+    QJsonArray getStickyTrackers(const BitTorrent::Torrent *const torrent, const QList<BitTorrent::PeerInfo> &peersList)
     {
         int seedsDHT = 0, seedsPeX = 0, seedsLSD = 0, leechesDHT = 0, leechesPeX = 0, leechesLSD = 0;
-        const QList<BitTorrent::PeerInfo> peersList = torrent->fetchPeerInfo().takeResult();
         for (const BitTorrent::PeerInfo &peer : peersList)
         {
             if (peer.isConnecting())
@@ -414,45 +414,49 @@ namespace
         return trackerList;
     }
 
-    QJsonArray getFiles(const BitTorrent::Torrent *const torrent, QList<int> fileIndexes = {})
+    QFuture<QJsonArray> getFiles(BitTorrent::Torrent *torrent, QList<int> fileIndexes = {})
     {
         Q_ASSERT(torrent->hasMetadata());
         if (!torrent->hasMetadata()) [[unlikely]]
-            return {};
+            return QtFuture::makeReadyValueFuture<QJsonArray>({});
 
-        if (fileIndexes.isEmpty())
+        return torrent->fetchAvailableFileFractions().then(torrent
+                , [torrent, fileIndexes = std::move(fileIndexes)]
+                        (const QList<qreal> &fileAvailability) mutable -> QJsonArray
         {
-            const int filesCount = torrent->filesCount();
-            fileIndexes.reserve(filesCount);
-            for (int i = 0; i < filesCount; ++i)
-                fileIndexes.append(i);
-        }
-
-        QJsonArray fileList;
-        const QList<BitTorrent::DownloadPriority> priorities = torrent->filePriorities();
-        const QList<qreal> fp = torrent->filesProgress();
-        const QList<qreal> fileAvailability = torrent->fetchAvailableFileFractions().takeResult();
-        const BitTorrent::TorrentInfo info = torrent->info();
-        for (const int index : asConst(fileIndexes))
-        {
-            const BitTorrent::TorrentInfo::PieceRange idx = info.filePieces(index);
-
-            const QJsonObject fileDict =
+            if (fileIndexes.isEmpty())
             {
-                {KEY_FILE_INDEX, index},
-                {KEY_FILE_PROGRESS, fp[index]},
-                {KEY_FILE_PRIORITY, static_cast<int>(priorities[index])},
-                {KEY_FILE_SIZE, torrent->fileSize(index)},
-                {KEY_FILE_AVAILABILITY, fileAvailability[index]},
-                // need to provide paths using a platform-independent separator format
-                {KEY_FILE_NAME, torrent->filePath(index).data()},
-                {KEY_FILE_PIECE_RANGE, QJsonArray {idx.first(), idx.last()}}
-            };
+                const int filesCount = torrent->filesCount();
+                fileIndexes.reserve(filesCount);
+                for (int i = 0; i < filesCount; ++i)
+                    fileIndexes.append(i);
+            }
 
-            fileList.append(fileDict);
-        }
+            QJsonArray fileList;
+            const QList<BitTorrent::DownloadPriority> priorities = torrent->filePriorities();
+            const QList<qreal> fp = torrent->filesProgress();
+            const BitTorrent::TorrentInfo info = torrent->info();
+            for (const int index : asConst(fileIndexes))
+            {
+                const BitTorrent::TorrentInfo::PieceRange idx = info.filePieces(index);
 
-        return fileList;
+                const QJsonObject fileDict =
+                {
+                    {KEY_FILE_INDEX, index},
+                    {KEY_FILE_PROGRESS, fp[index]},
+                    {KEY_FILE_PRIORITY, static_cast<int>(priorities[index])},
+                    {KEY_FILE_SIZE, torrent->fileSize(index)},
+                    {KEY_FILE_AVAILABILITY, fileAvailability.value(index, -1)},
+                    // need to provide paths using a platform-independent separator format
+                    {KEY_FILE_NAME, torrent->filePath(index).data()},
+                    {KEY_FILE_PIECE_RANGE, QJsonArray {idx.first(), idx.last()}}
+                };
+
+                fileList.append(fileDict);
+            }
+
+            return fileList;
+        }).onCanceled([]() -> QJsonArray { return {}; });
     }
 
     QList<BitTorrent::TorrentID> toTorrentIDs(const QStringList &idStrings)
@@ -641,6 +645,31 @@ namespace
 
         return TorrentFilter::All;
     }
+
+    bool lessThan(const QVariant &left, const QVariant &right)
+    {
+        Q_ASSERT(left.userType() == right.userType());
+
+        switch (left.userType())
+        {
+        case QMetaType::Bool:
+            return left.value<bool>() < right.value<bool>();
+        case QMetaType::Double:
+            return left.value<double>() < right.value<double>();
+        case QMetaType::Float:
+            return left.value<float>() < right.value<float>();
+        case QMetaType::Int:
+            return left.value<int>() < right.value<int>();
+        case QMetaType::LongLong:
+            return left.value<qlonglong>() < right.value<qlonglong>();
+        case QMetaType::QString:
+            return left.value<QString>() < right.value<QString>();
+        default:
+            qWarning("Unhandled QVariant comparison, type: %d, name: %s"
+                    , left.userType(), left.metaType().name());
+            return false;
+        }
+    };
 }
 
 TorrentsController::TorrentsController(IApplication *app, QObject *parent)
@@ -756,7 +785,7 @@ APIResult TorrentsController::countAction(const APIParams &)
 //   - reverse (bool): enable reverse sorting
 //   - limit (int): set limit number of torrents returned (if greater than 0, otherwise - unlimited)
 //   - offset (int): set offset (if less than 0 - offset from end)
-APIResult TorrentsController::infoAction(const APIParams &params)
+QFuture<APIResult> TorrentsController::infoAction(const APIParams &params)
 {
     const QString filter {params[u"filter"_s]};
     const std::optional<QString> category = Utils::Dict::get(params, u"category"_s);
@@ -780,76 +809,70 @@ APIResult TorrentsController::infoAction(const APIParams &params)
 
     const TorrentFilter torrentFilter {parseTorrentStatus(filter), idSet, category, tag, isPrivate};
     QVariantList torrentList;
-    for (const BitTorrent::Torrent *torrent : asConst(BitTorrent::Session::instance()->torrents()))
+    QList<QFuture<QVariantMap>> getFilesFutures;
+    for (BitTorrent::Torrent *torrent : asConst(BitTorrent::Session::instance()->torrents()))
     {
         if (!torrentFilter.match(torrent))
             continue;
 
         QVariantMap serializedTorrent = serialize(*torrent);
-
-        if (includeFiles && torrent->hasMetadata())
-            serializedTorrent.insert(KEY_PROP_FILES, getFiles(torrent));
         if (includeTrackers)
             serializedTorrent.insert(KEY_PROP_TRACKERS, getTrackers(torrent));
 
-        torrentList.append(serializedTorrent);
-    }
-
-    if (torrentList.isEmpty())
-        return makeAPIResult(QJsonArray());
-
-    if (!sortedColumn.isEmpty())
-    {
-        if (!torrentList[0].toMap().contains(sortedColumn))
-            return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("'sort' parameter is invalid")));
-
-        const auto lessThan = [](const QVariant &left, const QVariant &right) -> bool
+        if (includeFiles && torrent->hasMetadata())
         {
-            Q_ASSERT(left.userType() == right.userType());
-
-            switch (left.userType())
+            getFilesFutures.append(getFiles(torrent).then(
+                    [serializedTorrent](const QJsonArray &files) mutable -> QVariantMap
             {
-            case QMetaType::Bool:
-                return left.value<bool>() < right.value<bool>();
-            case QMetaType::Double:
-                return left.value<double>() < right.value<double>();
-            case QMetaType::Float:
-                return left.value<float>() < right.value<float>();
-            case QMetaType::Int:
-                return left.value<int>() < right.value<int>();
-            case QMetaType::LongLong:
-                return left.value<qlonglong>() < right.value<qlonglong>();
-            case QMetaType::QString:
-                return left.value<QString>() < right.value<QString>();
-            default:
-                qWarning("Unhandled QVariant comparison, type: %d, name: %s"
-                        , left.userType(), left.metaType().name());
-                break;
-            }
-            return false;
-        };
-
-        std::ranges::sort(torrentList
-            , [reverse, &sortedColumn, &lessThan](const QVariant &torrent1, const QVariant &torrent2)
+                serializedTorrent.insert(KEY_PROP_FILES, files);
+                return serializedTorrent;
+            }));
+        }
+        else
         {
-            const QVariant value1 {torrent1.toMap().value(sortedColumn)};
-            const QVariant value2 {torrent2.toMap().value(sortedColumn)};
-            return reverse ? lessThan(value2, value1) : lessThan(value1, value2);
-        });
+            getFilesFutures.append(QtFuture::makeReadyValueFuture(serializedTorrent));
+        }
     }
 
-    const qsizetype size = torrentList.size();
-    // normalize offset
-    if (offset < 0)
-        offset = size + offset;
-    // normalize limit
-    if (limit <= 0)
-        limit = -1; // unlimited
+    if (getFilesFutures.isEmpty())
+        return QtFuture::makeReadyValueFuture(makeAPIResult(QJsonArray()));
 
-    if ((limit > 0) || (offset > 0))
-        torrentList = torrentList.mid(offset, limit);
+    return QtFuture::whenAll(getFilesFutures.begin(), getFilesFutures.end()).then(this
+            , [=](const QList<QFuture<QVariantMap>> &futures) mutable -> APIResult
+    {
+        for (const QFuture<QVariantMap> &future : futures)
+        {
+            const QVariantMap &serializedTorrent = future.result();
+            torrentList.append(serializedTorrent);
+        }
 
-    return makeAPIResult(QJsonArray::fromVariantList(torrentList));
+        if (!sortedColumn.isEmpty())
+        {
+            if (!torrentList[0].toMap().contains(sortedColumn))
+                return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("'sort' parameter is invalid")));
+
+            std::ranges::sort(torrentList
+                , [reverse, sortedColumn](const QVariant &torrent1, const QVariant &torrent2)
+            {
+                const QVariant value1 {torrent1.toMap().value(sortedColumn)};
+                const QVariant value2 {torrent2.toMap().value(sortedColumn)};
+                return reverse ? lessThan(value2, value1) : lessThan(value1, value2);
+            });
+        }
+
+        const qsizetype size = torrentList.size();
+        // normalize offset
+        if (offset < 0)
+            offset = size + offset;
+        // normalize limit
+        if (limit <= 0)
+            limit = -1; // unlimited
+
+        if ((limit > 0) || (offset > 0))
+            torrentList = torrentList.mid(offset, limit);
+
+        return makeAPIResult(QJsonArray::fromVariantList(torrentList));
+    });
 }
 
 // Returns the properties for a torrent in JSON format.
@@ -976,20 +999,30 @@ APIResult TorrentsController::propertiesAction(const APIParams &params)
 //   - "num_leeches": Number of peers that are still downloading
 //   - "num_downloaded": Tracker downloaded count
 //   - "msg": Tracker message (last)
-APIResult TorrentsController::trackersAction(const APIParams &params)
+QFuture<APIResult> TorrentsController::trackersAction(const APIParams &params)
 {
     const auto id = BitTorrent::TorrentID::fromString(params[u"hash"_s]);
     const BitTorrent::Torrent *const torrent = BitTorrent::Session::instance()->getTorrent(id);
     if (!torrent)
-        return nonstd::unexpected(APIError(APIErrorType::NotFound));
+    {
+        return QtFuture::makeReadyValueFuture<APIResult>(
+                nonstd::unexpected(APIError(APIErrorType::NotFound)));
+    }
 
-    QJsonArray trackersList = getStickyTrackers(torrent);
+    return torrent->fetchPeerInfo().then(this
+        , [torrent = QPointer(torrent)](const QList<BitTorrent::PeerInfo> &peersList) -> APIResult
+    {
+        if (!torrent)
+            return nonstd::unexpected(APIError(APIErrorType::NotFound));
 
-    // merge QJsonArray
-    for (const auto &tracker : asConst(getTrackers(torrent)))
-        trackersList.append(tracker);
+        QJsonArray trackersList = getStickyTrackers(torrent, peersList);
 
-    return makeAPIResult(trackersList);
+        // merge QJsonArray
+        for (const auto &tracker : asConst(getTrackers(torrent)))
+            trackersList.append(tracker);
+
+        return makeAPIResult(trackersList);
+    });
 }
 
 // Returns the web seeds for a torrent in JSON format.
@@ -1110,15 +1143,18 @@ APIResult TorrentsController::removeWebSeedsAction(const APIParams &params)
 //   - "is_seed": Flag indicating if torrent is seeding/complete
 //   - "piece_range": Piece index range, the first number is the starting piece index
 //        and the second number is the ending piece index (inclusive)
-APIResult TorrentsController::filesAction(const APIParams &params)
+QFuture<APIResult> TorrentsController::filesAction(const APIParams &params)
 {
     const auto id = BitTorrent::TorrentID::fromString(params[u"hash"_s]);
-    const BitTorrent::Torrent *const torrent = BitTorrent::Session::instance()->getTorrent(id);
+    BitTorrent::Torrent *const torrent = BitTorrent::Session::instance()->getTorrent(id);
     if (!torrent)
-        return nonstd::unexpected(APIError(APIErrorType::NotFound));
+    {
+        return QtFuture::makeReadyValueFuture<APIResult>(
+                nonstd::unexpected(APIError(APIErrorType::NotFound)));
+    }
 
     if (!torrent->hasMetadata())
-        return makeAPIResult(QJsonArray());
+        return QtFuture::makeReadyValueFuture(makeAPIResult(QJsonArray()));
 
     QList<int> fileIndexes;
     const auto idxIt = params.constFind(u"indexes"_s);
@@ -1132,24 +1168,36 @@ APIResult TorrentsController::filesAction(const APIParams &params)
             bool ok = false;
             const int index = indexString.toInt(&ok);
             if (!ok || (index < 0))
-                return nonstd::unexpected(APIError(APIErrorType::Conflict, tr("\"%1\" is not a valid file index.").arg(indexString)));
+            {
+                return QtFuture::makeReadyValueFuture<APIResult>(
+                        nonstd::unexpected(APIError(APIErrorType::Conflict, tr("\"%1\" is not a valid file index.").arg(indexString))));
+            }
 
             if (index >= filesCount)
-                return nonstd::unexpected(APIError(APIErrorType::Conflict, tr("Index %1 is out of bounds.").arg(indexString)));
+            {
+                return QtFuture::makeReadyValueFuture<APIResult>(
+                        nonstd::unexpected(APIError(APIErrorType::Conflict, tr("Index %1 is out of bounds.").arg(indexString))));
+            }
 
             fileIndexes.push_back(index);
         }
     }
 
-    QJsonArray fileList = getFiles(torrent, fileIndexes);
-    if (!fileList.isEmpty())
+    return getFiles(torrent, fileIndexes).then(this
+            , [torrent = QPointer(torrent)](QJsonArray fileList) mutable -> APIResult
     {
-        QJsonObject firstFile = fileList[0].toObject();
-        firstFile[KEY_FILE_IS_SEED] = torrent->isFinished();
-        fileList[0] = firstFile;
-    }
+        if (!torrent)
+            return nonstd::unexpected(APIError(APIErrorType::NotFound));
 
-    return makeAPIResult(fileList);
+        if (!fileList.isEmpty())
+        {
+            QJsonObject firstFile = fileList[0].toObject();
+            firstFile[KEY_FILE_IS_SEED] = torrent->isFinished();
+            fileList[0] = firstFile;
+        }
+
+        return makeAPIResult(fileList);
+    });
 }
 
 // Returns an array of hashes (of each pieces respectively) for a torrent in JSON format.
@@ -1177,43 +1225,64 @@ APIResult TorrentsController::pieceHashesAction(const APIParams &params)
 // 0: piece not downloaded
 // 1: piece requested or downloading
 // 2: piece already downloaded
-APIResult TorrentsController::pieceStatesAction(const APIParams &params)
+QFuture<APIResult> TorrentsController::pieceStatesAction(const APIParams &params)
 {
     const auto id = BitTorrent::TorrentID::fromString(params[u"hash"_s]);
     BitTorrent::Torrent *const torrent = BitTorrent::Session::instance()->getTorrent(id);
     if (!torrent)
-        return nonstd::unexpected(APIError(APIErrorType::NotFound));
-
-    QJsonArray pieceStates;
-    const QBitArray states = torrent->pieces();
-    for (qsizetype i = 0; i < states.size(); ++i)
-        pieceStates.append(static_cast<int>(states[i]) * 2);
-
-    const QBitArray dlstates = torrent->fetchDownloadingPieces().takeResult();
-    for (qsizetype i = 0; i < states.size(); ++i)
     {
-        if (dlstates[i])
-            pieceStates[i] = 1;
+        return QtFuture::makeReadyValueFuture<APIResult>(
+                nonstd::unexpected(APIError(APIErrorType::NotFound)));
     }
 
-    return makeAPIResult(pieceStates);
+    return torrent->fetchDownloadingPieces().then(this
+            , [torrent = QPointer(torrent)](const QBitArray &dlstates) -> APIResult
+    {
+        if (!torrent)
+            return nonstd::unexpected(APIError(APIErrorType::NotFound));
+
+        QJsonArray pieceStates;
+        const QBitArray states = torrent->pieces();
+        for (qsizetype i = 0; i < states.size(); ++i)
+            pieceStates.append(static_cast<int>(states[i]) * 2);
+
+        if (!dlstates.isEmpty())
+        {
+            for (qsizetype i = 0; i < states.size(); ++i)
+            {
+                if (dlstates[i])
+                    pieceStates[i] = 1;
+            }
+        }
+
+        return makeAPIResult(pieceStates);
+    });
 }
 
 // Returns an array of availability counts for each piece of a torrent in JSON format.
 // Each value represents the number of peers that have that piece.
-APIResult TorrentsController::pieceAvailabilityAction(const APIParams &params)
+QFuture<APIResult> TorrentsController::pieceAvailabilityAction(const APIParams &params)
 {
     const auto id = BitTorrent::TorrentID::fromString(params[u"hash"_s]);
     const BitTorrent::Torrent *torrent = BitTorrent::Session::instance()->getTorrent(id);
     if (!torrent)
-        return nonstd::unexpected(APIError(APIErrorType::NotFound));
+    {
+        return QtFuture::makeReadyValueFuture<APIResult>(
+                nonstd::unexpected(APIError(APIErrorType::NotFound)));
+    }
 
-    const QList<int> avail = torrent->fetchPieceAvailability().takeResult();
-    QJsonArray pieceAvailability;
-    for (const int count : avail)
-        pieceAvailability.append(count);
+    return torrent->fetchPieceAvailability().then(this
+            , [torrent = QPointer(torrent)](const QList<int> &avail) -> APIResult
+    {
+        if (!torrent)
+            return nonstd::unexpected(APIError(APIErrorType::NotFound));
 
-    return makeAPIResult(pieceAvailability);
+        QJsonArray pieceAvailability;
+        for (const int count : avail)
+            pieceAvailability.append(count);
+
+        return makeAPIResult(pieceAvailability);
+    });
 }
 
 APIResult TorrentsController::addAction(const APIParams &params)

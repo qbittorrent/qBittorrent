@@ -548,8 +548,10 @@ APIResult SyncController::maindataAction(const APIParams &params)
     }
 
     const int id = (m_maindataLastSentID % 1000000) + 1;  // cycle between 1 and 1000000
-    return makeAPIResult(generateMaindataSyncData(id, fullUpdate));
+    const QJsonObject syncData = generateMaindataSyncData(id, fullUpdate);
     m_maindataLastSentID = id;
+
+    return makeAPIResult(syncData);
 }
 
 void SyncController::makeMaindataSnapshot()

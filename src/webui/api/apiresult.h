@@ -55,9 +55,9 @@ struct StreamFileAPIResult
 
 using APIResult = nonstd::expected<std::variant<RegularAPIResult, StreamFileAPIResult>, APIError>;
 
-RegularAPIResult makeAPIResult(const QString &result, APIStatus status = APIStatus::Ok);
-RegularAPIResult makeAPIResult(const QJsonArray &result, APIStatus status = APIStatus::Ok);
-RegularAPIResult makeAPIResult(const QJsonObject &result, APIStatus status = APIStatus::Ok);
-RegularAPIResult makeAPIResult(const QByteArray &result, const QString &mimeType = {}
+APIResult makeAPIResult(const QString &result, APIStatus status = APIStatus::Ok);
+APIResult makeAPIResult(const QJsonArray &result, APIStatus status = APIStatus::Ok);
+APIResult makeAPIResult(const QJsonObject &result, APIStatus status = APIStatus::Ok);
+APIResult makeAPIResult(const QByteArray &result, const QString &mimeType = {}
         , const QString &filename = {}, APIStatus status = APIStatus::Ok);
-StreamFileAPIResult makeAPIResult(const Path &filePath);
+APIResult makeAPIResult(const Path &filePath);

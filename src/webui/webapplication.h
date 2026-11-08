@@ -53,6 +53,7 @@
 #include "base/path.h"
 #include "base/utils/net.h"
 #include "base/utils/version.h"
+#include "api/apiresult.h"
 
 using namespace std::chrono_literals;
 using namespace Qt::Literals::StringLiterals;
@@ -63,6 +64,7 @@ class QNetworkCookie;
 
 class APIController;
 class ClientDataStorage;
+class HTTPError;
 class SearchJobManager;
 class WebSession;
 
@@ -98,10 +100,13 @@ private:
     void processAPIRequest(const QString &endpoint, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
     void processAuthRequest(const QString &action, const QHash<QString, QString> &params
             , const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
+    void processAPIResult(const nonstd::expected<std::variant<RegularAPIResult, StreamFileAPIResult>, APIError> &apiResult
+            , const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
     void configure();
 
     void sendFile(const Path &path, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
     void sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
+    void sendHTTPError(const HTTPError &error, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
 
     void translateDocument(QString &data) const;
 
