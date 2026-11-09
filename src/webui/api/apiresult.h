@@ -33,7 +33,9 @@
 #include <QByteArray>
 #include <QString>
 
+#include "base/3rdparty/expected.hpp"
 #include "base/path.h"
+#include "apierror.h"
 #include "apistatus.h"
 
 struct RegularAPIResult
@@ -49,7 +51,7 @@ struct StreamFileAPIResult
     Path filePath;
 };
 
-using APIResult = std::variant<RegularAPIResult, StreamFileAPIResult>;
+using APIResult = nonstd::expected<std::variant<RegularAPIResult, StreamFileAPIResult>, APIError>;
 
 RegularAPIResult makeAPIResult(const QString &result, APIStatus status = APIStatus::Ok);
 RegularAPIResult makeAPIResult(const QJsonArray &result, APIStatus status = APIStatus::Ok);
