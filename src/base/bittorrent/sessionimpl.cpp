@@ -6213,6 +6213,8 @@ void SessionImpl::handleAlert(lt::alert *alert)
         case lt::session_stats_alert::alert_type:
             handleSessionStatsAlert(static_cast<const lt::session_stats_alert *>(alert));
             break;
+        case lt::scrape_failed_alert::alert_type:
+        case lt::scrape_reply_alert::alert_type:
         case lt::tracker_announce_alert::alert_type:
         case lt::tracker_error_alert::alert_type:
         case lt::tracker_reply_alert::alert_type:
