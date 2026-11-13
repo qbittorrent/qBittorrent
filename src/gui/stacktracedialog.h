@@ -31,6 +31,8 @@
 
 #include <QDialog>
 
+class QStringView;
+
 namespace Ui
 {
     class StacktraceDialog;
@@ -45,7 +47,7 @@ public:
     explicit StacktraceDialog(QWidget *parent = nullptr);
     ~StacktraceDialog() override;
 
-    void setText(const QString &signalName, const QString &stacktrace);
+    void appendInfo(QStringView signalName, QStringView stacktrace);
 
 private:
     Ui::StacktraceDialog *m_ui = nullptr;

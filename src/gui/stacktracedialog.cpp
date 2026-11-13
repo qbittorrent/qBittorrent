@@ -30,17 +30,47 @@
 #include "stacktracedialog.h"
 
 #include <QString>
+#include <QStringView>
 #include <QSysInfo>
 
 #include "base/utils/misc.h"
 #include "base/version.h"
 #include "ui_stacktracedialog.h"
 
+using namespace Qt::Literals::StringLiterals;
+
 StacktraceDialog::StacktraceDialog(QWidget *parent)
     : QDialog(parent)
     , m_ui(new Ui::StacktraceDialog)
 {
     m_ui->setupUi(this);
+
+    const QString crashMessage = tr("qBittorrent has crashed");
+    const QString fileReportMessage = tr("Please file a bug report at %1 and provide the following information:")
+        .arg(u"<a href=\"https://bugs.qbittorrent.org\">https://bugs.qbittorrent.org</a>"_s);
+    const QString body = QStringLiteral(
+        "<p align=center><font size=7 color=red><b>%1</b></font></p>"
+        "<p><font size=4>%2</font></p><br/>"
+        "<hr>"
+        "<p align=center><font size=4>"
+        "qBittorrent version: " QBT_VERSION " %3<br/>"
+        "Libtorrent version: %4<br/>"
+        "Qt version: %5<br/>"
+        "Boost version: %6<br/>"
+        "OpenSSL version: %7<br/>"
+        "zlib version: %8<br/>"
+        "OS version: %9"
+        "</font></p>").arg(
+            crashMessage
+            , fileReportMessage
+            , QSysInfo::buildCpuArchitecture()
+            , Utils::Misc::libtorrentVersionString()
+            , Utils::Misc::qtVersionString()
+            , Utils::Misc::boostVersionString()
+            , Utils::Misc::opensslVersionString()
+            , Utils::Misc::zlibVersionString()
+            , Utils::Misc::osName());
+    m_ui->errorText->setHtml(body);
 }
 
 StacktraceDialog::~StacktraceDialog()
@@ -48,41 +78,12 @@ StacktraceDialog::~StacktraceDialog()
     delete m_ui;
 }
 
-void StacktraceDialog::setText(const QString &signalName, const QString &stacktrace)
+void StacktraceDialog::appendInfo(const QStringView signalName, const QStringView stacktrace)
 {
-    // try not to call signal-unsafe functions
-
-    const QString htmlStr = QStringLiteral(
-        "<p align=center><b><font size=7 color=red>"
-        "qBittorrent has crashed"
-        "</font></b></p>"
-        "<font size=4><p>"
-        "Please file a bug report at "
-        "<a href=\"https://bugs.qbittorrent.org\">https://bugs.qbittorrent.org</a> "
-        "and provide the following information:"
-        "</p></font>"
-        "<br/><hr><br/>"
-        "<p align=center><font size=4>"
-        "qBittorrent version: " QBT_VERSION " %1<br/>"
-        "Libtorrent version: %2<br/>"
-        "Qt version: %3<br/>"
-        "Boost version: %4<br/>"
-        "OpenSSL version: %5<br/>"
-        "zlib version: %6<br/>"
-        "OS version: %7<br/><br/>"
-        "Caught signal: %8"
-        "</font></p>"
-        "<pre><code>```\n%9\n```</code></pre>"
-        "<br/><hr><br/><br/>")
-            .arg(QSysInfo::buildCpuArchitecture()
-                 , Utils::Misc::libtorrentVersionString()
-                 , Utils::Misc::qtVersionString()
-                 , Utils::Misc::boostVersionString()
-                 , Utils::Misc::opensslVersionString()
-                 , Utils::Misc::zlibVersionString()
-                 , Utils::Misc::osName()
-                 , signalName
-                 , stacktrace);
-
-    m_ui->errorText->setHtml(htmlStr);
+    const QString message = QStringLiteral(
+        "<p align=center><font size=4>Caught signal: %1</font></p>"
+        "<pre><code>```\n%2\n```</code></pre>"
+        "<hr><br/>")
+            .arg(signalName, stacktrace);
+    m_ui->errorText->append(message);
 }

@@ -422,50 +422,34 @@ QString Utils::Misc::parseHtmlLinks(const QString &rawText)
 
 QString Utils::Misc::osName()
 {
-    // static initialization for usage in signal handler
-    static const QString name =
-        u"%1 %2 %3"_s
-        .arg(QSysInfo::prettyProductName()
-            , QSysInfo::kernelVersion()
-            , QSysInfo::currentCpuArchitecture());
-    return name;
+    return u"%1 %2 %3"_s.arg(QSysInfo::prettyProductName()
+        , QSysInfo::kernelVersion()
+        , QSysInfo::currentCpuArchitecture());
 }
 
 QString Utils::Misc::boostVersionString()
 {
-    // static initialization for usage in signal handler
-    static const QString ver = u"%1.%2.%3"_s
-        .arg(QString::number(BOOST_VERSION / 100000)
-            , QString::number((BOOST_VERSION / 100) % 1000)
-            , QString::number(BOOST_VERSION % 100));
-    return ver;
+    return u"%1.%2.%3"_s.arg(QString::number(BOOST_VERSION / 100000)
+        , QString::number((BOOST_VERSION / 100) % 1000)
+        , QString::number(BOOST_VERSION % 100));
 }
 
 QString Utils::Misc::libtorrentVersionString()
 {
-    // static initialization for usage in signal handler
-    static const auto version {QString::fromLatin1(lt::version())};
-    return version;
+    return QString::fromLatin1(lt::version());
 }
 
 QString Utils::Misc::opensslVersionString()
 {
-    // static initialization for usage in signal handler
-    static const auto version {QString::fromLatin1(::OpenSSL_version(OPENSSL_VERSION))
-        .section(u' ', 1, 1)};
-    return version;
+    return QString::fromLatin1(::OpenSSL_version(OPENSSL_VERSION)).section(u' ', 1, 1);
 }
 
 QString Utils::Misc::qtVersionString()
 {
-    // static initialization for usage in signal handler
-    static const auto version {QString::fromLatin1(qVersion())};
-    return version;
+    return QString::fromLatin1(qVersion());
 }
 
 QString Utils::Misc::zlibVersionString()
 {
-    // static initialization for usage in signal handler
-    static const auto version {QString::fromLatin1(zlibVersion())};
-    return version;
+    return QString::fromLatin1(zlibVersion());
 }
