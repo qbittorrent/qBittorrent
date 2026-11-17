@@ -1152,6 +1152,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("reannounce", "", "QBT_TR_JS(Reannounce In)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("private", "", "QBT_TR_JS(Private)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("super_seeding", "", "QBT_TR_JS(Super Seeding)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("auto_tmm", "", "QBT_TR_JS(Management Mode)QBT_TR[CONTEXT=TransferListModel]", 100, false);
 
             this.columns["state_icon"].dataProperties[0] = "state";
             this.columns["name"].dataProperties.push("state");
@@ -1554,6 +1555,15 @@ window.qBittorrent.DynamicTable ??= (() => {
             // private, super_seeding
             this.columns["private"].updateTd = displayYesNo;
             this.columns["super_seeding"].updateTd = displayYesNo;
+
+            // auto_tmm
+            this.columns["auto_tmm"].updateTd = function(td, row) {
+                const string = (this.getRowValue(row) === true)
+                    ? "QBT_TR_JS(Automatic)QBT_TR[CONTEXT=TransferListModel]"
+                    : "QBT_TR_JS(Manual)QBT_TR[CONTEXT=TransferListModel]";
+                td.textContent = string;
+                td.title = string;
+            };
         }
 
         applyFilter(row, filterName, category, tag, trackerHost, filterTerms) {
