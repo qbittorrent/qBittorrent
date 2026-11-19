@@ -36,9 +36,9 @@ class LogController final : public APIController
     Q_DISABLE_COPY_MOVE(LogController)
 
 public:
-    using APIController::APIController;
+    explicit LogController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult mainAction(const APIParams &params);
     APIResult peersAction(const APIParams &params);
 };

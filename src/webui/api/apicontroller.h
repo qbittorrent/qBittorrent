@@ -49,10 +49,30 @@ public:
     APIResult run(const QString &action, const APIParams &params);
 
 protected:
-    void initializeRequiredParams(QHash<QString, QStringList> requiredParams);
+    using ActionMethod = APIResult (APIController::*)(const APIParams &);
+
+    struct ActionDescriptor
+    {
+        ActionMethod method;
+        QStringList requiredParams;
+    };
+
+    template <typename T>
+    static constexpr ActionMethod wrapAction(APIResult (T::* method)(const APIParams &))
+    {
+        return static_cast<APIResult (APIController::*)(const APIParams &)>(method);
+    }
+
+    template <typename T>
+    ActionDescriptor makeActionDescriptor(APIResult (T::* method)(const APIParams &), const QStringList &requiredParams = {})
+    {
+        return {.method = wrapAction(method), .requiredParams = requiredParams};
+    }
+
+    void registerActions(QHash<QString, ActionDescriptor> actions);
 
 private:
-    nonstd::expected<void, QStringList> checkRequiredParams(const QString &action, const APIParams &params);
+    nonstd::expected<void, QStringList> checkRequiredParams(const ActionDescriptor &actionDescr, const APIParams &params);
 
-    QHash<QString, QStringList> m_requiredParams;
+    QHash<QString, ActionDescriptor> m_actions;
 };

@@ -44,6 +44,15 @@ const QString KEY_LOG_PEER_IP = u"ip"_s;
 const QString KEY_LOG_PEER_BLOCKED = u"blocked"_s;
 const QString KEY_LOG_PEER_REASON = u"reason"_s;
 
+LogController::LogController(IApplication *app, QObject *parent)
+    : APIController(app, parent)
+{
+    registerActions({
+        {u"main"_s, makeActionDescriptor(&LogController::mainAction)},
+        {u"peers"_s, makeActionDescriptor(&LogController::peersAction)},
+    });
+}
+
 // Returns the log in JSON format.
 // The return value is an array of dictionaries.
 // The dictionary keys are:

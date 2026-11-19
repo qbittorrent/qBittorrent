@@ -48,21 +48,24 @@ using Utils::String::parseBool;
 RSSController::RSSController(IApplication *app, QObject *parent)
     : APIController(app, parent)
 {
-    initializeRequiredParams(
-    {
-        {u"addFolder"_s, {u"path"_s}},
-        {u"addFeed"_s, {u"url"_s, u"path"_s}},
-        {u"setFeedURL"_s, {u"url"_s, u"path"_s}},
-        {u"setFeedRefreshInterval"_s, {u"path"_s, u"refreshInterval"_s}},
-        {u"removeItem"_s, {u"path"_s}},
-        {u"moveItem"_s, {u"itemPath"_s, u"destPath"_s}},
-        {u"markAsRead"_s, {u"itemPath"_s}},
-        {u"refreshItem"_s, {u"itemPath"_s}},
-        {u"setRule"_s, {u"ruleName"_s, u"ruleDef"_s}},
-        {u"renameRule"_s, {u"ruleName"_s, u"newRuleName"_s}},
-        {u"cloneRule"_s, {u"sourceName"_s, u"cloneName"_s}},
-        {u"removeRule"_s, {u"ruleName"_s}},
-        {u"matchingArticles"_s, {u"ruleName"_s}},
+    registerActions({
+        {u"addFolder"_s, makeActionDescriptor(&RSSController::addFolderAction, {u"path"_s})},
+        {u"addFeed"_s, makeActionDescriptor(&RSSController::addFeedAction, {u"url"_s, u"path"_s})},
+        {u"setFeedURL"_s, makeActionDescriptor(&RSSController::setFeedURLAction, {u"url"_s, u"path"_s})},
+        {u"setFeedRefreshInterval"_s, makeActionDescriptor(&RSSController::setFeedRefreshIntervalAction, {u"path"_s, u"refreshInterval"_s})},
+        {u"items"_s, makeActionDescriptor(&RSSController::itemsAction)},
+        {u"removeItem"_s, makeActionDescriptor(&RSSController::removeItemAction, {u"path"_s})},
+        {u"moveItem"_s, makeActionDescriptor(&RSSController::moveItemAction, {u"itemPath"_s, u"destPath"_s})},
+        {u"markAsRead"_s, makeActionDescriptor(&RSSController::markAsReadAction, {u"itemPath"_s})},
+        {u"refreshItem"_s, makeActionDescriptor(&RSSController::refreshItemAction, {u"itemPath"_s})},
+        {u"rules"_s, makeActionDescriptor(&RSSController::rulesAction)},
+        {u"setRule"_s, makeActionDescriptor(&RSSController::setRuleAction, {u"ruleName"_s, u"ruleDef"_s})},
+        {u"renameRule"_s, makeActionDescriptor(&RSSController::renameRuleAction, {u"ruleName"_s, u"newRuleName"_s})},
+        {u"cloneRule"_s, makeActionDescriptor(&RSSController::cloneRuleAction, {u"sourceName"_s, u"cloneName"_s})},
+        {u"removeRule"_s, makeActionDescriptor(&RSSController::removeRuleAction, {u"ruleName"_s})},
+        {u"exportRules"_s, makeActionDescriptor(&RSSController::exportRulesAction)},
+        {u"importRules"_s, makeActionDescriptor(&RSSController::importRulesAction)},
+        {u"matchingArticles"_s, makeActionDescriptor(&RSSController::matchingArticlesAction, {u"ruleName"_s})},
     });
 }
 

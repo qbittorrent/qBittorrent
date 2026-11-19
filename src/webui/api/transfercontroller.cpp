@@ -58,13 +58,21 @@ const QString KEY_TRANSFER_ALT_DL_LIMIT = u"alt_dl_limit"_s;
 TransferController::TransferController(IApplication *app, QObject *parent)
     : APIController(app, parent)
 {
-    initializeRequiredParams(
-    {
-        {u"setUploadLimit"_s, {u"limit"_s}},
-        {u"setDownloadLimit"_s, {u"limit"_s}},
-        {u"setSpeedLimits"_s, {KEY_TRANSFER_UP_LIMIT, KEY_TRANSFER_DL_LIMIT, KEY_TRANSFER_ALT_UP_LIMIT, KEY_TRANSFER_ALT_DL_LIMIT}},
-        {u"setSpeedLimitsMode"_s, {u"mode"_s}},
-        {u"banPeers"_s, {u"peers"_s}},
+    registerActions({
+        {u"info"_s, makeActionDescriptor(&TransferController::infoAction)},
+        {u"speedLimitsMode"_s, makeActionDescriptor(&TransferController::speedLimitsModeAction)},
+        {u"setSpeedLimitsMode"_s, makeActionDescriptor(&TransferController::setSpeedLimitsModeAction, {u"mode"_s})},
+        {u"toggleSpeedLimitsMode"_s, makeActionDescriptor(&TransferController::toggleSpeedLimitsModeAction)},
+        {u"uploadLimit"_s, makeActionDescriptor(&TransferController::uploadLimitAction)},
+        {u"downloadLimit"_s, makeActionDescriptor(&TransferController::downloadLimitAction)},
+        {u"setUploadLimit"_s, makeActionDescriptor(&TransferController::setUploadLimitAction, {u"limit"_s})},
+        {u"setDownloadLimit"_s, makeActionDescriptor(&TransferController::setDownloadLimitAction, {u"limit"_s})},
+        {u"getSpeedLimits"_s, makeActionDescriptor(&TransferController::getSpeedLimitsAction)},
+        {u"setSpeedLimits"_s, makeActionDescriptor(&TransferController::setSpeedLimitsAction, {
+                KEY_TRANSFER_UP_LIMIT, KEY_TRANSFER_DL_LIMIT, KEY_TRANSFER_ALT_UP_LIMIT, KEY_TRANSFER_ALT_DL_LIMIT})},
+        {u"banPeers"_s, makeActionDescriptor(&TransferController::banPeersAction, {u"peers"_s})},
+        {u"pauseSession"_s, makeActionDescriptor(&TransferController::pauseSessionAction)},
+        {u"resumeSession"_s, makeActionDescriptor(&TransferController::resumeSessionAction)},
     });
 }
 

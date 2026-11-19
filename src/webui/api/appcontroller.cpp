@@ -90,13 +90,24 @@ const QString KEY_FILE_METADATA_LAST_MODIFICATION_DATE = u"last_modification_dat
 AppController::AppController(IApplication *app, QObject *parent)
     : APIController(app, parent)
 {
-    initializeRequiredParams(
-    {
-        {u"setPreferences"_s, {u"json"_s}},
-        {u"getDirectoryContent"_s, {u"dirPath"_s}},
-        {u"getFreeSpaceAtPath"_s, {u"path"_s}},
-        {u"setCookies"_s, {u"cookies"_s}},
-        {u"networkInterfaceAddressList"_s, {u"iface"_s}},
+    registerActions({
+        {u"webapiVersion"_s, makeActionDescriptor(&AppController::webapiVersionAction)},
+        {u"version"_s, makeActionDescriptor(&AppController::versionAction)},
+        {u"buildInfo"_s, makeActionDescriptor(&AppController::buildInfoAction)},
+        {u"processInfo"_s, makeActionDescriptor(&AppController::processInfoAction)},
+        {u"shutdown"_s, makeActionDescriptor(&AppController::shutdownAction)},
+        {u"preferences"_s, makeActionDescriptor(&AppController::preferencesAction)},
+        {u"setPreferences"_s, makeActionDescriptor(&AppController::setPreferencesAction, {u"json"_s})},
+        {u"defaultSavePath"_s, makeActionDescriptor(&AppController::defaultSavePathAction)},
+        {u"sendTestEmail"_s, makeActionDescriptor(&AppController::sendTestEmailAction)},
+        {u"getDirectoryContent"_s, makeActionDescriptor(&AppController::getDirectoryContentAction, {u"dirPath"_s})},
+        {u"getFreeSpaceAtPath"_s, makeActionDescriptor(&AppController::getFreeSpaceAtPathAction, {u"path"_s})},
+        {u"cookies"_s, makeActionDescriptor(&AppController::cookiesAction)},
+        {u"setCookies"_s, makeActionDescriptor(&AppController::setCookiesAction, {u"cookies"_s})},
+        {u"rotateAPIKey"_s, makeActionDescriptor(&AppController::rotateAPIKeyAction)},
+        {u"deleteAPIKey"_s, makeActionDescriptor(&AppController::deleteAPIKeyAction)},
+        {u"networkInterfaceList"_s, makeActionDescriptor(&AppController::networkInterfaceListAction)},
+        {u"networkInterfaceAddressList"_s, makeActionDescriptor(&AppController::networkInterfaceAddressListAction, {u"iface"_s})},
     });
 }
 

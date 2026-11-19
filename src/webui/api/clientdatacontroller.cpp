@@ -44,9 +44,9 @@ ClientDataController::ClientDataController(ClientDataStorage *clientDataStorage,
     : APIController(app, parent)
     , m_clientDataStorage {clientDataStorage}
 {
-    initializeRequiredParams(
-    {
-        {u"store"_s, {u"data"_s}}
+    registerActions({
+        {u"load"_s, makeActionDescriptor(&ClientDataController::loadAction)},
+        {u"store"_s, makeActionDescriptor(&ClientDataController::storeAction, {u"data"_s})},
     });
 }
 

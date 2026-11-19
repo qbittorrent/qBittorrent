@@ -42,10 +42,9 @@ class AuthController : public APIController
 public:
     explicit AuthController(ISessionManager *sessionManager, IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult loginAction(const APIParams &params);
     APIResult logoutAction(const APIParams &params);
 
-private:
     ISessionManager *m_sessionManager = nullptr;
 };

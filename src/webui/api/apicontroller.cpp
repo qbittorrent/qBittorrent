@@ -28,8 +28,9 @@
 
 #include "apicontroller.h"
 
-#include <QMetaMethod>
-#include <QMetaObject>
+#include <functional>
+
+#include "base/utils/dict.h"
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -40,43 +41,33 @@ APIController::APIController(IApplication *app, QObject *parent)
 
 APIResult APIController::run(const QString &action, const APIParams &params)
 {
-    const QByteArray methodName = action.toLatin1() + "Action";
-    const QMetaObject *thisMetaObject = metaObject();
-    for (int indexOfMethod = 0; indexOfMethod < thisMetaObject->methodCount(); ++indexOfMethod)
+    const std::optional<ActionDescriptor> actionDescr = Utils::Dict::get(m_actions, action);
+    if (actionDescr)
     {
-        QMetaMethod metaMethod = thisMetaObject->method(indexOfMethod);
-        if (metaMethod.name() == methodName)
+        if (const auto checkResult = checkRequiredParams(*actionDescr, params); !checkResult)
         {
-            if (const auto checkResult = checkRequiredParams(action, params); !checkResult)
-            {
-                return nonstd::unexpected(APIError(APIErrorType::BadParams
-                        , tr("Missing required parameters: %1").arg(checkResult.error().join(u", "))));
-            }
-
-            APIResult result;
-            const bool invoked = metaMethod.invoke(this, qReturnArg(result), params);
-            Q_ASSERT_X(invoked, Q_FUNC_INFO, "Action method has no valid signature.");
-            return result;
+            return nonstd::unexpected(APIError(APIErrorType::BadParams
+                    , tr("Missing required parameters: %1").arg(checkResult.error().join(u", "))));
         }
+
+        return std::invoke(actionDescr->method, this, params);
     }
 
     return nonstd::unexpected(APIError(APIErrorType::NotFound, tr("Endpoint does not exist")));
 }
 
-void APIController::initializeRequiredParams(QHash<QString, QStringList> requiredParams)
+void APIController::registerActions(QHash<QString, ActionDescriptor> actions)
 {
-    Q_ASSERT(m_requiredParams.isEmpty());
-    m_requiredParams = std::move(requiredParams);
+    Q_ASSERT(m_actions.isEmpty());
+    m_actions = std::move(actions);
 }
 
-nonstd::expected<void, QStringList> APIController::checkRequiredParams(const QString &action, const APIParams &params)
+nonstd::expected<void, QStringList> APIController::checkRequiredParams(const ActionDescriptor &actionDescr, const APIParams &params)
 {
-    const QStringList requiredParams = m_requiredParams.value(action);
-
     QStringList missingParams;
-    missingParams.reserve(requiredParams.size());
+    missingParams.reserve(actionDescr.requiredParams.size());
 
-    for (const QString &requiredParam : requiredParams)
+    for (const QString &requiredParam : actionDescr.requiredParams)
     {
         if (!params.contains(requiredParam))
             missingParams.append(requiredParam);

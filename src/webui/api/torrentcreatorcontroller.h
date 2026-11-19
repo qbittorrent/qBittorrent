@@ -44,12 +44,11 @@ class TorrentCreatorController final : public APIController
 public:
     TorrentCreatorController(BitTorrent::TorrentCreationManager *torrentCreationManager, IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult addTaskAction(const APIParams &params);
     APIResult statusAction(const APIParams &params);
     APIResult torrentFileAction(const APIParams &params);
     APIResult deleteTaskAction(const APIParams &params);
 
-private:
     BitTorrent::TorrentCreationManager *m_torrentCreationManager = nullptr;
 };

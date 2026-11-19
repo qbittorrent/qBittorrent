@@ -39,6 +39,10 @@ AuthController::AuthController(ISessionManager *sessionManager, IApplication *ap
     : APIController(app, parent)
     , m_sessionManager {sessionManager}
 {
+    registerActions({
+        {u"login"_s, makeActionDescriptor(&AuthController::loginAction)},
+        {u"logout"_s, makeActionDescriptor(&AuthController::logoutAction)},
+    });
 }
 
 APIResult AuthController::loginAction(const APIParams &params)

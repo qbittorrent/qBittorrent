@@ -415,6 +415,15 @@ namespace
     }
 }
 
+SyncController::SyncController(IApplication *app, QObject *parent)
+    : APIController(app, parent)
+{
+    registerActions({
+        {u"maindata"_s, makeActionDescriptor(&SyncController::maindataAction)},
+        {u"torrentPeers"_s, makeActionDescriptor(&SyncController::torrentPeersAction)},
+    });
+}
+
 void SyncController::updateFreeDiskSpace(const qint64 freeDiskSpace)
 {
     m_freeDiskSpace = freeDiskSpace;
