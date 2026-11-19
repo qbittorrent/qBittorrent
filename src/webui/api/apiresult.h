@@ -30,17 +30,17 @@
 
 #include <variant>
 
+#include <QByteArray>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QString>
-#include <QVariant>
 
 #include "base/path.h"
 #include "apistatus.h"
 
 struct RegularAPIResult
 {
-    QVariant data {};
+    QByteArray data {};
     QString mimeType {};
     QString filename {};
     APIStatus status = APIStatus::Ok;
