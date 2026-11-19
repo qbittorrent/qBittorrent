@@ -48,7 +48,7 @@ class SearchController : public APIController
 public:
     SearchController(SearchJobManager *searchJobManager, IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult startAction(const APIParams &params);
     APIResult stopAction(const APIParams &params);
     APIResult statusAction(const APIParams &params);
@@ -61,7 +61,6 @@ private slots:
     APIResult enablePluginAction(const APIParams &params);
     APIResult updatePluginsAction(const APIParams &params);
 
-private:
     void checkForUpdatesFinished(const QHash<QString, SearchPluginVersion> &updateInfo);
     void checkForUpdatesFailed(const QString &reason);
     QJsonObject getResults(const QList<SearchResult> &searchResults, bool isSearchActive, int totalResults) const;

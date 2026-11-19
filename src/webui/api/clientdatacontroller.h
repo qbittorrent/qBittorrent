@@ -41,10 +41,9 @@ class ClientDataController final : public APIController
 public:
     ClientDataController(ClientDataStorage *clientDataStorage, IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult loadAction(const APIParams &params);
     APIResult storeAction(const APIParams &params);
 
-private:
     ClientDataStorage *m_clientDataStorage = nullptr;
 };

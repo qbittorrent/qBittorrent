@@ -125,11 +125,11 @@ TorrentCreatorController::TorrentCreatorController(BitTorrent::TorrentCreationMa
     : APIController(app, parent)
     , m_torrentCreationManager {torrentCreationManager}
 {
-    initializeRequiredParams(
-    {
-        {u"addTask"_s, {KEY_SOURCE_PATH}},
-        {u"torrentFile"_s, {KEY_TASK_ID}},
-        {u"deleteTask"_s, {KEY_TASK_ID}},
+    registerActions({
+        {u"addTask"_s, makeActionDescriptor(this, &TorrentCreatorController::addTaskAction, {KEY_SOURCE_PATH})},
+        {u"status"_s, makeActionDescriptor(this, &TorrentCreatorController::statusAction)},
+        {u"torrentFile"_s, makeActionDescriptor(this, &TorrentCreatorController::torrentFileAction, {KEY_TASK_ID})},
+        {u"deleteTask"_s, makeActionDescriptor(this, &TorrentCreatorController::deleteTaskAction, {KEY_TASK_ID})},
     });
 }
 

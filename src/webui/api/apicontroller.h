@@ -28,6 +28,9 @@
 
 #pragma once
 
+#include <concepts>
+#include <functional>
+
 #include <QHash>
 #include <QObject>
 #include <QString>
@@ -49,10 +52,24 @@ public:
     APIResult run(const QString &action, const APIParams &params);
 
 protected:
-    void initializeRequiredParams(QHash<QString, QStringList> requiredParams);
+    using ActionMethod = std::function<APIResult (const APIParams &)>;
+
+    struct ActionDescriptor
+    {
+        ActionMethod method;
+        QStringList requiredParams;
+    };
+
+    template <typename T> requires std::derived_from<T, APIController>
+    static ActionDescriptor makeActionDescriptor(T *controller, APIResult (T::* method)(const APIParams &), const QStringList &requiredParams = {})
+    {
+        return {.method = std::bind_front(method, controller), .requiredParams = requiredParams};
+    }
+
+    void registerActions(QHash<QString, ActionDescriptor> actions);
 
 private:
-    nonstd::expected<void, QStringList> checkRequiredParams(const QString &action, const APIParams &params);
+    nonstd::expected<void, QStringList> checkRequiredParams(const ActionDescriptor &actionDescr, const APIParams &params);
 
-    QHash<QString, QStringList> m_requiredParams;
+    QHash<QString, ActionDescriptor> m_actions;
 };

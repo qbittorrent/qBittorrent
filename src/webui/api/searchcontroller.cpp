@@ -95,16 +95,18 @@ SearchController::SearchController(SearchJobManager *searchJobManager, IApplicat
     : APIController(app, parent)
     , m_searchJobManager {searchJobManager}
 {
-    initializeRequiredParams(
-    {
-        {u"start"_s, {u"pattern"_s, u"category"_s, u"plugins"_s}},
-        {u"stop"_s, {u"id"_s}},
-        {u"results"_s, {u"id"_s}},
-        {u"delete"_s, {u"id"_s}},
-        {u"downloadTorrent"_s, {u"torrentUrl"_s, u"pluginName"_s}},
-        {u"installPlugin"_s, {u"sources"_s}},
-        {u"uninstallPlugin"_s, {u"names"_s}},
-        {u"enablePlugin"_s, {u"names"_s, u"enable"_s}},
+    registerActions({
+        {u"start"_s, makeActionDescriptor(this, &SearchController::startAction, {u"pattern"_s, u"category"_s, u"plugins"_s})},
+        {u"stop"_s, makeActionDescriptor(this, &SearchController::stopAction, {u"id"_s})},
+        {u"status"_s, makeActionDescriptor(this, &SearchController::statusAction)},
+        {u"results"_s, makeActionDescriptor(this, &SearchController::resultsAction, {u"id"_s})},
+        {u"delete"_s, makeActionDescriptor(this, &SearchController::deleteAction, {u"id"_s})},
+        {u"downloadTorrent"_s, makeActionDescriptor(this, &SearchController::downloadTorrentAction, {u"torrentUrl"_s, u"pluginName"_s})},
+        {u"plugins"_s, makeActionDescriptor(this, &SearchController::pluginsAction)},
+        {u"installPlugin"_s, makeActionDescriptor(this, &SearchController::installPluginAction, {u"sources"_s})},
+        {u"uninstallPlugin"_s, makeActionDescriptor(this, &SearchController::uninstallPluginAction, {u"names"_s})},
+        {u"enablePlugin"_s, makeActionDescriptor(this, &SearchController::enablePluginAction, {u"names"_s, u"enable"_s})},
+        {u"updatePlugins"_s, makeActionDescriptor(this, &SearchController::updatePluginsAction)},
     });
 }
 

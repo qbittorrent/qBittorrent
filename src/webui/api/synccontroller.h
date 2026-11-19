@@ -46,16 +46,16 @@ class SyncController : public APIController
     Q_OBJECT
     Q_DISABLE_COPY_MOVE(SyncController)
 
-    using APIController::APIController;
+public:
+    explicit SyncController(IApplication *app, QObject *parent = nullptr);
 
 public slots:
     void updateFreeDiskSpace(qint64 freeDiskSpace);
 
-private slots:
+private:
     APIResult maindataAction(const APIParams &params);
     APIResult torrentPeersAction(const APIParams &params);
 
-private:
     void makeMaindataSnapshot();
     QJsonObject generateMaindataSyncData(int id, bool fullUpdate);
 
