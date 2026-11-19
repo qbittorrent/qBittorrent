@@ -38,7 +38,7 @@ class RSSController final : public APIController
 public:
     explicit RSSController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult addFolderAction(const APIParams &params);
     APIResult addFeedAction(const APIParams &params);
     APIResult setFeedURLAction(const APIParams &params);

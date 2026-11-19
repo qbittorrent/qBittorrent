@@ -38,7 +38,7 @@ class TransferController : public APIController
 public:
     explicit TransferController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult infoAction(const APIParams &params);
     APIResult speedLimitsModeAction(const APIParams &params);
     APIResult setSpeedLimitsModeAction(const APIParams &params);

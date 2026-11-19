@@ -40,7 +40,7 @@ class AppController : public APIController
 public:
     explicit AppController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult webapiVersionAction(const APIParams &params);
     APIResult versionAction(const APIParams &params);
     APIResult buildInfoAction(const APIParams &params);

@@ -58,13 +58,21 @@ const QString KEY_TRANSFER_ALT_DL_LIMIT = u"alt_dl_limit"_s;
 TransferController::TransferController(IApplication *app, QObject *parent)
     : APIController(app, parent)
 {
-    initializeRequiredParams(
-    {
-        {u"setUploadLimit"_s, {u"limit"_s}},
-        {u"setDownloadLimit"_s, {u"limit"_s}},
-        {u"setSpeedLimits"_s, {KEY_TRANSFER_UP_LIMIT, KEY_TRANSFER_DL_LIMIT, KEY_TRANSFER_ALT_UP_LIMIT, KEY_TRANSFER_ALT_DL_LIMIT}},
-        {u"setSpeedLimitsMode"_s, {u"mode"_s}},
-        {u"banPeers"_s, {u"peers"_s}},
+    registerActions({
+        {u"info"_s, makeActionDescriptor(this, &TransferController::infoAction)},
+        {u"speedLimitsMode"_s, makeActionDescriptor(this, &TransferController::speedLimitsModeAction)},
+        {u"setSpeedLimitsMode"_s, makeActionDescriptor(this, &TransferController::setSpeedLimitsModeAction, {u"mode"_s})},
+        {u"toggleSpeedLimitsMode"_s, makeActionDescriptor(this, &TransferController::toggleSpeedLimitsModeAction)},
+        {u"uploadLimit"_s, makeActionDescriptor(this, &TransferController::uploadLimitAction)},
+        {u"downloadLimit"_s, makeActionDescriptor(this, &TransferController::downloadLimitAction)},
+        {u"setUploadLimit"_s, makeActionDescriptor(this, &TransferController::setUploadLimitAction, {u"limit"_s})},
+        {u"setDownloadLimit"_s, makeActionDescriptor(this, &TransferController::setDownloadLimitAction, {u"limit"_s})},
+        {u"getSpeedLimits"_s, makeActionDescriptor(this, &TransferController::getSpeedLimitsAction)},
+        {u"setSpeedLimits"_s, makeActionDescriptor(this, &TransferController::setSpeedLimitsAction, {
+                KEY_TRANSFER_UP_LIMIT, KEY_TRANSFER_DL_LIMIT, KEY_TRANSFER_ALT_UP_LIMIT, KEY_TRANSFER_ALT_DL_LIMIT})},
+        {u"banPeers"_s, makeActionDescriptor(this, &TransferController::banPeersAction, {u"peers"_s})},
+        {u"pauseSession"_s, makeActionDescriptor(this, &TransferController::pauseSessionAction)},
+        {u"resumeSession"_s, makeActionDescriptor(this, &TransferController::resumeSessionAction)},
     });
 }
 

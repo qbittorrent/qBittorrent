@@ -56,7 +56,7 @@ class TorrentsController : public APIController
 public:
     explicit TorrentsController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
+private:
     APIResult countAction(const APIParams &params);
     APIResult infoAction(const APIParams &params);
     APIResult propertiesAction(const APIParams &params);
@@ -121,7 +121,6 @@ private slots:
     APIResult saveMetadataAction(const APIParams &params);
     APIResult downloadFileAction(const APIParams &params);
 
-private:
     void onDownloadFinished(const Net::DownloadResult &result);
     void onMetadataDownloaded(const BitTorrent::TorrentInfo &info);
     void onSearchPluginTorrentDownloaded(const QString &source, const QString &data);
