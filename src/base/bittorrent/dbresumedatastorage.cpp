@@ -32,6 +32,10 @@
 #include <queue>
 #include <utility>
 
+#ifndef Q_OS_WIN
+#include <sys/mman.h>
+#endif
+
 #include <libtorrent/bdecode.hpp>
 #include <libtorrent/bencode.hpp>
 #include <libtorrent/entry.hpp>
@@ -45,6 +49,7 @@
 
 #include <QByteArray>
 #include <QDebug>
+#include <QFile>
 #include <QList>
 #include <QMutex>
 #include <QMutexLocker>
@@ -224,6 +229,59 @@ namespace
     {
         return u"%1 %2"_s.arg(quoted(column.name), definition);
     }
+
+    // The pages of a database that has been updated for a while are scattered across the file,
+    // so loading it from a cold cache is mostly random reads (very slow on HDD).
+    // Read the whole file sequentially instead and keep it in memory while loading,
+    // otherwise its pages can be evicted before SQLite reads them.
+    class DBFilePreloader
+    {
+    public:
+        explicit DBFilePreloader(const Path &path)
+            : m_file {path.data()}
+        {
+            const qint64 maxSize = 1024LL * 1024 * 1024;
+            if (!m_file.open(QIODevice::ReadOnly) || (m_file.size() <= 0) || (m_file.size() > maxSize))
+                return;
+
+            m_data = m_file.map(0, m_file.size());
+            if (!m_data)
+                return;
+
+#ifndef Q_OS_WIN
+            ::madvise(m_data, m_file.size(), MADV_WILLNEED);
+            m_isLocked = (::mlock(m_data, m_file.size()) == 0);
+            if (m_isLocked)
+                return;
+#endif
+
+            // at least read it sequentially
+            uchar sum = 0;
+            for (qint64 i = 0; i < m_file.size(); i += 4096)
+                sum += m_data[i];
+            [[maybe_unused]] const volatile uchar keepReads = sum;
+        }
+
+        ~DBFilePreloader()
+        {
+            if (!m_data)
+                return;
+
+#ifndef Q_OS_WIN
+            if (m_isLocked)
+                ::munlock(m_data, m_file.size());
+#endif
+            m_file.unmap(m_data);
+        }
+
+        DBFilePreloader(const DBFilePreloader &) = delete;
+        DBFilePreloader &operator=(const DBFilePreloader &) = delete;
+
+    private:
+        QFile m_file;
+        uchar *m_data = nullptr;
+        bool m_isLocked = false;
+    };
 }
 
 namespace BitTorrent
@@ -354,6 +412,8 @@ void BitTorrent::DBResumeDataStorage::doLoadAll() const
     const QString connectionName = u"ResumeDataStorageLoadAll"_s;
 
     {
+        const DBFilePreloader preloader {path()};
+
         auto db = QSqlDatabase::addDatabase(u"QSQLITE"_s, connectionName);
         db.setDatabaseName(path().data());
         if (!db.open())
