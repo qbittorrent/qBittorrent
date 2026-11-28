@@ -334,14 +334,6 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
                      , Utils::Misc::userFriendlyDuration(seedingTime));
     };
 
-    const auto timeSeededString = [](const qint64 seedingTime) -> QString
-    {
-        if (seedingTime <= 0)
-            return {};
-
-        return Utils::Misc::userFriendlyDuration(seedingTime);
-    };
-
     const auto progressString = [](const qreal progress) -> QString
     {
         return (progress >= 1)
@@ -436,7 +428,7 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
     case TR_TIME_ELAPSED:
         return timeElapsedString(torrent->activeTime(), torrent->finishedTime());
     case TR_TIME_SEEDED:
-        return timeSeededString(torrent->finishedTime());
+        return Utils::Misc::userFriendlyDuration(torrent->finishedTime());
     case TR_SAVE_PATH:
         return torrent->savePath().toString();
     case TR_DOWNLOAD_PATH:
