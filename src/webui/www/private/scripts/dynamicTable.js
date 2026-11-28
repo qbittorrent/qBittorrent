@@ -1219,6 +1219,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("uploaded_session", "", "QBT_TR(Session Uploaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("amount_left", "", "QBT_TR(Remaining)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("time_active", "", "QBT_TR(Time Active)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("seeding_time", "", "QBT_TR(Time Seeded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("save_path", "", "QBT_TR(Save path)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("completed", "", "QBT_TR(Completed)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("max_ratio", "", "QBT_TR(Ratio Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
@@ -1352,6 +1353,13 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const infohash = (sourceInfohash !== "") ? sourceInfohash : "QBT_TR(N/A)QBT_TR[CONTEXT=TransferListDelegate]";
                 td.textContent = infohash;
                 td.title = infohash;
+            };
+
+            const displayFriendlyDuration = function(td, row) {
+                const duration = this.getRowValue(row);
+                const time = window.qBittorrent.Misc.friendlyDuration(duration);
+                td.textContent = time;
+                td.title = time;
             };
 
             // state_icon
@@ -1575,6 +1583,9 @@ window.qBittorrent.DynamicTable ??= (() => {
                 td.title = time;
             };
 
+            // time seeded
+            this.columns["seeding_time"].updateTd = displayFriendlyDuration;
+
             // completed
             this.columns["completed"].updateTd = displaySize;
 
@@ -1610,11 +1621,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.columns["infohash_v2"].updateTd = displayInfohash;
 
             // reannounce
-            this.columns["reannounce"].updateTd = function(td, row) {
-                const time = window.qBittorrent.Misc.friendlyDuration(this.getRowValue(row));
-                td.textContent = time;
-                td.title = time;
-            };
+            this.columns["reannounce"].updateTd = displayFriendlyDuration;
 
             // private
             this.columns["private"].updateTd = function(td, row) {
