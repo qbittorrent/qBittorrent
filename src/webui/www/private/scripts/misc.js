@@ -369,7 +369,7 @@ window.qBittorrent.Misc ??= (() => {
     };
 
     const getDownloadFilename = (header, defaultFileName) => {
-        if (!header || !/^attachment\s*(?:;|$)/i.test(header))
+        if ((header === null) || !/^attachment\s*(?:;|$)/i.test(header))
             return defaultFileName;
 
         let fileName = defaultFileName;
