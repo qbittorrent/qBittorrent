@@ -29,6 +29,8 @@
 
 #include "searchjobwidget.h"
 
+#include <algorithm>
+
 #include <QApplication>
 #include <QClipboard>
 #include <QDesktopServices>
@@ -38,6 +40,7 @@
 #include <QMessageBox>
 #include <QPalette>
 #include <QStandardItemModel>
+#include <QStyle>
 #include <QUrl>
 
 #include "base/logger.h"
@@ -46,6 +49,7 @@
 #include "base/search/searchhandler.h"
 #include "base/search/searchpluginmanager.h"
 #include "base/utils/misc.h"
+#include "gui/flowlayout.h"
 #include "gui/interfaces/iguiapplication.h"
 #include "gui/lineedit.h"
 #include "gui/uithememanager.h"
@@ -57,6 +61,32 @@ namespace
     enum DataRole
     {
         LinkVisitedRole = Qt::UserRole + 100
+    };
+
+    // Shows the filters in one row when there is enough room, otherwise wraps them
+    class FiltersWidget final : public QWidget
+    {
+    public:
+        using QWidget::QWidget;
+
+        QSize sizeHint() const override
+        {
+            const auto *flowLayout = static_cast<const FlowLayout *>(layout());
+            int spacing = flowLayout->horizontalSpacing();
+            if (spacing < 0)
+                spacing = style()->layoutSpacing(QSizePolicy::PushButton, QSizePolicy::PushButton, Qt::Horizontal);
+
+            QSize size {0, 0};
+            for (int i = 0; i < flowLayout->count(); ++i)
+            {
+                const QSize itemSize = flowLayout->itemAt(i)->sizeHint();
+                size.rwidth() += itemSize.width() + ((i > 0) ? spacing : 0);
+                size.rheight() = std::max(size.height(), itemSize.height());
+            }
+            // FlowLayout wraps an item that ends exactly at the right edge
+            size.rwidth() += 1;
+            return size;
+        }
     };
 
     QColor visitedRowColor()
@@ -171,6 +201,20 @@ SearchJobWidget::SearchJobWidget(const QString &id, IGUIApplication *app, QWidge
     connect(m_lineEditSearchResultsFilter, &QWidget::customContextMenuRequested, this, &SearchJobWidget::showFilterContextMenu);
     connect(m_lineEditSearchResultsFilter, &LineEdit::textUpdated, this, &SearchJobWidget::filterSearchResults);
     m_ui->horizontalLayout->insertWidget(0, m_lineEditSearchResultsFilter);
+
+    auto *filtersWidget = new FiltersWidget(this);
+    auto *filtersLayout = new FlowLayout(filtersWidget, 0);
+    for (QWidget *filter : {m_ui->searchInFilter, m_ui->seedsFilter, m_ui->sizeFilter})
+    {
+        m_ui->horizontalLayout->removeWidget(filter);
+        filtersLayout->addWidget(filter);
+    }
+    m_ui->horizontalLayout->addWidget(filtersWidget);
+    m_ui->horizontalLayout->setAlignment(m_lineEditSearchResultsFilter, Qt::AlignVCenter);
+    // shrink the search field before wrapping the filters
+    m_lineEditSearchResultsFilter->setMinimumWidth(m_lineEditSearchResultsFilter->minimumSizeHint().width());
+    m_lineEditSearchResultsFilter->setSizePolicy(QSizePolicy::Ignored, m_lineEditSearchResultsFilter->sizePolicy().verticalPolicy());
+    m_ui->horizontalLayout->setStretchFactor(m_lineEditSearchResultsFilter, 1);
 
     connect(m_ui->filterMode, &QComboBox::currentIndexChanged, this, &SearchJobWidget::updateNameFilter);
     connect(m_ui->minSeeds, &QAbstractSpinBox::editingFinished, this, &SearchJobWidget::updateSeedsFilter);
