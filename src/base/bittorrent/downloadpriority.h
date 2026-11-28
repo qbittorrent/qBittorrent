@@ -30,15 +30,20 @@
 
 namespace BitTorrent
 {
+    // Whether a file is downloaded at all. The order in which files are downloaded is set
+    // with the per-file download order (see `Torrent::setFileOrder()`).
     enum class DownloadPriority : int
     {
         Ignored = 0,
         Normal = 1,
-        High = 6,
-        Maximum = 7,
 
         Mixed = -1
     };
+
+    // Values of the "High" and "Maximum" priorities of older versions. They are still found in
+    // resume data and accepted by the WebAPI, and are converted to a download order.
+    inline constexpr int LEGACY_PRIORITY_HIGH = 6;
+    inline constexpr int LEGACY_PRIORITY_MAXIMUM = 7;
 
     bool isValidDownloadPriority(DownloadPriority priority);
 }

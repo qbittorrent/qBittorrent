@@ -2652,10 +2652,9 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("name", "", "QBT_TR(Name)QBT_TR[CONTEXT=TrackerListWidget]", 300, true);
             this.newColumn("size", "", "QBT_TR(Total Size)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
             this.newColumn("progress", "", "QBT_TR(Progress)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
-            this.newColumn("priority", "", "QBT_TR(Download Priority)QBT_TR[CONTEXT=TrackerListWidget]", 150, true);
+            this.newColumn("order", "", "QBT_TR(Download Order)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
             this.newColumn("remaining", "", "QBT_TR(Remaining)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
             this.newColumn("availability", "", "QBT_TR(Availability)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("order", "", "QBT_TR(Download Order)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
             this.newColumn("sequential", "", "QBT_TR(Sequential)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
 
             this.initColumnsFunctions();
@@ -2778,20 +2777,6 @@ window.qBittorrent.DynamicTable ??= (() => {
                 };
                 this.columns["progress"].staticWidth = 100;
             }
-
-            // priority
-            this.columns["priority"].updateTd = function(td, row) {
-                const id = row.rowId;
-                const value = this.getRowValue(row);
-                const fileId = that.getRowFileId(id);
-
-                const priorityCombo = td.firstElementChild;
-                if (priorityCombo === null)
-                    td.append(window.qBittorrent.TorrentContent.createPriorityCombo(id, fileId, value));
-                else
-                    window.qBittorrent.TorrentContent.updatePriorityCombo(priorityCombo, id, fileId, value);
-            };
-            this.columns["priority"].staticWidth = 140;
 
             // remaining, availability
             if (this.columns["remaining"] !== undefined)
@@ -3235,7 +3220,6 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("checked", "", "", 50, true);
             this.newColumn("name", "", "QBT_TR(Name)QBT_TR[CONTEXT=TrackerListWidget]", 190, true);
             this.newColumn("size", "", "QBT_TR(Total Size)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("priority", "", "QBT_TR(Download Priority)QBT_TR[CONTEXT=TrackerListWidget]", 140, true);
             this.newColumn("order", "", "QBT_TR(Download Order)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
             this.newColumn("sequential", "", "QBT_TR(Sequential)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
 

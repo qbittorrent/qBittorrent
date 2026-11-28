@@ -244,7 +244,8 @@ namespace BitTorrent
         virtual bool hasFirstLastPiecePriority() const = 0;
         virtual FileSchedulingMode fileSchedulingMode() const = 0;
         // True if per-file download order or per-file sequential download is in effect, i.e.
-        // some file is ranked or sequential and torrent-wide sequential download is disabled.
+        // some file is ranked or sequential, and torrent-wide sequential download has not taken over
+        // (it does once the ranked and sequential files are complete).
         virtual bool isFileSchedulingActive() const = 0;
         virtual TorrentState state() const = 0;
         virtual bool hasMissingFiles() const = 0;

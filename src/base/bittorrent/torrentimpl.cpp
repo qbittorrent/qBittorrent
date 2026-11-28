@@ -101,6 +101,11 @@ namespace
     const int SEQUENTIAL_WINDOW_MIN_PIECES = 4;
     const int SEQUENTIAL_WINDOW_MAX_PIECES = 16;
 
+    // While the file schedule holds pieces, at least this many seconds of download are kept wanted,
+    // so that libtorrent never runs out of wanted pieces before the schedule is moved forward.
+    const int LOOKAHEAD_SECONDS = 10;
+    const int LOOKAHEAD_MAX_PIECES = 512;
+
     bool hasFileScheduling(const QList<int> &fileOrder, const QList<bool> &fileSequential)
     {
         return std::ranges::any_of(fileOrder, [](const int rank) { return rank != FileScheduler::UNRANKED; })
@@ -397,9 +402,11 @@ TorrentImpl::TorrentImpl(SessionImpl *session, const lt::torrent_handle &nativeH
     if (!params.comment.isEmpty())
         m_comment = params.comment;
 
+    m_isSequentialDownload = static_cast<bool>(m_ltAddTorrentParams.flags & lt::torrent_flags::sequential_download);
     m_fileOrder = params.fileOrder;
     m_fileSequential = params.fileSequential;
     normalizeFileSchedulingData();
+    const bool hasLegacyFilePriorities = migrateLegacyFilePriorities();
 
     setStopCondition(params.stopCondition);
 
@@ -423,7 +430,16 @@ TorrentImpl::TorrentImpl(SessionImpl *session, const lt::torrent_handle &nativeH
 
     updateState();
 
-    applyPiecePriorities(true);
+    if (hasLegacyFilePriorities)
+    {
+        // Send the converted file priorities to libtorrent (it also applies the piece priorities)
+        prioritizeFiles(m_filePriorities);
+        deferredRequestResumeData();
+    }
+    else
+    {
+        applyPiecePriorities(true);
+    }
 }
 
 TorrentImpl::~TorrentImpl() = default;
@@ -1329,7 +1345,7 @@ bool TorrentImpl::isForced() const
 
 bool TorrentImpl::isSequentialDownload() const
 {
-    return static_cast<bool>(m_nativeStatus.flags & lt::torrent_flags::sequential_download);
+    return m_isSequentialDownload;
 }
 
 bool TorrentImpl::hasFirstLastPiecePriority() const
@@ -1347,12 +1363,7 @@ bool TorrentImpl::isFileSchedulingActive() const
     if (!hasMetadata())
         return false;
 
-    // Torrent-wide sequential download overrides per-file scheduling. Both cannot work at the same time
-    // since libtorrent's sequential mode ignores piece priorities other than 0 and 7.
-    if (isSequentialDownload())
-        return false;
-
-    return hasFileScheduling(m_fileOrder, m_fileSequential);
+    return m_fileScheduleApplied;
 }
 
 TorrentState TorrentImpl::state() const
@@ -1828,6 +1839,23 @@ void TorrentImpl::forceRecheck()
 
 void TorrentImpl::setSequentialDownload(const bool enable)
 {
+    m_isSequentialDownload = enable;
+
+    // While the file schedule is applied, libtorrent's sequential mode stays off (it ignores most
+    // piece priorities). It is turned on when the ordered and sequential files are complete.
+    if (!m_fileScheduleApplied)
+        applyNativeSequentialDownload(enable);
+
+    applyPiecePriorities();
+
+    deferredRequestResumeData();
+}
+
+void TorrentImpl::applyNativeSequentialDownload(const bool enable)
+{
+    if (enable == static_cast<bool>(m_nativeStatus.flags & lt::torrent_flags::sequential_download))
+        return;
+
     if (enable)
     {
         m_nativeHandle.set_flags(lt::torrent_flags::sequential_download);
@@ -1838,11 +1866,6 @@ void TorrentImpl::setSequentialDownload(const bool enable)
         m_nativeHandle.unset_flags(lt::torrent_flags::sequential_download);
         m_nativeStatus.flags &= ~lt::torrent_flags::sequential_download;  // prevent return cached value
     }
-
-    // Torrent-wide sequential download suspends per-file scheduling (and disabling it resumes it)
-    applyPiecePriorities();
-
-    deferredRequestResumeData();
 }
 
 void TorrentImpl::setFirstLastPiecePriority(const bool enabled)
@@ -1876,7 +1899,7 @@ void TorrentImpl::applyFirstLastPiecePriority(const bool enabled)
             continue;
 
         // Determine the priority to set
-        const lt::download_priority_t piecePrio = LT::toNative(enabled ? DownloadPriority::Maximum : filePrio);
+        const lt::download_priority_t piecePrio = enabled ? lt::top_priority : LT::toNative(filePrio);
         const TorrentInfo::PieceRange pieceRange = m_torrentInfo.filePieces(fileIndex);
 
         // worst case: AVI index = 1% of total file size (at the end of the file)
@@ -1949,13 +1972,7 @@ void TorrentImpl::setFileSequentialFlags(const QList<bool> &flags)
 
 void TorrentImpl::handleFileSchedulingDataChanged()
 {
-    // The user asked for per-file scheduling, which cannot work together with torrent-wide
-    // sequential download, so we turn the latter off (it updates piece priorities itself).
-    if (hasFileScheduling(m_fileOrder, m_fileSequential) && isSequentialDownload())
-        setSequentialDownload(false);
-    else
-        updateFileSchedule();
-
+    updateFileSchedule();
     deferredRequestResumeData();
 }
 
@@ -1978,6 +1995,29 @@ void TorrentImpl::normalizeFileSchedulingData()
         m_fileSequential = QList<bool>(count, false);
 }
 
+bool TorrentImpl::migrateLegacyFilePriorities()
+{
+    // Older versions had "High" and "Maximum" file priorities. They are replaced by the download order:
+    // "Maximum" files are downloaded first, then "High" files, then the rest. If the torrent already
+    // has a download order, it is kept and the old priorities are dropped.
+    const bool hasOrder = hasFileScheduling(m_fileOrder, {});
+    bool migrated = false;
+    for (qsizetype i = 0; i < m_filePriorities.size(); ++i)
+    {
+        const int priority = static_cast<int>(m_filePriorities[i]);
+        if (priority <= static_cast<int>(DownloadPriority::Normal))
+            continue;
+
+        if (!hasOrder && (i < m_fileOrder.size()))
+            m_fileOrder[i] = (priority >= LEGACY_PRIORITY_MAXIMUM) ? 1 : 2;
+
+        m_filePriorities[i] = DownloadPriority::Normal;
+        migrated = true;
+    }
+
+    return migrated;
+}
+
 int TorrentImpl::sequentialWindowSize() const
 {
     const qlonglong pieceSize = std::max<qlonglong>(pieceLength(), 1);
@@ -1985,12 +2025,38 @@ int TorrentImpl::sequentialWindowSize() const
     return static_cast<int>(std::clamp<qlonglong>(windowPieces, SEQUENTIAL_WINDOW_MIN_PIECES, SEQUENTIAL_WINDOW_MAX_PIECES));
 }
 
+int TorrentImpl::lookaheadPieceCount() const
+{
+    const qlonglong pieceSize = std::max<qlonglong>(pieceLength(), 1);
+    const qlonglong bytes = static_cast<qlonglong>(std::max(m_nativeStatus.download_payload_rate, 0)) * LOOKAHEAD_SECONDS;
+    const qlonglong pieces = (bytes + pieceSize - 1) / pieceSize;
+    return static_cast<int>(std::clamp<qlonglong>(pieces, FileScheduler::LOOKAHEAD_THRESHOLD, LOOKAHEAD_MAX_PIECES));
+}
+
+bool TorrentImpl::hasMissingWantedPieces() const
+{
+    for (int i = 0; i < m_filePriorities.size(); ++i)
+    {
+        if (m_filePriorities[i] == DownloadPriority::Ignored)
+            continue;
+
+        const TorrentInfo::PieceRange pieceRange = m_torrentInfo.filePieces(i);
+        for (const int piece : pieceRange)
+        {
+            if ((piece < m_pieces.size()) && !m_pieces.testBit(piece))
+                return true;
+        }
+    }
+
+    return false;
+}
+
 void TorrentImpl::applyPiecePriorities(const bool forceRegular)
 {
     if (!hasMetadata())
         return;
 
-    if (isFileSchedulingActive() || m_fileScheduleApplied)
+    if (hasFileScheduling(m_fileOrder, m_fileSequential) || m_fileScheduleApplied)
     {
         updateFileSchedule(true);
         return;
@@ -2006,16 +2072,22 @@ void TorrentImpl::updateFileSchedule(const bool force)
     if (!hasMetadata() || (m_maintenanceJob != MaintenanceJob::None))
         return;
 
-    if (!isFileSchedulingActive())
+    const auto stopFileSchedule = [this]
     {
         if (!m_fileScheduleApplied)
             return;
 
-        // Scheduling has just been turned off. Go back to the regular piece priorities.
+        // Go back to the regular piece priorities (and to torrent-wide sequential download if it is enabled).
         m_appliedPiecePriorities.clear();
         m_fileScheduleApplied = false;
         m_fileScheduleHoldsPieces = false;
+        applyNativeSequentialDownload(m_isSequentialDownload);
         applyFirstLastPiecePriority(m_hasFirstLastPiecePriority);
+    };
+
+    if (!hasFileScheduling(m_fileOrder, m_fileSequential))
+    {
+        stopFileSchedule();
         return;
     }
 
@@ -2030,6 +2102,7 @@ void TorrentImpl::updateFileSchedule(const bool force)
     input.pieceCount = m_torrentInfo.piecesCount();
     input.mode = m_fileSchedulingMode;
     input.windowSize = sequentialWindowSize();
+    input.lookaheadPieces = lookaheadPieceCount();
     input.havePieces.resize(static_cast<std::size_t>(m_pieces.size()));
     for (qsizetype i = 0; i < m_pieces.size(); ++i)
         input.havePieces[i] = m_pieces.testBit(i);
@@ -2046,7 +2119,7 @@ void TorrentImpl::updateFileSchedule(const bool force)
         input.files.push_back({
             .firstPiece = pieceRange.first(),
             .lastPiece = (hasPieces ? pieceRange.last() : (pieceRange.first() - 1)),
-            .priority = static_cast<int>(m_filePriorities[i]),
+            .wanted = (m_filePriorities[i] != DownloadPriority::Ignored),
             .rank = m_fileOrder[i],
             .sequential = m_fileSequential[i],
             .edgePieces = edgePieces
@@ -2054,6 +2127,19 @@ void TorrentImpl::updateFileSchedule(const bool force)
     }
 
     const FileScheduler::Plan plan = FileScheduler::makePlan(input);
+
+    // Once the ordered and sequential files are complete, torrent-wide sequential download
+    // takes over the rest of the torrent.
+    if (m_isSequentialDownload && !plan.hasPendingScheduledFiles)
+    {
+        if (m_fileScheduleApplied)
+            stopFileSchedule();
+        else if (force && m_hasFirstLastPiecePriority)
+            applyFirstLastPiecePriority(true);
+
+        applyNativeSequentialDownload(true);
+        return;
+    }
 
     std::vector<lt::download_priority_t> piecePriorities;
     piecePriorities.reserve(plan.piecePriorities.size());
@@ -2065,6 +2151,7 @@ void TorrentImpl::updateFileSchedule(const bool force)
     // the plan has to be applied with `force`.
     if (force || !m_fileScheduleApplied || (piecePriorities != m_appliedPiecePriorities))
     {
+        applyNativeSequentialDownload(false);
         m_nativeHandle.prioritize_pieces(piecePriorities);
         m_appliedPiecePriorities = std::move(piecePriorities);
     }
@@ -2194,10 +2281,10 @@ void TorrentImpl::endReceivedMetadataHandling(const Path &savePath, const PathLi
     }
 
     m_session->applyFilenameFilter(m_filePaths, m_filePriorities);
+    normalizeFileSchedulingData();
+    migrateLegacyFilePriorities();
     for (qsizetype i = 0; i < m_filePriorities.size(); ++i)
         p.file_priorities[LT::toUnderlyingType(nativeIndexes[i])] = LT::toNative(m_filePriorities[i]);
-
-    normalizeFileSchedulingData();
 
     p.save_path = savePath.toString().toStdString();
     p.ti = metadata;
@@ -2474,11 +2561,11 @@ void TorrentImpl::handleTorrentFinished()
         if (m_fileScheduleApplied)
         {
             // libtorrent considers the torrent finished when all pieces with non-zero priority
-            // are downloaded. If the file schedule still holds back pieces of wanted files,
-            // this is not the real end of the download: only the head of the queue has completed.
-            // Move the schedule forward (it makes held pieces wanted again) and ignore the event.
+            // are downloaded. If the file schedule held back pieces of wanted files, this is not
+            // the real end of the download. Move the schedule forward (it makes held pieces wanted
+            // again, so libtorrent resumes downloading) and ignore the event.
             updateFileSchedule();
-            if (m_fileScheduleHoldsPieces)
+            if (hasMissingWantedPieces())
                 return;
         }
 
@@ -2611,6 +2698,12 @@ void TorrentImpl::prepareResumeData(lt::add_torrent_params params)
 
     // We shouldn't save upload_mode flag to allow torrent operate normally on next run
     m_ltAddTorrentParams.flags &= ~lt::torrent_flags::upload_mode;
+
+    // libtorrent's sequential flag is turned off while the file schedule is applied, so save the user's choice
+    if (m_isSequentialDownload)
+        m_ltAddTorrentParams.flags |= lt::torrent_flags::sequential_download;
+    else
+        m_ltAddTorrentParams.flags &= ~lt::torrent_flags::sequential_download;
 
     LoadTorrentParams resumeData
     {

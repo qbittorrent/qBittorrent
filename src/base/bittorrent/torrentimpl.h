@@ -337,8 +337,12 @@ namespace BitTorrent
         // unless `forceRegular` is set.
         void applyPiecePriorities(bool forceRegular = false);
         void normalizeFileSchedulingData();
+        bool migrateLegacyFilePriorities();
         void handleFileSchedulingDataChanged();
         int sequentialWindowSize() const;
+        int lookaheadPieceCount() const;
+        void applyNativeSequentialDownload(bool enable);
+        bool hasMissingWantedPieces() const;
 
         void prepareResumeData(lt::add_torrent_params resumeData);
         void endReceivedMetadataHandling(const Path &savePath, const PathList &fileNames);
@@ -402,6 +406,9 @@ namespace BitTorrent
         bool m_hasFinishedStatus = false;
         bool m_hasMissingFiles = false;
         bool m_hasFirstLastPiecePriority = false;
+        // Torrent-wide sequential download as set by the user. libtorrent's flag is only set
+        // while the file schedule is not applied (see `updateFileSchedule()`).
+        bool m_isSequentialDownload = false;
         FileSchedulingMode m_fileSchedulingMode = FileSchedulingMode::Soft;
         bool m_useAutoTMM = false;
         bool m_isStopped = false;

@@ -37,8 +37,6 @@ window.qBittorrent.TorrentContent ??= (() => {
             isFolder: isFolder,
             createDownloadCheckbox: createDownloadCheckbox,
             updateDownloadCheckbox: updateDownloadCheckbox,
-            createPriorityCombo: createPriorityCombo,
-            updatePriorityCombo: updatePriorityCombo,
             createOrderInput: createOrderInput,
             updateOrderInput: updateOrderInput,
             createSequentialCheckbox: createSequentialCheckbox,
@@ -57,15 +55,17 @@ window.qBittorrent.TorrentContent ??= (() => {
     let onFileSequentialChanged = null;
 
     const MaxFileOrder = 2147483647;
+    const FileOrderPositionCount = 10;
 
+    /**
+     * Maps a priority value to "do not download" (Ignored), "download" (Normal) or Mixed (folders only).
+     * The server may still report legacy priority values (e.g. 6 or 7) for wanted files, these mean "download".
+     */
     const normalizePriority = (priority) => {
         priority = Number(priority);
 
         switch (priority) {
             case FilePriority.Ignored:
-            case FilePriority.Normal:
-            case FilePriority.High:
-            case FilePriority.Maximum:
             case FilePriority.Mixed:
                 return priority;
             default:
@@ -78,11 +78,20 @@ window.qBittorrent.TorrentContent ??= (() => {
             case FilePriority.Ignored:
                 return TriState.Unchecked;
             case FilePriority.Normal:
-            case FilePriority.High:
-            case FilePriority.Maximum:
                 return TriState.Checked;
             case FilePriority.Mixed:
                 return TriState.Partial;
+        }
+    };
+
+    const priorityFromTriState = (state) => {
+        switch (state) {
+            case TriState.Unchecked:
+                return FilePriority.Ignored;
+            case TriState.Checked:
+                return FilePriority.Normal;
+            case TriState.Partial:
+                return FilePriority.Mixed;
         }
     };
 
@@ -128,18 +137,6 @@ window.qBittorrent.TorrentContent ??= (() => {
         updateParentFolder(id);
     };
 
-    const fileComboboxChanged = (e) => {
-        const combobox = e.target;
-        const priority = combobox.value;
-        const id = combobox.getAttribute("data-id");
-        const fileId = Number(combobox.getAttribute("data-file-id"));
-
-        const rows = getAllChildren(id, fileId);
-
-        setFilePriority(rows.rowIds, rows.fileIds, priority);
-        updateParentFolder(id);
-    };
-
     const createDownloadCheckbox = (id, fileId, checked) => {
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
@@ -169,58 +166,6 @@ window.qBittorrent.TorrentContent ??= (() => {
                 setCheckboxPartial(checkbox);
                 break;
         }
-    };
-
-    const createPriorityCombo = (id, fileId, selectedPriority) => {
-        const createOption = (priority, isSelected, text) => {
-            const option = document.createElement("option");
-            option.value = priority.toString();
-            option.selected = isSelected;
-            option.textContent = text;
-            return option;
-        };
-
-        const select = document.createElement("select");
-        select.setAttribute("data-id", id);
-        select.setAttribute("data-file-id", fileId);
-        select.classList.add("combo_priority");
-        select.addEventListener("change", (event) => fileComboboxChanged(event));
-
-        select.appendChild(createOption(FilePriority.Ignored, (FilePriority.Ignored === selectedPriority), "QBT_TR(Do not download)QBT_TR[CONTEXT=PropListDelegate]"));
-        select.appendChild(createOption(FilePriority.Normal, (FilePriority.Normal === selectedPriority), "QBT_TR(Normal)QBT_TR[CONTEXT=PropListDelegate]"));
-        select.appendChild(createOption(FilePriority.High, (FilePriority.High === selectedPriority), "QBT_TR(High)QBT_TR[CONTEXT=PropListDelegate]"));
-        select.appendChild(createOption(FilePriority.Maximum, (FilePriority.Maximum === selectedPriority), "QBT_TR(Maximum)QBT_TR[CONTEXT=PropListDelegate]"));
-
-        // "Mixed" priority is for display only; it shouldn't be selectable
-        const mixedPriorityOption = createOption(FilePriority.Mixed, (FilePriority.Mixed === selectedPriority), "QBT_TR(Mixed)QBT_TR[CONTEXT=PropListDelegate]");
-        mixedPriorityOption.disabled = true;
-        select.appendChild(mixedPriorityOption);
-
-        return select;
-    };
-
-    const updatePriorityCombo = (combobox, id, fileId, selectedPriority) => {
-        combobox.setAttribute("data-id", id);
-        combobox.setAttribute("data-file-id", fileId);
-        if (normalizePriority(combobox.value) !== selectedPriority)
-            selectComboboxPriority(combobox, normalizePriority(selectedPriority));
-    };
-
-    const selectComboboxPriority = (combobox, priority) => {
-        const options = combobox.options;
-        for (const option of options) {
-            if (normalizePriority(option.value) === priority)
-                option.selected = true;
-            else
-                option.selected = false;
-        }
-
-        combobox.value = priority;
-    };
-
-    const getComboboxPriority = (id) => {
-        const node = torrentFilesTable.getNode(id.toString());
-        return normalizePriority(node.priority);
     };
 
     const fileOrderInputChanged = (e) => {
@@ -504,9 +449,49 @@ window.qBittorrent.TorrentContent ??= (() => {
         setFileOrder(new Map(getSelectedFileNodes().map((node) => [node.fileId, 0])));
     };
 
+    const setSelectedOrder = (order) => {
+        setFileOrder(new Map(getSelectedFileNodes().map((node) => [node.fileId, order])));
+    };
+
+    // Context menu actions of the "Position 1" to "Position N" items.
+    // Note: MooTools replaces `Array.from()`, so a plain loop is used.
+    const fileOrderPositionActions = () => {
+        const actions = {};
+        for (let position = 1; position <= FileOrderPositionCount; ++position) {
+            actions[`FileOrderPosition${position}`] = (element, ref) => {
+                setSelectedOrder(position);
+            };
+        }
+        return actions;
+    };
+
+    const setSelectedOrderCustom = () => {
+        const selectedNodes = getSelectedFileNodes();
+        if (selectedNodes.length === 0)
+            return;
+
+        // prefill with the order shared by all selected files, if any
+        const commonOrder = selectedNodes[0].order;
+        const isCommon = (commonOrder > 0) && selectedNodes.every((node) => (node.order === commonOrder));
+        const defaultValue = isCommon ? commonOrder : 1;
+
+        const text = window.prompt("QBT_TR(Download order position (1 = first):)QBT_TR[CONTEXT=TorrentContent]", defaultValue.toString());
+        if (text === null)
+            return;
+
+        const trimmed = text.trim();
+        const order = Number(trimmed);
+        if (!/^\d+$/.test(trimmed) || !Number.isSafeInteger(order) || (order < 1) || (order > MaxFileOrder)) {
+            alert("QBT_TR(Please enter a whole number between 1 and %1.)QBT_TR[CONTEXT=TorrentContent]".replace("%1", MaxFileOrder));
+            return;
+        }
+
+        setSelectedOrder(order);
+    };
+
     const updateData = (files) => {
         const rows = files.map((file, index) => {
-            const ignore = (file.priority === FilePriority.Ignored);
+            const ignore = (normalizePriority(file.priority) === FilePriority.Ignored);
             const row = {
                 fileId: index,
                 checked: (ignore ? TriState.Unchecked : TriState.Checked),
@@ -642,7 +627,6 @@ window.qBittorrent.TorrentContent ??= (() => {
         let checkedCount = 0;
         let uncheckedCount = 0;
         let indeterminateCount = 0;
-        let desiredComboboxPriority = null;
         for (const sibling of siblings) {
             switch (sibling.checked) {
                 case TriState.Checked:
@@ -655,11 +639,6 @@ window.qBittorrent.TorrentContent ??= (() => {
                     ++indeterminateCount;
                     break;
             }
-
-            if (desiredComboboxPriority === null)
-                desiredComboboxPriority = getComboboxPriority(sibling.rowId);
-            else if (desiredComboboxPriority !== getComboboxPriority(sibling.rowId))
-                desiredComboboxPriority = FilePriority.Mixed;
         }
 
         const currentCheckboxState = parent.checked;
@@ -669,10 +648,9 @@ window.qBittorrent.TorrentContent ??= (() => {
         else if (checkedCount > 0)
             desiredCheckboxState = TriState.Checked;
 
-        const currentComboboxPriority = getComboboxPriority(parent.rowId);
-        if ((currentCheckboxState !== desiredCheckboxState) || (currentComboboxPriority !== desiredComboboxPriority)) {
+        if (currentCheckboxState !== desiredCheckboxState) {
             const node = torrentFilesTable.getNode(parent.rowId.toString());
-            node.priority = desiredComboboxPriority;
+            node.priority = priorityFromTriState(desiredCheckboxState);
             node.checked = desiredCheckboxState;
 
             updateParentFolder(parent.rowId);
@@ -691,6 +669,17 @@ window.qBittorrent.TorrentContent ??= (() => {
             onFileSequentialChanged = onFileSequentialChangedHandler;
 
         torrentFilesTable = new tableClass();
+
+        // fill in the position numbers of the "Position %1" menu items
+        for (let position = 1; position <= FileOrderPositionCount; ++position) {
+            const anchor = document.querySelector(`#torrentFilesMenu a[href="#FileOrderPosition${position}"]`);
+            if (anchor === null)
+                continue;
+            for (const node of anchor.childNodes) {
+                if (node.nodeType === Node.TEXT_NODE)
+                    node.textContent = node.textContent.replace("%1", position);
+            }
+        }
 
         const torrentFilesContextMenu = new window.qBittorrent.ContextMenu.ContextMenu({
             targets: `#${tableId} tbody tr`,
@@ -738,15 +727,6 @@ window.qBittorrent.TorrentContent ??= (() => {
                 FilePrioIgnore: (element, ref) => {
                     filesPriorityMenuClicked(FilePriority.Ignored);
                 },
-                FilePrioNormal: (element, ref) => {
-                    filesPriorityMenuClicked(FilePriority.Normal);
-                },
-                FilePrioHigh: (element, ref) => {
-                    filesPriorityMenuClicked(FilePriority.High);
-                },
-                FilePrioMaximum: (element, ref) => {
-                    filesPriorityMenuClicked(FilePriority.Maximum);
-                },
                 FileOrderFirst: (element, ref) => {
                     downloadSelectedFirst();
                 },
@@ -759,6 +739,10 @@ window.qBittorrent.TorrentContent ??= (() => {
                 FileOrderRemove: (element, ref) => {
                     clearSelectedOrder();
                 },
+                FileOrderCustom: (element, ref) => {
+                    setSelectedOrderCustom();
+                },
+                ...fileOrderPositionActions(),
                 FileSequential: (element, ref) => {
                     setFileSequential(getSelectedFileNodes(), !ref.getItemChecked("FileSequential"));
                 }

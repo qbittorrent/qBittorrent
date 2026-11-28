@@ -362,7 +362,9 @@ window.qBittorrent.AddTorrent ??= (() => {
             const fileNodes = table.getFileTreeArray()
                 .filter((node) => !node.isFolder)
                 .sort((node1, node2) => (node1.fileId - node2.fileId));
-            document.getElementById("filePriorities").value = fileNodes.map((node) => node.priority);
+            // files are either downloaded (Normal) or not (Ignored), download order is sent separately
+            const FilePriority = window.qBittorrent.FileTree.FilePriority;
+            document.getElementById("filePriorities").value = fileNodes.map((node) => ((node.priority === FilePriority.Ignored) ? FilePriority.Ignored : FilePriority.Normal));
 
             // only send the download order and sequential flags when they are used
             const hasFileOrder = fileNodes.some((node) => (node.order > 0));

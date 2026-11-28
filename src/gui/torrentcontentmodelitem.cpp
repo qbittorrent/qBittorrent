@@ -114,20 +114,6 @@ QString TorrentContentModelItem::displayData(const int column) const
     {
     case COL_NAME:
         return m_name;
-    case COL_PRIO:
-        switch (m_priority)
-        {
-        case BitTorrent::DownloadPriority::Mixed:
-            return tr("Mixed", "Mixed (priorities");
-        case BitTorrent::DownloadPriority::Ignored:
-            return tr("Do not download", "Do not download (priority)");
-        case BitTorrent::DownloadPriority::High:
-            return tr("High", "High (priority)");
-        case BitTorrent::DownloadPriority::Maximum:
-            return tr("Maximum", "Maximum (priority)");
-        default:
-            return tr("Normal", "Normal (priority)");
-        }
     case COL_PROGRESS:
         return (m_progress >= 1)
                ? u"100%"_s
@@ -168,8 +154,6 @@ QVariant TorrentContentModelItem::underlyingData(const int column) const
     {
     case COL_NAME:
         return m_name;
-    case COL_PRIO:
-        return static_cast<int>(m_priority);
     case COL_PROGRESS:
         return progress() * 100;
     case COL_SIZE:

@@ -1,7 +1,9 @@
 # Per-file download order and sequential download
 
 qBittorrent lets you choose the order in which the files of a torrent are downloaded,
-and lets you download individual files in sequential order.
+and lets you download individual files in sequential order. The download order replaces the
+*Normal*, *High* and *Maximum* file priorities of older versions; whether a file is downloaded at all
+is still set with its check box (*Do not download*).
 
 Example: a torrent has files `A`, `B` and `C`. You want `B` first, then `C`, then `A`,
 and you want `A` and `C` to be downloaded from start to end (for example to preview them
@@ -19,7 +21,8 @@ Related feature request: [#21430](https://github.com/qbittorrent/qBittorrent/iss
 
 ### Desktop GUI
 
-In the torrent **Content** tab (and in the **Add new torrent** dialog) there are two columns:
+In the torrent **Content** tab (and in the **Add new torrent** dialog) there are two columns
+(the **Download Order** column is where the old **Download Priority** column was):
 
 * **Download Order** - click the cell and enter a number.
   * `None` (0) means the file has no explicit order.
@@ -32,11 +35,14 @@ The context menu of the content list has a **Download order** submenu:
 
 * **Download first** - move the selected files to the top of the order.
 * **Download last** - move the selected files to the bottom of the order.
+* **Position 1** to **Position 10** - give the selected files this number.
+* **Custom position...** - give the selected files any number.
 * **By shown file order** - give the selected files consecutive numbers, in the order they are
   shown, after the files that are already ordered.
 * **Remove from download order** - set the selected files back to `None`.
 
-and a **Download in sequential order** item that toggles the sequential flag of the selected files.
+a **Download in sequential order** item that toggles the sequential flag of the selected files,
+and a **Do not download** item.
 Selecting a folder applies the action to all files inside it.
 
 The **File download order** mode is set in **Torrent options** (and in the **Add new torrent** dialog):
@@ -48,23 +54,22 @@ The **File download order** mode is set in **Torrent options** (and in the **Add
 | **Strict**              | Only the next file(s) in the order are downloaded. Everything else waits. This can leave bandwidth unused when the next file is rare in the swarm. |
 
 In *Strict* mode, files without an order are not ignored. They wait until every ordered file is complete,
-and are then downloaded one priority level at a time: first the *Maximum* files, then the *High* files,
-then the *Normal* files.
+and are then downloaded together.
 
-The normal file **Priority** still works:
+*Do not download* always wins: such files are skipped, whatever their order is.
 
-* *Do not download* always wins: such files are skipped, whatever their order is.
-* For files with an order, the order replaces the priority: *Normal*, *High* and *Maximum* make no
-  difference to when they are downloaded.
-* Files without an order keep their relative priority (*Maximum* > *High* > *Normal*),
-  but they always come after ordered files.
+The torrent-wide **Download in sequential order** option can be combined with per-file ordering:
 
-The torrent-wide **Download in sequential order** option cannot be combined with per-file ordering
-(libtorrent's sequential mode ignores most piece priorities):
+* While files with an order or a sequential flag are still incomplete, the per-file settings are used.
+  libtorrent's own sequential mode is turned off during this time, because it ignores most piece priorities.
+  The option itself stays as you set it.
+* When those files are complete, torrent-wide sequential download takes over the rest of the torrent.
 
-* Turning on torrent-wide sequential download suspends per-file ordering. The order and sequential flags
-  of the files are kept and apply again when it is turned off.
-* Setting a download order or a sequential flag on a file turns torrent-wide sequential download off.
+### Torrents from older versions
+
+When a torrent saved by an older version is loaded, its *Maximum* files get order `1` and its *High*
+files get order `2`; *Normal* files get no order. If the torrent already has a download order,
+it is kept and the old priorities are dropped.
 
 **Download first and last pieces first** keeps working, but while per-file ordering is in use it only applies
 to the file(s) at the head of the order: their first and last pieces get priority 7. Raising the first and last
@@ -83,6 +88,18 @@ The WebUI offers the same columns and context menu entries. The WebAPI provides:
   per file, separated by `,`) and `fileSequential` (`true` or `false` per file, separated by `,`) parameters.
   Like `filePriorities`, they can only be used for a single torrent whose metadata has already been fetched,
   which is how the WebUI's add torrent dialog adds torrents.
+
+For compatibility with existing tools, the file priority API still works and is mapped to the download order:
+
+| Priority          | Setting it (`torrents/filePrio`, `filePriorities`) | Reported by `torrents/files` for |
+|-------------------|------------------------------------------------------|----------------------------------|
+| `0` Do not download | skips the file, keeps its order                    | skipped files                    |
+| `1` Normal        | re-enables a skipped file (keeps its order), otherwise removes the file from the download order | files without an order           |
+| `6` High          | sets order `2`                                       | other files with an order        |
+| `7` Maximum       | sets order `1`                                       | files with the lowest order      |
+
+A value that was set can be reported differently (for example, order `5` is reported as `6`).
+New tools should use `order` and `torrents/setFileOrder`.
 
 See [WebAPI_Changelog.md](../WebAPI_Changelog.md).
 
@@ -126,7 +143,7 @@ The code lives in:
 Wanted files that are not complete yet are put into a queue of groups:
 
 1. files with an order, grouped by order number, lowest first;
-2. files without an order, grouped by priority, highest first.
+2. all files without an order, as one group.
 
 The first group is the *head* of the queue.
 
@@ -137,10 +154,10 @@ The first group is the *head* of the queue.
 | 1st ordered group (head)  | 7                               | 7      |
 | 2nd ordered group         | 6                               | 0      |
 | 3rd ordered group         | 5                               | 0      |
-| 4th and later groups      | 4                               | 0      |
-| no order, *Maximum*       | 3 (*Ordered files first*: 0)    | 0      |
-| no order, *High*          | 2 (*Ordered files first*: 0)    | 0      |
-| no order, *Normal*        | 1 (*Ordered files first*: 0)    | 0      |
+| 4th ordered group         | 4                               | 0      |
+| 5th ordered group         | 3                               | 0      |
+| 6th and later groups      | 2                               | 0      |
+| no order                  | 1 (*Ordered files first*: 0)    | 0      |
 
 In *Soft* mode the next file in the order gets priority 7 and is strongly preferred; later files are
 preferred less and less, and files without an order are preferred least. Rare pieces of lower files can
@@ -177,11 +194,13 @@ handles:
 * **Progress, size and ETA** - while pieces are held, qBittorrent computes the wanted size and the progress
   from the files instead of using libtorrent's numbers, so the progress bar still reflects the whole download.
 * **False "torrent finished" events** - libtorrent considers a torrent finished when every piece with
-  priority above 0 is downloaded, which could happen for a moment when the head of the queue completes.
-  To prevent this, when fewer than 16 non-held pieces are missing, held pieces of the next files are
-  released at priority 1 ("lookahead") until 16 pieces are wanted again. So near the end of a file up to
-  16 pieces of the following files may be downloaded early. If libtorrent still reports the torrent as finished
-  while pieces are held, qBittorrent moves the schedule forward and ignores the event, so actions such as
+  priority above 0 is downloaded, which could happen when the head of the queue completes. When that happens,
+  libtorrent disconnects seeds and the download slows down until peers reconnect. To prevent this, held pieces
+  of the next files are released at priority 1 ("lookahead") before the head completes: whenever fewer than
+  about 10 seconds of download (at the current download rate, at least 16 and at most 512 pieces) are wanted,
+  held pieces are released until that much is wanted again. So near the end of a file a few seconds of the
+  following files may be downloaded early. If libtorrent still reports the torrent as finished while wanted
+  files are incomplete, qBittorrent moves the schedule forward and ignores the event, so actions such as
   moving the files to the save path, running the "on finished" program or showing a notification only
   happen when the whole torrent is complete.
 

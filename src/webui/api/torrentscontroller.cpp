@@ -169,6 +169,61 @@ const QString PARAM_DOWNLOAD_PATH_ENABLED = u"downloadPathEnabled"_s;
 
 namespace
 {
+    // The file priorities of older versions (0 = Do not download, 1 = Normal, 6 = High, 7 = Maximum)
+    // are still accepted for compatibility. They are mapped to the download order:
+    // Maximum = order 1, High = order 2, Normal = no order.
+    struct LegacyFilePriority
+    {
+        BitTorrent::DownloadPriority priority = BitTorrent::DownloadPriority::Normal;
+        int order = 0;
+    };
+
+    nonstd::expected<LegacyFilePriority, QString> parseDownloadPriority(const QString &priorityStr)
+    {
+        bool ok = false;
+        const int priority = priorityStr.toInt(&ok);
+        if (!ok)
+            return nonstd::make_unexpected(TorrentsController::tr("Priority must be an integer"));
+
+        switch (priority)
+        {
+        case static_cast<int>(BitTorrent::DownloadPriority::Ignored):
+            return LegacyFilePriority {.priority = BitTorrent::DownloadPriority::Ignored, .order = 0};
+        case static_cast<int>(BitTorrent::DownloadPriority::Normal):
+            return LegacyFilePriority {.priority = BitTorrent::DownloadPriority::Normal, .order = 0};
+        case BitTorrent::LEGACY_PRIORITY_HIGH:
+            return LegacyFilePriority {.priority = BitTorrent::DownloadPriority::Normal, .order = 2};
+        case BitTorrent::LEGACY_PRIORITY_MAXIMUM:
+            return LegacyFilePriority {.priority = BitTorrent::DownloadPriority::Normal, .order = 1};
+        default:
+            return nonstd::make_unexpected(TorrentsController::tr("Priority is not valid"));
+        }
+    }
+
+    // Lowest download order of the wanted files, 0 if no wanted file has an order
+    int lowestFileOrder(const QList<BitTorrent::DownloadPriority> &priorities, const QList<int> &fileOrder)
+    {
+        int lowest = 0;
+        for (qsizetype i = 0; i < priorities.size(); ++i)
+        {
+            const int order = fileOrder.value(i, 0);
+            if ((priorities[i] != BitTorrent::DownloadPriority::Ignored) && (order > 0) && ((lowest == 0) || (order < lowest)))
+                lowest = order;
+        }
+        return lowest;
+    }
+
+    // File priority of older versions, derived from the download order: files at the head of the order
+    // are reported as Maximum, other ordered files as High, and files without an order as Normal.
+    int legacyFilePriority(const BitTorrent::DownloadPriority priority, const int order, const int headOrder)
+    {
+        if (priority == BitTorrent::DownloadPriority::Ignored)
+            return static_cast<int>(BitTorrent::DownloadPriority::Ignored);
+        if (order <= 0)
+            return static_cast<int>(BitTorrent::DownloadPriority::Normal);
+        return (order == headOrder) ? BitTorrent::LEGACY_PRIORITY_MAXIMUM : BitTorrent::LEGACY_PRIORITY_HIGH;
+    }
+
     using Utils::String::parseBool;
     using Utils::String::parseInt;
     using Utils::String::parseDouble;
@@ -418,6 +473,7 @@ namespace
         QJsonArray fileList;
         const QList<BitTorrent::DownloadPriority> priorities = torrent->filePriorities();
         const QList<int> fileOrder = torrent->fileOrder();
+        const int headOrder = lowestFileOrder(priorities, fileOrder);
         const QList<bool> fileSequential = torrent->fileSequentialFlags();
         const QList<qreal> fp = torrent->filesProgress();
         const QList<qreal> fileAvailability = torrent->fetchAvailableFileFractions().takeResult();
@@ -430,7 +486,7 @@ namespace
             {
                 {KEY_FILE_INDEX, index},
                 {KEY_FILE_PROGRESS, fp[index]},
-                {KEY_FILE_PRIORITY, static_cast<int>(priorities[index])},
+                {KEY_FILE_PRIORITY, legacyFilePriority(priorities[index], fileOrder.value(index, 0), headOrder)},
                 {KEY_FILE_SIZE, torrent->fileSize(index)},
                 {KEY_FILE_AVAILABILITY, fileAvailability[index]},
                 // need to provide paths using a platform-independent separator format
@@ -576,17 +632,6 @@ namespace
         info.insert(KEY_PROP_COMMENT, torrent.comment());
 
         return info;
-    }
-
-    nonstd::expected<BitTorrent::DownloadPriority, QString> parseDownloadPriority(const QString &priorityStr)
-    {
-        bool ok = false;
-        const auto priority = static_cast<BitTorrent::DownloadPriority>(priorityStr.toInt(&ok));
-        if (!ok)
-            return nonstd::make_unexpected(TorrentsController::tr("Priority must be an integer"));
-        if (!isValidDownloadPriority(priority))
-            return nonstd::make_unexpected(TorrentsController::tr("Priority is not valid"));
-        return priority;
     }
 
     TorrentFilter::Status parseTorrentStatus(const QString &statusStr)
@@ -1198,6 +1243,7 @@ void TorrentsController::addAction()
     const DataList &torrents = data();
 
     QList<BitTorrent::DownloadPriority> filePriorities;
+    QList<int> legacyFileOrder;
     const QStringList filePrioritiesParam = params()[u"filePriorities"_s].split(u',', Qt::SkipEmptyParts);
     if (!filePrioritiesParam.isEmpty())
     {
@@ -1207,13 +1253,19 @@ void TorrentsController::addAction()
             throw APIError(APIErrorType::BadParams, tr("Cannot specify filePriorities when uploading torrent files"));
 
         filePriorities.reserve(filePrioritiesParam.size());
+        legacyFileOrder.reserve(filePrioritiesParam.size());
         for (const QString &priorityStr : filePrioritiesParam)
         {
-            const nonstd::expected<BitTorrent::DownloadPriority, QString> result = parseDownloadPriority(priorityStr);
+            const nonstd::expected<LegacyFilePriority, QString> result = parseDownloadPriority(priorityStr);
             if (!result)
                 throw APIError(APIErrorType::BadParams, result.error());
-            filePriorities << result.value();
+            filePriorities << result.value().priority;
+            legacyFileOrder << result.value().order;
         }
+
+        // `fileOrder` takes precedence over the order derived from old priorities
+        if (std::ranges::all_of(legacyFileOrder, [](const int order) { return order == 0; }))
+            legacyFileOrder.clear();
     }
 
     QList<int> fileOrder;
@@ -1328,6 +1380,8 @@ void TorrentsController::addAction()
                     throw APIError(APIErrorType::BadParams, tr("Length of filePriorities must equal number of files in torrent"));
 
                 addTorrentParams.filePriorities = filePriorities;
+                if (fileOrder.isEmpty() && !legacyFileOrder.isEmpty())
+                    addTorrentParams.fileOrder = legacyFileOrder;
             }
             if (!fileOrder.isEmpty())
             {
@@ -1605,11 +1659,13 @@ void TorrentsController::filePrioAction()
     requireParams({u"hash"_s, u"id"_s, u"priority"_s});
 
     const auto id = BitTorrent::TorrentID::fromString(params()[u"hash"_s]);
-    const nonstd::expected<BitTorrent::DownloadPriority, QString> result = parseDownloadPriority(params()[u"priority"_s]);
+    const nonstd::expected<LegacyFilePriority, QString> result = parseDownloadPriority(params()[u"priority"_s]);
     if (!result)
         throw APIError(APIErrorType::BadParams, result.error());
 
-    const BitTorrent::DownloadPriority priority = result.value();
+    const BitTorrent::DownloadPriority priority = result.value().priority;
+    const bool isIgnored = (priority == BitTorrent::DownloadPriority::Ignored);
+    const int order = result.value().order;
 
     BitTorrent::Torrent *const torrent = BitTorrent::Session::instance()->getTorrent(id);
     if (!torrent)
@@ -1619,7 +1675,10 @@ void TorrentsController::filePrioAction()
 
     const int filesCount = torrent->filesCount();
     QList<BitTorrent::DownloadPriority> priorities = torrent->filePriorities();
+    QList<int> fileOrder = torrent->fileOrder();
+    fileOrder.resize(filesCount, 0);
     bool priorityChanged = false;
+    bool orderChanged = false;
     for (const QString &fileID : params()[u"id"_s].split(u'|'))
     {
         bool ok = false;
@@ -1629,15 +1688,27 @@ void TorrentsController::filePrioAction()
         if ((id < 0) || (id >= filesCount))
             throw APIError(APIErrorType::Conflict, tr("File ID is not valid"));
 
+        const bool wasIgnored = (priorities[id] == BitTorrent::DownloadPriority::Ignored);
         if (priorities[id] != priority)
         {
             priorities[id] = priority;
             priorityChanged = true;
         }
+
+        // "Do not download" keeps the download order of the file, and so does "Normal" when it only
+        // re-enables a file (e.g. the WebUI check box). Otherwise the value sets the download order.
+        const bool keepOrder = isIgnored || (wasIgnored && (order == 0));
+        if (!keepOrder && (fileOrder[id] != order))
+        {
+            fileOrder[id] = order;
+            orderChanged = true;
+        }
     }
 
     if (priorityChanged)
         torrent->prioritizeFiles(priorities);
+    if (orderChanged)
+        torrent->setFileOrder(fileOrder);
 
     setResult(QString());
 }

@@ -51,10 +51,9 @@ public:
         COL_NAME,
         COL_SIZE,
         COL_PROGRESS,
-        COL_PRIO,
+        COL_ORDER,
         COL_REMAINING,
         COL_AVAILABILITY,
-        COL_ORDER,
         COL_SEQUENTIAL,
         NB_COL
     };

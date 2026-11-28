@@ -39,13 +39,7 @@ namespace
     {
         std::vector<int> files;
         bool ranked = false;
-        int priority = 0; // only for unranked groups
     };
-
-    std::uint8_t clampPriority(const int value)
-    {
-        return static_cast<std::uint8_t>(std::clamp(value, 0, static_cast<int>(PRIORITY_TOP)));
-    }
 
     int effectiveRank(const FileEntry &file)
     {
@@ -55,17 +49,6 @@ namespace
     bool hasPieces(const FileEntry &file)
     {
         return file.lastPiece >= file.firstPiece;
-    }
-
-    // Band of the unranked group with the given file priority in Soft mode.
-    // Unranked files stay below every ranked band but keep their relative priorities.
-    std::uint8_t unrankedBand(const int priority)
-    {
-        if (priority >= 7) // DownloadPriority::Maximum
-            return 3;
-        if (priority >= 6) // DownloadPriority::High
-            return 2;
-        return 1;
     }
 
     std::uint8_t groupBand(const Group &group, const int groupIndex, const int rankedGroupCount, const FileSchedulingMode mode)
@@ -79,7 +62,7 @@ namespace
         if ((mode == FileSchedulingMode::RankedFirst) && (rankedGroupCount > 0))
             return PRIORITY_HELD;
 
-        return unrankedBand(group.priority);
+        return PRIORITY_UNRANKED;
     }
 }
 
@@ -118,7 +101,7 @@ BitTorrent::FileScheduler::Plan BitTorrent::FileScheduler::makePlan(const Input 
     for (int fileIndex = 0; fileIndex < static_cast<int>(input.files.size()); ++fileIndex)
     {
         const FileEntry &file = input.files[fileIndex];
-        if ((file.priority <= 0) || !hasPieces(file))
+        if (!file.wanted || !hasPieces(file))
             continue;
 
         const int first = std::max(file.firstPiece, 0);
@@ -137,7 +120,7 @@ BitTorrent::FileScheduler::Plan BitTorrent::FileScheduler::makePlan(const Input 
         {
             // Keep downloaded pieces "wanted" so that libtorrent's wanted/done accounting stays meaningful.
             for (int piece = first; piece <= last; ++piece)
-                raise(piece, clampPriority(file.priority));
+                raise(piece, PRIORITY_UNRANKED);
         }
         else
         {
@@ -163,29 +146,25 @@ BitTorrent::FileScheduler::Plan BitTorrent::FileScheduler::makePlan(const Input 
     {
         return effectiveRank(input.files[left]) < effectiveRank(input.files[right]);
     });
-    std::ranges::stable_sort(unranked, [&input](const int left, const int right)
-    {
-        return input.files[left].priority > input.files[right].priority;
-    });
 
     std::vector<Group> groups;
     for (const int fileIndex : ranked)
     {
         const int rank = effectiveRank(input.files[fileIndex]);
         if (groups.empty() || (effectiveRank(input.files[groups.back().files.front()]) != rank))
-            groups.push_back({.files = {}, .ranked = true, .priority = 0});
+            groups.push_back({.files = {}, .ranked = true});
         groups.back().files.push_back(fileIndex);
     }
     const int rankedGroupCount = static_cast<int>(groups.size());
-    for (const int fileIndex : unranked)
-    {
-        const int priority = input.files[fileIndex].priority;
-        if ((static_cast<int>(groups.size()) == rankedGroupCount) || (groups.back().priority != priority))
-            groups.push_back({.files = {}, .ranked = false, .priority = priority});
-        groups.back().files.push_back(fileIndex);
-    }
+    if (!unranked.empty())
+        groups.push_back({.files = std::move(unranked), .ranked = false});
 
     plan.headFiles = groups.front().files;
+    plan.hasPendingScheduledFiles = std::ranges::any_of(pending, [&input](const int fileIndex)
+    {
+        const FileEntry &file = input.files[fileIndex];
+        return (effectiveRank(file) != UNRANKED) || file.sequential;
+    });
 
     // 3. Assign bands.
     for (int groupIndex = 0; groupIndex < static_cast<int>(groups.size()); ++groupIndex)
@@ -270,11 +249,12 @@ BitTorrent::FileScheduler::Plan BitTorrent::FileScheduler::makePlan(const Input 
             ++activeMissing;
     }
 
-    if (plan.holdsPieces && (activeMissing < LOOKAHEAD_THRESHOLD))
+    const int lookaheadPieces = std::max(input.lookaheadPieces, LOOKAHEAD_THRESHOLD);
+    if (plan.holdsPieces && (activeMissing < lookaheadPieces))
     {
-        // Keep at least `LOOKAHEAD_THRESHOLD` missing pieces wanted by releasing held pieces in queue order,
+        // Keep at least `lookaheadPieces` missing pieces wanted by releasing held pieces in queue order,
         // so that they cannot all complete before the schedule is moved forward.
-        int toRelease = LOOKAHEAD_THRESHOLD - activeMissing;
+        int toRelease = lookaheadPieces - activeMissing;
         for (const Group &group : groups)
         {
             for (const int fileIndex : group.files)

@@ -838,8 +838,8 @@ void AddNewTorrentDialog::setupTreeview()
             for (qsizetype i = 0; i < nativeIndexes.size(); ++i)
             {
                 const auto ordIndex = static_cast<std::size_t>(BitTorrent::LT::toUnderlyingType(nativeIndexes[i]));
-                if (ordIndex < p.file_priorities.size())
-                    addTorrentParams.filePriorities[i] = BitTorrent::LT::fromNative(p.file_priorities[ordIndex]);
+                if ((ordIndex < p.file_priorities.size()) && (p.file_priorities[ordIndex] != lt::dont_download))
+                    addTorrentParams.filePriorities[i] = BitTorrent::DownloadPriority::Normal;
             }
         }
     }

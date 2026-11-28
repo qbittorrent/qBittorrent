@@ -47,7 +47,7 @@
  * forward as the download progresses.
  *
  * Inputs per file:
- *   - priority:   the normal qBittorrent file priority (0 = "Do not download").
+ *   - wanted:     false if the file is set to "Do not download".
  *   - rank:       0 = unranked, otherwise 1..INT_MAX. Lower rank downloads first.
  *                 Files with equal rank download together.
  *   - sequential: download the pieces of this file in order.
@@ -55,7 +55,7 @@
  * The queue:
  *   Wanted, incomplete files are put into a queue of "groups":
  *     1. ranked files, grouped by rank, lowest rank first;
- *     2. unranked files, grouped by priority, highest priority first.
+ *     2. all unranked files, as one group.
  *   The first group is the "head" of the queue.
  *
  * Mapping groups to libtorrent piece priorities ("bands"):
@@ -65,12 +65,12 @@
  *   | ranked group 1 (head) | 7                           | 7      |
  *   | ranked group 2        | 6                           | 0      |
  *   | ranked group 3        | 5                           | 0      |
- *   | ranked group 4+       | 4                           | 0      |
- *   | unranked, Maximum     | 3 (RankedFirst: 0)          | 0      |
- *   | unranked, High        | 2 (RankedFirst: 0)          | 0      |
- *   | unranked, Normal      | 1 (RankedFirst: 0)          | 0      |
+ *   | ranked group 4        | 4                           | 0      |
+ *   | ranked group 5        | 3                           | 0      |
+ *   | ranked group 6+       | 2                           | 0      |
+ *   | unranked              | 1 (RankedFirst: 0)          | 0      |
  *
- *   If there are no ranked files, the first unranked group is the head and gets
+ *   If there are no ranked files, the unranked group is the head and gets
  *   priority 7 in Strict mode; RankedFirst behaves like Soft in that case.
  *
  *   How strict is each mechanism? libtorrent's rarest-first picker sorts pieces by
@@ -105,11 +105,13 @@
  * Avoiding false "torrent finished" events:
  *   libtorrent considers a torrent finished when every piece with priority > 0 is
  *   downloaded. In RankedFirst/Strict mode, and for held sequential pieces, wanted pieces
- *   are set to priority 0, so the torrent could look "finished" for a moment when the head
- *   of the queue completes. To make this unlikely, when fewer than `LOOKAHEAD_THRESHOLD`
+ *   are set to priority 0, so the torrent could look "finished" when the head of the queue
+ *   completes. libtorrent then disconnects seeds, which slows down the rest of the download.
+ *   To prevent this, when fewer than `Input::lookaheadPieces` (at least `LOOKAHEAD_THRESHOLD`)
  *   non-held pieces are missing, held pieces are released at priority 1 in queue order
- *   ("lookahead") until that many pieces are wanted again. `TorrentImpl` additionally ignores
- *   a "finished" event while the schedule still holds pieces.
+ *   ("lookahead") until that many pieces are wanted again. `TorrentImpl` sizes the lookahead
+ *   from the download rate, so the next pieces are released well before the head completes.
+ *   `TorrentImpl` additionally ignores a "finished" event while wanted files are incomplete.
  */
 
 namespace BitTorrent::FileScheduler
@@ -122,10 +124,12 @@ namespace BitTorrent::FileScheduler
     inline constexpr std::uint8_t PRIORITY_TOP = 7;
     // Priority of the pieces of a sequential head file that are not in its window.
     inline constexpr std::uint8_t PRIORITY_SEQUENTIAL_REST = 6;
-    // Lowest band used by ranked files in Soft/RankedFirst mode. Unranked files use 1..3.
-    inline constexpr std::uint8_t PRIORITY_LOWEST_RANKED = 4;
+    // Lowest band used by ranked files in Soft/RankedFirst mode.
+    inline constexpr std::uint8_t PRIORITY_LOWEST_RANKED = 2;
+    // Band of unranked files in Soft mode (and of downloaded pieces).
+    inline constexpr std::uint8_t PRIORITY_UNRANKED = 1;
 
-    // When at most this many non-held pieces are missing, a lookahead piece is released.
+    // Minimum number of missing pieces that are kept wanted while the schedule holds pieces.
     inline constexpr int LOOKAHEAD_THRESHOLD = 16;
 
     struct FileEntry
@@ -133,8 +137,8 @@ namespace BitTorrent::FileScheduler
         // Inclusive piece range of the file. `lastPiece < firstPiece` means the file has no pieces.
         int firstPiece = 0;
         int lastPiece = -1;
-        // `DownloadPriority` value (0 = do not download).
-        int priority = 1;
+        // False if the file is set to "Do not download".
+        bool wanted = true;
         // `UNRANKED` or a positive rank. Negative values are treated as `UNRANKED`.
         int rank = UNRANKED;
         bool sequential = false;
@@ -151,6 +155,9 @@ namespace BitTorrent::FileScheduler
         FileSchedulingMode mode = FileSchedulingMode::Soft;
         // Number of pieces in a sequential window. Values < 1 are treated as 1.
         int windowSize = 8;
+        // Number of missing pieces to keep wanted while pieces are held (see "lookahead").
+        // Values below `LOOKAHEAD_THRESHOLD` are treated as `LOOKAHEAD_THRESHOLD`.
+        int lookaheadPieces = LOOKAHEAD_THRESHOLD;
     };
 
     struct Plan
@@ -161,6 +168,8 @@ namespace BitTorrent::FileScheduler
         std::vector<int> headFiles;
         // True if some missing piece of a wanted file has priority 0 (held back by the schedule).
         bool holdsPieces = false;
+        // True if a wanted, incomplete file has a rank or is sequential.
+        bool hasPendingScheduledFiles = false;
     };
 
     // True if at least one file has a rank or is sequential, i.e. a schedule is needed at all.

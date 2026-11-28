@@ -167,7 +167,7 @@ namespace
 
 TorrentContentModel::TorrentContentModel(QObject *parent)
     : QAbstractItemModel(parent)
-    , m_rootItem {new TorrentContentModelFolder(QList<QString>({ tr("Name"), tr("Total Size"), tr("Progress"), tr("Download Priority"), tr("Remaining"), tr("Availability"), tr("Download Order"), tr("Sequential") }))}
+    , m_rootItem {new TorrentContentModelFolder(QList<QString>({ tr("Name"), tr("Total Size"), tr("Progress"), tr("Download Order"), tr("Remaining"), tr("Availability"), tr("Sequential") }))}
 #if defined(Q_OS_WIN)
     , m_fileIconProvider {new QFileIconProvider}
 #elif defined(Q_OS_MACOS)
@@ -406,13 +406,6 @@ bool TorrentContentModel::setData(const QModelIndex &index, const QVariant &valu
             }
             break;
 
-        case TorrentContentModelItem::COL_PRIO:
-            {
-                const auto newPrio = static_cast<BitTorrent::DownloadPriority>(value.toInt());
-                return setItemPriority(index, newPrio);
-            }
-            break;
-
         case TorrentContentModelItem::COL_ORDER:
             {
                 const int fileIndex = getFileIndex(index);
@@ -564,8 +557,6 @@ Qt::ItemFlags TorrentContentModel::flags(const QModelIndex &index) const
     Qt::ItemFlags flags {Qt::ItemIsDragEnabled | Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable};
     if (itemType(index) == TorrentContentModelItem::FolderType)
         flags |= Qt::ItemIsAutoTristate;
-    if (index.column() == TorrentContentModelItem::COL_PRIO)
-        flags |= Qt::ItemIsEditable;
     if ((index.column() == TorrentContentModelItem::COL_ORDER) && (itemType(index) == TorrentContentModelItem::FileType))
         flags |= Qt::ItemIsEditable;
 

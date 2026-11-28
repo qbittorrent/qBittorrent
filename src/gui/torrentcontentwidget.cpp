@@ -37,6 +37,7 @@
 #include <QClipboard>
 #include <QDir>
 #include <QHeaderView>
+#include <QInputDialog>
 #include <QKeyEvent>
 #include <QLineEdit>
 #include <QMenu>
@@ -341,46 +342,11 @@ void TorrentContentWidget::batchRenameFiles()
     dialog->open();
 }
 
-void TorrentContentWidget::applyPriorities(const BitTorrent::DownloadPriority priority)
+void TorrentContentWidget::setSelectedWanted(const bool wanted)
 {
-    const QList<QPersistentModelIndex> selectedRows = toPersistentIndexes(selectionModel()->selectedRows(Priority));
+    const QList<QPersistentModelIndex> selectedRows = toPersistentIndexes(selectionModel()->selectedRows(Name));
     for (const QPersistentModelIndex &index : selectedRows)
-    {
-        model()->setData(index, static_cast<int>(priority));
-    }
-}
-
-void TorrentContentWidget::applyPrioritiesByOrder()
-{
-    // Equally distribute the selected items into groups and for each group assign
-    // a download priority that will apply to each item. The number of groups depends on how
-    // many "download priority" are available to be assigned
-
-    const QList<QPersistentModelIndex> selectedRows = toPersistentIndexes(selectionModel()->selectedRows(Priority));
-
-    const qsizetype priorityGroups = 3;
-    const auto priorityGroupSize = std::max<qsizetype>((selectedRows.length() / priorityGroups), 1);
-
-    for (qsizetype i = 0; i < selectedRows.length(); ++i)
-    {
-        auto priority = BitTorrent::DownloadPriority::Ignored;
-        switch (i / priorityGroupSize)
-        {
-        case 0:
-            priority = BitTorrent::DownloadPriority::Maximum;
-            break;
-        case 1:
-            priority = BitTorrent::DownloadPriority::High;
-            break;
-        default:
-        case 2:
-            priority = BitTorrent::DownloadPriority::Normal;
-            break;
-        }
-
-        const QPersistentModelIndex &index = selectedRows[i];
-        model()->setData(index, static_cast<int>(priority));
-    }
+        model()->setData(index, (wanted ? Qt::Checked : Qt::Unchecked), Qt::CheckStateRole);
 }
 
 QList<int> TorrentContentWidget::selectedFileIndexesInDisplayOrder() const
@@ -499,6 +465,38 @@ void TorrentContentWidget::clearSelectedOrder()
     m_model->setFileOrder(order);
 }
 
+void TorrentContentWidget::setSelectedOrder(const int order)
+{
+    QList<int> fileOrder = m_model->getFileOrder();
+    for (const int fileIndex : asConst(selectedFileIndexesInDisplayOrder()))
+        fileOrder[fileIndex] = order;
+
+    m_model->setFileOrder(fileOrder);
+}
+
+void TorrentContentWidget::setSelectedCustomOrder()
+{
+    const QList<int> selectedFiles = selectedFileIndexesInDisplayOrder();
+    if (selectedFiles.isEmpty())
+        return;
+
+    // Suggest the current position if all selected files share it
+    const QList<int> fileOrder = m_model->getFileOrder();
+    const int firstOrder = fileOrder[selectedFiles.first()];
+    const bool sameOrder = std::ranges::all_of(selectedFiles, [&fileOrder, firstOrder](const int fileIndex)
+    {
+        return fileOrder[fileIndex] == firstOrder;
+    });
+    const int suggestedOrder = (sameOrder && (firstOrder > 0)) ? firstOrder : 1;
+
+    bool ok = false;
+    const int order = QInputDialog::getInt(this, tr("Download order")
+            , tr("Position in the download order (files with a lower number are downloaded first):")
+            , suggestedOrder, 1, std::numeric_limits<int>::max(), 1, &ok);
+    if (ok)
+        setSelectedOrder(order);
+}
+
 void TorrentContentWidget::setSelectedSequential(const bool sequential)
 {
     QList<bool> flags = m_model->getFileSequentialFlags();
@@ -609,25 +607,7 @@ void TorrentContentWidget::displayContextMenu()
             , this, &TorrentContentWidget::batchRenameFiles);
     menu->addSeparator();
 
-    QMenu *subMenu = menu->addMenu(tr("Priority"));
-    subMenu->addAction(tr("Do not download"), this, [this]
-    {
-        applyPriorities(BitTorrent::DownloadPriority::Ignored);
-    });
-    subMenu->addAction(tr("Normal"), this, [this]
-    {
-        applyPriorities(BitTorrent::DownloadPriority::Normal);
-    });
-    subMenu->addAction(tr("High"), this, [this]
-    {
-        applyPriorities(BitTorrent::DownloadPriority::High);
-    });
-    subMenu->addAction(tr("Maximum"), this, [this]
-    {
-        applyPriorities(BitTorrent::DownloadPriority::Maximum);
-    });
-    subMenu->addSeparator();
-    subMenu->addAction(tr("By shown file order"), this, &TorrentContentWidget::applyPrioritiesByOrder);
+    const QList<int> selectedFiles = selectedFileIndexesInDisplayOrder();
 
     QMenu *orderMenu = menu->addMenu(tr("Download order"));
     orderMenu->setToolTipsVisible(true);
@@ -635,12 +615,24 @@ void TorrentContentWidget::displayContextMenu()
             ->setToolTip(tr("Move the selected files to the top of the download order"));
     orderMenu->addAction(tr("Download last"), this, &TorrentContentWidget::downloadSelectedLast)
             ->setToolTip(tr("Move the selected files to the bottom of the download order"));
+    orderMenu->addSeparator();
+    const QList<int> fileOrder = m_model->getFileOrder();
+    for (int position = 1; position <= 10; ++position)
+    {
+        QAction *positionAction = orderMenu->addAction(tr("Position %1").arg(position), this, [this, position]
+        {
+            setSelectedOrder(position);
+        });
+        positionAction->setCheckable(true);
+        positionAction->setChecked(!selectedFiles.isEmpty() && std::ranges::all_of(selectedFiles
+                , [&fileOrder, position](const int fileIndex) { return fileOrder.value(fileIndex) == position; }));
+    }
+    orderMenu->addAction(tr("Custom position..."), this, &TorrentContentWidget::setSelectedCustomOrder);
+    orderMenu->addSeparator();
     orderMenu->addAction(tr("By shown file order"), this, &TorrentContentWidget::rankSelectedByShownOrder)
             ->setToolTip(tr("Rank the selected files in the order they are shown, after the files that are already ranked"));
-    orderMenu->addSeparator();
     orderMenu->addAction(tr("Remove from download order"), this, &TorrentContentWidget::clearSelectedOrder);
 
-    const QList<int> selectedFiles = selectedFileIndexesInDisplayOrder();
     const QList<bool> sequentialFlags = m_model->getFileSequentialFlags();
     const bool allSequential = !selectedFiles.isEmpty() && std::ranges::all_of(selectedFiles
             , [&sequentialFlags](const int fileIndex) { return sequentialFlags.value(fileIndex); });
@@ -650,6 +642,18 @@ void TorrentContentWidget::displayContextMenu()
     });
     sequentialAction->setCheckable(true);
     sequentialAction->setChecked(allSequential);
+
+    const QList<BitTorrent::DownloadPriority> filePriorities = m_model->contentHandler()->filePriorities();
+    const bool allIgnored = !selectedFiles.isEmpty() && std::ranges::all_of(selectedFiles, [&filePriorities](const int fileIndex)
+    {
+        return filePriorities.value(fileIndex) == BitTorrent::DownloadPriority::Ignored;
+    });
+    QAction *ignoreAction = menu->addAction(tr("Do not download"), this, [this](const bool checked)
+    {
+        setSelectedWanted(!checked);
+    });
+    ignoreAction->setCheckable(true);
+    ignoreAction->setChecked(allIgnored);
 
     // The selected torrent might have disappeared during exec()
     // so we just close menu when an appropriate model is reset

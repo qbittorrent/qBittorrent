@@ -58,10 +58,9 @@ public:
         Name,
         Size,
         Progress,
-        Priority,
+        DownloadOrder,
         Remaining,
         Availability,
-        DownloadOrder,
         Sequential
     };
 
@@ -122,14 +121,15 @@ private:
     void openSelectedFile();
     void renameSelectedFile();
     void batchRenameFiles();
-    void applyPriorities(BitTorrent::DownloadPriority priority);
-    void applyPrioritiesByOrder();
+    void setSelectedWanted(bool wanted);
     // Per-file download order ("rank") and sequential download, see `base/bittorrent/filescheduler.h`
     QList<int> selectedFileIndexesInDisplayOrder() const;
     void downloadSelectedFirst();
     void downloadSelectedLast();
     void rankSelectedByShownOrder();
     void clearSelectedOrder();
+    void setSelectedOrder(int order);
+    void setSelectedCustomOrder();
     void setSelectedSequential(bool sequential);
     Path getFullPath(const QModelIndex &index) const;
     void onItemDoubleClicked(const QModelIndex &index);

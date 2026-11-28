@@ -785,13 +785,6 @@ td.noWrap {
     margin-left: -1px;
 }
 
-.combo_priority {
-    font-size: 1em;
-    height: 1.5em;
-    padding: 0 6px;
-    vertical-align: top;
-}
-
 .fileOrderInput {
     box-sizing: border-box;
     font-size: 1em;

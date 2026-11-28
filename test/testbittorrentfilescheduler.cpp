@@ -40,9 +40,9 @@ using namespace BitTorrent::FileScheduler;
 namespace
 {
     FileEntry makeFile(const int firstPiece, const int lastPiece, const int rank
-            , const bool sequential = false, const int priority = 1)
+            , const bool sequential = false, const bool wanted = true)
     {
-        return {.firstPiece = firstPiece, .lastPiece = lastPiece, .priority = priority
+        return {.firstPiece = firstPiece, .lastPiece = lastPiece, .wanted = wanted
                 , .rank = rank, .sequential = sequential, .edgePieces = 0};
     }
 
@@ -135,25 +135,65 @@ private slots:
         QCOMPARE(priorityAt(plan, 8), 6);
         QCOMPARE(priorityAt(plan, 7), 5);
         QCOMPARE(priorityAt(plan, 6), 4);
-        QCOMPARE(priorityAt(plan, 0), 4);
+        QCOMPARE(priorityAt(plan, 5), 3);
+        QCOMPARE(priorityAt(plan, 4), 2);
+        QCOMPARE(priorityAt(plan, 0), 2);
         // Unranked files are below every ranked file
         for (int piece = 10; piece < 100; ++piece)
             QCOMPARE(priorityAt(plan, piece), 1);
         QVERIFY(!plan.holdsPieces);
     }
 
-    void testUnrankedKeepRelativePriority() const
+    void testUnrankedFilesDownloadTogether() const
     {
+        // Files without an order form one group: in Strict mode they are all at the head together
         Input input;
         input.pieceCount = 4;
-        input.files = {makeFile(0, 0, 1), makeFile(1, 1, UNRANKED, false, 1)
-                , makeFile(2, 2, UNRANKED, false, 6), makeFile(3, 3, UNRANKED, false, 7)};
+        input.mode = FileSchedulingMode::Strict;
+        input.files = {makeFile(0, 0, UNRANKED, true), makeFile(1, 1, UNRANKED), makeFile(2, 3, UNRANKED)};
 
         const Plan plan = makePlan(input);
-        QCOMPARE(priorityAt(plan, 0), 7);
-        QCOMPARE(priorityAt(plan, 1), 1);
-        QCOMPARE(priorityAt(plan, 2), 2);
-        QCOMPARE(priorityAt(plan, 3), 3);
+        QCOMPARE(plan.headFiles, std::vector<int>({0, 1, 2}));
+        for (int piece = 0; piece < 4; ++piece)
+            QCOMPARE(priorityAt(plan, piece), 7);
+        QVERIFY(!plan.holdsPieces);
+    }
+
+    void testPendingScheduledFiles() const
+    {
+        Input input;
+        input.pieceCount = 3;
+        input.mode = FileSchedulingMode::RankedFirst;
+        input.files = {makeFile(0, 0, 1), makeFile(1, 1, UNRANKED, true), makeFile(2, 2, UNRANKED)};
+
+        QVERIFY(makePlan(input).hasPendingScheduledFiles);
+
+        // The sequential file is still incomplete
+        markHave(input, 0, 0);
+        QVERIFY(makePlan(input).hasPendingScheduledFiles);
+
+        // Only a file without an order or sequential flag is left
+        markHave(input, 1, 1);
+        const Plan plan = makePlan(input);
+        QVERIFY(!plan.hasPendingScheduledFiles);
+        QCOMPARE(plan.headFiles, std::vector<int>({2}));
+        QCOMPARE(priorityAt(plan, 2), int {PRIORITY_UNRANKED});
+    }
+
+    void testFilesWithoutOrderAreReleasedWhenOrderedFilesComplete() const
+    {
+        // Ordered files first: once the ordered file completes, the rest is wanted again,
+        // so libtorrent has something to download and the torrent is not finished
+        Input input;
+        input.pieceCount = 10;
+        input.mode = FileSchedulingMode::RankedFirst;
+        input.files = {makeFile(0, 4, 1), makeFile(5, 9, UNRANKED)};
+
+        markHave(input, 0, 4);
+        const Plan plan = makePlan(input);
+        QVERIFY(!plan.holdsPieces);
+        for (int piece = 5; piece <= 9; ++piece)
+            QVERIFY(priorityAt(plan, piece) > 0);
     }
 
     void testRankedFirstMode() const
@@ -212,6 +252,28 @@ private slots:
         QVERIFY(plan.holdsPieces);
     }
 
+    void testLookaheadFollowsDownloadRate() const
+    {
+        // A faster download asks for a larger lookahead
+        Input input;
+        input.pieceCount = 100;
+        input.mode = FileSchedulingMode::Strict;
+        input.lookaheadPieces = 40;
+        input.files = {makeFile(0, 0, 1), makeFile(1, 99, 2)};
+
+        const Plan plan = makePlan(input);
+        for (int piece = 1; piece < 40; ++piece)
+            QCOMPARE(priorityAt(plan, piece), int {PRIORITY_LOOKAHEAD});
+        for (int piece = 40; piece < 100; ++piece)
+            QCOMPARE(priorityAt(plan, piece), 0);
+
+        // Values below the minimum are raised to it
+        input.lookaheadPieces = 1;
+        const Plan minimumPlan = makePlan(input);
+        QCOMPARE(priorityAt(minimumPlan, (LOOKAHEAD_THRESHOLD - 1)), int {PRIORITY_LOOKAHEAD});
+        QCOMPARE(priorityAt(minimumPlan, LOOKAHEAD_THRESHOLD), 0);
+    }
+
     void testEqualRanksShareHead() const
     {
         Input input;
@@ -241,7 +303,7 @@ private slots:
         Input input;
         input.pieceCount = 5;
         // piece 2 is shared by both files, the second file is not wanted
-        input.files = {makeFile(0, 2, 1), makeFile(2, 4, UNRANKED, false, 0)};
+        input.files = {makeFile(0, 2, 1), makeFile(2, 4, UNRANKED, false, false)};
 
         const Plan plan = makePlan(input);
         QCOMPARE(priorityAt(plan, 2), 7);
