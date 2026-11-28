@@ -37,6 +37,7 @@
 
 #include "base/3rdparty/expected.hpp"
 #include "base/pathfwd.h"
+#include "luastack.h" // IWYU pragma: keep
 #include "pluginversion.h"
 
 class QString;
