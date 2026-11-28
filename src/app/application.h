@@ -228,6 +228,7 @@ private:
     DesktopIntegration *m_desktopIntegration = nullptr;
     MainWindow *m_window = nullptr;
     QProgressDialog *m_startupProgressDialog = nullptr;
+    bool m_isAskingForShutdown = false;
 #endif
 
 #ifndef DISABLE_WEBUI

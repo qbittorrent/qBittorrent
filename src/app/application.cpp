@@ -846,7 +846,15 @@ void Application::allTorrentsFinished()
     }
     else
     {
-        if (!ShutdownConfirmDialog::askForConfirmation(m_window, action)) return;
+        // the dialog runs its own event loop, so this can be called again before it is closed
+        if (m_isAskingForShutdown)
+            return;
+
+        m_isAskingForShutdown = true;
+        const bool isConfirmed = ShutdownConfirmDialog::askForConfirmation(m_window, action);
+        m_isAskingForShutdown = false;
+        if (!isConfirmed)
+            return;
     }
 #endif // DISABLE_GUI
 
