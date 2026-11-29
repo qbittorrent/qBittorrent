@@ -29,12 +29,13 @@
 
 #include "torrentcontentitemdelegate.h"
 
-#include <QComboBox>
+#include <limits>
+
 #include <QModelIndex>
 #include <QPainter>
 #include <QProgressBar>
+#include <QSpinBox>
 
-#include "base/bittorrent/downloadpriority.h"
 #include "base/bittorrent/torrent.h"
 #include "gui/torrentcontentmodel.h"
 
@@ -45,85 +46,37 @@ TorrentContentItemDelegate::TorrentContentItemDelegate(QWidget *parent)
 
 void TorrentContentItemDelegate::setEditorData(QWidget *editor, const QModelIndex &index) const
 {
-    auto *combobox = static_cast<QComboBox *>(editor);
-    // Set combobox index
-    const int priority = index.data(TorrentContentModel::UnderlyingDataRole).toInt();
-    switch (static_cast<BitTorrent::DownloadPriority>(priority))
-    {
-    case BitTorrent::DownloadPriority::Ignored:
-        combobox->setCurrentIndex(0);
-        break;
-    case BitTorrent::DownloadPriority::High:
-        combobox->setCurrentIndex(2);
-        break;
-    case BitTorrent::DownloadPriority::Maximum:
-        combobox->setCurrentIndex(3);
-        break;
-    case BitTorrent::DownloadPriority::Mixed:
-        combobox->setCurrentIndex(4);
-        break;
-    default:
-        combobox->setCurrentIndex(1);
-        break;
-    }
+    if (index.column() != TorrentContentModelItem::COL_ORDER)
+        return;
+
+    auto *spinBox = static_cast<QSpinBox *>(editor);
+    spinBox->setValue(index.data(TorrentContentModel::UnderlyingDataRole).toInt());
 }
 
 QWidget *TorrentContentItemDelegate::createEditor(QWidget *parent, const QStyleOptionViewItem &, const QModelIndex &index) const
 {
-    if (index.column() != TorrentContentModelItem::COL_PRIO)
+    if ((index.column() != TorrentContentModelItem::COL_ORDER) || !(index.flags() & Qt::ItemIsEditable))
         return nullptr;
 
-    auto *editor = new QComboBox(parent);
+    // Download order (rank): 0 means "no order", lower values are downloaded first
+    auto *editor = new QSpinBox(parent);
     editor->setAutoFillBackground(true);
     editor->setFocusPolicy(Qt::StrongFocus);
-    editor->addItem(tr("Do not download", "Do not download (priority)"));
-    editor->addItem(tr("Normal", "Normal (priority)"));
-    editor->addItem(tr("High", "High (priority)"));
-    editor->addItem(tr("Maximum", "Maximum (priority)"));
-
-    // add Mixed priority item to the new combobox only for those items with Mixed priority
-    const auto priority = static_cast<BitTorrent::DownloadPriority>(index.data(TorrentContentModel::UnderlyingDataRole).toInt());
-    if (priority == BitTorrent::DownloadPriority::Mixed)
-    {
-        editor->addItem(tr("Mixed", "Mixed (priorities)"));
-    }
-
-    connect(editor, &QComboBox::currentIndexChanged, this, [this, editor]()
-    {
-        emit const_cast<TorrentContentItemDelegate *>(this)->commitData(editor);
-    });
-
+    editor->setRange(0, std::numeric_limits<int>::max());
+    editor->setSpecialValueText(tr("None", "None (download order)"));
+    editor->setToolTip(tr("Files with a lower number are downloaded first. Files with the same number are downloaded together."));
     return editor;
 }
 
 void TorrentContentItemDelegate::setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const
 {
-    const auto *combobox = static_cast<QComboBox *>(editor);
+    if (index.column() != TorrentContentModelItem::COL_ORDER)
+        return;
 
-    BitTorrent::DownloadPriority prio = BitTorrent::DownloadPriority::Normal; // NORMAL
-    switch (combobox->currentIndex())
-    {
-    case 0:
-        prio = BitTorrent::DownloadPriority::Ignored; // IGNORED
-        break;
-    case 2:
-        prio = BitTorrent::DownloadPriority::High; // HIGH
-        break;
-    case 3:
-        prio = BitTorrent::DownloadPriority::Maximum; // MAX
-        break;
-    case 4:
-        prio = BitTorrent::DownloadPriority::Mixed; // MIXED
-        break;
-    }
-
-    const int newPriority = static_cast<int>(prio);
-    const int previousPriority = index.data(TorrentContentModel::UnderlyingDataRole).toInt();
-
-    if (newPriority != previousPriority)
-    {
-        model->setData(index, newPriority);
-    }
+    auto *spinBox = static_cast<QSpinBox *>(editor);
+    spinBox->interpretText();
+    if (spinBox->value() != index.data(TorrentContentModel::UnderlyingDataRole).toInt())
+        model->setData(index, spinBox->value());
 }
 
 void TorrentContentItemDelegate::updateEditorGeometry(QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &) const
@@ -138,8 +91,8 @@ void TorrentContentItemDelegate::paint(QPainter *painter, const QStyleOptionView
     case TorrentContentModelItem::COL_PROGRESS:
         {
             const int progress = static_cast<int>(index.data(TorrentContentModel::UnderlyingDataRole).toReal());
-            const int priority = index.sibling(index.row(), TorrentContentModelItem::COL_PRIO).data(TorrentContentModel::UnderlyingDataRole).toInt();
-            const bool isEnabled = static_cast<BitTorrent::DownloadPriority>(priority) != BitTorrent::DownloadPriority::Ignored;
+            const auto checkState = index.sibling(index.row(), TorrentContentModelItem::COL_NAME).data(Qt::CheckStateRole).value<Qt::CheckState>();
+            const bool isEnabled = (checkState != Qt::Unchecked);
 
             QStyleOptionViewItem customOption {option};
             customOption.state.setFlag(QStyle::State_Enabled, isEnabled);

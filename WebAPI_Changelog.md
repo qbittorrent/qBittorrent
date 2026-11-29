@@ -2,6 +2,17 @@
 
 ## 2.17.0
 
+* Per-file download order and sequential download (PR number to be filled in)
+  * `torrents/files` endpoint includes `order` (int) and `sequential` (bool) data for each file; `order` is `0` when the file has no download order, files with a lower `order` are downloaded first
+  * Add `torrents/setFileOrder` endpoint with `hash` (string), `id` (string, file indexes separated by `|`) and `order` (int, `0` removes the files from the download order) as parameters (accepts `POST` requests only)
+  * Add `torrents/setFileSequential` endpoint with `hash` (string), `id` (string, file indexes separated by `|`) and `value` (bool) as parameters (accepts `POST` requests only)
+  * Add `torrents/setFileSchedulingMode` endpoint with `hashes` (string, separated by `|`) and `mode` (string, `Soft`, `RankedFirst` or `Strict`) as parameters (accepts `POST` requests only)
+  * `torrents/info` and `sync/maindata` endpoints include `file_scheduling_mode` (string) data
+  * `torrents/add` endpoint accepts `fileSchedulingMode` (string) parameter
+  * `torrents/add` endpoint accepts `fileOrder` (string, download order of each file separated by `,`) and `fileSequential` (string, `true` or `false` for each file separated by `,`) parameters, with the same restrictions as `filePriorities`
+  * The High (`6`) and Maximum (`7`) file priorities are deprecated and mapped to the download order. Use `order` and `torrents/setFileOrder` instead:
+    * `torrents/filePrio` and `torrents/add` (`filePriorities`): `0` means "do not download" and keeps the download order, `1` re-enables a file that is not downloaded (keeping its download order) or otherwise removes the file from the download order, `6` sets `order` to `2`, `7` sets `order` to `1`. In `torrents/add`, `fileOrder` takes precedence
+    * `torrents/files`: `priority` is `0` for files that are not downloaded, `1` for files without a download order, `7` for files with the lowest `order` and `6` for other files with an `order`. A value that was set can therefore be reported differently
 * [#24955](https://github.com/qbittorrent/qBittorrent/pull/24955)
   * `search/results` endpoint includes `engineFullName` (string) data as the display name of the engine
 * [#25093](https://github.com/qbittorrent/qBittorrent/pull/25093)

@@ -117,6 +117,7 @@ let uploadLimitFN = () => {};
 let shareRatioFN = () => {};
 let toggleSequentialDownloadFN = () => {};
 let toggleFirstLastPiecePrioFN = () => {};
+let setFileSchedulingModeFN = () => {};
 let setSuperSeedingFN = () => {};
 let setForceStartFN = () => {};
 let StatisticsLinkFN = () => {};
@@ -443,6 +444,20 @@ const initializeWindows = () => {
 
     toggleFirstLastPiecePrioFN = () => {
         toggleSelectedTorrentsProperty("f_l_piece_prio", "api/v2/torrents/toggleFirstLastPiecePrio");
+    };
+
+    setFileSchedulingModeFN = (mode) => {
+        const hashes = torrentsTable.selectedRowsIds();
+        if (hashes.length) {
+            fetch("api/v2/torrents/setFileSchedulingMode", {
+                method: "POST",
+                body: new URLSearchParams({
+                    hashes: hashes.join("|"),
+                    mode: mode
+                })
+            });
+            updateMainData();
+        }
     };
 
     setSuperSeedingFN = (val) => {

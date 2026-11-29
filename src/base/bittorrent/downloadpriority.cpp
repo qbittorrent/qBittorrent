@@ -36,8 +36,6 @@ namespace BitTorrent
         {
         case DownloadPriority::Ignored:
         case DownloadPriority::Normal:
-        case DownloadPriority::High:
-        case DownloadPriority::Maximum:
         case DownloadPriority::Mixed:
             return true;
         default:

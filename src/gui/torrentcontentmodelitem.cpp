@@ -88,6 +88,18 @@ BitTorrent::DownloadPriority TorrentContentModelItem::priority() const
     return m_priority;
 }
 
+int TorrentContentModelItem::order() const
+{
+    Q_ASSERT(!isRootItem());
+    return m_order;
+}
+
+bool TorrentContentModelItem::isSequential() const
+{
+    Q_ASSERT(!isRootItem());
+    return m_sequential;
+}
+
 int TorrentContentModelItem::columnCount() const
 {
     return NB_COL;
@@ -102,20 +114,6 @@ QString TorrentContentModelItem::displayData(const int column) const
     {
     case COL_NAME:
         return m_name;
-    case COL_PRIO:
-        switch (m_priority)
-        {
-        case BitTorrent::DownloadPriority::Mixed:
-            return tr("Mixed", "Mixed (priorities");
-        case BitTorrent::DownloadPriority::Ignored:
-            return tr("Do not download", "Do not download (priority)");
-        case BitTorrent::DownloadPriority::High:
-            return tr("High", "High (priority)");
-        case BitTorrent::DownloadPriority::Maximum:
-            return tr("Maximum", "Maximum (priority)");
-        default:
-            return tr("Normal", "Normal (priority)");
-        }
     case COL_PROGRESS:
         return (m_progress >= 1)
                ? u"100%"_s
@@ -135,6 +133,10 @@ QString TorrentContentModelItem::displayData(const int column) const
                     : Utils::String::fromDouble((avail * 100), 1);
             return (value + u'%');
         }
+    case COL_ORDER:
+        return (m_order > 0) ? QString::number(m_order) : QString();
+    case COL_SEQUENTIAL:
+        return {}; // represented by a check box
     default:
         Q_UNREACHABLE();
         break;
@@ -152,8 +154,6 @@ QVariant TorrentContentModelItem::underlyingData(const int column) const
     {
     case COL_NAME:
         return m_name;
-    case COL_PRIO:
-        return static_cast<int>(m_priority);
     case COL_PROGRESS:
         return progress() * 100;
     case COL_SIZE:
@@ -162,6 +162,10 @@ QVariant TorrentContentModelItem::underlyingData(const int column) const
         return remaining();
     case COL_AVAILABILITY:
         return availability();
+    case COL_ORDER:
+        return m_order;
+    case COL_SEQUENTIAL:
+        return m_sequential;
     default:
         Q_UNREACHABLE();
         break;
