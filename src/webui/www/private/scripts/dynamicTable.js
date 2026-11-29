@@ -1631,15 +1631,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             // private, super_seeding
             this.columns["private"].updateTd = displayYesNo;
-            this.columns["super_seeding"].updateTd = function(td, row) {
-                if (row.full_data.progress !== 1) {
-                    const string = "QBT_TR(N/A)QBT_TR[CONTEXT=PropertiesWidget]";
-                    td.textContent = string;
-                    td.title = string;
-                    return;
-                }
-                displayYesNo.call(this, td, row);
-            };
+            this.columns["super_seeding"].updateTd = displayYesNo;
         }
 
         applyFilter(row, filterName, category, tag, trackerHost, filterTerms) {

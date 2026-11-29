@@ -450,8 +450,6 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
     case TR_PRIVATE:
         return yesNoString(torrent->isPrivate(), torrent->hasMetadata());
     case TR_SUPER_SEEDING:
-        if (!torrent->isFinished())
-            return tr("N/A");
         return yesNoString(torrent->superSeeding(), torrent->hasMetadata());
     }
 
