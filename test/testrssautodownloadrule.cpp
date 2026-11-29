@@ -80,8 +80,7 @@ private slots:
         {
             RSS::AutoDownloadRule rule {u"rule"_s};
             rule.setEpisodeFilter(episodeFilter);
-            QVariantHash article;
-            article[RSS::Article::KeyTitle] = title;
+            const QVariantHash article = {{RSS::Article::KeyTitle, title}};
             return rule.matches(article);
         };
 
