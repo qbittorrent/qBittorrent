@@ -35,7 +35,7 @@ jobs:
             boost_patch_version: "0"
             libt_build_flags: ""
         qbt_gui: ["GUI=ON", "GUI=OFF"]
-        qt_version: ["6.10.3"]
+        qt_version: ["6.12.1"]
 
     env:
       boost_path: "${{ github.workspace }}/../boost"
