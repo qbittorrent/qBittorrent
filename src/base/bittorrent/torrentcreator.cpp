@@ -282,7 +282,7 @@ void TorrentCreator::run()
 
             const nonstd::expected<void, QString> result = Utils::IO::saveToFile(torrentFilePath, entry);
             if (!result)
-                return nonstd::make_unexpected(result.error());
+                return nonstd::unexpected(result.error());
 
             return torrentFilePath;
         });

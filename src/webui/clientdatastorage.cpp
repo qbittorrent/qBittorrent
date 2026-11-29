@@ -110,10 +110,10 @@ nonstd::expected<void, QString> ClientDataStorage::storeData(const QJsonObject &
     {
         const QByteArray json = QJsonDocument(clientData).toJson(QJsonDocument::Compact);
         if (json.size() > CLIENT_DATA_FILE_MAX_SIZE)
-            return nonstd::make_unexpected(tr("Total web client data must not be larger than %1 bytes").arg(CLIENT_DATA_FILE_MAX_SIZE));
+            return nonstd::unexpected(tr("Total web client data must not be larger than %1 bytes").arg(CLIENT_DATA_FILE_MAX_SIZE));
         const nonstd::expected<void, QString> result = Utils::IO::saveToFile(m_clientDataFilePath, json);
         if (!result)
-            return nonstd::make_unexpected(tr("Failed to save web client data. Error: \"%1\"").arg(result.error()));
+            return nonstd::unexpected(tr("Failed to save web client data. Error: \"%1\"").arg(result.error()));
 
         m_clientData = clientData;
     }
