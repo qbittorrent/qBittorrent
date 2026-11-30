@@ -1731,7 +1731,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <input type="text" id="outgoingPortsMax" style="width: 15em;">
                     </td>
                 </tr>
-                <tr>
+                <tr id="rowNATPMPGateway">
                     <td>
                         <label for="NATPMPGateway">QBT_TR_HTML(Optional NAT-PMP gateway:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#natpmp_gateway" target="_blank">(?)</a></label>
                     </td>
@@ -3629,6 +3629,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             if (window.qBittorrent.Misc.compareVersions(libtorrentVersion, "2.0.12") < 0) {
                 document.getElementById("rowI2pInboundLengthVariance").style.display = "none";
                 document.getElementById("rowI2pOutboundLengthVariance").style.display = "none";
+                document.getElementById("rowNATPMPGateway").style.display = "none";
             }
 
             if (window.qBittorrent.Misc.compareVersions(libtorrentVersion, "2.0.13") < 0)

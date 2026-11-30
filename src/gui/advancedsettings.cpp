@@ -154,7 +154,9 @@ namespace
         SOCKET_BACKLOG_SIZE,
         OUTGOING_PORT_MIN,
         OUTGOING_PORT_MAX,
+#if LIBTORRENT_VERSION_NUM >= 20012
         NATPMP_GATEWAY,
+#endif
         UPNP_LEASE_DURATION,
         PEER_DSCP,
         UTP_MIX_MODE,
@@ -305,8 +307,10 @@ void AdvancedSettings::saveAdvancedSettings() const
     // Outgoing ports
     session->setOutgoingPortsMin(m_spinBoxOutgoingPortsMin.value());
     session->setOutgoingPortsMax(m_spinBoxOutgoingPortsMax.value());
+#if LIBTORRENT_VERSION_NUM >= 20012
     // NAT-PMP gateway
     session->setNATPMPGateway(m_lineEditNATPMPGateway.text());
+#endif
     // UPnP lease duration
     session->setUPnPLeaseDuration(m_spinBoxUPnPLeaseDuration.value());
     // Type of service
@@ -776,11 +780,13 @@ void AdvancedSettings::loadAdvancedSettings()
     addRow(OUTGOING_PORT_MAX, (tr("Outgoing ports (Max) [0: disabled]")
         + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#outgoing_port", u"(?)"))
         , &m_spinBoxOutgoingPortsMax);
+#if LIBTORRENT_VERSION_NUM >= 20012
     // NAT-PMP gateway
     m_lineEditNATPMPGateway.setText(session->NATPMPGateway());
     addRow(NATPMP_GATEWAY, (tr("Optional NAT-PMP gateway")
         + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#natpmp_gateway", u"(?)"))
         , &m_lineEditNATPMPGateway);
+#endif
     // UPnP lease duration
     m_spinBoxUPnPLeaseDuration.setMinimum(0);
     m_spinBoxUPnPLeaseDuration.setMaximum(std::numeric_limits<int>::max());
