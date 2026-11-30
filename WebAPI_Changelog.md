@@ -38,7 +38,10 @@
   * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minSeedCountLimit` (int) parameter
   * `torrents/setShareLimits` endpoint requires `minSeedCountLimit` (int) parameter
 * [#24326](https://github.com/qbittorrent/qBittorrent/pull/24326)
-  * `torrents/add` endpoint accepts optional `stats` JSON object to seed lifetime statistics (`total_uploaded`, `total_downloaded`, `added_time`, `completed_time`, `last_seen_complete`, `last_upload`, `last_download`, `active_time`, `finished_time`, `seeding_time`)
+  * `torrents/add` endpoint accepts optional `stats` (JSON object) parameter to set the lifetime statistics of the added torrent; it cannot be used when adding multiple torrents, and all of the following members are required as non-negative integers:
+    * `total_uploaded`, `total_downloaded` - the amount of data in bytes
+    * `added_time`, `completed_time`, `last_seen_complete`, `last_upload`, `last_download` - Unix timestamps in seconds; `0` means not set (`added_time` then defaults to the current time)
+    * `active_time`, `finished_time`, `seeding_time` - durations in seconds
 
 ## 2.16.2
 
