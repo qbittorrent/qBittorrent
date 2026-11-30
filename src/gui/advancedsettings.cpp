@@ -779,7 +779,7 @@ void AdvancedSettings::loadAdvancedSettings()
     // NAT-PMP gateway
     m_lineEditNATPMPGateway.setText(session->NATPMPGateway());
     addRow(NATPMP_GATEWAY, (tr("Optional NAT-PMP gateway")
-        + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#natpmp-gateway", u"(?)"))
+        + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#natpmp_gateway", u"(?)"))
         , &m_lineEditNATPMPGateway);
     // UPnP lease duration
     m_spinBoxUPnPLeaseDuration.setMinimum(0);

@@ -2197,8 +2197,10 @@ lt::settings_pack SessionImpl::loadLTSettings() const
     // Outgoing ports
     settingsPack.set_int(lt::settings_pack::outgoing_port, outgoingPortsMin());
     settingsPack.set_int(lt::settings_pack::num_outgoing_ports, (outgoingPortsMax() - outgoingPortsMin()));
+#if LIBTORRENT_VERSION_NUM >= 20012
     // NAT-PMP gateway
     settingsPack.set_str(lt::settings_pack::natpmp_gateway, NATPMPGateway().toStdString());
+#endif
     // UPnP lease duration
     settingsPack.set_int(lt::settings_pack::upnp_lease_duration, UPnPLeaseDuration());
 #if LIBTORRENT_VERSION_NUM >= 20013
@@ -5160,16 +5162,18 @@ void SessionImpl::setOutgoingPortsMax(const int max)
     }
 }
 
-QString SessionImpl::NATPMPGateway() const {
+QString SessionImpl::NATPMPGateway() const
+{
     return m_NATPMPGateway;
 }
 
-void SessionImpl::setNATPMPGateway(const QString& gateway) {
-    if (gateway != m_NATPMPGateway)
-    {
-        m_NATPMPGateway = gateway;
-        configureDeferred();
-    }
+void SessionImpl::setNATPMPGateway(const QString &gateway)
+{
+    if (gateway == NATPMPGateway())
+        return;
+
+    m_NATPMPGateway = gateway;
+    configureDeferred();
 }
 
 int SessionImpl::UPnPLeaseDuration() const
