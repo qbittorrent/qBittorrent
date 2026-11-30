@@ -1447,6 +1447,14 @@ void SessionImpl::configure()
     m_nativeSession->apply_settings(loadLTSettings());
     configureComponents();
 
+#if LIBTORRENT_VERSION_NUM >= 20012
+    if (m_isNATPMPRestartNeeded)
+    {
+        m_isNATPMPRestartNeeded = false;
+        restartNATPMP();
+    }
+#endif
+
     if (isListenInterfaceChanged && isReannounceWhenAddressChangedEnabled())
         reannounceToAllTrackers();
 
@@ -3256,6 +3264,42 @@ void SessionImpl::disablePortMapping()
         LogMsg(tr("UPnP/NAT-PMP support: OFF"), Log::INFO);
     });
 }
+
+#if LIBTORRENT_VERSION_NUM >= 20012
+// libtorrent reads `natpmp_gateway` only when NAT-PMP starts, so a changed
+// gateway takes effect after NAT-PMP is stopped and started again.
+// https://www.libtorrent.org/reference-Settings.html#natpmp_gateway
+void SessionImpl::restartNATPMP()
+{
+    invokeAsync([this]
+    {
+        if (!m_isPortMappingEnabled)
+            return;
+
+        lt::settings_pack settingsPack;
+        settingsPack.set_bool(lt::settings_pack::enable_natpmp, false);
+        m_nativeSession->apply_settings(std::move(settingsPack));
+
+        // Closing NAT-PMP drops the extra mappings that were added to it, so add them again.
+        QSet<quint16> ports;
+        for (auto it = m_mappedPorts.cbegin(); it != m_mappedPorts.cend(); ++it)
+        {
+            ports.insert(it.key());
+            for (const lt::port_mapping_t &handle : it.value())
+                m_nativeSession->delete_port_mapping(handle);
+        }
+        m_mappedPorts.clear();
+
+        lt::settings_pack enablePack;
+        enablePack.set_bool(lt::settings_pack::enable_natpmp, true);
+        m_nativeSession->apply_settings(std::move(enablePack));
+
+        addMappedPorts(ports);
+
+        LogMsg(tr("NAT-PMP restarted to apply the gateway change"), Log::INFO);
+    });
+}
+#endif
 
 void SessionImpl::addMappedPorts(const QSet<quint16> &ports)
 {
@@ -5173,6 +5217,9 @@ void SessionImpl::setNATPMPGateway(const QString &gateway)
         return;
 
     m_NATPMPGateway = gateway;
+#if LIBTORRENT_VERSION_NUM >= 20012
+    m_isNATPMPRestartNeeded = true;
+#endif
     configureDeferred();
 }
 

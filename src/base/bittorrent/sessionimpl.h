@@ -577,6 +577,9 @@ namespace BitTorrent
         // Session configuration
         Q_INVOKABLE void configure();
         void configureComponents();
+#if LIBTORRENT_VERSION_NUM >= 20012
+        void restartNATPMP();
+#endif
         void initializeNativeSession();
         lt::settings_pack loadLTSettings() const;
         void applyNetworkInterfacesSettings(lt::settings_pack &settingsPack) const;
@@ -828,6 +831,9 @@ namespace BitTorrent
         NativeSessionExtension *m_nativeSessionExtension = nullptr;
 
         bool m_deferredConfigureScheduled = false;
+#if LIBTORRENT_VERSION_NUM >= 20012
+        bool m_isNATPMPRestartNeeded = false;
+#endif
         bool m_IPFilteringConfigured = false;
         mutable bool m_listenInterfaceConfigured = false;
 
