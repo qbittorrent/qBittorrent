@@ -583,7 +583,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         onContentLoaded: () => {
             highlightSelectedStatus();
             // Populate the sidebar if sync data arrived before the filters loaded.
-            if (syncMainDataLastResponseId !== 0) {
+            if (syncMainDataLastResponseId > 0) {
                 updateFiltersList();
                 updateCategoryList();
                 updateTagList();
