@@ -39,6 +39,7 @@
 #include "ui_aboutdialog.h"
 #include "uithememanager.h"
 #include "utils.h"
+
 #ifdef ENABLE_PLUGINS
 #include "base/plugins/pluginsengine.h"
 #endif
@@ -77,7 +78,7 @@ AboutDialog::AboutDialog(QWidget *parent)
             , tr("Home Page:")
             , tr("Forum:")
             , tr("Bug Tracker:")
-            , tr("Donate"));
+            , tr("Donate:"));
 
     m_ui->labelAbout->setText(aboutText);
 
