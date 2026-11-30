@@ -85,7 +85,6 @@ window.qBittorrent.Client ??= (() => {
             "torrent_creator",
             "torrents_filter_regex",
             "use_alt_row_colors",
-            "use_virtual_list",
         ]);
 
         cacheAllSettled = Promise.allSettled([
