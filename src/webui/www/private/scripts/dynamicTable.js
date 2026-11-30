@@ -3141,15 +3141,13 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (checkbox === null) {
                     checkbox = document.createElement("input");
                     checkbox.type = "checkbox";
-                    checkbox.dataset.id = row.rowId;
                     checkbox.addEventListener("click", (e) => {
-                        const targetId = e.target.dataset.id;
-                        const row = window.qBittorrent.RssDownloader.rssDownloaderRulesTable.getRow(targetId);
-                        window.qBittorrent.RssDownloader.rssDownloaderRulesTable.updateRowData({
-                            rowId: row.rowId,
+                        const rowId = td.parentElement.rowId;
+                        this.updateRowData({
+                            rowId: rowId,
                             checked: checkbox.checked
                         });
-                        window.qBittorrent.RssDownloader.modifyRuleState(row.full_data.name, "enabled", checkbox.checked);
+                        window.qBittorrent.RssDownloader.modifyRuleState(this.getRow(rowId).full_data.name, "enabled", checkbox.checked);
                         e.stopPropagation();
                     });
 
@@ -3198,12 +3196,9 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (checkbox === null) {
                     checkbox = document.createElement("input");
                     checkbox.type = "checkbox";
-                    checkbox.dataset.id = row.rowId;
                     checkbox.addEventListener("click", (e) => {
-                        const targetId = e.target.dataset.id;
-                        const row = window.qBittorrent.RssDownloader.rssDownloaderFeedSelectionTable.getRow(targetId);
-                        window.qBittorrent.RssDownloader.rssDownloaderFeedSelectionTable.updateRowData({
-                            rowId: row.rowId,
+                        this.updateRowData({
+                            rowId: td.parentElement.rowId,
                             checked: checkbox.checked
                         });
                         e.stopPropagation();
