@@ -334,8 +334,10 @@ Path Utils::Fs::tempPath()
 
 bool Utils::Fs::isRegularFile(const Path &path)
 {
+    // Do not follow symlink
     std::error_code ec;
-    return std::filesystem::is_regular_file(path.toStdFsPath(), ec);
+    const std::filesystem::file_status status = std::filesystem::symlink_status(path.toStdFsPath(), ec);
+    return std::filesystem::is_regular_file(status);
 }
 
 bool Utils::Fs::isNetworkFileSystem(const Path &path)
