@@ -25,7 +25,10 @@ jobs:
           python-version: '3'  # use default version
 
       - name: Install tools (auxiliary scripts)
-        run: pip install bandit mypy pycodestyle pyflakes pyright ruff
+        run: |
+          pip install \
+            --uploaded-prior-to P3D \
+            bandit mypy pycodestyle pyflakes pyright ruff
 
       - name: Gather files (auxiliary scripts)
         run: |
@@ -69,7 +72,9 @@ jobs:
       - name: Install tools (search engine)
         working-directory: src/searchengine/nova3
         run: |
-          pip install uv
+          pip install \
+            --uploaded-prior-to P3D \
+            uv
           uv sync
 
       - name: Check typings (search engine)
