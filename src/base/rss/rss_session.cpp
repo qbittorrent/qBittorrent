@@ -142,7 +142,7 @@ nonstd::expected<Folder *, QString> Session::addFolder(const QString &path)
 {
     const nonstd::expected<Folder *, QString> result = prepareItemDest(path);
     if (!result)
-        return nonstd::make_unexpected(result.error());
+        return nonstd::unexpected(result.error());
 
     auto *destFolder = result.value();
     auto *folder = new Folder(path);
@@ -154,11 +154,11 @@ nonstd::expected<Folder *, QString> Session::addFolder(const QString &path)
 nonstd::expected<Feed *, QString> Session::addFeed(const QString &url, const QString &path, const std::chrono::seconds refreshInterval)
 {
     if (m_feedsByURL.contains(url))
-        return nonstd::make_unexpected(tr("RSS feed with given URL already exists: %1.").arg(url));
+        return nonstd::unexpected(tr("RSS feed with given URL already exists: %1.").arg(url));
 
     const nonstd::expected<Folder *, QString> result = prepareItemDest(path);
     if (!result)
-        return nonstd::make_unexpected(result.error());
+        return nonstd::unexpected(result.error());
 
     auto *destFolder = result.value();
     auto *feed = new Feed(this, generateUID(), url, path, refreshInterval);
@@ -174,7 +174,7 @@ nonstd::expected<void, QString> Session::setFeedURL(const QString &path, const Q
 {
     auto *feed = qobject_cast<Feed *>(m_itemsByPath.value(path));
     if (!feed)
-        return nonstd::make_unexpected(tr("Feed doesn't exist: %1.").arg(path));
+        return nonstd::unexpected(tr("Feed doesn't exist: %1.").arg(path));
 
     return setFeedURL(feed, url);
 }
@@ -187,7 +187,7 @@ nonstd::expected<void, QString> Session::setFeedURL(Feed *feed, const QString &u
         return {};
 
     if (m_feedsByURL.contains(url))
-        return nonstd::make_unexpected(tr("RSS feed with given URL already exists: %1.").arg(url));
+        return nonstd::unexpected(tr("RSS feed with given URL already exists: %1.").arg(url));
 
     m_feedsByURL[url] = m_feedsByURL.take(feed->url());
     feed->setURL(url);
@@ -201,11 +201,11 @@ nonstd::expected<void, QString> Session::setFeedURL(Feed *feed, const QString &u
 nonstd::expected<void, QString> Session::moveItem(const QString &itemPath, const QString &destPath)
 {
     if (itemPath.isEmpty())
-        return nonstd::make_unexpected(tr("Cannot move root folder."));
+        return nonstd::unexpected(tr("Cannot move root folder."));
 
     auto *item = m_itemsByPath.value(itemPath);
     if (!item)
-        return nonstd::make_unexpected(tr("Item doesn't exist: %1.").arg(itemPath));
+        return nonstd::unexpected(tr("Item doesn't exist: %1.").arg(itemPath));
 
     return moveItem(item, destPath);
 }
@@ -221,12 +221,12 @@ nonstd::expected<void, QString> Session::moveItem(Item *item, const QString &des
     if (auto *folder = static_cast<Folder *>(item)) // if `item` is a `Folder`
     {
         if (destPath.startsWith(folder->path() + Item::PathSeparator))
-            return nonstd::make_unexpected(tr("Can't move a folder into itself or its subfolders."));
+            return nonstd::unexpected(tr("Can't move a folder into itself or its subfolders."));
     }
 
     const nonstd::expected<Folder *, QString> result = prepareItemDest(destPath);
     if (!result)
-        return nonstd::make_unexpected(result.error());
+        return nonstd::unexpected(result.error());
 
     auto *destFolder = result.value();
     auto *srcFolder = static_cast<Folder *>(m_itemsByPath.value(Item::parentPath(item->path())));
@@ -244,11 +244,11 @@ nonstd::expected<void, QString> Session::moveItem(Item *item, const QString &des
 nonstd::expected<void, QString> Session::removeItem(const QString &itemPath)
 {
     if (itemPath.isEmpty())
-        return nonstd::make_unexpected(tr("Cannot delete root folder."));
+        return nonstd::unexpected(tr("Cannot delete root folder."));
 
     auto *item = m_itemsByPath.value(itemPath);
     if (!item)
-        return nonstd::make_unexpected(tr("Item doesn't exist: %1.").arg(itemPath));
+        return nonstd::unexpected(tr("Item doesn't exist: %1.").arg(itemPath));
 
     emit itemAboutToBeRemoved(item);
     item->cleanup();
@@ -429,15 +429,15 @@ void Session::store()
 nonstd::expected<Folder *, QString> Session::prepareItemDest(const QString &path)
 {
     if (!Item::isValidPath(path))
-        return nonstd::make_unexpected(tr("Incorrect RSS Item path: %1.").arg(path));
+        return nonstd::unexpected(tr("Incorrect RSS Item path: %1.").arg(path));
 
     if (m_itemsByPath.contains(path))
-        return nonstd::make_unexpected(tr("RSS item with given path already exists: %1.").arg(path));
+        return nonstd::unexpected(tr("RSS item with given path already exists: %1.").arg(path));
 
     const QString destFolderPath = Item::parentPath(path);
     auto *destFolder = qobject_cast<Folder *>(m_itemsByPath.value(destFolderPath));
     if (!destFolder)
-        return nonstd::make_unexpected(tr("Parent folder doesn't exist: %1.").arg(destFolderPath));
+        return nonstd::unexpected(tr("Parent folder doesn't exist: %1.").arg(destFolderPath));
 
     return destFolder;
 }

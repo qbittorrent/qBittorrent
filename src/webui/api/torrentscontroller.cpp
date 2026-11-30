@@ -455,10 +455,10 @@ namespace
 
         const QUrl url {normalizedUrlStr, QUrl::StrictMode};
         if (!url.isValid())
-            return nonstd::make_unexpected(TorrentsController::tr("\"%1\" is not a valid URL").arg(normalizedUrlStr));
+            return nonstd::unexpected(TorrentsController::tr("\"%1\" is not a valid URL").arg(normalizedUrlStr));
 
         if (!SUPPORTED_WEB_SEED_SCHEMES.contains(url.scheme()))
-            return nonstd::make_unexpected(TorrentsController::tr("URL scheme must be one of [%1]").arg(SUPPORTED_WEB_SEED_SCHEMES.values().join(u", ")));
+            return nonstd::unexpected(TorrentsController::tr("URL scheme must be one of [%1]").arg(SUPPORTED_WEB_SEED_SCHEMES.values().join(u", ")));
 
         return url;
     }
@@ -577,9 +577,9 @@ namespace
         bool ok = false;
         const auto priority = static_cast<BitTorrent::DownloadPriority>(priorityStr.toInt(&ok));
         if (!ok)
-            return nonstd::make_unexpected(TorrentsController::tr("Priority must be an integer"));
+            return nonstd::unexpected(TorrentsController::tr("Priority must be an integer"));
         if (!isValidDownloadPriority(priority))
-            return nonstd::make_unexpected(TorrentsController::tr("Priority is not valid"));
+            return nonstd::unexpected(TorrentsController::tr("Priority is not valid"));
         return priority;
     }
 

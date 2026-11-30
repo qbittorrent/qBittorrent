@@ -82,7 +82,7 @@ nonstd::expected<QByteArray, Utils::IO::ReadError> Utils::IO::readFile(const Pat
     {
         const QString message = QCoreApplication::translate("Utils::IO", "File open error. File: \"%1\". Error: \"%2\"")
             .arg(file.fileName(), file.errorString());
-        return nonstd::make_unexpected(ReadError {ReadError::NotExist, message});
+        return nonstd::unexpected(ReadError {ReadError::NotExist, message});
     }
 
     const qint64 fileSize = file.size();
@@ -90,13 +90,13 @@ nonstd::expected<QByteArray, Utils::IO::ReadError> Utils::IO::readFile(const Pat
     {
         const QString message = QCoreApplication::translate("Utils::IO", "File size exceeds limit. File: \"%1\". File size: %2. Size limit: %3")
             .arg(file.fileName(), QString::number(fileSize), QString::number(maxSize));
-        return nonstd::make_unexpected(ReadError {ReadError::ExceedSize, message});
+        return nonstd::unexpected(ReadError {ReadError::ExceedSize, message});
     }
     if (!std::in_range<qsizetype>(fileSize))
     {
         const QString message = QCoreApplication::translate("Utils::IO", "File size exceeds data size limit. File: \"%1\". File size: %2. Array limit: %3")
             .arg(file.fileName(), QString::number(fileSize), QString::number(std::numeric_limits<qsizetype>::max()));
-        return nonstd::make_unexpected(ReadError {ReadError::ExceedSize, message});
+        return nonstd::unexpected(ReadError {ReadError::ExceedSize, message});
     }
 
     QByteArray ret {static_cast<qsizetype>(fileSize), Qt::Uninitialized};
@@ -106,7 +106,7 @@ nonstd::expected<QByteArray, Utils::IO::ReadError> Utils::IO::readFile(const Pat
     {
         const QString message = QCoreApplication::translate("Utils::IO", "File read error. File: \"%1\". Error: \"%2\"")
             .arg(file.fileName(), file.errorString());
-        return nonstd::make_unexpected(ReadError {ReadError::Failed, message});
+        return nonstd::unexpected(ReadError {ReadError::Failed, message});
     }
 
     if (actualSize < fileSize)
@@ -121,7 +121,7 @@ nonstd::expected<QByteArray, Utils::IO::ReadError> Utils::IO::readFile(const Pat
         {
             const QString message = QCoreApplication::translate("Utils::IO", "Read size mismatch. File: \"%1\". Expected: %2. Actual: %3")
                 .arg(file.fileName(), QString::number(fileSize), QString::number(actualSize));
-            return nonstd::make_unexpected(ReadError {ReadError::SizeMismatch, message});
+            return nonstd::unexpected(ReadError {ReadError::SizeMismatch, message});
         }
     }
 
@@ -134,7 +134,7 @@ nonstd::expected<void, QString> Utils::IO::saveToFile(const Path &path, const QB
         Utils::Fs::mkpath(parentPath);
     QSaveFile file {path.data()};
     if (!file.open(QIODevice::WriteOnly) || (file.write(data) != data.size()) || !file.flush() || !file.commit())
-        return nonstd::make_unexpected(file.errorString());
+        return nonstd::unexpected(file.errorString());
     return {};
 }
 
@@ -145,11 +145,11 @@ nonstd::expected<void, QString> Utils::IO::saveToFile(const Path &path, const lt
 
     QSaveFile file {path.data()};
     if (!file.open(QIODevice::WriteOnly))
-        return nonstd::make_unexpected(file.errorString());
+        return nonstd::unexpected(file.errorString());
 
     const int bencodedDataSize = lt::bencode(Utils::IO::FileDeviceOutputIterator {file}, data);
     if ((file.size() != bencodedDataSize) || !file.flush() || !file.commit())
-        return nonstd::make_unexpected(file.errorString());
+        return nonstd::unexpected(file.errorString());
 
     return {};
 }
@@ -158,7 +158,7 @@ nonstd::expected<Path, QString> Utils::IO::saveToTempFile(const QByteArray &data
 {
     QTemporaryFile file {(Utils::Fs::tempPath() / Path(u"file_"_s)).data()};
     if (!file.open() || (file.write(data) != data.length()) || !file.flush())
-        return nonstd::make_unexpected(file.errorString());
+        return nonstd::unexpected(file.errorString());
 
     file.setAutoRemove(false);
     return Path(file.fileName());
@@ -168,11 +168,11 @@ nonstd::expected<Path, QString> Utils::IO::saveToTempFile(const lt::entry &data)
 {
     QTemporaryFile file {(Utils::Fs::tempPath() / Path(u"file_"_s)).data()};
     if (!file.open())
-        return nonstd::make_unexpected(file.errorString());
+        return nonstd::unexpected(file.errorString());
 
     const int bencodedDataSize = lt::bencode(Utils::IO::FileDeviceOutputIterator {file}, data);
     if ((file.size() != bencodedDataSize) || !file.flush())
-        return nonstd::make_unexpected(file.errorString());
+        return nonstd::unexpected(file.errorString());
 
     file.setAutoRemove(false);
     return Path(file.fileName());
