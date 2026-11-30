@@ -1219,6 +1219,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("uploaded_session", "", "QBT_TR_JS(Session Uploaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("amount_left", "", "QBT_TR_JS(Remaining)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("time_active", "", "QBT_TR_JS(Time Active)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("seeding_time", "", "QBT_TR_JS(Time Seeded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("save_path", "", "QBT_TR_JS(Save path)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("completed", "", "QBT_TR_JS(Completed)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("max_ratio", "", "QBT_TR_JS(Ratio Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
