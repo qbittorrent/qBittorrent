@@ -90,6 +90,7 @@ const QString BEARER_AUTH = u"Bearer"_s;
 const QString BEARER_AUTH_CHALLENGE = u"Bearer realm=\"qBittorrent\", error=\"invalid_token\""_s;
 
 const QString API_PATH = u"/api/v2/"_s;
+const QString DOWNLOAD_FILE_PATH = API_PATH + u"torrents/downloadFile";
 
 namespace
 {
@@ -351,7 +352,7 @@ void WebApplication::processAPIRequest(const QString &endpoint, const Http::Head
 
     // Check public/private scope
     if (!session() && !isPublicAPI(scope, action))
-        throw UnauthorizedHTTPError();
+        throw ForbiddenHTTPError();
 
     // Find matching API
     APIController *controller = nullptr;
@@ -755,11 +756,12 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
         }
         else
         {
-            canChallengeWithBasicAuth = request.path.startsWith(API_PATH)
-                && (request.path != (API_PATH + u"auth/login"));
+            canChallengeWithBasicAuth = (request.path == DOWNLOAD_FILE_PATH);
             cookieSessionInitialize(authScheme, authData);
             if (m_currentSession)
                 setSessionCookie(commonHeaders);
+            else if (canChallengeWithBasicAuth)
+                throw UnauthorizedHTTPError();
         }
 
         if (request.path.startsWith(API_PATH))
