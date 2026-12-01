@@ -327,7 +327,7 @@ BitTorrent::LoadResumeDataResult BitTorrent::DBResumeDataStorage::load(const Tor
     }
     catch (const RuntimeError &err)
     {
-        return nonstd::make_unexpected(tr("Couldn't load resume data of torrent '%1'. Error: %2")
+        return nonstd::unexpected(tr("Couldn't load resume data of torrent '%1'. Error: %2")
             .arg(id.toString(), err.message()));
     }
 
@@ -680,13 +680,13 @@ LoadResumeDataResult DBResumeDataStorage::parseQueryResultRow(const QSqlQuery &q
     lt::error_code ec;
     const lt::bdecode_node resumeDataRoot = lt::bdecode(bencodedResumeData, ec, nullptr, bdecodeDepthLimit, bdecodeTokenLimit);
     if (ec)
-        return nonstd::make_unexpected(tr("Cannot parse resume data: %1").arg(QString::fromStdString(ec.message())));
+        return nonstd::unexpected(tr("Cannot parse resume data: %1").arg(QString::fromStdString(ec.message())));
 
     lt::add_torrent_params &p = resumeData.ltAddTorrentParams;
 
     p = lt::read_resume_data(resumeDataRoot, ec);
     if (ec)
-        return nonstd::make_unexpected(tr("Cannot parse resume data: %1").arg(QString::fromStdString(ec.message())));
+        return nonstd::unexpected(tr("Cannot parse resume data: %1").arg(QString::fromStdString(ec.message())));
 
     if (const QByteArray bencodedMetadata = query.value(DB_COLUMN_METADATA.name).toByteArray()
             ; !bencodedMetadata.isEmpty())
@@ -694,7 +694,7 @@ LoadResumeDataResult DBResumeDataStorage::parseQueryResultRow(const QSqlQuery &q
         const lt::bdecode_node torrentInfoRoot = lt::bdecode(bencodedMetadata, ec
                 , nullptr, bdecodeDepthLimit, bdecodeTokenLimit);
         if (ec)
-            return nonstd::make_unexpected(tr("Cannot parse torrent info: %1").arg(QString::fromStdString(ec.message())));
+            return nonstd::unexpected(tr("Cannot parse torrent info: %1").arg(QString::fromStdString(ec.message())));
 
 #if LIBTORRENT_VERSION_NUM >= 20100
         const lt::load_torrent_limits limits {
@@ -704,7 +704,7 @@ LoadResumeDataResult DBResumeDataStorage::parseQueryResultRow(const QSqlQuery &q
             .max_directory_depth = pref->getLoadTorrentMaxDirectoryDepth()};
         const lt::add_torrent_params atp = lt::load_torrent_parsed(torrentInfoRoot, ec, limits);
         if (ec)
-            return nonstd::make_unexpected(tr("Cannot parse torrent info: %1").arg(QString::fromStdString(ec.message())));
+            return nonstd::unexpected(tr("Cannot parse torrent info: %1").arg(QString::fromStdString(ec.message())));
 
         p.ti = atp.ti;
         p.creation_date = atp.creation_date;
@@ -713,14 +713,14 @@ LoadResumeDataResult DBResumeDataStorage::parseQueryResultRow(const QSqlQuery &q
 #else
         p.ti = std::make_shared<lt::torrent_info>(torrentInfoRoot, ec);
         if (ec)
-            return nonstd::make_unexpected(tr("Cannot parse torrent info: %1").arg(QString::fromStdString(ec.message())));
+            return nonstd::unexpected(tr("Cannot parse torrent info: %1").arg(QString::fromStdString(ec.message())));
 #endif
     }
 
     p.save_path = Profile::instance()->fromPortablePath(Path(fromLTString(p.save_path)))
             .toString().toStdString();
     if (p.save_path.empty())
-        return nonstd::make_unexpected(tr("Corrupted resume data: %1").arg(tr("save_path is invalid")));
+        return nonstd::unexpected(tr("Corrupted resume data: %1").arg(tr("save_path is invalid")));
 
     if (p.flags & lt::torrent_flags::stop_when_ready)
     {
