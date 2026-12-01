@@ -63,8 +63,8 @@
 #include "base/utils/bytearray.h"
 #include "base/utils/compare.h"
 #include "base/utils/datetime.h"
-#include "base/utils/fs.h"
 #include "base/utils/foreignapps.h"
+#include "base/utils/fs.h"
 #include "base/utils/io.h"
 #include "gui/desktopintegration.h"
 #include "gui/interfaces/iguiapplication.h"
@@ -91,6 +91,7 @@ const QString KEY_RESULT_FILESIZE = u"FileSize"_s;
 const QString KEY_RESULT_SEEDERSCOUNT = u"SeedersCount"_s;
 const QString KEY_RESULT_LEECHERSCOUNT = u"LeechersCount"_s;
 const QString KEY_RESULT_ENGINENAME = u"EngineName"_s;
+const QString KEY_RESULT_ENGINEFULLNAME = u"EngineFullName"_s;
 const QString KEY_RESULT_SITEURL = u"SiteURL"_s;
 const QString KEY_RESULT_DESCRLINK = u"DescrLink"_s;
 const QString KEY_RESULT_PUBDATE = u"PubDate"_s;
@@ -170,7 +171,7 @@ namespace
             if (readResult.error().status == Utils::IO::ReadError::NotExist)
                 return {};
 
-            return nonstd::make_unexpected(readResult.error().message);
+            return nonstd::unexpected(readResult.error().message);
         }
 
         const QList<QByteArrayView> lines = Utils::ByteArray::splitToViews(readResult.value(), "\n");
@@ -190,50 +191,50 @@ namespace
             if (readResult.error().status == Utils::IO::ReadError::NotExist)
                 return {};
 
-            return nonstd::make_unexpected(readResult.error().message);
+            return nonstd::unexpected(readResult.error().message);
         }
 
         const QString formatErrorMsg = SearchWidget::tr("Invalid data format.");
         QJsonParseError jsonError;
         const QJsonDocument sessionDoc = QJsonDocument::fromJson(readResult.value(), &jsonError);
         if (jsonError.error != QJsonParseError::NoError)
-            return nonstd::make_unexpected(jsonError.errorString());
+            return nonstd::unexpected(jsonError.errorString());
 
         if (!sessionDoc.isObject())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         const QJsonObject sessionObj = sessionDoc.object();
         const QJsonValue tabsVal = sessionObj[KEY_SESSION_TABS];
         if (!tabsVal.isArray())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         QList<TabData> tabs;
         QSet<QString> tabIDs;
         for (const QJsonValue &tabVal : asConst(tabsVal.toArray()))
         {
             if (!tabVal.isObject())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QJsonObject tabObj = tabVal.toObject();
 
             const QJsonValue tabIDVal = tabObj[KEY_TAB_ID];
             if (!tabIDVal.isString())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QJsonValue patternVal = tabObj[KEY_TAB_SEARCHPATTERN];
             if (!patternVal.isString())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QString tabID = tabIDVal.toString();
             tabIDs.insert(tabID);
             tabs.emplaceBack(TabData {tabID, patternVal.toString()});
             if (tabs.size() != tabIDs.size()) // duplicate ID
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
         }
 
         const QJsonValue currentTabVal = sessionObj[KEY_SESSION_CURRENTTAB];
         if (!currentTabVal.isString())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         return SessionData {.tabs = tabs, .currentTabID = currentTabVal.toString()};
     }
@@ -245,7 +246,7 @@ namespace
         {
             if (readResult.error().status != Utils::IO::ReadError::NotExist)
             {
-                return nonstd::make_unexpected(readResult.error().message);
+                return nonstd::unexpected(readResult.error().message);
             }
 
             return {};
@@ -255,17 +256,17 @@ namespace
         QJsonParseError jsonError;
         const QJsonDocument searchResultsDoc = QJsonDocument::fromJson(readResult.value(), &jsonError);
         if (jsonError.error != QJsonParseError::NoError)
-            return nonstd::make_unexpected(jsonError.errorString());
+            return nonstd::unexpected(jsonError.errorString());
 
         if (!searchResultsDoc.isArray())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         const QJsonArray resultsList = searchResultsDoc.array();
         QList<SearchResult> searchResults;
         for (const QJsonValue &resultVal : resultsList)
         {
             if (!resultVal.isObject())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QJsonObject resultObj = resultVal.toObject();
             SearchResult &searchResult = searchResults.emplaceBack();
@@ -273,47 +274,61 @@ namespace
             if (const QJsonValue fileNameVal = resultObj[KEY_RESULT_FILENAME]; fileNameVal.isString())
                 searchResult.fileName = fileNameVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue fileURLVal = resultObj[KEY_RESULT_FILEURL]; fileURLVal.isString())
                 searchResult.fileUrl= fileURLVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue fileSizeVal = resultObj[KEY_RESULT_FILESIZE]; fileSizeVal.isDouble())
                 searchResult.fileSize= fileSizeVal.toInteger();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue seedersCountVal = resultObj[KEY_RESULT_SEEDERSCOUNT]; seedersCountVal.isDouble())
                 searchResult.nbSeeders = seedersCountVal.toInteger();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue leechersCountVal = resultObj[KEY_RESULT_LEECHERSCOUNT]; leechersCountVal.isDouble())
                 searchResult.nbLeechers = leechersCountVal.toInteger();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue engineNameVal = resultObj[KEY_RESULT_ENGINENAME]; engineNameVal.isString())
-                searchResult.engineName= engineNameVal.toString();
+                searchResult.engineName = engineNameVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
+
+            if (const QJsonValue engineFullNameVal = resultObj[KEY_RESULT_ENGINEFULLNAME]; engineFullNameVal.isString())
+            {
+                searchResult.engineFullName = engineFullNameVal.toString();
+            }
+            else if (engineFullNameVal.isUndefined())
+            {
+                // this key may not exist when upgrading from a previous qbt version, so reuse the short engine name instead
+                searchResult.engineFullName = searchResult.engineName;
+            }
+            else
+            {
+                return nonstd::unexpected(formatErrorMsg);
+            }
 
             if (const QJsonValue siteURLVal = resultObj[KEY_RESULT_SITEURL]; siteURLVal.isString())
-                searchResult.siteUrl= siteURLVal.toString();
+                searchResult.siteUrl = siteURLVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue descrLinkVal = resultObj[KEY_RESULT_DESCRLINK]; descrLinkVal.isString())
-                searchResult.descrLink= descrLinkVal.toString();
+                searchResult.descrLink = descrLinkVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue pubDateVal = resultObj[KEY_RESULT_PUBDATE]; pubDateVal.isDouble())
                 searchResult.pubDate = QDateTime::fromSecsSinceEpoch(pubDateVal.toInteger());
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
         }
 
         return searchResults;
@@ -421,10 +436,8 @@ SearchWidget::SearchWidget(IGUIApplication *app, QWidget *parent)
     connect(m_ui->stopButton, &QPushButton::clicked, this, &SearchWidget::stopButtonClicked);
     connect(m_ui->lineEditSearchPattern, &LineEdit::returnPressed, m_ui->searchButton, &QPushButton::click);
     connect(m_ui->lineEditSearchPattern, &LineEdit::textEdited, this, &SearchWidget::searchTextEdited);
-    connect(m_ui->selectPlugin, qOverload<int>(&QComboBox::currentIndexChanged)
-            , this, &SearchWidget::selectMultipleBox);
-    connect(m_ui->selectPlugin, qOverload<int>(&QComboBox::currentIndexChanged)
-            , this, &SearchWidget::fillCatCombobox);
+    connect(m_ui->selectPlugin, &QComboBox::currentIndexChanged, this, &SearchWidget::selectMultipleBox);
+    connect(m_ui->selectPlugin, &QComboBox::currentIndexChanged, this, &SearchWidget::fillCatCombobox);
 
     const auto *focusSearchHotkey = new QShortcut(QKeySequence::Find, this);
     connect(focusSearchHotkey, &QShortcut::activated, this, &SearchWidget::toggleFocusBetweenLineEdits);
@@ -440,8 +453,8 @@ SearchWidget::SearchWidget(IGUIApplication *app, QWidget *parent)
     });
 
     m_historyLength = Preferences::instance()->searchHistoryLength();
-    m_storeOpenedTabs = Preferences::instance()->storeOpenedSearchTabs();
-    m_storeOpenedTabsResults = Preferences::instance()->storeOpenedSearchTabResults();
+    m_storeOpenedTabs = Preferences::instance()->storeSearchJobs();
+    m_storeOpenedTabsResults = Preferences::instance()->storeSearchJobResults();
     connect(Preferences::instance(), &Preferences::changed, this, &SearchWidget::onPreferencesChanged);
 
     m_dataStorage->moveToThread(m_ioThread.get());
@@ -467,7 +480,9 @@ bool SearchWidget::eventFilter(QObject *object, QEvent *event)
         {
             if (mouseEvent->button() == Qt::MiddleButton)
             {
-                closeTab(tabIndex);
+                if (Preferences::instance()->closeSearchTabWithMiddleClick())
+                    closeTab(tabIndex);
+
                 return true;
             }
 
@@ -488,7 +503,7 @@ void SearchWidget::onPreferencesChanged()
 {
     const auto *pref = Preferences::instance();
 
-    const bool storeOpenedTabs = pref->storeOpenedSearchTabs();
+    const bool storeOpenedTabs = pref->storeSearchJobs();
     const bool isStoreOpenedTabsChanged = storeOpenedTabs != m_storeOpenedTabs;
     if (isStoreOpenedTabsChanged)
     {
@@ -504,7 +519,7 @@ void SearchWidget::onPreferencesChanged()
     }
 
 
-    const bool storeOpenedTabsResults = pref->storeOpenedSearchTabResults();
+    const bool storeOpenedTabsResults = pref->storeSearchJobResults();
     const bool isStoreOpenedTabsResultsChanged = storeOpenedTabsResults != m_storeOpenedTabsResults;
     if (isStoreOpenedTabsResultsChanged)
         m_storeOpenedTabsResults = storeOpenedTabsResults;
@@ -692,10 +707,16 @@ void SearchWidget::loadHistory()
     QMetaObject::invokeMethod(m_dataStorage, &SearchWidget::DataStorage::loadHistory);
 }
 
-void SearchWidget::saveSession() const
+void SearchWidget::saveSession()
 {
     if (!m_storeOpenedTabs)
         return;
+
+    if (!m_isSessionRestored)
+    {
+        m_isSessionChanged = true;
+        return;
+    }
 
     const int currentIndex = m_ui->tabWidget->currentIndex();
     SessionData sessionData;
@@ -727,7 +748,10 @@ void SearchWidget::createSearchPatternCompleter()
 void SearchWidget::restoreSession()
 {
     if (!m_storeOpenedTabs)
+    {
+        m_isSessionRestored = true;
         return;
+    }
 
     connect(m_dataStorage, &DataStorage::tabLoaded, this
             , [this](const QString &tabID, const QString &searchPattern, const QList<SearchResult> &searchResults)
@@ -739,6 +763,10 @@ void SearchWidget::restoreSession()
     connect(m_dataStorage, &DataStorage::sessionLoaded, this, [this](const SessionData &sessionData)
     {
         m_ui->tabWidget->setCurrentWidget(m_tabWidgets.value(sessionData.currentTabID));
+
+        m_isSessionRestored = true;
+        if (m_isSessionChanged)
+            saveSession();
     });
 
     QMetaObject::invokeMethod(m_dataStorage, [this] { m_dataStorage->loadSession(m_storeOpenedTabsResults); });
@@ -981,6 +1009,7 @@ void SearchWidget::DataStorage::loadSession(const bool withSearchResults)
     {
         LogMsg(tr("Failed to load Search UI saved state data. File: \"%1\". Error: \"%2\"")
                 .arg(sessionFilePath.toString(), loadResult.error()), Log::WARNING);
+        emit sessionLoaded({});
         return;
     }
 
@@ -1038,7 +1067,7 @@ void SearchWidget::DataStorage::storeSession(const SessionData &sessionData)
 
 void SearchWidget::DataStorage::removeSession()
 {
-    Utils::Fs::removeFile(makeDataFilePath(SESSION_FILE_NAME));
+    std::ignore = Utils::Fs::removeFile(makeDataFilePath(SESSION_FILE_NAME));
 }
 
 void SearchWidget::DataStorage::storeTab(const QString &tabID, const QList<SearchResult> &searchResults)
@@ -1053,6 +1082,7 @@ void SearchWidget::DataStorage::storeTab(const QString &tabID, const QList<Searc
             {KEY_RESULT_SEEDERSCOUNT, searchResult.nbSeeders},
             {KEY_RESULT_LEECHERSCOUNT, searchResult.nbLeechers},
             {KEY_RESULT_ENGINENAME, searchResult.engineName},
+            {KEY_RESULT_ENGINEFULLNAME, searchResult.engineFullName},
             {KEY_RESULT_SITEURL, searchResult.siteUrl},
             {KEY_RESULT_DESCRLINK, searchResult.descrLink},
             {KEY_RESULT_PUBDATE, Utils::DateTime::toSecsSinceEpoch(searchResult.pubDate)}
@@ -1070,7 +1100,7 @@ void SearchWidget::DataStorage::storeTab(const QString &tabID, const QList<Searc
 
 void SearchWidget::DataStorage::removeTab(const QString &tabID)
 {
-    Utils::Fs::removeFile(makeDataFilePath(tabID + u".json"));
+    std::ignore = Utils::Fs::removeFile(makeDataFilePath(tabID + u".json"));
 }
 
 void SearchWidget::DataStorage::loadHistory()
@@ -1100,7 +1130,7 @@ void SearchWidget::DataStorage::storeHistory(const QStringList &history)
 
 void SearchWidget::DataStorage::removeHistory()
 {
-    Utils::Fs::removeFile(makeDataFilePath(HISTORY_FILE_NAME));
+    std::ignore = Utils::Fs::removeFile(makeDataFilePath(HISTORY_FILE_NAME));
 }
 
 #include "searchwidget.moc"

@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2022-2025  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2022-2026  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2012  Christophe Dumez <chris@qbittorrent.org>
  *
  * This program is free software; you can redistribute it and/or
@@ -94,22 +94,6 @@ namespace
                 return i;
         }
         return -1;
-    }
-
-    qint64 queryFreeDiskSpace(const Path &path)
-    {
-        const Path root = path.rootItem();
-        Path current = path;
-        qint64 freeSpace = Utils::Fs::freeDiskSpaceOnPath(current);
-
-        // for non-existent directories (which will be created on demand) `Utils::Fs::freeDiskSpaceOnPath`
-        // will return invalid value so instead query its parent/ancestor paths
-        while ((freeSpace < 0) && (current != root))
-        {
-            current = current.parentPath();
-            freeSpace = Utils::Fs::freeDiskSpaceOnPath(current);
-        }
-        return freeSpace;
     }
 
     void setPath(FileSystemPathComboEdit *fsPathEdit, const Path &newPath)
@@ -352,7 +336,7 @@ void AddNewTorrentDialog::setCurrentContext(const std::shared_ptr<Context> conte
             static_cast<int>(addTorrentParams.contentLayout.value_or(session->torrentContentLayout())));
     m_ui->sequentialCheckBox->setChecked(addTorrentParams.sequential);
     m_ui->firstLastCheckBox->setChecked(addTorrentParams.firstLastPiecePriority);
-    m_ui->skipCheckingCheckBox->setChecked(addTorrentParams.skipChecking);
+    m_ui->seedModeCheckBox->setChecked(addTorrentParams.seedMode);
     m_ui->tagsLineEdit->setText(Utils::String::joinIntoString(addTorrentParams.tags, u", "_s));
 
     // Load categories
@@ -434,7 +418,7 @@ void AddNewTorrentDialog::updateCurrentContext()
 
     BitTorrent::AddTorrentParams &addTorrentParams = m_currentContext->torrentParams;
 
-    addTorrentParams.skipChecking = m_ui->skipCheckingCheckBox->isChecked();
+    addTorrentParams.seedMode = m_ui->seedModeCheckBox->isChecked();
 
     // Category
     addTorrentParams.category = m_ui->categoryComboBox->currentText();
@@ -503,7 +487,7 @@ void AddNewTorrentDialog::updateDiskSpaceLabel()
         }
     }
 
-    const QString freeSpace = Utils::Misc::friendlyUnit(queryFreeDiskSpace(m_ui->savePath->selectedPath()));
+    const QString freeSpace = Utils::Misc::friendlyUnit(Utils::Fs::freeDiskSpaceOnPath(m_ui->savePath->selectedPath()));
     const QString sizeString = tr("%1 (Free space on disk: %2)").arg(
         ((torrentSize > 0) ? Utils::Misc::friendlyUnit(torrentSize) : tr("Not available", "This size is unavailable."))
         , freeSpace);
@@ -758,6 +742,9 @@ void AddNewTorrentDialog::updateMetadata(const BitTorrent::TorrentInfo &metadata
         return;
 
     BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
+    if (torrentDescr.info())
+        return;
+
     Q_ASSERT(metadata.matchesInfoHash(torrentDescr.infoHash()));
     if (!metadata.matchesInfoHash(torrentDescr.infoHash())) [[unlikely]]
         return;
@@ -981,7 +968,9 @@ void AddNewTorrentDialog::TorrentContentAdaptor::renameFile(const int index, con
         return;
 
     const Path oldFilePath = filePath(index);
-    if (oldFilePath == newFilePath)
+    // We should compare path in a case sensitive manner even on case insensitive
+    // platforms since it can be renamed by only changing case of some character(s)
+    if (oldFilePath.data() == newFilePath.data())
         return;
 
     doRenameFile(index, newFilePath);

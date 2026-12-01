@@ -50,11 +50,12 @@ namespace
         // (or, if the dialog is larger than the current screen, at least make sure that
         // the upper/left coordinates of the dialog are inside it).
 
-        QRect dialogGeometry = dialog->geometry();
-
-        dialogGeometry.moveCenter(parentWindow->geometry().center());
-
         const QRect screenGeometry = parentWindow->screen()->availableGeometry();
+        const QRect parentGeometry = (parentWindow->isMaximized() || parentWindow->isFullScreen())
+                ? screenGeometry : parentWindow->geometry();
+
+        QRect dialogGeometry = dialog->geometry();
+        dialogGeometry.moveCenter(parentGeometry.center());
 
         QPoint delta = screenGeometry.bottomRight() - dialogGeometry.bottomRight();
         if (delta.x() > 0)
@@ -110,6 +111,9 @@ bool GUIAddTorrentManager::addTorrent(const QString &source, const BitTorrent::A
 
     if (Net::DownloadManager::hasSupportedScheme(source))
     {
+        if (m_downloadedTorrents.contains(source))
+            return true;
+
         LogMsg(tr("Downloading torrent... Source: \"%1\"").arg(source));
         // Launch downloader
         Net::DownloadManager::instance()->download(Net::DownloadRequest(source).limit(pref->getTorrentFileSizeLimit())
@@ -191,6 +195,18 @@ bool GUIAddTorrentManager::processTorrent(const QString &source
 {
     const bool hasMetadata = torrentDescr.info().has_value();
     const BitTorrent::InfoHash infoHash = torrentDescr.infoHash();
+
+    if (AddNewTorrentDialog *dialog = m_dialogs.value(infoHash))
+    {
+        if (hasMetadata)
+            dialog->updateMetadata(*torrentDescr.info());
+
+        dialog->setWindowState(dialog->windowState() & ~Qt::WindowMinimized);
+        dialog->show();
+        dialog->activateWindow();
+        dialog->raise();
+        return true;
+    }
 
     // Prevent showing the dialog if download is already present
     if (BitTorrent::Torrent *torrent = btSession()->findTorrent(infoHash))

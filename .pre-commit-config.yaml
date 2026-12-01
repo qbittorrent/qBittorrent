@@ -18,6 +18,12 @@ repos:
         types_or:
           - ts
 
+      - id: check-webui-translation-tag
+        name: Check issues in WebUI <translation> tag
+        entry: .github/workflows/helper/pre-commit/check_webui_translation_tag.py
+        language: script
+        files: ^src/webui/www/translations/.+\.ts$
+
   - repo: https://github.com/pre-commit/pre-commit-hooks.git
     rev: v6.0.0
     hooks:
@@ -40,12 +46,12 @@ repos:
         - svg
         - ts
 
-  - repo: https://github.com/igorshubovych/markdownlint-cli.git
-    rev: v0.49.0
+  - repo: https://github.com/rvben/rumdl-pre-commit.git
+    rev: v0.3.4
     hooks:
-    - id: markdownlint
+    - id: rumdl
       name: Check Markdown files
-      args: ["--config", ".github/workflows/helper/pre-commit/.markdownlint.yaml"]
+      args: ["--config", ".github/workflows/helper/pre-commit/.rumdl.toml", "--fix"]
       exclude: |
         (?x)^(
           doc/.*/qbittorrent\.1\.md |
@@ -53,17 +59,17 @@ repos:
         )$
 
   - repo: https://github.com/editorconfig-checker/editorconfig-checker.python.git
-    rev: 3.6.1
+    rev: 3.11.1
     hooks:
     - id: editorconfig-checker
       name: Check code formatting (EditorConfig)
 
   - repo: https://github.com/codespell-project/codespell.git
-    rev: v2.4.2
+    rev: v2.4.3
     hooks:
     - id: codespell
       name: Check spelling (codespell)
-      args: ["--ignore-words-list", "additionals,categor,curren,fo,indexIn,ist,ket,notin,searchin,sectionin,superseeding,te,ths"]
+      args: ["--ignore-words-list", "additionals,categor,crossSite,curren,fo,indexIn,ist,ket,notin,searchin,sectionin,superseeding,te,ths"]
       exclude: |
         (?x)^(
           .*\.desktop |
@@ -72,13 +78,14 @@ repos:
           dist/windows/installer-translations/.* |
           src/base/3rdparty/.* |
           src/searchengine/nova3/socks.py |
+          src/webui/www/package-lock\.json |
           src/webui/www/private/scripts/lib/.*
         )$
       exclude_types:
         - ts
 
   - repo: https://github.com/crate-ci/typos.git
-    rev: v1.48.0
+    rev: v1.52.2
     hooks:
     - id: typos
       name: Check spelling (typos)
@@ -94,6 +101,7 @@ repos:
           dist/windows/installer-translations/.* |
           src/base/3rdparty/.* |
           src/searchengine/nova3/socks.py |
+          src/webui/www/package-lock\.json |
           src/webui/www/private/scripts/lib/.*
         )$
       exclude_types:

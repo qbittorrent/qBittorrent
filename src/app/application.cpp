@@ -49,6 +49,7 @@
 #include <QLibraryInfo>
 #include <QMetaObject>
 #include <QProcess>
+#include <QSysInfo>
 
 #ifndef DISABLE_GUI
 #include <QAbstractButton>
@@ -63,6 +64,7 @@
 #ifdef Q_OS_MACOS
 #include <QAccessible>
 #include <QFileOpenEvent>
+#include <QShortcut>
 #endif // Q_OS_MACOS
 #endif
 
@@ -138,15 +140,19 @@ namespace
     const QString PARAM_FIRSTLASTPIECEPRIORITY = u"@firstLastPiecePriority"_s;
     const QString PARAM_SAVEPATH = u"@savePath"_s;
     const QString PARAM_SEQUENTIAL = u"@sequential"_s;
-    const QString PARAM_SKIPCHECKING = u"@skipChecking"_s;
+    const QString PARAM_SEEDMODE = u"@seedMode"_s;
     const QString PARAM_SKIPDIALOG = u"@skipDialog"_s;
 
 #if !defined(DISABLE_GUI) && defined(Q_OS_WIN)
-    class NativeEventFilter final : public QAbstractNativeEventFilter
+    class NativeEventFilter final : public QObject, public QAbstractNativeEventFilter
     {
+        Q_OBJECT
+        Q_DISABLE_COPY_MOVE(NativeEventFilter)
+
     public:
-        explicit NativeEventFilter(UIThemeManager *uiThemeManager)
-            : m_uiThemeManager {uiThemeManager}
+        explicit NativeEventFilter(UIThemeManager *uiThemeManager, QObject *parent = nullptr)
+            : QObject(parent)
+            , m_uiThemeManager {uiThemeManager}
         {
         }
 
@@ -209,8 +215,8 @@ namespace
         if (addTorrentParams.addStopped.has_value())
             result.append(bindParamValue(PARAM_ADDSTOPPED, (*addTorrentParams.addStopped ? u"1" : u"0")));
 
-        if (addTorrentParams.skipChecking)
-            result.append(PARAM_SKIPCHECKING);
+        if (addTorrentParams.seedMode)
+            result.append(PARAM_SEEDMODE);
 
         if (!addTorrentParams.category.isEmpty())
             result.append(bindParamValue(PARAM_CATEGORY, addTorrentParams.category));
@@ -253,9 +259,9 @@ namespace
                 continue;
             }
 
-            if (paramName == PARAM_SKIPCHECKING)
+            if (paramName == PARAM_SEEDMODE)
             {
-                addTorrentParams.skipChecking = true;
+                addTorrentParams.seedMode = true;
                 continue;
             }
 
@@ -358,8 +364,8 @@ Application::Application(int &argc, char **argv)
     connect(this, &QGuiApplication::commitDataRequest, this, &Application::shutdownCleanup, Qt::DirectConnection);
 #endif
 
-    LogMsg(tr("qBittorrent %1 started. Process ID: %2", "qBittorrent v3.2.0alpha started")
-        .arg(QStringLiteral(QBT_VERSION), QString::number(QCoreApplication::applicationPid())));
+    LogMsg(tr("qBittorrent started. Version: %1. Build architecture: %2. Process ID: %3.")
+        .arg(QStringLiteral(QBT_VERSION), QSysInfo::buildCpuArchitecture(), QString::number(QCoreApplication::applicationPid())));
     if (portableModeEnabled)
     {
         LogMsg(tr("Running in portable mode. Auto detected profile folder at: %1").arg(profileDir.toString()));
@@ -552,7 +558,8 @@ void Application::processMessage(const QString &message)
 #ifndef DISABLE_GUI
     if (message.isEmpty())
     {
-        if (BitTorrent::Session::instance()->isRestored()) [[likely]]
+        if (const auto *btSession = BitTorrent::Session::instance();
+                btSession && btSession->isRestored()) [[likely]]
         {
             m_window->activate(); // show UI
         }
@@ -562,7 +569,7 @@ void Application::processMessage(const QString &message)
             m_startupProgressDialog->activateWindow();
             m_startupProgressDialog->raise();
         }
-        else
+        else if (m_desktopIntegration)
         {
             createStartupProgressDialog();
         }
@@ -904,11 +911,12 @@ int Application::exec()
     Net::DownloadManager::initInstance();
 
     BitTorrent::Session::initInstance();
+
 #ifndef DISABLE_GUI
     UIThemeManager::initInstance();
 
 #ifdef Q_OS_WIN
-    installNativeEventFilter(new NativeEventFilter(UIThemeManager::instance()));
+    installNativeEventFilter(new NativeEventFilter(UIThemeManager::instance(), this));
 #endif
 
     m_desktopIntegration = new DesktopIntegration;
@@ -999,6 +1007,12 @@ int Application::exec()
                 ? WindowState::Minimized : WindowState::Normal;
 #endif
         m_window = new MainWindow(this, windowState, instanceName());
+
+#ifdef Q_OS_MACOS
+        // macOS convention: Cmd+0 brings the main window to the front (e.g. Apple Mail).
+        const auto *showMainWindowShortcut = new QShortcut((Qt::CTRL | Qt::Key_0), this, nullptr, nullptr, Qt::ApplicationShortcut);
+        connect(showMainWindowShortcut, &QShortcut::activated, m_window, &MainWindow::activate);
+#endif
 
         delete m_startupProgressDialog;
 #endif // DISABLE_GUI
@@ -1529,4 +1543,8 @@ WebUI *Application::webUI() const
 {
     return m_webui;
 }
+#endif
+
+#if !defined(DISABLE_GUI) && defined(Q_OS_WIN)
+#include "application.moc"
 #endif

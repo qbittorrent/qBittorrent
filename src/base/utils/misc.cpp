@@ -37,6 +37,7 @@
 #include <zlib.h>
 
 #include <QtAssert>
+#include <QtVersion>
 #include <QCoreApplication>
 #include <QDebug>
 #include <QLocale>
@@ -65,7 +66,7 @@ namespace
         QT_TRANSLATE_NOOP3("misc", "EiB", "exbibytes (1024 pebibytes)")
     };
 
-    // return best userfriendly storage unit (B, KiB, MiB, GiB, TiB, ...)
+    // return best user-friendly storage unit (B, KiB, MiB, GiB, TiB, ...)
     // use Binary prefix standards from IEC 60027-2
     // see http://en.wikipedia.org/wiki/Kilobyte
     // value must be given in bytes
@@ -213,7 +214,7 @@ bool Utils::Misc::isPreviewable(const Path &filePath)
     return multimediaExtensions.contains(filePath.extension().toUpper());
 }
 
-bool Utils::Misc::isTorrentLink(const QString &str)
+bool Utils::Misc::isTorrentLink(const QStringView str)
 {
     return str.startsWith(u"magnet:", Qt::CaseInsensitive)
         || str.endsWith(TORRENT_FILE_EXTENSION, Qt::CaseInsensitive)
@@ -452,6 +453,13 @@ QString Utils::Misc::opensslVersionString()
     // static initialization for usage in signal handler
     static const auto version {QString::fromLatin1(::OpenSSL_version(OPENSSL_VERSION))
         .section(u' ', 1, 1)};
+    return version;
+}
+
+QString Utils::Misc::qtVersionString()
+{
+    // static initialization for usage in signal handler
+    static const auto version {QString::fromLatin1(qVersion())};
     return version;
 }
 

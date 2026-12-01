@@ -29,6 +29,7 @@
 
 #pragma once
 
+#include <QtContainerFwd>
 #include <QAbstractItemModel>
 #include <QList>
 
@@ -70,6 +71,7 @@ public:
     QList<BitTorrent::DownloadPriority> getFilePriorities() const;
     TorrentContentModelItem::ItemType itemType(const QModelIndex &index) const;
     int getFileIndex(const QModelIndex &index) const;
+    QSet<int> getFileIndexes(const QModelIndex &itemIndex) const;
     Path getItemPath(const QModelIndex &index) const;
 
     int columnCount(const QModelIndex &parent = {}) const override;
@@ -101,6 +103,7 @@ private:
     void populate();
     TorrentContentModelFolder *populateFolder(const Path &folderPath, PopulateFolderFlags flags = None);
     void removeEmptyBranch(const Path &folderPath);
+    void updateItemByPathMapping(const Path &oldFolderPath, const Path &newFolderPath);
 
     void onMetadataReceived();
     void onFileRenamed(int index, const Path &oldFilePath);

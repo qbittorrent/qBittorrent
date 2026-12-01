@@ -158,6 +158,7 @@ namespace RSS
                     && (left.ignoreDays == right.ignoreDays)
                     && (left.lastMatch == right.lastMatch)
                     && (left.smartFilter == right.smartFilter)
+                    && (left.previouslyMatchedEpisodes == right.previouslyMatchedEpisodes)
                     && (left.addTorrentParams == right.addTorrentParams);
         }
     };
@@ -176,7 +177,7 @@ QString computeEpisodeName(const QString &article)
     const QRegularExpression episodeRegex = AutoDownloader::instance()->smartEpisodeRegex();
     const QRegularExpressionMatch match = episodeRegex.match(article);
 
-    // See if we can extract an season/episode number or date from the title
+    // See if we can extract a season/episode number or date from the title
     if (!match.hasMatch())
         return {};
 

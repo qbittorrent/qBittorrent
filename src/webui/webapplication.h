@@ -58,13 +58,14 @@
 using namespace std::chrono_literals;
 using namespace Qt::Literals::StringLiterals;
 
-inline const Utils::Version<3, 2> API_VERSION {2, 16, 0};
+inline const Utils::Version<3, 2> API_VERSION {2, 17, 0};
 
 class QNetworkCookie;
 
 class APIController;
 class AuthController;
 class ClientDataStorage;
+class SearchJobManager;
 class WebSession;
 
 enum class WebSessionType : qint8;
@@ -115,10 +116,14 @@ private:
     void cookieSessionInitialize(const QString &authScheme, const QString &authData);
     void apiKeySessionInitialize(const QString &apiKey);
     bool isAuthNeeded();
+    void logUntrustedReverseProxy();
+    void logAuthBypassMiss();
     bool isPublicAPI(const QString &scope, const QString &action) const;
 
     bool isOriginTrustworthy() const;
+    QString requestTargetOrigin(const Http::Request &request) const;
     bool isCrossSiteRequest(const Http::Request &request) const;
+    bool canRestartSessionViaBasicAuth() const;
     bool validateHostHeader() const;
 
     bool validateCredentials(QStringView username, QStringView password) const override;
@@ -146,7 +151,7 @@ private:
         End
     };
 
-    SessionStateChange m_sessionStateChange = SessionStateChange::None;
+    SessionStateChange m_cookieBasedSessionStateChange = SessionStateChange::None;
 
     QSet<QString> m_publicAPIs;
     const QHash<std::pair<QString, QString>, QString> m_allowedMethod =
@@ -164,15 +169,18 @@ private:
         {{u"rss"_s, u"addFeed"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"addFolder"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"cloneRule"_s}, Http::HEADER_REQUEST_METHOD_POST},
+        {{u"rss"_s, u"importRules"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"markAsRead"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"moveItem"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"refreshItem"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"removeItem"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"removeRule"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"renameRule"_s}, Http::HEADER_REQUEST_METHOD_POST},
+        {{u"rss"_s, u"setFeedRefreshInterval"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"setFeedURL"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"rss"_s, u"setRule"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"search"_s, u"delete"_s}, Http::HEADER_REQUEST_METHOD_POST},
+        {{u"search"_s, u"downloadTorrent"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"search"_s, u"enablePlugin"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"search"_s, u"installPlugin"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"search"_s, u"start"_s}, Http::HEADER_REQUEST_METHOD_POST},
@@ -187,6 +195,7 @@ private:
         {{u"torrents"_s, u"addTrackers"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"torrents"_s, u"addWebSeeds"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"torrents"_s, u"bottomPrio"_s}, Http::HEADER_REQUEST_METHOD_POST},
+        {{u"torrents"_s, u"cancelFetchMetadata"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"torrents"_s, u"createCategory"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"torrents"_s, u"createTags"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"torrents"_s, u"decreasePrio"_s}, Http::HEADER_REQUEST_METHOD_POST},
@@ -227,6 +236,8 @@ private:
         {{u"torrents"_s, u"toggleSequentialDownload"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"torrents"_s, u"topPrio"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"transfer"_s, u"banPeers"_s}, Http::HEADER_REQUEST_METHOD_POST},
+        {{u"transfer"_s, u"pauseSession"_s}, Http::HEADER_REQUEST_METHOD_POST},
+        {{u"transfer"_s, u"resumeSession"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"transfer"_s, u"setDownloadLimit"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"transfer"_s, u"setSpeedLimits"_s}, Http::HEADER_REQUEST_METHOD_POST},
         {{u"transfer"_s, u"setSpeedLimitsMode"_s}, Http::HEADER_REQUEST_METHOD_POST},
@@ -252,7 +263,10 @@ private:
     bool m_isLocalAuthEnabled = false;
     bool m_isAuthSubnetWhitelistEnabled = false;
     QList<Utils::Net::Subnet> m_authSubnetWhitelist;
+    QSet<QHostAddress> m_loggedAuthBypassMisses;
+    QSet<QHostAddress> m_loggedUntrustedReverseProxies;
     std::chrono::seconds m_sessionTimeout = 0s;
+    int m_sessionsCountLimit = 0;
     QString m_sessionCookieName;
     QString m_apiKey;
     QString m_username;
@@ -273,6 +287,7 @@ private:
     Http::HeaderMap m_prebuiltHeaders;
 
     BitTorrent::TorrentCreationManager *m_torrentCreationManager = nullptr;
+    SearchJobManager *m_searchJobManager = nullptr;
     ClientDataStorage *m_clientDataStorage = nullptr;
 
     struct FailedLogin

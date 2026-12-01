@@ -38,6 +38,7 @@
 #include <QMimeData>
 #include <QPointer>
 #include <QScopeGuard>
+#include <QSet>
 #include <QUrl>
 
 #if defined(Q_OS_MACOS)
@@ -251,7 +252,7 @@ bool TorrentContentModel::setItemPriority(const QModelIndex &index, BitTorrent::
     const QList<ColumnInterval> columns =
     {
         {TorrentContentModelItem::COL_NAME, TorrentContentModelItem::COL_NAME},
-        {TorrentContentModelItem::COL_PRIO, TorrentContentModelItem::COL_PRIO}
+        {TorrentContentModelItem::COL_PROGRESS, TorrentContentModelItem::COL_AVAILABILITY}
     };
     notifySubtreeUpdated(index, columns);
 
@@ -360,6 +361,23 @@ int TorrentContentModel::getFileIndex(const QModelIndex &index) const
         return static_cast<TorrentContentModelFile *>(item)->fileIndex();
 
     return -1;
+}
+
+QSet<int> TorrentContentModel::getFileIndexes(const QModelIndex &itemIndex) const
+{
+    const auto *item = static_cast<TorrentContentModelItem *>(itemIndex.internalPointer());
+    if (item->itemType() == TorrentContentModelItem::FileType)
+        return {static_cast<const TorrentContentModelFile *>(item)->fileIndex()};
+
+    QSet<int> fileIndexes;
+    const int numRows = rowCount(itemIndex);
+    for (int row = 0; row < numRows; ++row)
+    {
+        const QModelIndex childIndex = index(row, itemIndex.column(), itemIndex);
+        fileIndexes.unite(getFileIndexes(childIndex));
+    }
+
+    return fileIndexes;
 }
 
 Path TorrentContentModel::getItemPath(const QModelIndex &index) const
@@ -681,6 +699,20 @@ void TorrentContentModel::removeEmptyBranch(const Path &folderPath)
     }
 }
 
+void TorrentContentModel::updateItemByPathMapping(const Path &oldFolderPath, const Path &newFolderPath)
+{
+    m_itemByPath.insert(newFolderPath, m_itemByPath.take(oldFolderPath));
+
+    for (const Path &oldPath : asConst(m_itemByPath.keys()))
+    {
+        if (oldPath.hasAncestor(oldFolderPath, Qt::CaseSensitive))
+        {
+            const Path relativePath = oldFolderPath.relativePathOf(oldPath);
+            m_itemByPath.insert((newFolderPath / relativePath), m_itemByPath.take(oldPath));
+        }
+    }
+}
+
 void TorrentContentModel::onMetadataReceived()
 {
     beginResetModel();
@@ -701,11 +733,12 @@ void TorrentContentModel::onFileRenamed(const int fileIndex, const Path &oldFile
         return;
     }
 
-    Path oldParentPath = oldFilePath.parentPath();
+    const Path oldParentPath = oldFilePath.parentPath();
     auto *parentFolderItem = static_cast<TorrentContentModelFolder *>(m_itemByPath.value(oldParentPath));
     const int fileItemRow = fileItem->row();
     beginRemoveRows(index(parentFolderItem), fileItemRow, fileItemRow);
     parentFolderItem->removeChild(fileItem);
+    parentFolderItem->updatePriority();
     m_itemByPath.remove(oldFilePath);
     endRemoveRows();
 
@@ -719,6 +752,7 @@ void TorrentContentModel::onFileRenamed(const int fileIndex, const Path &oldFile
     const int row = newParentFolderItem->childCount();
     beginInsertRows(index(newParentFolderItem), row, row);
     newParentFolderItem->appendChild(fileItem);
+    newParentFolderItem->updatePriority();
     m_itemByPath.insert(newFilePath, fileItem);
     endInsertRows();
 }
@@ -727,20 +761,21 @@ void TorrentContentModel::onFolderRenamed(const Path &newFolderPath, const Path 
 {
     auto *folderItem = static_cast<TorrentContentModelFolder *>(m_itemByPath.value(oldFolderPath));
     folderItem->setName(newFolderPath.filename());
-    if (newFolderPath.parentPath() == oldFolderPath.parentPath())
+    updateItemByPathMapping(oldFolderPath, newFolderPath);
+
+    const Path oldParentPath = oldFolderPath.parentPath();
+    if (newFolderPath.parentPath() == oldParentPath)
     {
-        m_itemByPath.insert(newFolderPath, m_itemByPath.take(oldFolderPath));
         const QModelIndex itemIndex = index(newFolderPath);
         emit dataChanged(itemIndex, itemIndex);
         return;
     }
 
-    Path oldParentPath = oldFolderPath.parentPath();
     auto *parentFolderItem = static_cast<TorrentContentModelFolder *>(m_itemByPath.value(oldParentPath));
     const int folderItemRow = folderItem->row();
     beginRemoveRows(index(parentFolderItem), folderItemRow, folderItemRow);
     parentFolderItem->removeChild(folderItem);
-    m_itemByPath.remove(oldFolderPath);
+    parentFolderItem->updatePriority();
     endRemoveRows();
 
     removeEmptyBranch(oldParentPath);
@@ -753,7 +788,7 @@ void TorrentContentModel::onFolderRenamed(const Path &newFolderPath, const Path 
     const int row = newParentFolderItem->childCount();
     beginInsertRows(index(newParentFolderItem), row, row);
     newParentFolderItem->appendChild(folderItem);
-    m_itemByPath.insert(newFolderPath, folderItem);
+    newParentFolderItem->updatePriority();
     endInsertRows();
 }
 
@@ -825,9 +860,7 @@ void TorrentContentModel::refresh()
     const QList<ColumnInterval> columns =
     {
         {TorrentContentModelItem::COL_NAME, TorrentContentModelItem::COL_NAME},
-        {TorrentContentModelItem::COL_PROGRESS, TorrentContentModelItem::COL_PROGRESS},
-        {TorrentContentModelItem::COL_PRIO, TorrentContentModelItem::COL_PRIO},
-        {TorrentContentModelItem::COL_AVAILABILITY, TorrentContentModelItem::COL_AVAILABILITY}
+        {TorrentContentModelItem::COL_PROGRESS, TorrentContentModelItem::COL_AVAILABILITY}
     };
     notifySubtreeUpdated(index(0, 0), columns);
 }
