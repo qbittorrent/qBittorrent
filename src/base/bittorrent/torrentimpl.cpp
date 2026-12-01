@@ -265,14 +265,7 @@ namespace
             trackerEntryStatus.numSeeds = std::max(trackerEntryStatus.numSeeds, endpointStatus.numSeeds);
             trackerEntryStatus.numLeeches = std::max(trackerEntryStatus.numLeeches, endpointStatus.numLeeches);
             trackerEntryStatus.numDownloaded = std::max(trackerEntryStatus.numDownloaded, endpointStatus.numDownloaded);
-            if (endpointStatus.numFails >= 0)
-            {
-                // Use the best (lowest) value so a Working tracker shows 0
-                // even when some of its endpoints have failures.
-                trackerEntryStatus.numFails = (trackerEntryStatus.numFails < 0)
-                    ? endpointStatus.numFails
-                    : std::min(trackerEntryStatus.numFails, endpointStatus.numFails);
-            }
+            trackerEntryStatus.numFails = std::max(trackerEntryStatus.numFails, endpointStatus.numFails);
 
             if (endpointStatus.state == trackerEntryStatus.state)
             {
@@ -294,6 +287,11 @@ namespace
                 }
             }
         }
+
+        // A Working tracker has at least one endpoint with 0 consecutive failures,
+        // so report 0 instead of the worst endpoint value.
+        if (trackerEntryStatus.state == TrackerEndpointState::Working)
+            trackerEntryStatus.numFails = 0;
     }
 
     template <typename Vector>
