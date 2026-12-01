@@ -47,6 +47,7 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QLibraryInfo>
+#include <QLocale>
 #include <QMetaObject>
 #include <QProcess>
 #include <QSysInfo>
@@ -1395,13 +1396,13 @@ void Application::adjustThreadPriority() const
 
 bool Application::loadTranslation(const QString &locale)
 {
-    // Load Qt translation
+    // Qt can use its English source text when no English catalog is available.
     const QString trPath = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
     if (m_qtTranslator.load((u"qtbase_" + locale), trPath) || m_qtTranslator.load((u"qt_" + locale), trPath))
     {
         LogMsg(tr("Load Qt translation successful. Locale: %1.").arg(locale));
     }
-    else
+    else if (QLocale(locale).language() != QLocale::English)
     {
         LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
             .arg(locale), Log::WARNING);
