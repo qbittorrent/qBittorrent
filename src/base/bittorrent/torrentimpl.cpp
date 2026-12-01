@@ -263,9 +263,11 @@ namespace
             trackerEntryStatus.numDownloaded = std::max(trackerEntryStatus.numDownloaded, endpointStatus.numDownloaded);
             if (endpointStatus.numFails >= 0)
             {
+                // Use the best (lowest) value so a Working tracker shows 0
+                // even when some of its endpoints have failures.
                 trackerEntryStatus.numFails = (trackerEntryStatus.numFails < 0)
                     ? endpointStatus.numFails
-                    : std::max(trackerEntryStatus.numFails, endpointStatus.numFails);
+                    : std::min(trackerEntryStatus.numFails, endpointStatus.numFails);
             }
 
             if (endpointStatus.state == trackerEntryStatus.state)
