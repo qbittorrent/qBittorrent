@@ -68,7 +68,7 @@ const QString KEY_TRANSFER_ALT_DL_LIMIT = u"alt_dl_limit"_s;
 //   - "last_external_address_v6": external IPv6 address
 //   - "dht_nodes": DHT nodes connected to
 //   - "connection_status": Connection status
-APIResult TransferController::infoAction()
+APIResult TransferController::infoAction(const APIParams &)
 {
     const auto *btSession = BitTorrent::Session::instance();
     const BitTorrent::SessionStatus &sessionStatus = btSession->status();
@@ -92,12 +92,12 @@ APIResult TransferController::infoAction()
     return makeAPIResult(dict);
 }
 
-APIResult TransferController::uploadLimitAction()
+APIResult TransferController::uploadLimitAction(const APIParams &)
 {
     return makeAPIResult(QString::number(BitTorrent::Session::instance()->uploadSpeedLimit()));
 }
 
-APIResult TransferController::downloadLimitAction()
+APIResult TransferController::downloadLimitAction(const APIParams &)
 {
     return makeAPIResult(QString::number(BitTorrent::Session::instance()->downloadSpeedLimit()));
 }
@@ -124,7 +124,7 @@ APIResult TransferController::setDownloadLimitAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::getSpeedLimitsAction()
+APIResult TransferController::getSpeedLimitsAction(const APIParams &)
 {
     const auto *session = BitTorrent::Session::instance();
 
@@ -152,7 +152,7 @@ APIResult TransferController::setSpeedLimitsAction(const APIParams &params)
     return {};
 }
 
-APIResult TransferController::toggleSpeedLimitsModeAction()
+APIResult TransferController::toggleSpeedLimitsModeAction(const APIParams &)
 {
     BitTorrent::Session *const session = BitTorrent::Session::instance();
     session->setAltGlobalSpeedLimitEnabled(!session->isAltGlobalSpeedLimitEnabled());
@@ -160,7 +160,7 @@ APIResult TransferController::toggleSpeedLimitsModeAction()
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::speedLimitsModeAction()
+APIResult TransferController::speedLimitsModeAction(const APIParams &)
 {
     return makeAPIResult(QString::number(BitTorrent::Session::instance()->isAltGlobalSpeedLimitEnabled()));
 }
@@ -194,13 +194,13 @@ APIResult TransferController::banPeersAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult TransferController::pauseSessionAction()
+APIResult TransferController::pauseSessionAction(const APIParams &)
 {
     BitTorrent::Session::instance()->pause();
     return {};
 }
 
-APIResult TransferController::resumeSessionAction()
+APIResult TransferController::resumeSessionAction(const APIParams &)
 {
     BitTorrent::Session::instance()->resume();
     return {};

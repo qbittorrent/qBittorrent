@@ -87,17 +87,17 @@ const QString KEY_FILE_METADATA_CREATION_DATE = u"creation_date"_s;
 const QString KEY_FILE_METADATA_LAST_ACCESS_DATE = u"last_access_date"_s;
 const QString KEY_FILE_METADATA_LAST_MODIFICATION_DATE = u"last_modification_date"_s;
 
-APIResult AppController::webapiVersionAction()
+APIResult AppController::webapiVersionAction(const APIParams &)
 {
     return makeAPIResult(API_VERSION.toString());
 }
 
-APIResult AppController::versionAction()
+APIResult AppController::versionAction(const APIParams &)
 {
     return makeAPIResult(QStringLiteral(QBT_VERSION));
 }
 
-APIResult AppController::buildInfoAction()
+APIResult AppController::buildInfoAction(const APIParams &)
 {
     const QString platformName =
 #ifdef Q_OS_LINUX
@@ -123,7 +123,7 @@ APIResult AppController::buildInfoAction()
     return makeAPIResult(versions);
 }
 
-APIResult AppController::processInfoAction()
+APIResult AppController::processInfoAction(const APIParams &)
 {
     const QJsonObject info =
     {
@@ -132,7 +132,7 @@ APIResult AppController::processInfoAction()
     return makeAPIResult(info);
 }
 
-APIResult AppController::shutdownAction()
+APIResult AppController::shutdownAction(const APIParams &)
 {
     // Special handling for shutdown, we
     // need to reply to the WebUI before
@@ -144,7 +144,7 @@ APIResult AppController::shutdownAction()
     return makeAPIResult(QString());
 }
 
-APIResult AppController::preferencesAction()
+APIResult AppController::preferencesAction(const APIParams &)
 {
     const auto *pref = Preferences::instance();
     const auto *session = BitTorrent::Session::instance();
@@ -1284,12 +1284,12 @@ APIResult AppController::setPreferencesAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult AppController::defaultSavePathAction()
+APIResult AppController::defaultSavePathAction(const APIParams &)
 {
     return makeAPIResult(BitTorrent::Session::instance()->savePath().toString());
 }
 
-APIResult AppController::sendTestEmailAction()
+APIResult AppController::sendTestEmailAction(const APIParams &)
 {
     app()->sendTestEmail();
     return makeAPIResult(QString());
@@ -1369,7 +1369,7 @@ APIResult AppController::getFreeSpaceAtPathAction(const APIParams &params)
     return makeAPIResult(QString::number(freeSpace));
 }
 
-APIResult AppController::cookiesAction()
+APIResult AppController::cookiesAction(const APIParams &)
 {
     const QList<QNetworkCookie> cookies = Net::DownloadManager::instance()->allCookies();
     QJsonArray ret;
@@ -1428,7 +1428,7 @@ APIResult AppController::setCookiesAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult AppController::rotateAPIKeyAction()
+APIResult AppController::rotateAPIKeyAction(const APIParams &)
 {
     const QString key = Utils::APIKey::generate();
 
@@ -1439,7 +1439,7 @@ APIResult AppController::rotateAPIKeyAction()
     return makeAPIResult(QJsonObject {{u"apiKey"_s, key}});
 }
 
-APIResult AppController::deleteAPIKeyAction()
+APIResult AppController::deleteAPIKeyAction(const APIParams &)
 {
     auto *preferences = Preferences::instance();
     preferences->setWebUIApiKey({});
@@ -1448,7 +1448,7 @@ APIResult AppController::deleteAPIKeyAction()
     return {};
 }
 
-APIResult AppController::networkInterfaceListAction()
+APIResult AppController::networkInterfaceListAction(const APIParams &)
 {
     QJsonArray ifaceList;
     for (const QNetworkInterface &iface : asConst(QNetworkInterface::allInterfaces()))

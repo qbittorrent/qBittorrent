@@ -55,11 +55,11 @@ private slots:
     APIResult resultsAction(const APIParams &params);
     APIResult deleteAction(const APIParams &params);
     APIResult downloadTorrentAction(const APIParams &params);
-    APIResult pluginsAction();
+    APIResult pluginsAction(const APIParams &params);
     APIResult installPluginAction(const APIParams &params);
     APIResult uninstallPluginAction(const APIParams &params);
     APIResult enablePluginAction(const APIParams &params);
-    APIResult updatePluginsAction();
+    APIResult updatePluginsAction(const APIParams &params);
 
 private:
     void checkForUpdatesFinished(const QHash<QString, SearchPluginVersion> &updateInfo);

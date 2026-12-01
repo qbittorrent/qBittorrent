@@ -190,7 +190,7 @@ APIResult RSSController::setRuleAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::exportRulesAction()
+APIResult RSSController::exportRulesAction(const APIParams &)
 {
     return makeAPIResult(RSS::AutoDownloader::instance()->exportRules(
         RSS::AutoDownloader::RulesFileFormat::JSON), u"application/json"_s
@@ -249,7 +249,7 @@ APIResult RSSController::removeRuleAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult RSSController::rulesAction()
+APIResult RSSController::rulesAction(const APIParams &)
 {
     const QList<RSS::AutoDownloadRule> rules {RSS::AutoDownloader::instance()->rules()};
     QJsonObject jsonObj;

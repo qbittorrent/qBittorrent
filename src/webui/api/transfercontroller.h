@@ -39,17 +39,17 @@ public:
     using APIController::APIController;
 
 private slots:
-    APIResult infoAction();
-    APIResult speedLimitsModeAction();
+    APIResult infoAction(const APIParams &params);
+    APIResult speedLimitsModeAction(const APIParams &params);
     APIResult setSpeedLimitsModeAction(const APIParams &params);
-    APIResult toggleSpeedLimitsModeAction();
-    APIResult uploadLimitAction();
-    APIResult downloadLimitAction();
+    APIResult toggleSpeedLimitsModeAction(const APIParams &params);
+    APIResult uploadLimitAction(const APIParams &params);
+    APIResult downloadLimitAction(const APIParams &params);
     APIResult setUploadLimitAction(const APIParams &params);
     APIResult setDownloadLimitAction(const APIParams &params);
-    APIResult getSpeedLimitsAction();
+    APIResult getSpeedLimitsAction(const APIParams &params);
     APIResult setSpeedLimitsAction(const APIParams &params);
     APIResult banPeersAction(const APIParams &params);
-    APIResult pauseSessionAction();
-    APIResult resumeSessionAction();
+    APIResult pauseSessionAction(const APIParams &params);
+    APIResult resumeSessionAction(const APIParams &params);
 };

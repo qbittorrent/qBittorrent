@@ -44,7 +44,7 @@ public:
 
 private slots:
     APIResult loginAction(const APIParams &params);
-    APIResult logoutAction();
+    APIResult logoutAction(const APIParams &params);
 
 private:
     ISessionManager *m_sessionManager = nullptr;

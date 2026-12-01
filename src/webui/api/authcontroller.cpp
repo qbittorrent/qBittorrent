@@ -55,7 +55,7 @@ APIResult AuthController::loginAction(const APIParams &params)
     throw APIError(APIErrorType::Unauthorized);
 }
 
-APIResult AuthController::logoutAction()
+APIResult AuthController::logoutAction(const APIParams &)
 {
     m_sessionManager->sessionEnd();
     return makeAPIResult(QString());
