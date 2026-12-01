@@ -53,17 +53,7 @@ APIResult APIController::run(const QString &action, const APIParams &params)
         if (metaMethod.name() == methodName)
         {
             APIResult result;
-            bool invoked = false;
-            switch (metaMethod.parameterCount())
-            {
-            case 0:
-                invoked = metaMethod.invoke(this, qReturnArg(result));
-                break;
-            case 1:
-                invoked = metaMethod.invoke(this, qReturnArg(result), params);
-                break;
-            }
-
+            const bool invoked = metaMethod.invoke(this, qReturnArg(result), params);
             Q_ASSERT_X(invoked, Q_FUNC_INFO, "Action method has no valid signature.");
             return result;
         }

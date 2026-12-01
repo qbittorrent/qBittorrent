@@ -41,22 +41,22 @@ public:
     using APIController::APIController;
 
 private slots:
-    APIResult webapiVersionAction();
-    APIResult versionAction();
-    APIResult buildInfoAction();
-    APIResult processInfoAction();
-    APIResult shutdownAction();
-    APIResult preferencesAction();
+    APIResult webapiVersionAction(const APIParams &params);
+    APIResult versionAction(const APIParams &params);
+    APIResult buildInfoAction(const APIParams &params);
+    APIResult processInfoAction(const APIParams &params);
+    APIResult shutdownAction(const APIParams &params);
+    APIResult preferencesAction(const APIParams &params);
     APIResult setPreferencesAction(const APIParams &params);
-    APIResult defaultSavePathAction();
-    APIResult sendTestEmailAction();
+    APIResult defaultSavePathAction(const APIParams &params);
+    APIResult sendTestEmailAction(const APIParams &params);
     APIResult getDirectoryContentAction(const APIParams &params);
     APIResult getFreeSpaceAtPathAction(const APIParams &params);
-    APIResult cookiesAction();
+    APIResult cookiesAction(const APIParams &params);
     APIResult setCookiesAction(const APIParams &params);
-    APIResult rotateAPIKeyAction();
-    APIResult deleteAPIKeyAction();
+    APIResult rotateAPIKeyAction(const APIParams &params);
+    APIResult deleteAPIKeyAction(const APIParams &params);
 
-    APIResult networkInterfaceListAction();
+    APIResult networkInterfaceListAction(const APIParams &params);
     APIResult networkInterfaceAddressListAction(const APIParams &params);
 };

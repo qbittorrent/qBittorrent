@@ -644,7 +644,7 @@ TorrentsController::TorrentsController(IApplication *app, QObject *parent)
     connect(BitTorrent::Session::instance(), &BitTorrent::Session::metadataDownloaded, this, &TorrentsController::onMetadataDownloaded);
 }
 
-APIResult TorrentsController::countAction()
+APIResult TorrentsController::countAction(const APIParams &)
 {
     return makeAPIResult(QString::number(BitTorrent::Session::instance()->torrentsCount()));
 }
@@ -2058,7 +2058,7 @@ APIResult TorrentsController::removeCategoriesAction(const APIParams &params)
     return makeAPIResult(u""_s);
 }
 
-APIResult TorrentsController::categoriesAction()
+APIResult TorrentsController::categoriesAction(const APIParams &)
 {
     const auto *session = BitTorrent::Session::instance();
 
@@ -2167,7 +2167,7 @@ APIResult TorrentsController::deleteTagsAction(const APIParams &params)
     return makeAPIResult(u""_s);
 }
 
-APIResult TorrentsController::tagsAction()
+APIResult TorrentsController::tagsAction(const APIParams &)
 {
     QJsonArray result;
     for (const Tag &tag : asConst(BitTorrent::Session::instance()->tags()))
