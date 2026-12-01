@@ -2,6 +2,9 @@
 
 ## 2.17.0
 
+* [#25484](https://github.com/qbittorrent/qBittorrent/pull/25484)
+  * `app/preferences` endpoint omits the following keys: `dyndns_password`, `mail_notification_password` and `proxy_password`.
+    These fields now behave like the `web_ui_password` field. The client should only set them via `app/setPreferences` when the user updates them.
 * [#24955](https://github.com/qbittorrent/qBittorrent/pull/24955)
   * `search/results` endpoint includes `engineFullName` (string) data as the display name of the engine
 * [#25093](https://github.com/qbittorrent/qBittorrent/pull/25093)
