@@ -234,7 +234,7 @@ APIResult SearchController::downloadTorrentAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::pluginsAction()
+APIResult SearchController::pluginsAction(const APIParams &)
 {
     const QStringList allPlugins = SearchPluginManager::instance()->allPlugins();
     return makeAPIResult(getPluginsInfo(allPlugins));
@@ -275,7 +275,7 @@ APIResult SearchController::enablePluginAction(const APIParams &params)
     return makeAPIResult(QString());
 }
 
-APIResult SearchController::updatePluginsAction()
+APIResult SearchController::updatePluginsAction(const APIParams &)
 {
     SearchPluginManager *const pluginManager = SearchPluginManager::instance();
 

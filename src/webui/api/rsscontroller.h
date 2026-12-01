@@ -49,11 +49,11 @@ private slots:
     APIResult markAsReadAction(const APIParams &params);
     APIResult refreshItemAction(const APIParams &params);
     APIResult setRuleAction(const APIParams &params);
-    APIResult exportRulesAction();
+    APIResult exportRulesAction(const APIParams &params);
     APIResult importRulesAction(const APIParams &params);
     APIResult renameRuleAction(const APIParams &params);
     APIResult removeRuleAction(const APIParams &params);
     APIResult cloneRuleAction(const APIParams &params);
-    APIResult rulesAction();
+    APIResult rulesAction(const APIParams &params);
     APIResult matchingArticlesAction(const APIParams &params);
 };

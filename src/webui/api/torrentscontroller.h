@@ -57,7 +57,7 @@ public:
     explicit TorrentsController(IApplication *app, QObject *parent = nullptr);
 
 private slots:
-    APIResult countAction();
+    APIResult countAction(const APIParams &params);
     APIResult infoAction(const APIParams &params);
     APIResult propertiesAction(const APIParams &params);
     APIResult trackersAction(const APIParams &params);
@@ -79,13 +79,13 @@ private slots:
     APIResult createCategoryAction(const APIParams &params);
     APIResult editCategoryAction(const APIParams &params);
     APIResult removeCategoriesAction(const APIParams &params);
-    APIResult categoriesAction();
+    APIResult categoriesAction(const APIParams &params);
     APIResult addTagsAction(const APIParams &params);
     APIResult setTagsAction(const APIParams &params);
     APIResult removeTagsAction(const APIParams &params);
     APIResult createTagsAction(const APIParams &params);
     APIResult deleteTagsAction(const APIParams &params);
-    APIResult tagsAction();
+    APIResult tagsAction(const APIParams &params);
     APIResult addAction(const APIParams &params);
     APIResult deleteAction(const APIParams &params);
     APIResult addTrackersAction(const APIParams &params);
