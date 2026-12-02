@@ -183,9 +183,7 @@ private slots:
     void toolbarTextBeside();
     void toolbarTextUnder();
     void toolbarFollowSystem();
-#ifdef Q_OS_MACOS
-    void on_actionCloseWindow_triggered();
-#else
+#ifndef Q_OS_MACOS
     void toggleVisibility();
 #endif
 #ifdef Q_OS_WIN
