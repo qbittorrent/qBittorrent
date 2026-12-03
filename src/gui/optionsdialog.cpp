@@ -1131,11 +1131,11 @@ void OptionsDialog::loadSpeedTabOptions()
     m_ui->checkShowMenuBarIcon->hide();
 #endif
 
-    connect(m_ui->spinUploadLimit, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
-    connect(m_ui->spinDownloadLimit, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->spinUploadLimit, &SpeedLimitWidget::edited, this, &ThisType::enableApplyButton);
+    connect(m_ui->spinDownloadLimit, &SpeedLimitWidget::edited, this, &ThisType::enableApplyButton);
 
-    connect(m_ui->spinUploadLimitAlt, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
-    connect(m_ui->spinDownloadLimitAlt, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->spinUploadLimitAlt, &SpeedLimitWidget::edited, this, &ThisType::enableApplyButton);
+    connect(m_ui->spinDownloadLimitAlt, &SpeedLimitWidget::edited, this, &ThisType::enableApplyButton);
 
     connect(m_ui->groupBoxSchedule, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->timeEditScheduleFrom, &QDateTimeEdit::timeChanged, this, &ThisType::enableApplyButton);
