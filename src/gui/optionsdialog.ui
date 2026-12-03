@@ -2463,7 +2463,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
               <property name="title">
                <string>Global Rate Limits</string>
               </property>
-              <layout class="QGridLayout" name="rateLimitBoxLayout">
+              <layout class="QGridLayout" name="rateLimitBoxLayout" columnstretch="0,0,1">
                <item row="0" column="0" rowspan="2">
                 <widget class="QLabel" name="labelGlobalRate"/>
                </item>
@@ -2475,36 +2475,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
                 </widget>
                </item>
                <item row="0" column="2">
-                <widget class="QSpinBox" name="spinUploadLimit">
-                 <property name="specialValueText">
-                  <string>∞</string>
-                 </property>
-                 <property name="suffix">
-                  <string> KiB/s</string>
-                 </property>
-                 <property name="maximum">
-                  <number>2000000</number>
-                 </property>
-                 <property name="stepType">
-                  <enum>QAbstractSpinBox::StepType::AdaptiveDecimalStepType</enum>
-                 </property>
-                 <property name="value">
-                  <number>100</number>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="3">
-                <spacer name="horizontalSpacer">
-                 <property name="orientation">
-                  <enum>Qt::Orientation::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
+                <widget class="SpeedLimitWidget" name="spinUploadLimit"/>
                </item>
                <item row="1" column="1">
                 <widget class="QLabel" name="label_11">
@@ -2514,23 +2485,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
                 </widget>
                </item>
                <item row="1" column="2">
-                <widget class="QSpinBox" name="spinDownloadLimit">
-                 <property name="specialValueText">
-                  <string>∞</string>
-                 </property>
-                 <property name="suffix">
-                  <string> KiB/s</string>
-                 </property>
-                 <property name="maximum">
-                  <number>2000000</number>
-                 </property>
-                 <property name="stepType">
-                  <enum>QAbstractSpinBox::StepType::AdaptiveDecimalStepType</enum>
-                 </property>
-                 <property name="value">
-                  <number>100</number>
-                 </property>
-                </widget>
+                <widget class="SpeedLimitWidget" name="spinDownloadLimit"/>
                </item>
               </layout>
              </widget>
@@ -2540,7 +2495,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
               <property name="title">
                <string>Alternative Rate Limits</string>
               </property>
-              <layout class="QGridLayout" name="gridLayout_6">
+              <layout class="QGridLayout" name="gridLayout_6" columnstretch="0,0,1">
                <item row="0" column="0" rowspan="2">
                 <widget class="QLabel" name="labelAltRate"/>
                </item>
@@ -2552,36 +2507,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
                 </widget>
                </item>
                <item row="0" column="2">
-                <widget class="QSpinBox" name="spinUploadLimitAlt">
-                 <property name="specialValueText">
-                  <string>∞</string>
-                 </property>
-                 <property name="suffix">
-                  <string> KiB/s</string>
-                 </property>
-                 <property name="maximum">
-                  <number>2000000</number>
-                 </property>
-                 <property name="stepType">
-                  <enum>QAbstractSpinBox::StepType::AdaptiveDecimalStepType</enum>
-                 </property>
-                 <property name="value">
-                  <number>10</number>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="3">
-                <spacer name="horizontalSpacer_5">
-                 <property name="orientation">
-                  <enum>Qt::Orientation::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
+                <widget class="SpeedLimitWidget" name="spinUploadLimitAlt"/>
                </item>
                <item row="1" column="1">
                 <widget class="QLabel" name="label_14">
@@ -2591,25 +2517,9 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
                 </widget>
                </item>
                <item row="1" column="2">
-                <widget class="QSpinBox" name="spinDownloadLimitAlt">
-                 <property name="specialValueText">
-                  <string>∞</string>
-                 </property>
-                 <property name="suffix">
-                  <string> KiB/s</string>
-                 </property>
-                 <property name="maximum">
-                  <number>2000000</number>
-                 </property>
-                 <property name="stepType">
-                  <enum>QAbstractSpinBox::StepType::AdaptiveDecimalStepType</enum>
-                 </property>
-                 <property name="value">
-                  <number>10</number>
-                 </property>
-                </widget>
+                <widget class="SpeedLimitWidget" name="spinDownloadLimitAlt"/>
                </item>
-               <item row="2" column="0" colspan="4">
+               <item row="2" column="0" colspan="3">
                 <widget class="QGroupBox" name="groupBoxSchedule">
                  <property name="title">
                   <string>Schedule &amp;the use of alternative rate limits</string>
@@ -4452,6 +4362,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</string>
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>SpeedLimitWidget</class>
+   <extends>QWidget</extends>
+   <header>speedlimitwidget.h</header>
+  </customwidget>
   <customwidget>
    <class>FileSystemPathLineEdit</class>
    <extends>QWidget</extends>
