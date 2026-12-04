@@ -62,9 +62,6 @@ namespace BitTorrent
     class SessionImpl;
     struct LoadTorrentParams;
 
-    // Minimum delay between automatic scrapes triggered by the min seeders mode.
-    inline constexpr int AUTO_SCRAPE_MIN_INTERVAL = 900; // 15 minutes
-
     enum class MoveStorageMode
     {
         FailIfExist,
