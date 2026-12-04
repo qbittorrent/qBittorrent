@@ -362,7 +362,7 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
         return Utils::Misc::userFriendlyDuration(time);
     };
 
-    const auto yesNoString = [hideValues](const bool value, const bool hasMetadata) -> QString
+    const auto yesNoNAString = [hideValues](const bool value, const bool hasMetadata) -> QString
     {
         if (hideValues && !value)
             return {};
@@ -448,9 +448,9 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
     case TR_REANNOUNCE:
         return reannounceString(torrent->nextAnnounce());
     case TR_PRIVATE:
-        return yesNoString(torrent->isPrivate(), torrent->hasMetadata());
+        return yesNoNAString(torrent->isPrivate(), torrent->hasMetadata());
     case TR_SUPER_SEEDING:
-        return yesNoString(torrent->superSeeding(), torrent->hasMetadata());
+        return yesNoNAString(torrent->superSeeding(), torrent->hasMetadata());
     }
 
     return {};
