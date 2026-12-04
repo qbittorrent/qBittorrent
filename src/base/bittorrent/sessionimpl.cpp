@@ -862,10 +862,11 @@ int SessionImpl::minSeeders() const
 
 void SessionImpl::setMinSeeders(int minSeeders)
 {
+    minSeeders = std::max(0, minSeeders);
     if (minSeeders != m_minSeeders)
     {
         m_minSeeders = minSeeders;
-        if (minSeeders <= 0)
+        if (minSeeders == 0)
             LogMsg(tr("[MinSeeders] Disabled."), Log::INFO);
         else
             LogMsg(tr("[MinSeeders] Threshold set to %1 seeder(s).").arg(minSeeders), Log::INFO);
