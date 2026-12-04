@@ -396,6 +396,10 @@ TorrentImpl::TorrentImpl(SessionImpl *session, const lt::torrent_handle &nativeH
     if (m_nativeStatus.last_seen_complete > 0)
         m_lastSeenComplete = QDateTime::fromSecsSinceEpoch(m_nativeStatus.last_seen_complete);
 
+    // Transient state: pretend the last scrape happened long ago so the first
+    // throttled scrape occurs on the next share limits tick.
+    m_lastScrapeRequested = QDateTime::currentSecsSinceEpoch() - AUTO_SCRAPE_MIN_INTERVAL;
+
     if (hasMetadata())
         updateProgress();
 
@@ -1017,6 +1021,16 @@ QDateTime TorrentImpl::completedTime() const
 QDateTime TorrentImpl::lastSeenComplete() const
 {
     return m_lastSeenComplete;
+}
+
+qint64 TorrentImpl::lastScrapeRequested() const
+{
+    return m_lastScrapeRequested;
+}
+
+void TorrentImpl::setLastScrapeRequested(const qint64 secs)
+{
+    m_lastScrapeRequested = secs;
 }
 
 qlonglong TorrentImpl::activeTime() const

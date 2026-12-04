@@ -62,6 +62,9 @@ namespace BitTorrent
     class SessionImpl;
     struct LoadTorrentParams;
 
+    // Minimum delay between automatic scrapes triggered by the min seeders mode.
+    inline constexpr int AUTO_SCRAPE_MIN_INTERVAL = 900; // 15 minutes
+
     enum class MoveStorageMode
     {
         FailIfExist,
@@ -142,6 +145,8 @@ namespace BitTorrent
         QDateTime addedTime() const override;
         QDateTime completedTime() const override;
         QDateTime lastSeenComplete() const override;
+        qint64 lastScrapeRequested() const;
+        void setLastScrapeRequested(qint64 secs);
         qlonglong activeTime() const override;
         qlonglong finishedTime() const override;
         qlonglong timeSinceUpload() const override;
@@ -347,6 +352,7 @@ namespace BitTorrent
         QDateTime m_addedTime;
         QDateTime m_completedTime;
         QDateTime m_lastSeenComplete;
+        qint64 m_lastScrapeRequested = 0; // Unix epoch seconds
 
         // m_moveFinishedTriggers is activated only when the following conditions are met:
         // all file rename jobs complete, all file move jobs complete
