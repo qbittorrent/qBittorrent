@@ -1845,7 +1845,7 @@ void SessionImpl::initializeNativeSession()
     pack.set_bool(lt::settings_pack::use_dht_as_fallback, false);
     // Speed up exit
     pack.set_int(lt::settings_pack::auto_scrape_interval, 1200); // 20 minutes
-    pack.set_int(lt::settings_pack::auto_scrape_min_interval, AUTO_SCRAPE_MIN_INTERVAL);
+    pack.set_int(lt::settings_pack::auto_scrape_min_interval, 900); // 15 minutes
     // libtorrent 1.1 enables UPnP & NAT-PMP by default
     // turn them off before `lt::session` ctor to avoid split second effects
     pack.set_bool(lt::settings_pack::enable_upnp, false);
@@ -2538,7 +2538,7 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
         const auto scrapeIfDue = [torrent]()
         {
             const qint64 now = QDateTime::currentSecsSinceEpoch();
-            if ((now - torrent->lastScrapeRequested()) >= AUTO_SCRAPE_MIN_INTERVAL)
+            if ((now - torrent->lastScrapeRequested()) >= 900) // 15 minutes
             {
                 torrent->nativeHandle().scrape_tracker();
                 torrent->setLastScrapeRequested(now);
