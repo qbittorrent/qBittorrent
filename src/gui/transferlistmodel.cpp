@@ -29,6 +29,8 @@
 
 #include "transferlistmodel.h"
 
+#include <optional>
+
 #include <QApplication>
 #include <QDateTime>
 #include <QDebug>
@@ -362,12 +364,12 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
         return Utils::Misc::userFriendlyDuration(time);
     };
 
-    const auto yesNoNAString = [hideValues](const bool value, const bool hasMetadata) -> QString
+    const auto boolToString = [hideValues](const std::optional<bool> value) -> QString
     {
-        if (hideValues && !value)
+        if (hideValues && !value.value_or(false))
             return {};
-        if (hasMetadata)
-            return value ? tr("Yes") : tr("No");
+        if (value.has_value())
+            return *value ? tr("Yes") : tr("No");
         return tr("N/A");
     };
 
@@ -448,9 +450,9 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
     case TR_REANNOUNCE:
         return reannounceString(torrent->nextAnnounce());
     case TR_PRIVATE:
-        return yesNoNAString(torrent->isPrivate(), torrent->hasMetadata());
+        return boolToString(torrent->hasMetadata() ? std::optional<bool>(torrent->isPrivate()) : std::nullopt);
     case TR_SUPER_SEEDING:
-        return yesNoNAString(torrent->superSeeding(), torrent->hasMetadata());
+        return boolToString(torrent->hasMetadata() ? std::optional<bool>(torrent->superSeeding()) : std::nullopt);
     }
 
     return {};
