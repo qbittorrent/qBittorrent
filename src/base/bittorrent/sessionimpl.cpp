@@ -2541,6 +2541,7 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     const int minSeeders = this->minSeeders();
     if (minSeeders > 0 && torrent->isStopped())
     {
+        // using a lambda but consider making this a function on demand if more usages emerge
         const auto scrapeIfDue = [torrent]()
         {
             const qint64 now = QDateTime::currentSecsSinceEpoch();
