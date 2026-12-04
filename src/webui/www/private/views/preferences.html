@@ -943,6 +943,14 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                         </select>
                     </td>
                 </tr>
+                <tr>
+                    <td>
+                        <label for="minSeeders">QBT_TR_HTML(Minimum seeders (0 = disabled):)QBT_TR[CONTEXT=OptionsDialog]</label>
+                    </td>
+                    <td>
+                        <input type="number" id="minSeeders" min="0" style="width: 6em;">
+                    </td>
+                </tr>
             </tbody>
         </table>
     </fieldset>
@@ -2837,6 +2845,9 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("maxRatioSelect").getChildren("option")[maxRatioAct].selected = true;
                     updateMaxRatioTimeEnabled();
 
+                    // MinSeeders
+                    document.getElementById("minSeeders").value = pref.min_seeders;
+
                     // Add trackers
                     document.getElementById("add_trackers_checkbox").checked = pref.add_trackers_enabled;
                     document.getElementById("add_trackers_textarea").value = pref.add_trackers;
@@ -3319,6 +3330,9 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["max_inactive_seeding_time"] = maxInactiveSeedingTime;
             settings["share_limits_mode"] = document.querySelector('input[name="shareLimitMode"]:checked').value;
             settings["max_ratio_act"] = Number(document.getElementById("maxRatioSelect").value);
+
+            // MinSeeders
+            settings["min_seeders"] = Number(document.getElementById("minSeeders").value);
 
             // Add trackers
             settings["add_trackers_enabled"] = document.getElementById("add_trackers_checkbox").checked;
