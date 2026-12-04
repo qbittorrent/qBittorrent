@@ -95,12 +95,41 @@ namespace
 
 using namespace RSS;
 
-QPointer<AutoDownloader> AutoDownloader::m_instance = nullptr;
-
-QString computeSmartFilterRegex(const QStringList &filters)
+QString RSS::computeSmartFilterRegex(const QStringList &filters)
 {
     return u"(?:_|\\b)(?:%1)(?:_|\\b)"_s.arg(filters.join(u"|"));
 }
+
+QStringList RSS::defaultSmartEpisodeFilters()
+{
+    return {
+        u"s(\\d+)e(\\d+)"_s,                       // Format 1: s01e01
+        u"(\\d+)x(\\d+)"_s,                        // Format 2: 01x01
+        u"(\\d{4}[.\\-]\\d{1,2}[.\\-]\\d{1,2})"_s, // Format 3: 2017.01.01
+        u"(\\d{1,2}[.\\-]\\d{1,2}[.\\-]\\d{4})"_s, // Format 4: 01.01.2017
+        u"\\s-\\s(\\d{2,3})"_s                     // Format 5: Title - 01
+    };
+}
+
+QStringList RSS::resolveSmartEpisodeFilters(const QStringList &storedFilters)
+{
+    // Installations that used the previous default filters are migrated to the
+    // current ones, whereas custom filters are left unchanged
+    const QStringList legacyDefaultFilters =
+    {
+        u"s(\\d+)e(\\d+)"_s,
+        u"(\\d+)x(\\d+)"_s,
+        u"(\\d{4}[.\\-]\\d{1,2}[.\\-]\\d{1,2})"_s,
+        u"(\\d{1,2}[.\\-]\\d{1,2}[.\\-]\\d{4})"_s
+    };
+
+    if (storedFilters == legacyDefaultFilters)
+        return defaultSmartEpisodeFilters();
+
+    return storedFilters;
+}
+
+QPointer<AutoDownloader> AutoDownloader::m_instance = nullptr;
 
 AutoDownloader::AutoDownloader(IApplication *app)
     : ApplicationComponent(app)
@@ -333,18 +362,8 @@ QStringList AutoDownloader::smartEpisodeFilters() const
 {
     const QVariant filter = m_storeSmartEpisodeFilter.get();
     if (filter.isNull())
-    {
-        const QStringList defaultFilters =
-        {
-            u"s(\\d+)e(\\d+)"_s,                       // Format 1: s01e01
-            u"(\\d+)x(\\d+)"_s,                        // Format 2: 01x01
-            u"(\\d{4}[.\\-]\\d{1,2}[.\\-]\\d{1,2})"_s, // Format 3: 2017.01.01
-            u"(\\d{1,2}[.\\-]\\d{1,2}[.\\-]\\d{4})"_s, // Format 4: 01.01.2017
-            u"\\s-\\s(\\d{2,3})"_s                    // Format 5: Title - 01
-        };
-        return defaultFilters;
-    }
-    return filter.toStringList();
+        return defaultSmartEpisodeFilters();
+    return resolveSmartEpisodeFilters(filter.toStringList());
 }
 
 QRegularExpression AutoDownloader::smartEpisodeRegex() const
