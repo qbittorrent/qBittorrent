@@ -2534,30 +2534,43 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     if (!torrent->isFinished() || torrent->isForced())
         return;
 
-    // MinSeeders: for stopped finished torrents, resume when the swarm has fewer
-    // seeders than the minimum, and refresh `num_complete` so a later evaluation
-    // uses fresh data. Scrapes are throttled to `AUTO_SCRAPE_MIN_INTERVAL`.
+    // MinSeeders: for stopped finished torrents, resume when the tracker reports
+    // fewer seeders than the minimum. Until the tracker has reported seeders
+    // (`num_complete < 0`) just request a (throttled) scrape and evaluate later.
     const int minSeeders = this->minSeeders();
     if (minSeeders > 0 && torrent->isStopped())
     {
-        const int totalSeeders = torrent->totalSeedsCount();
-        if ((totalSeeders >= 0) && (totalSeeders < minSeeders))
+        const auto scrapeIfDue = [torrent]()
         {
-            LogMsg(tr("[MinSeeders] Resuming \"%1\" — swarm has only %2 seeder(s), below the minimum threshold of %3. (ratio: %4)")
-                .arg(torrent->name()).arg(totalSeeders).arg(minSeeders)
+            const qint64 now = QDateTime::currentSecsSinceEpoch();
+            if ((now - torrent->lastScrapeRequested()) >= AUTO_SCRAPE_MIN_INTERVAL)
+            {
+                torrent->nativeHandle().scrape_tracker();
+                torrent->setLastScrapeRequested(now);
+            }
+        };
+
+        // `totalSeedsCount()` falls back to locally known peers, which is 0 before
+        // the first tracker response. Use the raw tracker value instead.
+        const int trackerSeeders = torrent->nativeHandle().status().num_complete;
+        if (trackerSeeders < 0)
+        {
+            // No tracker data yet: request a scrape, resume on a later tick.
+            scrapeIfDue();
+            return;
+        }
+
+        if (trackerSeeders < minSeeders)
+        {
+            LogMsg(tr("[MinSeeders] Resuming \"%1\" — tracker reports only %2 seeder(s), below the minimum threshold of %3. (ratio: %4)")
+                .arg(torrent->name()).arg(trackerSeeders).arg(minSeeders)
                 .arg(QString::number(torrent->realRatio(), 'f', 2)));
             torrent->start();
             return;
         }
 
-        // Refresh `num_complete` for a later evaluation. The reply is not used
-        // in this tick, so avoid scraping when the torrent is about to be resumed.
-        const qint64 now = QDateTime::currentSecsSinceEpoch();
-        if ((now - torrent->lastScrapeRequested()) >= AUTO_SCRAPE_MIN_INTERVAL)
-        {
-            torrent->nativeHandle().scrape_tracker();
-            torrent->setLastScrapeRequested(now);
-        }
+        // Swarm has enough seeders: refresh `num_complete` for a later evaluation.
+        scrapeIfDue();
         return;
     }
 
