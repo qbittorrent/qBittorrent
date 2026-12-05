@@ -142,6 +142,8 @@ namespace BitTorrent
         QDateTime addedTime() const override;
         QDateTime completedTime() const override;
         QDateTime lastSeenComplete() const override;
+        qint64 lastScrapeRequested() const;
+        void setLastScrapeRequested(qint64 secs);
         qlonglong activeTime() const override;
         qlonglong finishedTime() const override;
         qlonglong timeSinceUpload() const override;
@@ -347,6 +349,7 @@ namespace BitTorrent
         QDateTime m_addedTime;
         QDateTime m_completedTime;
         QDateTime m_lastSeenComplete;
+        qint64 m_lastScrapeRequested = 0; // Unix epoch seconds
 
         // m_moveFinishedTriggers is activated only when the following conditions are met:
         // all file rename jobs complete, all file move jobs complete

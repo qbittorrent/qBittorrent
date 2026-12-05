@@ -485,6 +485,7 @@ SessionImpl::SessionImpl(QObject *parent)
     : Session(parent)
     , m_DHTBootstrapNodes(BITTORRENT_SESSION_KEY(u"DHTBootstrapNodes"_s), DEFAULT_DHT_BOOTSTRAP_NODES)
     , m_webTorrentSTUNServer(BITTORRENT_SESSION_KEY(u"WebTorrentSTUNServer"_s), u"stun.l.google.com:19302"_s)
+    , m_minSeeders(BITTORRENT_SESSION_KEY(u"MinSeeders"_s), 0)
     , m_isDHTEnabled(BITTORRENT_SESSION_KEY(u"DHTEnabled"_s), true)
     , m_isLSDEnabled(BITTORRENT_SESSION_KEY(u"LSDEnabled"_s), true)
     , m_isPeXEnabled(BITTORRENT_SESSION_KEY(u"PeXEnabled"_s), true)
@@ -852,6 +853,25 @@ void SessionImpl::setWebTorrentSTUNServer(const QString &server)
 
     m_webTorrentSTUNServer = server;
     configureDeferred();
+}
+
+int SessionImpl::minSeeders() const
+{
+    return m_minSeeders;
+}
+
+void SessionImpl::setMinSeeders(int minSeeders)
+{
+    minSeeders = std::max(0, minSeeders);
+    if (minSeeders != m_minSeeders)
+    {
+        m_minSeeders = minSeeders;
+        if (minSeeders == 0)
+            LogMsg(tr("[MinSeeders] Disabled."), Log::INFO);
+        else
+            LogMsg(tr("[MinSeeders] Threshold set to %1 seeder(s).").arg(minSeeders), Log::INFO);
+        updateShareLimitsTimer();
+    }
 }
 
 bool SessionImpl::isDHTEnabled() const
@@ -2509,6 +2529,47 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     if (!torrent->isFinished() || torrent->isForced())
         return;
 
+    // MinSeeders: for stopped finished torrents, resume when the tracker reports
+    // fewer seeders than the minimum. Until the tracker has reported seeders
+    // (`num_complete < 0`) just request a (throttled) scrape and evaluate later.
+    const int minSeeders = this->minSeeders();
+    if (minSeeders > 0 && torrent->isStopped())
+    {
+        // using a lambda but consider making this a function on demand if more usages emerge
+        const auto scrapeIfDue = [torrent]()
+        {
+            const qint64 now = QDateTime::currentSecsSinceEpoch();
+            if ((now - torrent->lastScrapeRequested()) >= 900) // 15 minutes
+            {
+                torrent->nativeHandle().scrape_tracker();
+                torrent->setLastScrapeRequested(now);
+            }
+        };
+
+        // `totalSeedsCount()` falls back to locally known peers, which is 0 before
+        // the first tracker response. Use the raw tracker value instead.
+        const int trackerSeeders = torrent->nativeHandle().status().num_complete;
+        if (trackerSeeders < 0)
+        {
+            // No tracker data yet: request a scrape, resume on a later tick.
+            scrapeIfDue();
+            return;
+        }
+
+        if (trackerSeeders < minSeeders)
+        {
+            LogMsg(tr("[MinSeeders] Resuming \"%1\" — tracker reports only %2 seeder(s), below the minimum threshold of %3. (ratio: %4)")
+                .arg(torrent->name()).arg(trackerSeeders).arg(minSeeders)
+                .arg(QString::number(torrent->realRatio(), 'f', 2)));
+            torrent->start();
+            return;
+        }
+
+        // Swarm has enough seeders: refresh `num_complete` for a later evaluation.
+        scrapeIfDue();
+        return;
+    }
+
     const ShareLimits shareLimits = torrent->effectiveShareLimits();
 
     // If all share limits are disabled, there is nothing to check
@@ -2567,6 +2628,19 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
 
     if (reached)
     {
+        // MinSeeders: keep contributing past share limits if the swarm still
+        // needs seeders. Only log when we actually override the action.
+        if (minSeeders > 0)
+        {
+            const int totalSeeders = torrent->totalSeedsCount();
+            if (totalSeeders >= 0 && totalSeeders < minSeeders)
+            {
+                LogMsg(tr("[MinSeeders] Overriding share limit for \"%1\": swarm has only %2 seeder(s) (threshold: %3).")
+                    .arg(torrent->name()).arg(totalSeeders).arg(minSeeders));
+                return;
+            }
+        }
+
         const QString torrentName = tr("Torrent: \"%1\".").arg(torrent->name());
 
         if (shareLimits.action == ShareLimitAction::Remove)
@@ -5521,7 +5595,8 @@ void SessionImpl::updateShareLimitsTimer()
     if ((shareLimits.ratioLimit == NO_RATIO_LIMIT)
         && (shareLimits.seedingTimeLimit == NO_SEEDING_TIME_LIMIT)
         && (shareLimits.inactiveSeedingTimeLimit == NO_SEEDING_TIME_LIMIT)
-        && !hasPerTorrentShareLimits)
+        && !hasPerTorrentShareLimits
+        && (minSeeders() <= 0))
     {
         if (m_seedingLimitTimer->isActive())
             m_seedingLimitTimer->stop();
