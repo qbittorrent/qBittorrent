@@ -39,7 +39,7 @@ jobs:
             boost_sha256: "5347464af5b14ac54bb945dc68f1dd7c56f0dad7262816b956138fc53bcc0131"
             libt_build_flags: ""
         qbt_gui: ["GUI=ON", "GUI=OFF"]
-        qt_version: ["6.6.3"]
+        qt_version: ["6.12.1"]
 
     env:
       boost_path: "${{ github.workspace }}/../boost"
@@ -211,7 +211,8 @@ jobs:
         run: |
           rm -f \
             "$QT_PLUGIN_PATH/sqldrivers/libqsqlmimer.so" \
-            "$QT_PLUGIN_PATH/sqldrivers/libqsqlmysql.so"
+            "$QT_PLUGIN_PATH/sqldrivers/libqsqlmysql.so" \
+            "$QT_PLUGIN_PATH/sqldrivers/libqsqloci.so"
           ./linuxdeploy-x86_64.AppImage --appdir qbittorrent --plugin qt
           mkdir -p qbittorrent/apprun-hooks
           rm -f qbittorrent/apprun-hooks/*
