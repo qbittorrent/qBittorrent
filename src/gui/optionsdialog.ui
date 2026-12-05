@@ -611,6 +611,19 @@
                    </widget>
                   </item>
                   <item>
+                   <widget class="QLabel" name="labelMinimizeToSysTrayWayland">
+                    <property name="text">
+                     <string>This option does not work when qBittorrent is running on Wayland</string>
+                    </property>
+                    <property name="visible">
+                     <bool>false</bool>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
                    <widget class="QCheckBox" name="checkCloseToSystray">
                     <property name="toolTip">
                      <string>The systray icon will still be visible when closing the main window</string>
