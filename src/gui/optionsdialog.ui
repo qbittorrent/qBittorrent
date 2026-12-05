@@ -476,6 +476,13 @@
               </property>
               <layout class="QVBoxLayout" name="layoutTorrentContent">
                <item>
+                <widget class="QCheckBox" name="checkTorrentDetailsTabsOnTop">
+                 <property name="text">
+                  <string>Show tabs above torrent details</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <widget class="QCheckBox" name="checkTorrentContentDrag">
                  <property name="toolTip">
                   <string>Replaces multi-selection (hold Alt key to invert)</string>
