@@ -362,7 +362,9 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     m_ui->actionOptions->setMenuRole(QAction::PreferencesRole);
 
 #ifdef Q_OS_MACOS
-    // Set up native macOS Window menu
+    // Set up native macOS menus
+    MacUtils::setupFileMenu(m_ui->menuFile);
+
     auto *windowMenu = new QMenu(tr("&Window"), this);
     m_ui->menubar->insertMenu(m_ui->menuHelp->menuAction(), windowMenu);
     MacUtils::setupWindowMenu(windowMenu);
@@ -941,11 +943,6 @@ void MainWindow::createKeyboardShortcuts()
     m_ui->actionDelete->setShortcutContext(Qt::WidgetShortcut);  // nullify its effect: delete key event is handled by respective widgets, not here
     m_ui->actionDownloadFromURL->setShortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_O);
     m_ui->actionExit->setShortcut(Qt::CTRL | Qt::Key_Q);
-#ifdef Q_OS_MACOS
-    m_ui->actionCloseWindow->setShortcut(QKeySequence::Close);
-#else
-    m_ui->actionCloseWindow->setVisible(false);
-#endif
 
     const auto *switchTransferShortcut = new QShortcut((Qt::ALT | Qt::Key_1), this);
     connect(switchTransferShortcut, &QShortcut::activated, this, &MainWindow::displayTransferTab);
@@ -1037,16 +1034,6 @@ void MainWindow::on_actionExit_triggered()
     m_forceExit = true;
     close();
 }
-
-#ifdef Q_OS_MACOS
-void MainWindow::on_actionCloseWindow_triggered()
-{
-    // On macOS window close is basically equivalent to window hide.
-    // If you decide to implement this functionality for other OS,
-    // then you will also need ui lock checks like in actionExit.
-    close();
-}
-#endif
 
 QWidget *MainWindow::currentTabWidget() const
 {
