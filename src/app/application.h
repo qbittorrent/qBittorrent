@@ -71,6 +71,7 @@ class QProgressDialog;
 
 class DesktopIntegration;
 class MainWindow;
+class ShutdownConfirmDialog;
 
 using AddTorrentManagerImpl = GUIAddTorrentManager;
 using BaseApplication = QApplication;
@@ -228,7 +229,7 @@ private:
     DesktopIntegration *m_desktopIntegration = nullptr;
     MainWindow *m_window = nullptr;
     QProgressDialog *m_startupProgressDialog = nullptr;
-    bool m_isAskingForShutdown = false;
+    QPointer<ShutdownConfirmDialog> m_shutdownConfirmDialog;
 #endif
 
 #ifndef DISABLE_WEBUI

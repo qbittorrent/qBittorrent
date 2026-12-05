@@ -846,14 +846,13 @@ void Application::allTorrentsFinished()
     }
     else
     {
-        // the dialog runs its own event loop, so this can be called again before it is closed
-        if (m_isAskingForShutdown)
+        // the dialog runs its own event loop, so this can be called again while it is still showing
+        if (m_shutdownConfirmDialog)
             return;
 
-        m_isAskingForShutdown = true;
-        const bool isConfirmed = ShutdownConfirmDialog::askForConfirmation(m_window, action);
-        m_isAskingForShutdown = false;
-        if (!isConfirmed)
+        ShutdownConfirmDialog dialog {m_window, action};
+        m_shutdownConfirmDialog = &dialog;
+        if (dialog.exec() != QDialog::Accepted)
             return;
     }
 #endif // DISABLE_GUI
