@@ -44,6 +44,7 @@
 #include <QDesktopServices>
 #include <QFileDialog>
 #include <QFileSystemWatcher>
+#include <QInputDialog>
 #include <QLabel>
 #include <QMenu>
 #include <QMessageBox>
@@ -443,6 +444,7 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
 
     if (!autoShutdownGroup->checkedAction())
         m_ui->actionAutoShutdownDisabled->setChecked(true);
+    updateAutoShutdownDelayActionText();
 
     // Load Window state and sizes
     loadSettings();
@@ -1864,6 +1866,29 @@ void MainWindow::on_actionAutoShutdown_toggled(const bool enabled)
 void MainWindow::on_actionAutoReboot_toggled(const bool enabled)
 {
     Preferences::instance()->setRebootWhenDownloadsComplete(enabled);
+}
+
+void MainWindow::on_actionAutoShutdownDelay_triggered()
+{
+    Preferences *const pref = Preferences::instance();
+
+    bool ok = false;
+    const int delay = QInputDialog::getInt(this, tr("Delay Before Action")
+        , tr("After all downloads are complete, keep seeding for this many minutes\nbefore performing the selected action (0 = no delay):")
+        , pref->autoShutdownDelay(), 0, MAX_AUTO_SHUTDOWN_DELAY, 1, &ok);
+    if (!ok)
+        return;
+
+    pref->setAutoShutdownDelay(delay);
+    updateAutoShutdownDelayActionText();
+}
+
+void MainWindow::updateAutoShutdownDelayActionText()
+{
+    const int delay = Preferences::instance()->autoShutdownDelay();
+    m_ui->actionAutoShutdownDelay->setText((delay > 0)
+        ? tr("Set De&lay (%n minute(s))...", nullptr, delay)
+        : tr("Set De&lay..."));
 }
 
 void MainWindow::updatePowerManagementState() const
