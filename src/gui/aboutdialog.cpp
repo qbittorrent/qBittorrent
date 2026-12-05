@@ -79,7 +79,6 @@ AboutDialog::AboutDialog(QWidget *parent)
             , tr("Forum:")
             , tr("Bug Tracker:")
             , tr("Donate:"));
-
     m_ui->labelAbout->setText(aboutText);
 
     m_ui->labelMascot->setPixmap(Utils::Gui::scaledPixmap(Path(u":/icons/mascot.png"_s)));
