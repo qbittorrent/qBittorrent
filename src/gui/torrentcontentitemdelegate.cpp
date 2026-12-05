@@ -29,12 +29,15 @@
 
 #include "torrentcontentitemdelegate.h"
 
-#include <QApplication>
 #include <QComboBox>
 #include <QModelIndex>
 #include <QPainter>
 #include <QProgressBar>
+
+#if defined(Q_OS_MACOS) && (QT_VERSION < QT_VERSION_CHECK(6, 12, 1))
+#include <QApplication>
 #include <QStyle>
+#endif
 
 #include "base/bittorrent/downloadpriority.h"
 #include "base/bittorrent/torrent.h"
