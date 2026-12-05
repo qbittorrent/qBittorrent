@@ -1396,16 +1396,19 @@ void Application::adjustThreadPriority() const
 
 bool Application::loadTranslation(const QString &locale)
 {
-    // Qt can use its English source text when no English catalog is available.
+    // Load Qt translation
     const QString trPath = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
     if (m_qtTranslator.load((u"qtbase_" + locale), trPath) || m_qtTranslator.load((u"qt_" + locale), trPath))
     {
         LogMsg(tr("Load Qt translation successful. Locale: %1.").arg(locale));
     }
-    else if (QLocale(locale).language() != QLocale::English)
+    else
     {
-        LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
-            .arg(locale), Log::WARNING);
+        if (QLocale(locale).language() != QLocale::English)
+        {
+            LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
+                .arg(locale), Log::WARNING);
+        }
     }
 
     // Load qbt translation
