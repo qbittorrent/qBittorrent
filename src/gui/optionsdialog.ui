@@ -1760,6 +1760,9 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
                     <property name="echoMode">
                      <enum>QLineEdit::EchoMode::Password</enum>
                     </property>
+                    <property name="placeholderText">
+                     <string>Change current password</string>
+                    </property>
                    </widget>
                   </item>
                  </layout>
@@ -2291,6 +2294,9 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
                      <widget class="QLineEdit" name="textProxyPassword">
                       <property name="echoMode">
                        <enum>QLineEdit::EchoMode::Password</enum>
+                      </property>
+                      <property name="placeholderText">
+                       <string>Change current password</string>
                       </property>
                      </widget>
                     </item>
@@ -4395,6 +4401,9 @@ Use ';' to split multiple entries. Can use wildcard '*'.</string>
                    <widget class="QLineEdit" name="DNSPasswordTxt">
                     <property name="echoMode">
                      <enum>QLineEdit::EchoMode::Password</enum>
+                    </property>
+                    <property name="placeholderText">
+                     <string>Change current password</string>
                     </property>
                    </widget>
                   </item>

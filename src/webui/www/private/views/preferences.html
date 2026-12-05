@@ -458,7 +458,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                             <label for="mail_password_text">QBT_TR_HTML(Password:)QBT_TR[CONTEXT=OptionsDialog]</label>
                         </td>
                         <td>
-                            <input type="password" id="mail_password_text" autocomplete="new-password">
+                            <input type="password" id="mail_password_text" placeholder="QBT_TR_HTML(Change current password)QBT_TR[CONTEXT=OptionsDialog]" autocomplete="new-password">
                         </td>
                     </tr>
                 </tbody>
@@ -652,7 +652,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                             <label for="peer_proxy_password_text">QBT_TR_HTML(Password:)QBT_TR[CONTEXT=OptionsDialog]</label>
                         </td>
                         <td>
-                            <input type="password" id="peer_proxy_password_text" autocomplete="new-password">
+                            <input type="password" id="peer_proxy_password_text" placeholder="QBT_TR_HTML(Change current password)QBT_TR[CONTEXT=OptionsDialog]" autocomplete="new-password">
                         </td>
                     </tr>
                 </tbody>
@@ -1288,7 +1288,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="dyndns_password_text">QBT_TR_HTML(Password:)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="password" id="dyndns_password_text" autocomplete="new-password">
+                        <input type="password" id="dyndns_password_text" placeholder="QBT_TR_HTML(Change current password)QBT_TR[CONTEXT=OptionsDialog]" autocomplete="new-password">
                     </td>
                 </tr>
             </tbody>
@@ -2677,7 +2677,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("mailNotificationEncryptionCombobox").value = pref.mail_notification_encryption_type;
                     document.getElementById("mail_auth_checkbox").checked = pref.mail_notification_auth_enabled;
                     document.getElementById("mail_username_text").value = pref.mail_notification_username;
-                    document.getElementById("mail_password_text").value = pref.mail_notification_password;
                     updateMailNotification();
                     updateMailAuthSettings();
 
@@ -2754,7 +2753,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("peer_proxy_port_value").value = pref.proxy_port;
                     document.getElementById("peer_proxy_auth_checkbox").checked = pref.proxy_auth_enabled;
                     document.getElementById("peer_proxy_username_text").value = pref.proxy_username;
-                    document.getElementById("peer_proxy_password_text").value = pref.proxy_password;
                     document.getElementById("proxyHostnameLookupCheckbox").checked = pref.proxy_hostname_lookup;
                     document.getElementById("proxy_bittorrent_checkbox").checked = pref.proxy_bittorrent;
                     document.getElementById("use_peer_proxy_checkbox").checked = pref.proxy_peer_connections;
@@ -2920,7 +2918,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("dyndns_select").value = pref.dyndns_service;
                     document.getElementById("dyndns_domain_text").value = pref.dyndns_domain;
                     document.getElementById("dyndns_username_text").value = pref.dyndns_username;
-                    document.getElementById("dyndns_password_text").value = pref.dyndns_password;
                     updateDynDnsSettings();
 
                     // Advanced settings
@@ -3100,7 +3097,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["mail_notification_encryption_type"] = document.getElementById("mailNotificationEncryptionCombobox").value;
             settings["mail_notification_auth_enabled"] = document.getElementById("mail_auth_checkbox").checked;
             settings["mail_notification_username"] = document.getElementById("mail_username_text").value;
-            settings["mail_notification_password"] = document.getElementById("mail_password_text").value;
+
+            const mailPassword = document.getElementById("mail_password_text").value;
+            if (mailPassword.length > 0)
+                settings["mail_notification_password"] = mailPassword;
 
             // Run an external program on torrent added
             settings["autorun_on_torrent_added_enabled"] = document.getElementById("autorunOnTorrentAddedCheckbox").checked;
@@ -3173,7 +3173,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["proxy_port"] = Number(document.getElementById("peer_proxy_port_value").value);
             settings["proxy_auth_enabled"] = document.getElementById("peer_proxy_auth_checkbox").checked;
             settings["proxy_username"] = document.getElementById("peer_proxy_username_text").value;
-            settings["proxy_password"] = document.getElementById("peer_proxy_password_text").value;
+
+            const proxyPassword = document.getElementById("peer_proxy_password_text").value;
+            if (proxyPassword.length > 0)
+                settings["proxy_password"] = proxyPassword;
+
             settings["proxy_hostname_lookup"] = document.getElementById("proxyHostnameLookupCheckbox").checked;
             settings["proxy_bittorrent"] = document.getElementById("proxy_bittorrent_checkbox").checked;
             settings["proxy_peer_connections"] = document.getElementById("use_peer_proxy_checkbox").checked;
@@ -3427,7 +3431,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["dyndns_service"] = Number(document.getElementById("dyndns_select").value);
             settings["dyndns_domain"] = document.getElementById("dyndns_domain_text").value;
             settings["dyndns_username"] = document.getElementById("dyndns_username_text").value;
-            settings["dyndns_password"] = document.getElementById("dyndns_password_text").value;
+
+            const dydnsPassword = document.getElementById("dyndns_password_text").value;
+            if (dydnsPassword.length > 0)
+                settings["dyndns_password"] = dydnsPassword;
 
             // Update advanced settings
             // qBittorrent section

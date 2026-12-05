@@ -231,7 +231,6 @@ void AppController::preferencesAction()
     data[u"mail_notification_encryption_type"_s] = Utils::String::fromEnum(pref->getMailNotificationSMTPEncryptionType());
     data[u"mail_notification_auth_enabled"_s] = pref->getMailNotificationSMTPAuth();
     data[u"mail_notification_username"_s] = pref->getMailNotificationSMTPUsername();
-    data[u"mail_notification_password"_s] = pref->getMailNotificationSMTPPassword();
     // Run an external program on torrent added
     data[u"autorun_on_torrent_added_enabled"_s] = pref->isAutoRunOnTorrentAddedEnabled();
     data[u"autorun_on_torrent_added_program"_s] = pref->getAutoRunOnTorrentAddedProgram();
@@ -273,7 +272,6 @@ void AppController::preferencesAction()
     data[u"proxy_port"_s] = proxyConf.port;
     data[u"proxy_auth_enabled"_s] = proxyConf.authEnabled;
     data[u"proxy_username"_s] = proxyConf.username;
-    data[u"proxy_password"_s] = proxyConf.password;
     data[u"proxy_hostname_lookup"_s] = proxyConf.hostnameLookupEnabled;
 
     data[u"proxy_bittorrent"_s] = pref->useProxyForBT();
@@ -383,7 +381,6 @@ void AppController::preferencesAction()
     data[u"dyndns_enabled"_s] = pref->isDynDNSEnabled();
     data[u"dyndns_service"_s] = static_cast<int>(pref->getDynDNSService());
     data[u"dyndns_username"_s] = pref->getDynDNSUsername();
-    data[u"dyndns_password"_s] = pref->getDynDNSPassword();
     data[u"dyndns_domain"_s] = pref->getDynDomainName();
 
     // RSS settings
