@@ -1306,11 +1306,15 @@ void AppController::getDirectoryContentAction()
     if (dirPath.isEmpty() || dirPath.startsWith(u':'))
         throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
 
-    const QDir dir {dirPath};
-    if (!dir.isAbsolute())
+    const QFileInfo dirInfo {dirPath};
+    if (!dirInfo.isAbsolute())
         throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
-    if (!dir.exists())
+    if (!dirInfo.exists())
         throw APIError(APIErrorType::NotFound, tr("Directory does not exist"));
+    if (!dirInfo.isDir())
+        throw APIError(APIErrorType::Conflict, tr("Path is not a directory"));
+    if (!dirInfo.isReadable())
+        throw APIError(APIErrorType::AccessDenied, tr("Directory is not readable"));
 
     const QString visibility = params().value(u"mode"_s, u"all"_s);
 
