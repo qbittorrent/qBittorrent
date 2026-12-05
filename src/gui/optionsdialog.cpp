@@ -311,6 +311,7 @@ void OptionsDialog::loadBehaviorTabOptions()
     m_ui->checkBoxUseSeparateTrackerStatusFilter->setChecked(pref->useSeparateTrackerStatusFilter());
 
     m_ui->checkTorrentContentDrag->setChecked(pref->isTorrentContentDragEnabled());
+    m_ui->checkTorrentDetailsTabsOnTop->setChecked(pref->showTorrentDetailsTabsOnTop());
 
 #ifdef Q_OS_WIN
     m_ui->checkStartup->setChecked(pref->WinStartup());
@@ -430,6 +431,7 @@ void OptionsDialog::loadBehaviorTabOptions()
     connect(m_ui->checkBoxUseSeparateTrackerStatusFilter, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
 
     connect(m_ui->checkTorrentContentDrag, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->checkTorrentDetailsTabsOnTop, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
 
 #ifdef Q_OS_WIN
     connect(m_ui->checkStartup, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
@@ -518,6 +520,7 @@ void OptionsDialog::saveBehaviorTabOptions() const
     pref->setUseSeparateTrackerStatusFilter(m_ui->checkBoxUseSeparateTrackerStatusFilter->isChecked());
 
     pref->setTorrentContentDragEnabled(m_ui->checkTorrentContentDrag->isChecked());
+    pref->setShowTorrentDetailsTabsOnTop(m_ui->checkTorrentDetailsTabsOnTop->isChecked());
 
     pref->setSplashScreenDisabled(isSplashScreenDisabled());
     pref->setConfirmOnExit(m_ui->checkProgramExitConfirm->isChecked());
