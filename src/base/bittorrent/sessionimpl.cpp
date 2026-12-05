@@ -1450,8 +1450,8 @@ void SessionImpl::configure()
 #if LIBTORRENT_VERSION_NUM >= 20012
     if (m_isNATPMPRestartNeeded)
     {
-        m_isNATPMPRestartNeeded = false;
         restartNATPMP();
+        m_isNATPMPRestartNeeded = false;
     }
 #endif
 
@@ -1888,6 +1888,10 @@ void SessionImpl::initializeNativeSession()
     LogMsg(tr("Peer Exchange (PeX) support: %1").arg(isPeXEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
     LogMsg(tr("Anonymous mode: %1").arg(isAnonymousModeEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
     LogMsg(tr("Encryption support: %1").arg((encryption() == 0) ? tr("ON") : ((encryption() == 1) ? tr("FORCED") : tr("OFF"))), Log::INFO);
+#if LIBTORRENT_VERSION_NUM >= 20012
+    if (const QString gateway = NATPMPGateway(); !gateway.isEmpty() && QHostAddress(gateway).isNull())
+        LogMsg(tr("Invalid NAT-PMP gateway in settings, the default gateway is used. Address: \"%1\"").arg(gateway), Log::WARNING);
+#endif
 
     m_nativeSession->set_alert_notify([this]()
     {
@@ -2206,7 +2210,7 @@ lt::settings_pack SessionImpl::loadLTSettings() const
     settingsPack.set_int(lt::settings_pack::outgoing_port, outgoingPortsMin());
     settingsPack.set_int(lt::settings_pack::num_outgoing_ports, (outgoingPortsMax() - outgoingPortsMin()));
 #if LIBTORRENT_VERSION_NUM >= 20012
-    // NAT-PMP gateway
+    // Override default NAT-PMP gateway
     settingsPack.set_str(lt::settings_pack::natpmp_gateway, NATPMPGateway().toStdString());
 #endif
     // UPnP lease duration
@@ -3282,10 +3286,10 @@ void SessionImpl::restartNATPMP()
 
         // Closing NAT-PMP drops the extra mappings that were added to it, so add them again.
         QSet<quint16> ports;
-        for (auto it = m_mappedPorts.cbegin(); it != m_mappedPorts.cend(); ++it)
+        for (const auto &[port, handles] : asConst(m_mappedPorts).asKeyValueRange())
         {
-            ports.insert(it.key());
-            for (const lt::port_mapping_t &handle : it.value())
+            ports.insert(port);
+            for (const lt::port_mapping_t &handle : handles)
                 m_nativeSession->delete_port_mapping(handle);
         }
         m_mappedPorts.clear();
@@ -5213,10 +5217,23 @@ QString SessionImpl::NATPMPGateway() const
 
 void SessionImpl::setNATPMPGateway(const QString &gateway)
 {
-    if (gateway == NATPMPGateway())
+    QString gatewayAddrStr;
+    if (const QString trimmedGateway = gateway.trimmed(); !trimmedGateway.isEmpty())
+    {
+        // Construct a QHostAddress to filter malformed strings
+        const QHostAddress gatewayAddr {trimmedGateway};
+        if (gatewayAddr.isNull())
+        {
+            LogMsg(tr("Rejected invalid NAT-PMP gateway. Address: \"%1\"").arg(gateway), Log::WARNING);
+            return;
+        }
+        gatewayAddrStr = gatewayAddr.toString();
+    }
+
+    if (gatewayAddrStr == NATPMPGateway())
         return;
 
-    m_NATPMPGateway = gateway;
+    m_NATPMPGateway = gatewayAddrStr;
 #if LIBTORRENT_VERSION_NUM >= 20012
     m_isNATPMPRestartNeeded = true;
 #endif

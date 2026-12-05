@@ -308,7 +308,7 @@ void AdvancedSettings::saveAdvancedSettings() const
     session->setOutgoingPortsMin(m_spinBoxOutgoingPortsMin.value());
     session->setOutgoingPortsMax(m_spinBoxOutgoingPortsMax.value());
 #if LIBTORRENT_VERSION_NUM >= 20012
-    // NAT-PMP gateway
+    // Override default NAT-PMP gateway
     session->setNATPMPGateway(m_lineEditNATPMPGateway.text());
 #endif
     // UPnP lease duration
@@ -781,9 +781,9 @@ void AdvancedSettings::loadAdvancedSettings()
         + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#outgoing_port", u"(?)"))
         , &m_spinBoxOutgoingPortsMax);
 #if LIBTORRENT_VERSION_NUM >= 20012
-    // NAT-PMP gateway
+    // Override default NAT-PMP gateway
     m_lineEditNATPMPGateway.setText(session->NATPMPGateway());
-    addRow(NATPMP_GATEWAY, (tr("Optional NAT-PMP gateway")
+    addRow(NATPMP_GATEWAY, (tr("Override default NAT-PMP gateway")
         + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#natpmp_gateway", u"(?)"))
         , &m_lineEditNATPMPGateway);
 #endif
