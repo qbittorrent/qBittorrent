@@ -40,7 +40,6 @@
 #include "luaclasses.h"
 #include "luafunctions.h"
 #include "luanamespace.h"
-#include "luastack.h"
 
 using namespace std::chrono_literals;
 using namespace Qt::Literals::StringLiterals;
