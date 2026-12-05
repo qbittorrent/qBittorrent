@@ -185,6 +185,7 @@ QVariant TransferListModel::headerData(const int section, const Qt::Orientation 
             case TR_AMOUNT_UPLOADED_SESSION: return tr("Session Uploaded", "Amount of data uploaded since program open (e.g. in MB)");
             case TR_AMOUNT_LEFT: return tr("Remaining", "Amount of data left to download (e.g. in MB)");
             case TR_TIME_ELAPSED: return tr("Time Active", "Time (duration) the torrent is active (not stopped)");
+            case TR_TIME_SEEDED: return tr("Time Seeded", "Time (duration) the torrent is seeded");
             case TR_SAVE_PATH: return tr("Save Path", "Torrent save path");
             case TR_DOWNLOAD_PATH: return tr("Incomplete Save Path", "Torrent incomplete save path");
             case TR_COMPLETED: return tr("Completed", "Amount of data completed (e.g. in MB)");
@@ -426,6 +427,8 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
         return unitString(torrent->remainingSize());
     case TR_TIME_ELAPSED:
         return timeElapsedString(torrent->activeTime(), torrent->finishedTime());
+    case TR_TIME_SEEDED:
+        return Utils::Misc::userFriendlyDuration(torrent->finishedTime());
     case TR_SAVE_PATH:
         return torrent->savePath().toString();
     case TR_DOWNLOAD_PATH:
@@ -509,6 +512,8 @@ QVariant TransferListModel::internalValue(const BitTorrent::Torrent *torrent, co
         return torrent->remainingSize();
     case TR_TIME_ELAPSED:
         return !alt ? torrent->activeTime() : torrent->finishedTime();
+    case TR_TIME_SEEDED:
+        return torrent->finishedTime();
     case TR_DOWNLOAD_PATH:
         return torrent->downloadPath().data();
     case TR_SAVE_PATH:

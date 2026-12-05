@@ -81,6 +81,7 @@ public:
         TR_AMOUNT_UPLOADED_SESSION,
         TR_AMOUNT_LEFT,
         TR_TIME_ELAPSED,
+        TR_TIME_SEEDED,
         TR_SAVE_PATH,
         TR_COMPLETED,
         TR_RATIO_LIMIT,
