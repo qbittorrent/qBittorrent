@@ -1,4 +1,4 @@
-# VERSION: 1.55
+# VERSION: 1.56
 
 # Author:
 #  Fabien Devaux <fab AT gnux DOT info>
@@ -34,6 +34,7 @@
 import importlib
 import logging
 import multiprocessing as MP
+import os
 import pathlib
 import sys
 import urllib.parse
@@ -42,7 +43,6 @@ from abc import ABC, abstractmethod
 from collections.abc import Iterable
 from enum import Enum
 from glob import glob
-from os import path
 from typing import Optional
 
 # qbt tend to run this script in 'isolate mode' so append the current path manually
@@ -61,12 +61,6 @@ import helpers
 
 # enable SOCKS proxy for all plugins by default
 helpers.enable_socks_proxy(True)
-
-THREADED: bool = True
-try:
-    MAX_THREADS: int = MP.cpu_count()
-except NotImplementedError:
-    MAX_THREADS = 1  # pyright: ignore[reportConstantRedefinition]
 
 Category = Enum('Category', ['all', 'anime', 'books', 'games', 'movies', 'music', 'pictures', 'software', 'tv'])
 
@@ -125,8 +119,8 @@ def list_engines() -> list[EngineModuleName]:
 
     names: list[EngineModuleName] = []
 
-    for engine_path in glob(path.join(path.dirname(__file__), 'engines', '*.py')):
-        engine_module_name = path.basename(engine_path).split('.')[0].strip()
+    for engine_path in glob(os.path.join(os.path.dirname(__file__), 'engines', '*.py')):
+        engine_module_name = os.path.basename(engine_path).split('.')[0].strip()
         if len(engine_module_name) == 0 or engine_module_name.startswith('_'):
             continue
         names.append(engine_module_name)
@@ -194,6 +188,30 @@ def get_capabilities(engines: Iterable[EngineModuleName]) -> str:
     return ET.tostring(capabilities_element, 'unicode')
 
 
+def _get_process_limit() -> int:
+    """
+    Get the process limit from the manager side
+
+    :return: The process limit count
+    """
+
+    try:
+        default_limit = MP.cpu_count()
+    except NotImplementedError:
+        default_limit = 1
+
+    limit_str = os.environ.get("QBT_SEARCH_PROCESS_LIMIT")
+    if limit_str is None:
+        return default_limit
+
+    try:
+        limit = int(limit_str)
+    except ValueError:
+        return default_limit
+
+    return limit if limit > 0 else default_limit
+
+
 def run_search(search_params: tuple[type[Engine], str, Category]) -> bool:
     """
     Run search in engine
@@ -256,15 +274,12 @@ if __name__ == "__main__":
 
         what = urllib.parse.quote(' '.join(sys.argv[3:]))
         params = ((engine_class, what, category) for e in engines if (engine_class := import_engine(e)) is not None)
+        process_limit = max(min(len(engines), _get_process_limit()), 1)
 
         search_success = False
-        if THREADED:
-            processes = max(min(len(engines), MAX_THREADS), 1)
-            # cannot use `forkserver` as it will interfere with `helpers.enable_socks_proxy()`
-            with MP.get_context("spawn").Pool(processes) as pool:
-                search_success = all(pool.map(run_search, params))
-        else:
-            search_success = all(map(run_search, params))
+        # cannot use `forkserver` as it will interfere with `helpers.enable_socks_proxy()`
+        with MP.get_context("spawn").Pool(process_limit) as pool:
+            search_success = all(pool.map(run_search, params))
 
         return ExitCode.OK.value if search_success else ExitCode.AppError.value
 
