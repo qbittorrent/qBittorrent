@@ -78,18 +78,17 @@ QString PortForwarderImpl::NATPMPGateway() const
 
 void PortForwarderImpl::setNATPMPGateway(const QString &gateway)
 {
-    QString gatewayAddrStr;
-    if (const QString trimmedGateway = gateway.trimmed(); !trimmedGateway.isEmpty())
+    const QString trimmedGateway = gateway.trimmed();
+    // Construct a QHostAddress to filter malformed strings
+    const QHostAddress gatewayAddr {trimmedGateway};
+    // An empty string clears the gateway, but it gives a null QHostAddress too
+    if (gatewayAddr.isNull() && !trimmedGateway.isEmpty())
     {
-        // Construct a QHostAddress to filter malformed strings
-        const QHostAddress gatewayAddr {trimmedGateway};
-        if (gatewayAddr.isNull())
-        {
-            LogMsg(tr("Rejected invalid NAT-PMP gateway. Address: \"%1\"").arg(gateway), Log::WARNING);
-            return;
-        }
-        gatewayAddrStr = gatewayAddr.toString();
+        LogMsg(tr("Rejected invalid NAT-PMP gateway. Address: \"%1\"").arg(gateway), Log::WARNING);
+        return;
     }
+
+    const QString gatewayAddrStr = gatewayAddr.toString();
 
     if (gatewayAddrStr == NATPMPGateway())
         return;

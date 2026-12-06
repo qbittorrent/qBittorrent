@@ -3259,17 +3259,14 @@ void SessionImpl::setNATPMPGateway([[maybe_unused]] const QString &gateway)
     {
         lt::settings_pack settingsPack;
         settingsPack.set_str(lt::settings_pack::natpmp_gateway, gateway.toStdString());
+        // libtorrent reads `natpmp_gateway` only when NAT-PMP starts,
+        // so a changed gateway takes effect after NAT-PMP is stopped and started again.
+        // https://www.libtorrent.org/reference-Settings.html#natpmp_gateway
+        settingsPack.set_bool(lt::settings_pack::enable_natpmp, false);
         m_nativeSession->apply_settings(std::move(settingsPack));
 
         if (!m_isPortMappingEnabled)
             return;
-
-        // libtorrent reads `natpmp_gateway` only when NAT-PMP starts,
-        // so a changed gateway takes effect after NAT-PMP is stopped and started again.
-        // https://www.libtorrent.org/reference-Settings.html#natpmp_gateway
-        lt::settings_pack disablePack;
-        disablePack.set_bool(lt::settings_pack::enable_natpmp, false);
-        m_nativeSession->apply_settings(std::move(disablePack));
 
         // Closing NAT-PMP drops the extra mappings that were added to it, so add them again.
         QSet<quint16> ports;
