@@ -258,14 +258,15 @@ namespace BitTorrent
 BitTorrent::DBResumeDataStorage::DBResumeDataStorage(const Path &dbPath, QObject *parent)
     : ResumeDataStorage(dbPath, parent)
 {
-    const bool needCreateDB = !dbPath.exists();
-
     auto db = QSqlDatabase::addDatabase(u"QSQLITE"_s, DB_CONNECTION_NAME);
     db.setDatabaseName(dbPath.data());
     if (!db.open())
         throw RuntimeError(db.lastError().text());
 
-    if (needCreateDB)
+    // Decide by the schema, not by the file: a failed first creation can leave
+    // a file that is empty or holds nothing but the WAL journal setting
+    m_isNewlyCreated = !db.tables().contains(DB_TABLE_TORRENTS);
+    if (m_isNewlyCreated)
     {
         createDB();
     }
@@ -278,6 +279,11 @@ BitTorrent::DBResumeDataStorage::DBResumeDataStorage(const Path &dbPath, QObject
 
     m_asyncWorker = new Worker(dbPath, m_dbLock, this);
     m_asyncWorker->start();
+}
+
+bool BitTorrent::DBResumeDataStorage::isNewlyCreated() const
+{
+    return m_isNewlyCreated;
 }
 
 BitTorrent::DBResumeDataStorage::~DBResumeDataStorage()
