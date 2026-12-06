@@ -30,10 +30,9 @@
 
 #include <utility>
 
-#include <QHostAddress>
+#include <libtorrent/version.hpp>
 
 #include "base/bittorrent/sessionimpl.h"
-#include "base/logger.h"
 
 PortForwarderImpl::PortForwarderImpl(BitTorrent::SessionImpl *provider, QObject *parent)
     : Net::PortForwarder(parent)
@@ -41,9 +40,9 @@ PortForwarderImpl::PortForwarderImpl(BitTorrent::SessionImpl *provider, QObject 
     , m_storeNATPMPGateway {u"Network/PortForwardingNATPMPGateway"_s}
     , m_provider {provider}
 {
-    if (const QString gateway = NATPMPGateway(); !gateway.isEmpty() && QHostAddress(gateway).isNull())
-        LogMsg(tr("Invalid NAT-PMP gateway in settings, the default gateway is used. Address: \"%1\"").arg(gateway), Log::WARNING);
+#if LIBTORRENT_VERSION_NUM >= 20012
     m_provider->setNATPMPGateway(NATPMPGateway());
+#endif
 
     if (isEnabled())
         start();
@@ -78,23 +77,13 @@ QString PortForwarderImpl::NATPMPGateway() const
 
 void PortForwarderImpl::setNATPMPGateway(const QString &gateway)
 {
-    const QString trimmedGateway = gateway.trimmed();
-    // Construct a QHostAddress to filter malformed strings
-    const QHostAddress gatewayAddr {trimmedGateway};
-    // An empty string clears the gateway, but it gives a null QHostAddress too
-    if (gatewayAddr.isNull() && !trimmedGateway.isEmpty())
-    {
-        LogMsg(tr("Rejected invalid NAT-PMP gateway. Address: \"%1\"").arg(gateway), Log::WARNING);
-        return;
-    }
-
-    const QString gatewayAddrStr = gatewayAddr.toString();
-
-    if (gatewayAddrStr == NATPMPGateway())
+    if (gateway == NATPMPGateway())
         return;
 
-    m_provider->setNATPMPGateway(gatewayAddrStr);
-    m_storeNATPMPGateway = gatewayAddrStr;
+    m_storeNATPMPGateway = gateway;
+#if LIBTORRENT_VERSION_NUM >= 20012
+    m_provider->setNATPMPGateway(gateway);
+#endif
 }
 
 void PortForwarderImpl::setPorts(const QString &profile, QSet<quint16> ports)
