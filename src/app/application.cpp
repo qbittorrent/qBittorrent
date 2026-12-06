@@ -850,9 +850,10 @@ void Application::allTorrentsFinished()
         if (m_shutdownConfirmDialog)
             return;
 
-        ShutdownConfirmDialog dialog {m_window, action};
-        m_shutdownConfirmDialog = &dialog;
-        if (dialog.exec() != QDialog::Accepted)
+        m_shutdownConfirmDialog = new ShutdownConfirmDialog(m_window, action);
+        const bool isConfirmed = (m_shutdownConfirmDialog->exec() == QDialog::Accepted);
+        delete m_shutdownConfirmDialog; // it may already be deleted by the main window cleanup
+        if (!isConfirmed)
             return;
     }
 #endif // DISABLE_GUI
