@@ -32,14 +32,13 @@
 #include <memory>
 #include <stdexcept>
 
+#include <QAccessible>
 #include <QAction>
 #include <QApplication>
 #include <QCoreApplication>
 #include <QEvent>
 #include <QFileDialog>
-#include <QGroupBox>
 #include <QHBoxLayout>
-#include <QLabel>
 #include <QStyle>
 #include <QToolButton>
 
@@ -66,26 +65,6 @@ namespace
         QT_TRANSLATE_NOOP3("FileSystemPathEdit", "Choose a file", "Caption for file open/save dialog");
     constexpr TrStringWithComment defaultDialogCaptionForDirectory =
         QT_TRANSLATE_NOOP3("FileSystemPathEdit", "Choose a folder", "Caption for directory open dialog");
-
-    // names a widget the way QAccessibleWidget does: after its buddy label or its group box
-    QString inferredAccessibleName(const QWidget *widget)
-    {
-        const QWidget *parentWidget = widget->parentWidget();
-        if (!parentWidget)
-            return {};
-
-        const QList<QLabel *> labels = parentWidget->findChildren<QLabel *>();
-        for (const QLabel *label : labels)
-        {
-            if (label->buddy() == widget)
-                return label->text().remove(u'&');
-        }
-
-        if (const auto *groupBox = qobject_cast<const QGroupBox *>(parentWidget))
-            return groupBox->title().remove(u'&');
-
-        return {};
-    }
 }
 
 class FileSystemPathEdit::FileSystemPathEditPrivate
@@ -139,10 +118,10 @@ void FileSystemPathEdit::FileSystemPathEditPrivate::updateAccessibleNames()
 {
     Q_Q(FileSystemPathEdit);
 
-    // accessibility clients reach the inner edit widget, not this composite widget
-    QString name = q->accessibleName();
-    if (name.isEmpty())
-        name = inferredAccessibleName(q);
+    // accessibility clients reach the inner edit widget, not this composite widget,
+    // so hand it the name that Qt resolves for this widget, e.g. from its buddy label
+    const QAccessibleInterface *accessibleInterface = QAccessible::queryAccessibleInterface(q);
+    const QString name = accessibleInterface ? accessibleInterface->text(QAccessible::Name) : q->accessibleName();
 
     m_editor->widget()->setAccessibleName(name);
     m_editor->widget()->setAccessibleDescription(q->accessibleDescription());
@@ -236,8 +215,15 @@ FileSystemPathEdit::FileSystemPathEdit(Private::IFileEditorWithCompletion *edito
 bool FileSystemPathEdit::event(QEvent *event)
 {
     // buddies from setupUi() are in place at polish time; repeat on show for later names
-    if ((event->type() == QEvent::Polish) || (event->type() == QEvent::Show))
+    switch (event->type())
+    {
+    case QEvent::Polish:
+    case QEvent::Show:
         d_func()->updateAccessibleNames();
+        break;
+    default:
+        break;
+    }
 
     return QWidget::event(event);
 }

@@ -1106,16 +1106,8 @@ void AdvancedSettings::addRow(const int row, const QString &text, T *widget)
     label->setOpenExternalLinks(true);
     label->setToolTip(widget->toolTip());
 
-    const QString spokenName = toSpokenText(text);
-    // section headers are labels that already name themselves
-    if constexpr (!std::is_same_v<T, QLabel>)
-        widget->setAccessibleName(spokenName);
-
     setCellWidget(row, PROPERTY, label);
     setCellWidget(row, VALUE, widget);
-
-    setItem(row, PROPERTY, createAccessibleItem(spokenName, widget->toolTip()));
-    setItem(row, VALUE, createAccessibleItem(spokenName, widget->toolTip()));
 
     if constexpr (std::is_same_v<T, FileSystemPathLineEdit>)
         connect(widget, &FileSystemPathEdit::selectedPathChanged, this, &AdvancedSettings::settingsChanged);
@@ -1133,4 +1125,15 @@ void AdvancedSettings::addRow(const int row, const QString &text, T *widget)
         connect(widget, &QLineEdit::textChanged, this, &AdvancedSettings::settingsChanged);
     else if constexpr (std::is_same_v<T, QSpinBox>)
         connect(widget, &QSpinBox::valueChanged, this, &AdvancedSettings::settingsChanged);
+
+    // accessibility: screen readers announce the value widget by its own name, and they walk
+    // the table through its model, which would otherwise be empty since the cells only hold widgets
+
+    const QString spokenName = toSpokenText(text);
+    // section headers are labels that already name themselves
+    if constexpr (!std::is_same_v<T, QLabel>)
+        widget->setAccessibleName(spokenName);
+
+    setItem(row, PROPERTY, createAccessibleItem(spokenName, widget->toolTip()));
+    setItem(row, VALUE, createAccessibleItem(spokenName, widget->toolTip()));
 }
