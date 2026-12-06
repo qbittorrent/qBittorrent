@@ -533,7 +533,6 @@ SessionImpl::SessionImpl(QObject *parent)
     , m_slowTorrentsInactivityTimer(BITTORRENT_SESSION_KEY(u"SlowTorrentsInactivityTimer"_s), 60)
     , m_outgoingPortsMin(BITTORRENT_SESSION_KEY(u"OutgoingPortsMin"_s), 0)
     , m_outgoingPortsMax(BITTORRENT_SESSION_KEY(u"OutgoingPortsMax"_s), 0)
-    , m_NATPMPGateway(BITTORRENT_SESSION_KEY(u"NATPMPGateway"_s))
     , m_UPnPLeaseDuration(BITTORRENT_SESSION_KEY(u"UPnPLeaseDuration"_s), 0)
     , m_peerDSCP(BITTORRENT_SESSION_KEY(u"PeerToS"_s), 0x01)
     , m_ignoreLimitsOnLAN(BITTORRENT_SESSION_KEY(u"IgnoreLimitsOnLAN"_s), false)
@@ -1447,14 +1446,6 @@ void SessionImpl::configure()
     m_nativeSession->apply_settings(loadLTSettings());
     configureComponents();
 
-#if LIBTORRENT_VERSION_NUM >= 20012
-    if (m_isNATPMPRestartNeeded)
-    {
-        restartNATPMP();
-        m_isNATPMPRestartNeeded = false;
-    }
-#endif
-
     if (isListenInterfaceChanged && isReannounceWhenAddressChangedEnabled())
         reannounceToAllTrackers();
 
@@ -1888,10 +1879,6 @@ void SessionImpl::initializeNativeSession()
     LogMsg(tr("Peer Exchange (PeX) support: %1").arg(isPeXEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
     LogMsg(tr("Anonymous mode: %1").arg(isAnonymousModeEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
     LogMsg(tr("Encryption support: %1").arg((encryption() == 0) ? tr("ON") : ((encryption() == 1) ? tr("FORCED") : tr("OFF"))), Log::INFO);
-#if LIBTORRENT_VERSION_NUM >= 20012
-    if (const QString gateway = NATPMPGateway(); !gateway.isEmpty() && QHostAddress(gateway).isNull())
-        LogMsg(tr("Invalid NAT-PMP gateway in settings, the default gateway is used. Address: \"%1\"").arg(gateway), Log::WARNING);
-#endif
 
     m_nativeSession->set_alert_notify([this]()
     {
@@ -2209,10 +2196,6 @@ lt::settings_pack SessionImpl::loadLTSettings() const
     // Outgoing ports
     settingsPack.set_int(lt::settings_pack::outgoing_port, outgoingPortsMin());
     settingsPack.set_int(lt::settings_pack::num_outgoing_ports, (outgoingPortsMax() - outgoingPortsMin()));
-#if LIBTORRENT_VERSION_NUM >= 20012
-    // Override default NAT-PMP gateway
-    settingsPack.set_str(lt::settings_pack::natpmp_gateway, NATPMPGateway().toStdString());
-#endif
     // UPnP lease duration
     settingsPack.set_int(lt::settings_pack::upnp_lease_duration, UPnPLeaseDuration());
 #if LIBTORRENT_VERSION_NUM >= 20013
@@ -3269,20 +3252,24 @@ void SessionImpl::disablePortMapping()
     });
 }
 
-#if LIBTORRENT_VERSION_NUM >= 20012
-// libtorrent reads `natpmp_gateway` only when NAT-PMP starts, so a changed
-// gateway takes effect after NAT-PMP is stopped and started again.
-// https://www.libtorrent.org/reference-Settings.html#natpmp_gateway
-void SessionImpl::restartNATPMP()
+void SessionImpl::setNATPMPGateway([[maybe_unused]] const QString &gateway)
 {
-    invokeAsync([this]
+#if LIBTORRENT_VERSION_NUM >= 20012
+    invokeAsync([this, gateway]
     {
+        lt::settings_pack settingsPack;
+        settingsPack.set_str(lt::settings_pack::natpmp_gateway, gateway.toStdString());
+        m_nativeSession->apply_settings(std::move(settingsPack));
+
         if (!m_isPortMappingEnabled)
             return;
 
-        lt::settings_pack settingsPack;
-        settingsPack.set_bool(lt::settings_pack::enable_natpmp, false);
-        m_nativeSession->apply_settings(std::move(settingsPack));
+        // libtorrent reads `natpmp_gateway` only when NAT-PMP starts,
+        // so a changed gateway takes effect after NAT-PMP is stopped and started again.
+        // https://www.libtorrent.org/reference-Settings.html#natpmp_gateway
+        lt::settings_pack disablePack;
+        disablePack.set_bool(lt::settings_pack::enable_natpmp, false);
+        m_nativeSession->apply_settings(std::move(disablePack));
 
         // Closing NAT-PMP drops the extra mappings that were added to it, so add them again.
         QSet<quint16> ports;
@@ -3302,8 +3289,8 @@ void SessionImpl::restartNATPMP()
 
         LogMsg(tr("NAT-PMP restarted to apply the gateway change"), Log::INFO);
     });
-}
 #endif
+}
 
 void SessionImpl::addMappedPorts(const QSet<quint16> &ports)
 {
@@ -5208,36 +5195,6 @@ void SessionImpl::setOutgoingPortsMax(const int max)
         m_outgoingPortsMax = max;
         configureDeferred();
     }
-}
-
-QString SessionImpl::NATPMPGateway() const
-{
-    return m_NATPMPGateway;
-}
-
-void SessionImpl::setNATPMPGateway(const QString &gateway)
-{
-    QString gatewayAddrStr;
-    if (const QString trimmedGateway = gateway.trimmed(); !trimmedGateway.isEmpty())
-    {
-        // Construct a QHostAddress to filter malformed strings
-        const QHostAddress gatewayAddr {trimmedGateway};
-        if (gatewayAddr.isNull())
-        {
-            LogMsg(tr("Rejected invalid NAT-PMP gateway. Address: \"%1\"").arg(gateway), Log::WARNING);
-            return;
-        }
-        gatewayAddrStr = gatewayAddr.toString();
-    }
-
-    if (gatewayAddrStr == NATPMPGateway())
-        return;
-
-    m_NATPMPGateway = gatewayAddrStr;
-#if LIBTORRENT_VERSION_NUM >= 20012
-    m_isNATPMPRestartNeeded = true;
-#endif
-    configureDeferred();
 }
 
 int SessionImpl::UPnPLeaseDuration() const

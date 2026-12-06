@@ -376,8 +376,6 @@ namespace BitTorrent
         void setOutgoingPortsMin(int min) override;
         int outgoingPortsMax() const override;
         void setOutgoingPortsMax(int max) override;
-        QString NATPMPGateway() const override;
-        void setNATPMPGateway(const QString &gateway) override;
         int UPnPLeaseDuration() const override;
         void setUPnPLeaseDuration(int duration) override;
         int peerDSCP() const override;
@@ -519,6 +517,7 @@ namespace BitTorrent
 
         void enablePortMapping();
         void disablePortMapping();
+        void setNATPMPGateway(const QString &gateway);
         void addMappedPorts(const QSet<quint16> &ports);
         void removeMappedPorts(const QSet<quint16> &ports);
 
@@ -577,9 +576,6 @@ namespace BitTorrent
         // Session configuration
         Q_INVOKABLE void configure();
         void configureComponents();
-#if LIBTORRENT_VERSION_NUM >= 20012
-        void restartNATPMP();
-#endif
         void initializeNativeSession();
         lt::settings_pack loadLTSettings() const;
         void applyNetworkInterfacesSettings(lt::settings_pack &settingsPack) const;
@@ -725,7 +721,6 @@ namespace BitTorrent
         CachedSettingValue<int> m_slowTorrentsInactivityTimer;
         CachedSettingValue<int> m_outgoingPortsMin;
         CachedSettingValue<int> m_outgoingPortsMax;
-        CachedSettingValue<QString> m_NATPMPGateway;
         CachedSettingValue<int> m_UPnPLeaseDuration;
         CachedSettingValue<int> m_peerDSCP;
         CachedSettingValue<bool> m_ignoreLimitsOnLAN;
@@ -831,9 +826,6 @@ namespace BitTorrent
         NativeSessionExtension *m_nativeSessionExtension = nullptr;
 
         bool m_deferredConfigureScheduled = false;
-#if LIBTORRENT_VERSION_NUM >= 20012
-        bool m_isNATPMPRestartNeeded = false;
-#endif
         bool m_IPFilteringConfigured = false;
         mutable bool m_listenInterfaceConfigured = false;
 

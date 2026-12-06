@@ -40,6 +40,7 @@
 
 #include "base/bittorrent/session.h"
 #include "base/global.h"
+#include "base/net/portforwarder.h"
 #include "base/preferences.h"
 #include "base/unicodestrings.h"
 #include "gui/desktopintegration.h"
@@ -309,7 +310,7 @@ void AdvancedSettings::saveAdvancedSettings() const
     session->setOutgoingPortsMax(m_spinBoxOutgoingPortsMax.value());
 #if LIBTORRENT_VERSION_NUM >= 20012
     // Override default NAT-PMP gateway
-    session->setNATPMPGateway(m_lineEditNATPMPGateway.text());
+    Net::PortForwarder::instance()->setNATPMPGateway(m_lineEditNATPMPGateway.text());
 #endif
     // UPnP lease duration
     session->setUPnPLeaseDuration(m_spinBoxUPnPLeaseDuration.value());
@@ -782,7 +783,7 @@ void AdvancedSettings::loadAdvancedSettings()
         , &m_spinBoxOutgoingPortsMax);
 #if LIBTORRENT_VERSION_NUM >= 20012
     // Override default NAT-PMP gateway
-    m_lineEditNATPMPGateway.setText(session->NATPMPGateway());
+    m_lineEditNATPMPGateway.setText(Net::PortForwarder::instance()->NATPMPGateway());
     addRow(NATPMP_GATEWAY, (tr("Override default NAT-PMP gateway")
         + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#natpmp_gateway", u"(?)"))
         , &m_lineEditNATPMPGateway);
