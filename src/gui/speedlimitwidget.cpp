@@ -41,6 +41,8 @@
 #include <QSlider>
 #include <QSpinBox>
 
+#include "base/unicodestrings.h"
+
 namespace
 {
     using namespace Qt::StringLiterals;
@@ -89,7 +91,7 @@ namespace
             : QSpinBox {parent}
         {
             setRange(0, MAX_LIMIT);
-            setSpecialValueText(u"∞"_s);
+            setSpecialValueText(C_INFINITY);
             setKeyboardTracking(false);
             setToolTip(SpeedLimitWidget::tr("Enter a speed in KiB/s or MiB/s. Without a unit, KiB/s is used."));
             connect(lineEdit(), &QLineEdit::textEdited, parent, &SpeedLimitWidget::edited);
@@ -197,6 +199,12 @@ SpeedLimitWidget::SpeedLimitWidget(QWidget *parent)
     });
     connect(m_spinBox, &QSpinBox::valueChanged, this, [this](const int value)
     {
+        if ((value >= 0) && (m_spinBox->minimum() < 0))
+        {
+            m_spinBox->setMinimum(0);
+            m_spinBox->setSpecialValueText(C_INFINITY);
+        }
+
         if (!m_slider->signalsBlocked())
             syncSlider(value);
         emit edited();
@@ -236,6 +244,13 @@ void SpeedLimitWidget::setValue(const int value)
     m_spinBox->setValue(value);
 }
 
+void SpeedLimitWidget::setMixedValue()
+{
+    m_spinBox->setMinimum(-1);
+    m_spinBox->setSpecialValueText(C_INEQUALITY);
+    m_spinBox->setValue(-1);
+}
+
 void SpeedLimitWidget::syncSlider(const int value)
 {
     int maximum = INITIAL_SCALE;
@@ -244,6 +259,6 @@ void SpeedLimitWidget::syncSlider(const int value)
 
     const QSignalBlocker blocker {m_slider};
     m_slider->setRange(0, positionForSpeed(maximum));
-    m_slider->setValue(positionForSpeed(value));
+    m_slider->setValue(positionForSpeed((value < 0) ? (maximum / 2) : value));
     m_scaleLabel->setText(speedText(maximum, locale()));
 }

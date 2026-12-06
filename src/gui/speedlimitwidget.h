@@ -44,6 +44,7 @@ public:
 
     int value();
     void setValue(int value);
+    void setMixedValue();
 
 signals:
     void edited();
