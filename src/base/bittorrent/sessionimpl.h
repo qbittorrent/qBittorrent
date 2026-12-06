@@ -517,7 +517,9 @@ namespace BitTorrent
 
         void enablePortMapping();
         void disablePortMapping();
+#if LIBTORRENT_VERSION_NUM >= 20012
         void setNATPMPGateway(const QString &gateway);
+#endif
         void addMappedPorts(const QSet<quint16> &ports);
         void removeMappedPorts(const QSet<quint16> &ports);
 
