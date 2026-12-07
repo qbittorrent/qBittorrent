@@ -582,6 +582,13 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         contentURL: "views/filters.html?v=${CACHEID}",
         onContentLoaded: () => {
             highlightSelectedStatus();
+            // Populate the sidebar if sync data arrived before the filters loaded.
+            if (syncMainDataLastResponseId > 0) {
+                updateFiltersList();
+                updateCategoryList();
+                updateTagList();
+                updateTrackerList();
+            }
         },
         column: "filtersColumn",
         height: 300
@@ -716,6 +723,9 @@ window.addEventListener("DOMContentLoaded", async (event) => {
     };
 
     const updateFiltersList = () => {
+        if (document.getElementById("statusFilterList") === null)
+            return;
+
         updateFilter("all", "QBT_TR_JS(All (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
         updateFilter("downloading", "QBT_TR_JS(Downloading (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
         updateFilter("seeding", "QBT_TR_JS(Seeding (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
