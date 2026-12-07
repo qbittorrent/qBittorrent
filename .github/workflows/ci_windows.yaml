@@ -37,7 +37,7 @@ jobs:
             boost_patch_version: "0"
             boost_sha256: "2575e74ffc3ef1cd0babac2c1ee8bdb5782a0ee672b1912da40e5b4b591ca01f"
             libt_build_flags: ""
-        qt_version: ["6.10.3"]
+        qt_version: ["6.12.1"]
         config:
         - os: windows-latest
           arch: x64
@@ -132,6 +132,9 @@ jobs:
         with:
           version: ${{ matrix.qt_version }}
           arch: ${{ matrix.config.qt_arch }}
+          # aqtinstall 3.3.0 does not support the Windows repository layout for Qt 6.11+.
+          # Upstream fix: https://github.com/miurahr/aqtinstall/pull/1000
+          aqtsource: git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7
           archives: qtbase qtsvg qttools
           modules: qtimageformats
           cache: true
