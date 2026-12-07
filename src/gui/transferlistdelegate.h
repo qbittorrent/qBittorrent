@@ -45,6 +45,8 @@ public:
     void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 
 private:
+    void initStyleOption(QStyleOptionViewItem *option, const QModelIndex &index) const override;
+
     ProgressBarPainter m_progressBarPainter;
     mutable int m_nameColHeight = -1;
 };
