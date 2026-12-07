@@ -3252,18 +3252,15 @@ void SessionImpl::disablePortMapping()
     });
 }
 
-#if LIBTORRENT_VERSION_NUM >= 20012
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
 void SessionImpl::setNATPMPGateway(const QString &gateway)
 {
-    const QString trimmedGateway = gateway.trimmed();
-    // Construct a QHostAddress to filter malformed strings
-    const QHostAddress gatewayAddr {trimmedGateway};
-    // An empty string clears the gateway, but it gives a null QHostAddress too
-    if (gatewayAddr.isNull() && !trimmedGateway.isEmpty())
+    QString gatewayAddrStr = gateway.trimmed();
+    if (const QHostAddress gatewayAddr {gatewayAddrStr}; gatewayAddr.isNull() && !gatewayAddrStr.isEmpty())
+    {
+        gatewayAddrStr.clear();
         LogMsg(tr("Invalid NAT-PMP gateway in settings, the default gateway is used. Address: \"%1\"").arg(gateway), Log::WARNING);
-
-    // A null QHostAddress gives an empty string, so libtorrent uses the default gateway
-    const QString gatewayAddrStr = gatewayAddr.toString();
+    }
 
     invokeAsync([this, gatewayAddrStr]
     {
