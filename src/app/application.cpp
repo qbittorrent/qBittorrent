@@ -851,8 +851,8 @@ void Application::allTorrentsFinished()
             return;
 
         m_shutdownConfirmDialog = new ShutdownConfirmDialog(m_window, action);
+        m_shutdownConfirmDialog->setAttribute(Qt::WA_DeleteOnClose);
         const bool isConfirmed = (m_shutdownConfirmDialog->exec() == QDialog::Accepted);
-        delete m_shutdownConfirmDialog; // it may already be deleted by the main window cleanup
         if (!isConfirmed)
             return;
     }
