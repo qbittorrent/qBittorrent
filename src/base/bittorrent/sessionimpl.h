@@ -37,6 +37,7 @@
 #include <libtorrent/fwd.hpp>
 #include <libtorrent/portmap.hpp>
 #include <libtorrent/torrent_handle.hpp>
+#include <libtorrent/version.hpp>
 
 #include <QtContainerFwd>
 #include <QElapsedTimer>
@@ -57,6 +58,10 @@
 #include "session.h"
 #include "sessionstatus.h"
 #include "torrentinfo.h"
+
+#if LIBTORRENT_VERSION_NUM >= 20012
+#define QBT_HAS_NATPMP_GATEWAY_SUPPORT
+#endif
 
 class QString;
 class QTimer;
@@ -517,7 +522,7 @@ namespace BitTorrent
 
         void enablePortMapping();
         void disablePortMapping();
-#if LIBTORRENT_VERSION_NUM >= 20012
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
         void setNATPMPGateway(const QString &gateway);
 #endif
         void addMappedPorts(const QSet<quint16> &ports);

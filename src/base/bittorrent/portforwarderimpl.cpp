@@ -30,8 +30,6 @@
 
 #include <utility>
 
-#include <libtorrent/version.hpp>
-
 #include "base/bittorrent/sessionimpl.h"
 
 PortForwarderImpl::PortForwarderImpl(BitTorrent::SessionImpl *provider, QObject *parent)
@@ -40,7 +38,7 @@ PortForwarderImpl::PortForwarderImpl(BitTorrent::SessionImpl *provider, QObject 
     , m_storeNATPMPGateway {u"Network/PortForwardingNATPMPGateway"_s}
     , m_provider {provider}
 {
-#if LIBTORRENT_VERSION_NUM >= 20012
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
     m_provider->setNATPMPGateway(NATPMPGateway());
 #endif
 
@@ -81,7 +79,7 @@ void PortForwarderImpl::setNATPMPGateway(const QString &gateway)
         return;
 
     m_storeNATPMPGateway = gateway;
-#if LIBTORRENT_VERSION_NUM >= 20012
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
     m_provider->setNATPMPGateway(gateway);
 #endif
 }
