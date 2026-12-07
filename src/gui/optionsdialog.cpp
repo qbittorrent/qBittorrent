@@ -718,7 +718,6 @@ void OptionsDialog::loadDownloadsTabOptions()
     changeSMTPEncryptionPortInfoLabel();
     m_ui->groupMailNotifAuth->setChecked(pref->getMailNotificationSMTPAuth());
     m_ui->mailNotifUsername->setText(pref->getMailNotificationSMTPUsername());
-    m_ui->mailNotifPassword->setText(pref->getMailNotificationSMTPPassword());
 
     m_ui->groupBoxRunOnAdded->setChecked(pref->isAutoRunOnTorrentAddedEnabled());
     m_ui->groupBoxRunOnFinished->setChecked(pref->isAutoRunOnTorrentFinishedEnabled());
@@ -881,7 +880,8 @@ void OptionsDialog::saveDownloadsTabOptions() const
     pref->setMailNotificationSMTPEncryptionType(m_ui->comboSMTPEncryption->currentData().value<Net::SMTPEncryptionType>());
     pref->setMailNotificationSMTPAuth(m_ui->groupMailNotifAuth->isChecked());
     pref->setMailNotificationSMTPUsername(m_ui->mailNotifUsername->text());
-    pref->setMailNotificationSMTPPassword(m_ui->mailNotifPassword->text());
+    if (const QString password = m_ui->mailNotifPassword->text(); !password.isEmpty())
+        pref->setMailNotificationSMTPPassword(password);
 
     pref->setAutoRunOnTorrentAddedEnabled(m_ui->groupBoxRunOnAdded->isChecked());
     pref->setAutoRunOnTorrentAddedProgram(m_ui->lineEditRunOnAdded->text().trimmed());
@@ -984,7 +984,6 @@ void OptionsDialog::loadConnectionTabOptions()
     m_ui->textProxyIP->setText(proxyConf.ip);
     m_ui->spinProxyPort->setValue(proxyConf.port);
     m_ui->textProxyUsername->setText(proxyConf.username);
-    m_ui->textProxyPassword->setText(proxyConf.password);
     m_ui->checkProxyAuth->setChecked(proxyConf.authEnabled);
     m_ui->checkProxyHostnameLookup->setChecked(proxyConf.hostnameLookupEnabled);
 
@@ -1077,13 +1076,14 @@ void OptionsDialog::saveConnectionTabOptions() const
 #endif
 
     auto *proxyConfigManager = Net::ProxyConfigurationManager::instance();
-    Net::ProxyConfiguration proxyConf;
+    Net::ProxyConfiguration proxyConf = proxyConfigManager->proxyConfiguration();
     proxyConf.type = getProxyType();
     proxyConf.ip = getProxyIp();
     proxyConf.port = getProxyPort();
     proxyConf.authEnabled = m_ui->checkProxyAuth->isChecked();
     proxyConf.username = getProxyUsername();
-    proxyConf.password = getProxyPassword();
+    if (const QString password = getProxyPassword(); !password.isEmpty())
+        proxyConf.password = password;
     proxyConf.hostnameLookupEnabled = m_ui->checkProxyHostnameLookup->isChecked();
     proxyConfigManager->setProxyConfiguration(proxyConf);
 
@@ -1482,7 +1482,6 @@ void OptionsDialog::loadWebUITabOptions()
     m_ui->comboDNSService->setCurrentIndex(static_cast<int>(pref->getDynDNSService()));
     m_ui->domainNameTxt->setText(pref->getDynDomainName());
     m_ui->DNSUsernameTxt->setText(pref->getDynDNSUsername());
-    m_ui->DNSPasswordTxt->setText(pref->getDynDNSPassword());
 
     connect(m_ui->checkWebUI, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->textWebUIAddress, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
@@ -1574,7 +1573,8 @@ void OptionsDialog::saveWebUITabOptions() const
     pref->setDynDNSService(static_cast<DNS::Service>(m_ui->comboDNSService->currentIndex()));
     pref->setDynDomainName(m_ui->domainNameTxt->text());
     pref->setDynDNSUsername(m_ui->DNSUsernameTxt->text());
-    pref->setDynDNSPassword(m_ui->DNSPasswordTxt->text());
+    if (const QString password = m_ui->DNSPasswordTxt->text(); !password.isEmpty())
+        pref->setDynDNSPassword(password);
 }
 
 void OptionsDialog::onBtnWebUIAPIKeyCopyClicked()
@@ -2033,15 +2033,12 @@ unsigned short OptionsDialog::getProxyPort() const
 
 QString OptionsDialog::getProxyUsername() const
 {
-    QString username = m_ui->textProxyUsername->text().trimmed();
-    return username;
+    return m_ui->textProxyUsername->text().trimmed();
 }
 
 QString OptionsDialog::getProxyPassword() const
 {
-    QString password = m_ui->textProxyPassword->text();
-    password = password.trimmed();
-    return password;
+    return m_ui->textProxyPassword->text().trimmed();
 }
 
 // Locale Settings
