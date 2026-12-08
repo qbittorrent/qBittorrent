@@ -305,13 +305,7 @@ bool AutoDownloadRule::matchesEpisodeFilterExpression(const QString &articleTitl
 
         // We need to trim leading zeroes, but if it's all zeros then we want episode zero.
         while ((episode.size() > 1) && episode.startsWith(u'0'))
-        {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
             episode.slice(1);
-#else
-            episode = episode.sliced(1);
-#endif
-        }
 
         if (episode.contains(u'-'))
         { // Range detected

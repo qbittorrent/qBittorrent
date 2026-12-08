@@ -120,11 +120,7 @@ bool Http::Connection::processRequest()
     {
     case RequestParser::ParseStatus::OK:
         {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
             m_receivedData.slice(result.frameSize);
-#else
-            m_receivedData.remove(0, result.frameSize);
-#endif
 
             const Environment env {m_socket->localAddress(), m_socket->localPort(), m_socket->peerAddress(), m_socket->peerPort()};
 
