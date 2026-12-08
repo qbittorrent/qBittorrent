@@ -39,6 +39,7 @@
 #include <QMimeType>
 #include <QNetworkCookie>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QThread>
 #include <QUrl>
 
@@ -326,7 +327,22 @@ void WebApplication::setUsername(const QString &username)
 
 void WebApplication::setPasswordHash(const QByteArray &passwordHash)
 {
+    if (passwordHash == m_passwordHash)
+        return;
+
     m_passwordHash = passwordHash;
+
+    // terminate all other sessions
+    Algorithm::removeIf(m_sessions, [this](const QString &, const WebSession *session)
+    {
+        if ((session != m_currentSession) && (session->type() == WebSessionType::CookieBased))
+        {
+            delete session;
+            return true;
+        }
+
+        return false;
+    });
 }
 
 void WebApplication::processAPIRequest(const QString &endpoint, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
@@ -695,7 +711,10 @@ void WebApplication::sendFile(const Path &path, const Http::HeaderMap &commonHea
 
 void WebApplication::processRequest(const Http::Request &request, const Http::Environment &env, Http::ResponseWriter &responseWriter)
 {
-    m_currentSession = nullptr;
+    Q_ASSERT(!m_currentSession);
+    // clear the 'current session' pointer when the request is processed
+    [[maybe_unused]] const auto currentSessionGuard = qScopeGuard([this] { m_currentSession = nullptr; });
+
     m_request = request;
     m_env = env;
     m_cookieBasedSessionStateChange = SessionStateChange::None;
