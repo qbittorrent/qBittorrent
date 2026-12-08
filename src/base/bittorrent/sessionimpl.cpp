@@ -3276,6 +3276,7 @@ void SessionImpl::setNATPMPGateway(const QString &gateway)
             return;
 
         // Closing NAT-PMP drops the extra mappings that were added to it, so add them again.
+        // Add them in this task, so that a removeMappedPorts() queued meanwhile still finds them.
         QSet<quint16> ports;
         for (const auto &[port, handles] : asConst(m_mappedPorts).asKeyValueRange())
         {
@@ -3289,7 +3290,7 @@ void SessionImpl::setNATPMPGateway(const QString &gateway)
         enablePack.set_bool(lt::settings_pack::enable_natpmp, true);
         m_nativeSession->apply_settings(std::move(enablePack));
 
-        addMappedPorts(ports);
+        doAddMappedPorts(ports);
 
         LogMsg(tr("NAT-PMP restarted to apply the gateway change"), Log::INFO);
     });
@@ -3303,23 +3304,28 @@ void SessionImpl::addMappedPorts(const QSet<quint16> &ports)
         if (!m_isPortMappingEnabled)
             return;
 
-        for (const quint16 port : ports)
-        {
-            if (!m_mappedPorts.contains(port))
-            {
-                std::vector<lt::port_mapping_t> handles = m_nativeSession->add_port_mapping(lt::session::tcp, port, port);
-                const bool hasInvalid = std::erase_if(handles, [](const lt::port_mapping_t handle)
-                {
-                    return (handle < lt::port_mapping_t {0});
-                }) > 0;
-                if (hasInvalid)
-                    LogMsg(tr("Failed to add port mapping. Port: %1").arg(QString::number(port)), Log::WARNING);
-
-                if (!handles.empty())
-                    m_mappedPorts.insert(port, handles);
-            }
-        }
+        doAddMappedPorts(ports);
     });
+}
+
+void SessionImpl::doAddMappedPorts(const QSet<quint16> &ports)
+{
+    for (const quint16 port : ports)
+    {
+        if (!m_mappedPorts.contains(port))
+        {
+            std::vector<lt::port_mapping_t> handles = m_nativeSession->add_port_mapping(lt::session::tcp, port, port);
+            const bool hasInvalid = std::erase_if(handles, [](const lt::port_mapping_t handle)
+            {
+                return (handle < lt::port_mapping_t {0});
+            }) > 0;
+            if (hasInvalid)
+                LogMsg(tr("Failed to add port mapping. Port: %1").arg(QString::number(port)), Log::WARNING);
+
+            if (!handles.empty())
+                m_mappedPorts.insert(port, handles);
+        }
+    }
 }
 
 void SessionImpl::removeMappedPorts(const QSet<quint16> &ports)

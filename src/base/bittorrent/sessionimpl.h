@@ -526,6 +526,7 @@ namespace BitTorrent
         void setNATPMPGateway(const QString &gateway);
 #endif
         void addMappedPorts(const QSet<quint16> &ports);
+        void doAddMappedPorts(const QSet<quint16> &ports);
         void removeMappedPorts(const QSet<quint16> &ports);
 
         template <typename Func>
