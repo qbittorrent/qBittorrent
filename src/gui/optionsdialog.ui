@@ -598,30 +598,40 @@
                  </property>
                  <layout class="QVBoxLayout" name="verticalLayout_22">
                   <item>
-                   <widget class="QCheckBox" name="checkMinimizeToSysTray">
-                    <property name="toolTip">
-                     <string>When minimizing, the main window is closed and must be reopened from the systray icon</string>
-                    </property>
-                    <property name="text">
-                     <string>Minimize qBittorrent to notification area</string>
-                    </property>
-                    <property name="checked">
-                     <bool>false</bool>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QLabel" name="labelMinimizeToSysTrayWayland">
-                    <property name="text">
-                     <string>This option does not work when qBittorrent is running on Wayland</string>
-                    </property>
-                    <property name="visible">
-                     <bool>false</bool>
-                    </property>
-                    <property name="wordWrap">
-                     <bool>true</bool>
-                    </property>
-                   </widget>
+                   <layout class="QHBoxLayout" name="horizontalLayout_waylandNote">
+                    <item>
+                     <widget class="QCheckBox" name="checkMinimizeToSysTray">
+                      <property name="toolTip">
+                       <string>When minimizing, the main window is closed and must be reopened from the systray icon</string>
+                      </property>
+                      <property name="text">
+                       <string>Minimize qBittorrent to notification area</string>
+                      </property>
+                      <property name="checked">
+                       <bool>false</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="labelMinimizeToSysTrayWayland">
+                      <property name="text">
+                       <string>(This option does not work when qBittorrent is running on Wayland)</string>
+                      </property>
+                      <property name="visible">
+                       <bool>false</bool>
+                      </property>
+                      <property name="wordWrap">
+                       <bool>true</bool>
+                      </property>
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
                   </item>
                   <item>
                    <widget class="QCheckBox" name="checkCloseToSystray">
