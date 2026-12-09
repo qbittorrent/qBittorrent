@@ -107,7 +107,7 @@ namespace
 
         const int lengthOffset = sizeof(quint32);
         if (data.size() < lengthOffset)
-            return nonstd::make_unexpected(ParseMessageErrorType::DataIncomplete);
+            return nonstd::unexpected(ParseMessageErrorType::DataIncomplete);
 
         QDataStream ds {data};
         quint32 remaining = 0;
@@ -117,10 +117,10 @@ namespace
             return QString();
 
         if (remaining > MAX_MESSAGE_SIZE)  // drop suspiciously large data
-            return nonstd::make_unexpected(ParseMessageErrorType::DataInvalid);
+            return nonstd::unexpected(ParseMessageErrorType::DataInvalid);
 
         if ((data.size() - lengthOffset) < remaining)
-            return nonstd::make_unexpected(ParseMessageErrorType::DataIncomplete);
+            return nonstd::unexpected(ParseMessageErrorType::DataIncomplete);
 
         return QString::fromUtf8((data.constData() + lengthOffset), remaining);
     }

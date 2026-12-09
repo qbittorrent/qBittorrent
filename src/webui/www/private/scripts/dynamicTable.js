@@ -79,7 +79,6 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.dynamicTableDivId = dynamicTableDivId;
             this.dynamicTableFixedHeaderDivId = dynamicTableFixedHeaderDivId;
             this.dynamicTableDiv = document.getElementById(dynamicTableDivId);
-            this.useVirtualList = clientData.get("use_virtual_list") ?? true;
             this.fixedTableHeader = document.querySelector(`#${dynamicTableFixedHeaderDivId} thead tr`);
             // the body table is the direct child; the fixed header table is nested in a child div
             this.table = this.dynamicTableDiv.querySelector(":scope > table");
@@ -110,8 +109,6 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         setupVirtualList() {
-            if (!this.useVirtualList)
-                return;
             this.table.style.position = "relative";
 
             this.renderedOffset = this.dynamicTableDiv.scrollTop;
@@ -129,12 +126,10 @@ window.qBittorrent.DynamicTable ??= (() => {
         setupCommonEvents() {
             this.dynamicTableDiv.addEventListener("scroll", (e) => {
                 // rerender on vertical scroll
-                if (this.useVirtualList) {
-                    const scrollTop = this.dynamicTableDiv.scrollTop;
-                    if (scrollTop !== this.renderedOffset) {
-                        this.renderedOffset = scrollTop;
-                        this.rerender();
-                    }
+                const scrollTop = this.dynamicTableDiv.scrollTop;
+                if (scrollTop !== this.renderedOffset) {
+                    this.renderedOffset = scrollTop;
+                    this.rerender();
                 }
             });
 
@@ -167,7 +162,8 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             this.dynamicTableDiv.addEventListener("contextmenu", (e) => {
                 const tr = e.target.closest("tr");
-                if (!tr)
+                // the header row is no row to select
+                if ((tr === null) || (tr.rowId === undefined))
                     return;
 
                 if (!this.isRowSelected(tr.rowId)) {
@@ -178,7 +174,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             this.dynamicTableDiv.addEventListener("touchstart", (e) => {
                 const tr = e.target.closest("tr");
-                if (!tr)
+                if ((tr === null) || (tr.rowId === undefined))
                     return;
 
                 if (!this.isRowSelected(tr.rowId)) {
@@ -451,8 +447,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.colgroup.children[pos].style.width = `${column.width}px`;
             this.fixedTableHeaderColgroup.children[pos].style.width = `${column.width}px`;
             // rerender on column resize
-            if (this.useVirtualList)
-                this.rerender();
+            this.rerender();
 
             column.onResize?.(column.name);
         }
@@ -491,13 +486,11 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             const menuId = `${this.dynamicTableDivId}_headerMenu`;
 
-            // reuse menu if already exists
-            let ul = document.getElementById(menuId);
-            if (ul === null) {
-                ul = document.createElement("ul");
-                ul.id = menuId;
-                ul.className = "contextMenu scrollableMenu";
-            }
+            // replace the menu of an earlier table, whose listeners would keep that table alive
+            document.getElementById(menuId)?.remove();
+            const ul = document.createElement("ul");
+            ul.id = menuId;
+            ul.className = "contextMenu scrollableMenu";
 
             const createLi = (columnName, text) => {
                 const anchor = document.createElement("a");
@@ -529,9 +522,6 @@ window.qBittorrent.DynamicTable ??= (() => {
                 this.showColumn(action, this.columns[action].visible === "0");
             }.bind(this);
 
-            // recreate child elements when reusing (enables the context menu to work correctly)
-            ul.replaceChildren();
-
             for (let i = 0; i < this.columns.length; ++i) {
                 const text = this.columns[i].caption;
                 if (text === "")
@@ -554,8 +544,8 @@ window.qBittorrent.DynamicTable ??= (() => {
                 return li;
             };
 
-            const autoResizeAllElement = createResizeElement("QBT_TR(Resize All)QBT_TR[CONTEXT=ListWidget]", "#autoResizeAllAction");
-            const autoResizeElement = createResizeElement("QBT_TR(Resize)QBT_TR[CONTEXT=ListWidget]", "#autoResizeAction");
+            const autoResizeAllElement = createResizeElement("QBT_TR_JS(Resize All)QBT_TR[CONTEXT=ListWidget]", "#autoResizeAllAction");
+            const autoResizeElement = createResizeElement("QBT_TR_JS(Resize)QBT_TR[CONTEXT=ListWidget]", "#autoResizeAction");
 
             ul.firstElementChild.classList.add("separator");
             ul.insertBefore(autoResizeAllElement, ul.firstElementChild);
@@ -839,14 +829,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     this.selectedRows.push(row.rowId);
                 }
                 else if (select) {
-                    if (this.useVirtualList) {
-                        this.selectedRows.push(row.rowId);
-                    }
-                    else {
-                        const tr = this.getTrByRowId(row.rowId);
-                        if ((tr !== null) && !tr.classList.contains("invisible"))
-                            this.selectedRows.push(row.rowId);
-                    }
+                    this.selectedRows.push(row.rowId);
                 }
             }
             this.setRowClass();
@@ -954,58 +937,8 @@ window.qBittorrent.DynamicTable ??= (() => {
             const rowIds = new Set(rows.map(row => row.rowId));
             window.qBittorrent.Misc.filterInPlace(this.selectedRows, (selectedRow => rowIds.has(selectedRow)));
 
-            if (this.useVirtualList) {
-                // rerender on table update
-                this.rerender(rows);
-            }
-            else {
-                const trs = [...this.getTrs()];
-                const trMap = new Map(trs.map(tr => [tr.rowId, tr]));
-
-                for (const row of rows) {
-                    const rowId = row.rowId;
-                    const existingTr = trMap.get(rowId);
-                    if (existingTr !== undefined) {
-                        this.updateRow(existingTr, fullUpdate);
-                    }
-                    else {
-                        const tr = this.createRowElement(row);
-
-                        // TODO look into using DocumentFragment or appending all trs at once for add'l performance gains
-                        // add to end of table - we'll move into the proper order later
-                        this.tableBody.appendChild(tr);
-                        trMap.set(rowId, tr);
-
-                        this.updateRow(tr, true);
-                    }
-                }
-
-                // reorder table rows
-                let prevTr = null;
-                for (const [rowPos, { rowId }] of rows.entries()) {
-                    const tr = trMap.get(rowId);
-                    trMap.delete(rowId);
-
-                    const isInCorrectLocation = rowId === trs[rowPos]?.rowId;
-                    if (!isInCorrectLocation) {
-                        // move row into correct location
-                        if (prevTr === null) {
-                            // insert as first row in table
-                            if (trs.length === 0)
-                                this.tableBody.append(tr);
-                            else
-                                trs[0].before(tr);
-                        }
-                        else {
-                            prevTr.after(tr);
-                        }
-                    }
-                    prevTr = tr;
-                }
-
-                for (const tr of trMap.values())
-                    tr.remove();
-            }
+            // rerender on table update
+            this.rerender(rows);
         }
 
         rerender(rows = this.getFilteredAndSortedRows()) {
@@ -1085,11 +1018,9 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             tr.className = "";
 
-            if (this.useVirtualList) {
-                tr.style.position = "absolute";
-                tr.style.top = `${top}px`;
-                tr.style.height = `${this.rowHeight}px`;
-            }
+            tr.style.position = "absolute";
+            tr.style.top = `${top}px`;
+            tr.style.height = `${this.rowHeight}px`;
         }
 
         getRowData(row, fullUpdate) {
@@ -1103,10 +1034,8 @@ window.qBittorrent.DynamicTable ??= (() => {
             const tds = this.getRowCells(tr);
             for (let i = 0; i < this.columns.length; ++i) {
                 // required due to position: absolute breaks table layout
-                if (this.useVirtualList) {
-                    tds[i].style.width = `${this.columns[i].width}px`;
-                    tds[i].style.maxWidth = `${this.columns[i].width}px`;
-                }
+                tds[i].style.width = `${this.columns[i].width}px`;
+                tds[i].style.maxWidth = `${this.columns[i].width}px`;
                 if (this.columns[i].dataProperties.some(prop => Object.hasOwn(data, prop)))
                     this.columns[i].updateTd(tds[i], row);
             }
@@ -1116,25 +1045,13 @@ window.qBittorrent.DynamicTable ??= (() => {
         removeRow(rowId) {
             this.selectedRows.erase(rowId);
             this.rows.delete(rowId);
-            if (this.useVirtualList) {
-                this.rerender();
-            }
-            else {
-                const tr = this.getTrByRowId(rowId);
-                tr?.remove();
-            }
+            this.rerender();
         }
 
         clear() {
             this.deselectAll();
             this.rows.clear();
-            if (this.useVirtualList) {
-                this.rerender();
-            }
-            else {
-                for (const tr of this.getTrs())
-                    tr.remove();
-            }
+            this.rerender();
         }
 
         selectedRowsIds() {
@@ -1196,44 +1113,45 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         initColumns() {
             this.newColumn("priority", "", "#", 30, true);
-            this.newColumn("state_icon", "", "QBT_TR(Status Icon)QBT_TR[CONTEXT=TransferListModel]", 30, false);
-            this.newColumn("name", "", "QBT_TR(Name)QBT_TR[CONTEXT=TransferListModel]", 200, true);
-            this.newColumn("size", "", "QBT_TR(Size)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("total_size", "", "QBT_TR(Total Size)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("progress", "", "QBT_TR(Progress)QBT_TR[CONTEXT=TransferListModel]", 85, true);
-            this.newColumn("status", "", "QBT_TR(Status)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("num_seeds", "", "QBT_TR(Seeds)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("num_leechs", "", "QBT_TR(Peers)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("dlspeed", "", "QBT_TR(Down Speed)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("upspeed", "", "QBT_TR(Up Speed)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("eta", "", "QBT_TR(ETA)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("ratio", "", "QBT_TR(Ratio)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("popularity", "", "QBT_TR(Popularity)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("category", "", "QBT_TR(Category)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("tags", "", "QBT_TR(Tags)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("creation_date", "", "QBT_TR(Created On)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("added_on", "", "QBT_TR(Added On)QBT_TR[CONTEXT=TransferListModel]", 100, true);
-            this.newColumn("completion_on", "", "QBT_TR(Completed On)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("tracker", "", "QBT_TR(Tracker)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("dl_limit", "", "QBT_TR(Down Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("up_limit", "", "QBT_TR(Up Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("downloaded", "", "QBT_TR(Downloaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("uploaded", "", "QBT_TR(Uploaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("downloaded_session", "", "QBT_TR(Session Downloaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("uploaded_session", "", "QBT_TR(Session Uploaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("amount_left", "", "QBT_TR(Remaining)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("time_active", "", "QBT_TR(Time Active)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("save_path", "", "QBT_TR(Save path)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("completed", "", "QBT_TR(Completed)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("max_ratio", "", "QBT_TR(Ratio Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("seen_complete", "", "QBT_TR(Last Seen Complete)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("last_activity", "", "QBT_TR(Last Activity)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("availability", "", "QBT_TR(Availability)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("download_path", "", "QBT_TR(Incomplete Save Path)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("infohash_v1", "", "QBT_TR(Info Hash v1)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("infohash_v2", "", "QBT_TR(Info Hash v2)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("reannounce", "", "QBT_TR(Reannounce In)QBT_TR[CONTEXT=TransferListModel]", 100, false);
-            this.newColumn("private", "", "QBT_TR(Private)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("state_icon", "", "QBT_TR_JS(Status Icon)QBT_TR[CONTEXT=TransferListModel]", 30, false);
+            this.newColumn("name", "", "QBT_TR_JS(Name)QBT_TR[CONTEXT=TransferListModel]", 200, true);
+            this.newColumn("size", "", "QBT_TR_JS(Size)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("total_size", "", "QBT_TR_JS(Total Size)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("progress", "", "QBT_TR_JS(Progress)QBT_TR[CONTEXT=TransferListModel]", 85, true);
+            this.newColumn("status", "", "QBT_TR_JS(Status)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("num_seeds", "", "QBT_TR_JS(Seeds)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("num_leechs", "", "QBT_TR_JS(Peers)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("dlspeed", "", "QBT_TR_JS(Down Speed)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("upspeed", "", "QBT_TR_JS(Up Speed)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("eta", "", "QBT_TR_JS(ETA)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("ratio", "", "QBT_TR_JS(Ratio)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("popularity", "", "QBT_TR_JS(Popularity)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("category", "", "QBT_TR_JS(Category)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("tags", "", "QBT_TR_JS(Tags)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("creation_date", "", "QBT_TR_JS(Created On)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("added_on", "", "QBT_TR_JS(Added On)QBT_TR[CONTEXT=TransferListModel]", 100, true);
+            this.newColumn("completion_on", "", "QBT_TR_JS(Completed On)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("tracker", "", "QBT_TR_JS(Tracker)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("dl_limit", "", "QBT_TR_JS(Down Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("up_limit", "", "QBT_TR_JS(Up Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("downloaded", "", "QBT_TR_JS(Downloaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("uploaded", "", "QBT_TR_JS(Uploaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("downloaded_session", "", "QBT_TR_JS(Session Downloaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("uploaded_session", "", "QBT_TR_JS(Session Uploaded)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("amount_left", "", "QBT_TR_JS(Remaining)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("time_active", "", "QBT_TR_JS(Time Active)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("save_path", "", "QBT_TR_JS(Save path)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("completed", "", "QBT_TR_JS(Completed)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("max_ratio", "", "QBT_TR_JS(Ratio Limit)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("seen_complete", "", "QBT_TR_JS(Last Seen Complete)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("last_activity", "", "QBT_TR_JS(Last Activity)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("availability", "", "QBT_TR_JS(Availability)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("download_path", "", "QBT_TR_JS(Incomplete Save Path)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("infohash_v1", "", "QBT_TR_JS(Info Hash v1)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("infohash_v2", "", "QBT_TR_JS(Info Hash v2)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("reannounce", "", "QBT_TR_JS(Reannounce In)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("private", "", "QBT_TR_JS(Private)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("super_seeding", "", "QBT_TR_JS(Super Seeding)QBT_TR[CONTEXT=TransferListModel]", 100, false);
 
             this.columns["state_icon"].dataProperties[0] = "state";
             this.columns["name"].dataProperties.push("state");
@@ -1353,9 +1271,21 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             const displayInfohash = function(td, row) {
                 const sourceInfohash = this.getRowValue(row);
-                const infohash = (sourceInfohash !== "") ? sourceInfohash : "QBT_TR(N/A)QBT_TR[CONTEXT=TransferListDelegate]";
+                const infohash = (sourceInfohash !== "") ? sourceInfohash : "QBT_TR_JS(N/A)QBT_TR[CONTEXT=TransferListDelegate]";
                 td.textContent = infohash;
                 td.title = infohash;
+            };
+
+            const displayYesNo = function(td, row) {
+                const hasMetadata = row["full_data"].has_metadata;
+                const value = this.getRowValue(row);
+                const string = hasMetadata
+                    ? (value
+                        ? "QBT_TR_JS(Yes)QBT_TR[CONTEXT=PropertiesWidget]"
+                        : "QBT_TR_JS(No)QBT_TR[CONTEXT=PropertiesWidget]")
+                    : "QBT_TR_JS(N/A)QBT_TR[CONTEXT=PropertiesWidget]";
+                td.textContent = string;
+                td.title = string;
             };
 
             // state_icon
@@ -1402,58 +1332,58 @@ window.qBittorrent.DynamicTable ??= (() => {
                 let status;
                 switch (state) {
                     case "downloading":
-                        status = "QBT_TR(Downloading)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Downloading)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "stalledDL":
-                        status = "QBT_TR(Stalled)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Stalled)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "metaDL":
-                        status = "QBT_TR(Downloading metadata)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Downloading metadata)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "forcedMetaDL":
-                        status = "QBT_TR([F] Downloading metadata)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS([F] Downloading metadata)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "forcedDL":
-                        status = "QBT_TR([F] Downloading)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS([F] Downloading)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "uploading":
                     case "stalledUP":
-                        status = "QBT_TR(Seeding)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Seeding)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "forcedUP":
-                        status = "QBT_TR([F] Seeding)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS([F] Seeding)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "queuedDL":
                     case "queuedUP":
-                        status = "QBT_TR(Queued)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Queued)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "checkingDL":
                     case "checkingUP":
-                        status = "QBT_TR(Checking)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Checking)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "queuedForChecking":
-                        status = "QBT_TR(Queued for checking)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Queued for checking)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "checkingResumeData":
-                        status = "QBT_TR(Checking resume data)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Checking resume data)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "stoppedDL":
-                        status = "QBT_TR(Stopped)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Stopped)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "stoppedUP":
-                        status = "QBT_TR(Completed)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Completed)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "moving":
-                        status = "QBT_TR(Moving)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Moving)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "missingFiles":
-                        status = "QBT_TR(Missing Files)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Missing Files)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     case "error":
-                        status = "QBT_TR(Errored)QBT_TR[CONTEXT=TransferListDelegate]";
+                        status = "QBT_TR_JS(Errored)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
                     default:
-                        status = "QBT_TR(Unknown)QBT_TR[CONTEXT=HttpServer]";
+                        status = "QBT_TR_JS(Unknown)QBT_TR[CONTEXT=HttpServer]";
                 }
 
                 td.textContent = status;
@@ -1482,10 +1412,11 @@ window.qBittorrent.DynamicTable ??= (() => {
                 return compareNumbers(row1_val, row2_val);
             };
 
+            const nameCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
             const compareNames = function(row1, row2) {
                 const row1Val = this.getRowValue(row1);
                 const row2Val = this.getRowValue(row2);
-                return row1Val.localeCompare(row2Val, undefined, { numeric: true, sensitivity: "base" });
+                return nameCollator.compare(row1Val, row2Val);
             };
 
             // name, category, tags
@@ -1571,7 +1502,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const activeTime = this.getRowValue(row, 0);
                 const seedingTime = this.getRowValue(row, 1);
                 const time = (seedingTime > 0)
-                    ? ("QBT_TR(%1 (seeded for %2))QBT_TR[CONTEXT=TransferListDelegate]"
+                    ? ("QBT_TR_JS(%1 (seeded for %2))QBT_TR[CONTEXT=TransferListDelegate]"
                         .replace("%1", window.qBittorrent.Misc.friendlyDuration(activeTime))
                         .replace("%2", window.qBittorrent.Misc.friendlyDuration(seedingTime)))
                     : window.qBittorrent.Misc.friendlyDuration(activeTime);
@@ -1596,7 +1527,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     td.title = "∞";
                 }
                 else {
-                    const formattedVal = "QBT_TR(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]".replace("%1", window.qBittorrent.Misc.friendlyDuration((Date.now() / 1000) - val));
+                    const formattedVal = "QBT_TR_JS(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]".replace("%1", window.qBittorrent.Misc.friendlyDuration((Date.now() / 1000) - val));
                     td.textContent = formattedVal;
                     td.title = formattedVal;
                 }
@@ -1620,18 +1551,9 @@ window.qBittorrent.DynamicTable ??= (() => {
                 td.title = time;
             };
 
-            // private
-            this.columns["private"].updateTd = function(td, row) {
-                const hasMetadata = row["full_data"].has_metadata;
-                const isPrivate = this.getRowValue(row);
-                const string = hasMetadata
-                    ? (isPrivate
-                        ? "QBT_TR(Yes)QBT_TR[CONTEXT=PropertiesWidget]"
-                        : "QBT_TR(No)QBT_TR[CONTEXT=PropertiesWidget]")
-                    : "QBT_TR(N/A)QBT_TR[CONTEXT=PropertiesWidget]";
-                td.textContent = string;
-                td.title = string;
-            };
+            // private, super_seeding
+            this.columns["private"].updateTd = displayYesNo;
+            this.columns["super_seeding"].updateTd = displayYesNo;
         }
 
         applyFilter(row, filterName, category, tag, trackerHost, filterTerms) {
@@ -1895,21 +1817,21 @@ window.qBittorrent.DynamicTable ??= (() => {
 
     class TorrentPeersTable extends DynamicTable {
         initColumns() {
-            this.newColumn("country", "", "QBT_TR(Country/Region)QBT_TR[CONTEXT=PeerListWidget]", 22, true);
-            this.newColumn("ip", "", "QBT_TR(IP/Address)QBT_TR[CONTEXT=PeerListWidget]", 80, true);
-            this.newColumn("port", "", "QBT_TR(Port)QBT_TR[CONTEXT=PeerListWidget]", 35, true);
-            this.newColumn("connection", "", "QBT_TR(Connection)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
-            this.newColumn("flags", "", "QBT_TR(Flags)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
-            this.newColumn("client", "", "QBT_TR(Client)QBT_TR[CONTEXT=PeerListWidget]", 140, true);
-            this.newColumn("peer_id_client", "", "QBT_TR(Peer ID Client)QBT_TR[CONTEXT=PeerListWidget]", 60, false);
-            this.newColumn("progress", "", "QBT_TR(Progress)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
-            this.newColumn("dl_speed", "", "QBT_TR(Down Speed)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
-            this.newColumn("up_speed", "", "QBT_TR(Up Speed)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
-            this.newColumn("downloaded", "", "QBT_TR(Downloaded)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
-            this.newColumn("uploaded", "", "QBT_TR(Uploaded)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
-            this.newColumn("relevance", "", "QBT_TR(Relevance)QBT_TR[CONTEXT=PeerListWidget]", 30, true);
-            this.newColumn("contribution", "", "QBT_TR(Contribution)QBT_TR[CONTEXT=PeerListWidget]", 30, true);
-            this.newColumn("files", "", "QBT_TR(Files)QBT_TR[CONTEXT=PeerListWidget]", 100, true);
+            this.newColumn("country", "", "QBT_TR_JS(Country/Region)QBT_TR[CONTEXT=PeerListWidget]", 22, true);
+            this.newColumn("ip", "", "QBT_TR_JS(IP/Address)QBT_TR[CONTEXT=PeerListWidget]", 80, true);
+            this.newColumn("port", "", "QBT_TR_JS(Port)QBT_TR[CONTEXT=PeerListWidget]", 35, true);
+            this.newColumn("connection", "", "QBT_TR_JS(Connection)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
+            this.newColumn("flags", "", "QBT_TR_JS(Flags)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
+            this.newColumn("client", "", "QBT_TR_JS(Client)QBT_TR[CONTEXT=PeerListWidget]", 140, true);
+            this.newColumn("peer_id_client", "", "QBT_TR_JS(Peer ID Client)QBT_TR[CONTEXT=PeerListWidget]", 60, false);
+            this.newColumn("progress", "", "QBT_TR_JS(Progress)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
+            this.newColumn("dl_speed", "", "QBT_TR_JS(Down Speed)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
+            this.newColumn("up_speed", "", "QBT_TR_JS(Up Speed)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
+            this.newColumn("downloaded", "", "QBT_TR_JS(Downloaded)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
+            this.newColumn("uploaded", "", "QBT_TR_JS(Uploaded)QBT_TR[CONTEXT=PeerListWidget]", 50, true);
+            this.newColumn("relevance", "", "QBT_TR_JS(Relevance)QBT_TR[CONTEXT=PeerListWidget]", 30, true);
+            this.newColumn("contribution", "", "QBT_TR_JS(Contribution)QBT_TR[CONTEXT=PeerListWidget]", 30, true);
+            this.newColumn("files", "", "QBT_TR_JS(Files)QBT_TR[CONTEXT=PeerListWidget]", 100, true);
 
             this.columns["country"].dataProperties.push("country_code");
             this.columns["ip"].dataProperties.push("host_name");
@@ -1963,12 +1885,6 @@ window.qBittorrent.DynamicTable ??= (() => {
                 td.textContent = displayValue;
                 td.title = displayValue;
             };
-            this.columns["ip"].compareRows = function(row1, row2) {
-                const ip1 = this.getRowValue(row1);
-                const ip2 = this.getRowValue(row2);
-
-                return window.qBittorrent.Misc.naturalSortCollator.compare(ip1, ip2);
-            };
 
             // flags
             this.columns["flags"].updateTd = function(td, row) {
@@ -2007,13 +1923,13 @@ window.qBittorrent.DynamicTable ??= (() => {
 
     class SearchResultsTable extends DynamicTable {
         initColumns() {
-            this.newColumn("fileName", "", "QBT_TR(Name)QBT_TR[CONTEXT=SearchResultsTable]", 500, true);
-            this.newColumn("fileSize", "", "QBT_TR(Size)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
-            this.newColumn("nbSeeders", "", "QBT_TR(Seeders)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
-            this.newColumn("nbLeechers", "", "QBT_TR(Leechers)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
-            this.newColumn("engineFullName", "", "QBT_TR(Engine)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
-            this.newColumn("siteUrl", "", "QBT_TR(Engine URL)QBT_TR[CONTEXT=SearchResultsTable]", 250, true);
-            this.newColumn("pubDate", "", "QBT_TR(Published On)QBT_TR[CONTEXT=SearchResultsTable]", 200, true);
+            this.newColumn("fileName", "", "QBT_TR_JS(Name)QBT_TR[CONTEXT=SearchResultsTable]", 500, true);
+            this.newColumn("fileSize", "", "QBT_TR_JS(Size)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
+            this.newColumn("nbSeeders", "", "QBT_TR_JS(Seeders)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
+            this.newColumn("nbLeechers", "", "QBT_TR_JS(Leechers)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
+            this.newColumn("engineFullName", "", "QBT_TR_JS(Engine)QBT_TR[CONTEXT=SearchResultsTable]", 100, true);
+            this.newColumn("siteUrl", "", "QBT_TR_JS(Engine URL)QBT_TR[CONTEXT=SearchResultsTable]", 250, true);
+            this.newColumn("pubDate", "", "QBT_TR_JS(Published On)QBT_TR[CONTEXT=SearchResultsTable]", 200, true);
 
             this.initColumnsFunctions();
         }
@@ -2115,10 +2031,10 @@ window.qBittorrent.DynamicTable ??= (() => {
 
     class SearchPluginsTable extends DynamicTable {
         initColumns() {
-            this.newColumn("fullName", "", "QBT_TR(Name)QBT_TR[CONTEXT=SearchPluginsTable]", 175, true);
-            this.newColumn("version", "", "QBT_TR(Version)QBT_TR[CONTEXT=SearchPluginsTable]", 100, true);
-            this.newColumn("url", "", "QBT_TR(URL)QBT_TR[CONTEXT=SearchPluginsTable]", 175, true);
-            this.newColumn("enabled", "", "QBT_TR(Enabled)QBT_TR[CONTEXT=SearchPluginsTable]", 100, true);
+            this.newColumn("fullName", "", "QBT_TR_JS(Name)QBT_TR[CONTEXT=SearchPluginsTable]", 175, true);
+            this.newColumn("version", "", "QBT_TR_JS(Version)QBT_TR[CONTEXT=SearchPluginsTable]", 100, true);
+            this.newColumn("url", "", "QBT_TR_JS(URL)QBT_TR[CONTEXT=SearchPluginsTable]", 175, true);
+            this.newColumn("enabled", "", "QBT_TR_JS(Enabled)QBT_TR[CONTEXT=SearchPluginsTable]", 100, true);
 
             this.initColumnsFunctions();
         }
@@ -2127,14 +2043,14 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.columns["enabled"].updateTd = function(td, row) {
                 const value = this.getRowValue(row);
                 if (value) {
-                    td.textContent = "QBT_TR(Yes)QBT_TR[CONTEXT=SearchPluginsTable]";
-                    td.title = "QBT_TR(Yes)QBT_TR[CONTEXT=SearchPluginsTable]";
+                    td.textContent = "QBT_TR_JS(Yes)QBT_TR[CONTEXT=SearchPluginsTable]";
+                    td.title = "QBT_TR_JS(Yes)QBT_TR[CONTEXT=SearchPluginsTable]";
                     td.closest("tr").classList.add("green");
                     td.closest("tr").classList.remove("red");
                 }
                 else {
-                    td.textContent = "QBT_TR(No)QBT_TR[CONTEXT=SearchPluginsTable]";
-                    td.title = "QBT_TR(No)QBT_TR[CONTEXT=SearchPluginsTable]";
+                    td.textContent = "QBT_TR_JS(No)QBT_TR[CONTEXT=SearchPluginsTable]";
+                    td.title = "QBT_TR_JS(No)QBT_TR[CONTEXT=SearchPluginsTable]";
                     td.closest("tr").classList.add("red");
                     td.closest("tr").classList.remove("green");
                 }
@@ -2151,42 +2067,6 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         toggleTrackerCollapsed(id) {
             this.collapseState.set(id, !this.isTrackerCollapsed(id));
-            this.#updateTrackerRowState(id, this.isTrackerCollapsed(id));
-        }
-
-        #updateEndpointVisibility(endpoint, shouldHide) {
-            const span = document.getElementById(`trackersTableTrackerUrl${endpoint}`);
-            // span won't exist if row has been filtered out
-            if (span === null)
-                return;
-            const tr = span.parentElement.parentElement;
-            tr.classList.toggle("invisible", shouldHide);
-        }
-
-        #updateTrackerCollapseIcon(tracker, isCollapsed) {
-            const span = document.getElementById(`trackersTableTrackerUrl${tracker}`);
-            // span won't exist if row has been filtered out
-            if (span === null)
-                return;
-            const td = span.parentElement;
-
-            // rotate the collapse icon
-            const collapseIcon = td.firstElementChild;
-            collapseIcon.classList.toggle("rotate", isCollapsed);
-        }
-
-        #updateTrackerRowState(id, shouldCollapse) {
-            // collapsed rows will be filtered out when using virtual list
-            if (this.useVirtualList)
-                return;
-
-            this.#updateTrackerCollapseIcon(id, shouldCollapse);
-
-            for (const row of this.getRowValues()) {
-                const parentId = row.full_data._tracker;
-                if (parentId === id)
-                    this.#updateEndpointVisibility(row.rowId, shouldCollapse);
-            }
         }
 
         clearCollapseState() {
@@ -2194,17 +2074,17 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         initColumns() {
-            this.newColumn("url", "", "QBT_TR(URL/Announce Endpoint)QBT_TR[CONTEXT=TrackerListWidget]", 250, true);
-            this.newColumn("tier", "", "QBT_TR(Tier)QBT_TR[CONTEXT=TrackerListWidget]", 35, true);
-            this.newColumn("btVersion", "", "QBT_TR(BT Protocol)QBT_TR[CONTEXT=TrackerListWidget]", 35, true);
-            this.newColumn("status", "", "QBT_TR(Status)QBT_TR[CONTEXT=TrackerListWidget]", 125, true);
-            this.newColumn("peers", "", "QBT_TR(Peers)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("seeds", "", "QBT_TR(Seeds)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("leeches", "", "QBT_TR(Leeches)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("downloaded", "", "QBT_TR(Times Downloaded)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
-            this.newColumn("message", "", "QBT_TR(Message)QBT_TR[CONTEXT=TrackerListWidget]", 250, true);
-            this.newColumn("nextAnnounce", "", "QBT_TR(Next Announce)QBT_TR[CONTEXT=TrackerListWidget]", 150, true);
-            this.newColumn("minAnnounce", "", "QBT_TR(Min Announce)QBT_TR[CONTEXT=TrackerListWidget]", 150, true);
+            this.newColumn("url", "", "QBT_TR_JS(URL/Announce Endpoint)QBT_TR[CONTEXT=TrackerListWidget]", 250, true);
+            this.newColumn("tier", "", "QBT_TR_JS(Tier)QBT_TR[CONTEXT=TrackerListWidget]", 35, true);
+            this.newColumn("btVersion", "", "QBT_TR_JS(BT Protocol)QBT_TR[CONTEXT=TrackerListWidget]", 35, true);
+            this.newColumn("status", "", "QBT_TR_JS(Status)QBT_TR[CONTEXT=TrackerListWidget]", 125, true);
+            this.newColumn("peers", "", "QBT_TR_JS(Peers)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
+            this.newColumn("seeds", "", "QBT_TR_JS(Seeds)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
+            this.newColumn("leeches", "", "QBT_TR_JS(Leeches)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
+            this.newColumn("downloaded", "", "QBT_TR_JS(Times Downloaded)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
+            this.newColumn("message", "", "QBT_TR_JS(Message)QBT_TR[CONTEXT=TrackerListWidget]", 250, true);
+            this.newColumn("nextAnnounce", "", "QBT_TR_JS(Next Announce)QBT_TR[CONTEXT=TrackerListWidget]", 150, true);
+            this.newColumn("minAnnounce", "", "QBT_TR_JS(Min Announce)QBT_TR[CONTEXT=TrackerListWidget]", 150, true);
 
             this.initColumnsFunctions();
         }
@@ -2231,8 +2111,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     collapseIcon.addEventListener("click", (e) => {
                         const id = collapseIcon.dataset.id;
                         this.toggleTrackerCollapsed(id);
-                        if (this.useVirtualList)
-                            this.rerender();
+                        this.rerender();
                     });
                     td.append(collapseIcon);
                 }
@@ -2281,9 +2160,9 @@ window.qBittorrent.DynamicTable ??= (() => {
 
                 const value1 = this.getRowValue(row1);
                 const value2 = this.getRowValue(row2);
-                if (value1 === "QBT_TR(N/A)QBT_TR[CONTEXT=TrackerListWidget]")
+                if (value1 === "QBT_TR_JS(N/A)QBT_TR[CONTEXT=TrackerListWidget]")
                     return -1;
-                if (value2 === "QBT_TR(N/A)QBT_TR[CONTEXT=TrackerListWidget]")
+                if (value2 === "QBT_TR_JS(N/A)QBT_TR[CONTEXT=TrackerListWidget]")
                     return 1;
                 return compareNumbers(value1, value2);
             };
@@ -2297,21 +2176,22 @@ window.qBittorrent.DynamicTable ??= (() => {
                 let statusClass = "trackerUnknown";
                 const status = this.getRowValue(row);
                 switch (status) {
-                    case "QBT_TR(Disabled)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Disabled)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Disabled for this torrent)QBT_TR[CONTEXT=TrackerListWidget]":
                         statusClass = "trackerDisabled";
                         break;
-                    case "QBT_TR(Not contacted yet)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Not contacted yet)QBT_TR[CONTEXT=TrackerListWidget]":
                         statusClass = "trackerNotContacted";
                         break;
-                    case "QBT_TR(Working)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Working)QBT_TR[CONTEXT=TrackerListWidget]":
                         statusClass = "trackerWorking";
                         break;
-                    case "QBT_TR(Updating...)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Updating...)QBT_TR[CONTEXT=TrackerListWidget]":
                         statusClass = "trackerUpdating";
                         break;
-                    case "QBT_TR(Not working)QBT_TR[CONTEXT=TrackerListWidget]":
-                    case "QBT_TR(Tracker error)QBT_TR[CONTEXT=TrackerListWidget]":
-                    case "QBT_TR(Unreachable)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Not working)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Tracker error)QBT_TR[CONTEXT=TrackerListWidget]":
+                    case "QBT_TR_JS(Unreachable)QBT_TR[CONTEXT=TrackerListWidget]":
                         statusClass = "trackerNotWorking";
                         break;
                 }
@@ -2344,7 +2224,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             for (const row of this.getRowValues()) {
                 const tracker = row.full_data._tracker;
                 if (tracker) {
-                    if (this.useVirtualList && this.isTrackerCollapsed(tracker))
+                    if (this.isTrackerCollapsed(tracker))
                         continue;
                     const endpoints = trakcerEndpoints.get(tracker);
                     if (endpoints === undefined)
@@ -2367,17 +2247,6 @@ window.qBittorrent.DynamicTable ??= (() => {
             }
 
             return result;
-        }
-
-        updateTable(fullUpdate = false) {
-            super.updateTable(fullUpdate);
-            if (!this.useVirtualList) {
-                for (const row of this.getRowValues()) {
-                    if (row.full_data._isTracker)
-                        continue;
-                    this.#updateEndpointVisibility(row.rowId, this.isTrackerCollapsed(row.full_data._tracker));
-                }
-            }
         }
 
         setupCommonEvents() {
@@ -2444,7 +2313,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             const checkbox = document.createElement("input");
             checkbox.type = "checkbox";
             checkbox.id = this.headerCheckboxId;
-            checkbox.addEventListener("click", this.headerCheckboxClickHandler);
+            checkbox.addEventListener("click", (event) => this.headerCheckboxClickHandler(event));
             checkboxTH.appendChild(checkbox);
 
             this.updateHeaderCheckbox();
@@ -2468,7 +2337,6 @@ window.qBittorrent.DynamicTable ??= (() => {
             const state = this.collapseState.get(id);
             if (state !== undefined)
                 state.collapsed = false;
-            this.#updateNodeState(id, false);
         }
 
         collapseNode(id) {
@@ -2478,7 +2346,6 @@ window.qBittorrent.DynamicTable ??= (() => {
             const state = this.collapseState.get(id);
             if (state !== undefined)
                 state.collapsed = true;
-            this.#updateNodeState(id, true);
         }
 
         expandAllNodes() {
@@ -2488,8 +2355,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             for (const [key, _] of this.collapseState)
                 this.expandNode(key);
 
-            if (this.useVirtualList)
-                this.rerender();
+            this.rerender();
         }
 
         collapseAllNodes() {
@@ -2502,53 +2368,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     this.collapseNode(key);
             }
 
-            if (this.useVirtualList)
-                this.rerender();
-        }
-
-        #updateNodeVisibility(node, shouldHide) {
-            const span = document.getElementById(`filesTablefileName${node.rowId}`);
-            // span won't exist if row has been filtered out
-            if (span === null)
-                return;
-            const tr = span.parentElement.parentElement;
-            tr.classList.toggle("invisible", shouldHide);
-        }
-
-        #updateNodeCollapseIcon(node, isCollapsed) {
-            const span = document.getElementById(`filesTablefileName${node.rowId}`);
-            // span won't exist if row has been filtered out
-            if (span === null)
-                return;
-            const td = span.parentElement;
-
-            // rotate the collapse icon
-            const collapseIcon = td.firstElementChild;
-            collapseIcon.classList.toggle("rotate", isCollapsed);
-        }
-
-        #updateNodeState(id, shouldCollapse) {
-            // collapsed rows will be filtered out when using virtual list
-            if (this.useVirtualList)
-                return;
-            const node = this.getNode(id);
-            if (!node.isFolder)
-                return;
-
-            this.#updateNodeCollapseIcon(node, shouldCollapse);
-
-            this.#updateNodeChildVisibility(node, shouldCollapse);
-        }
-
-        #updateNodeChildVisibility(root, shouldHide) {
-            const stack = [...root.children];
-            while (stack.length > 0) {
-                const node = stack.pop();
-
-                this.#updateNodeVisibility(node, (shouldHide ? shouldHide : this.isCollapsed(node.root.rowId)));
-
-                stack.push(...node.children);
-            }
+            this.rerender();
         }
 
         clear() {
@@ -2563,8 +2383,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             const node = this.getNode(id);
             if (node.isFolder) {
                 this.expandNode(node.rowId);
-                if (this.useVirtualList)
-                    this.rerender();
+                this.rerender();
             }
         }
 
@@ -2575,8 +2394,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             const node = this.getNode(id);
             if (node.isFolder && !this.isCollapsed(node.rowId)) {
                 this.collapseNode(node.rowId);
-                if (this.useVirtualList)
-                    this.rerender();
+                this.rerender();
                 return;
             }
 
@@ -2652,12 +2470,12 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         initColumns() {
             this.newColumn("checked", "", "", 50, true);
-            this.newColumn("name", "", "QBT_TR(Name)QBT_TR[CONTEXT=TrackerListWidget]", 300, true);
-            this.newColumn("size", "", "QBT_TR(Total Size)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("progress", "", "QBT_TR(Progress)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
-            this.newColumn("priority", "", "QBT_TR(Download Priority)QBT_TR[CONTEXT=TrackerListWidget]", 150, true);
-            this.newColumn("remaining", "", "QBT_TR(Remaining)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("availability", "", "QBT_TR(Availability)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
+            this.newColumn("name", "", "QBT_TR_JS(Name)QBT_TR[CONTEXT=TrackerListWidget]", 300, true);
+            this.newColumn("size", "", "QBT_TR_JS(Total Size)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
+            this.newColumn("progress", "", "QBT_TR_JS(Progress)QBT_TR[CONTEXT=TrackerListWidget]", 100, true);
+            this.newColumn("priority", "", "QBT_TR_JS(Download Priority)QBT_TR[CONTEXT=TrackerListWidget]", 150, true);
+            this.newColumn("remaining", "", "QBT_TR_JS(Remaining)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
+            this.newColumn("availability", "", "QBT_TR_JS(Availability)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
 
             this.initColumnsFunctions();
         }
@@ -2719,8 +2537,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                                 that.expandNode(node.rowId);
                             else
                                 that.collapseNode(node.rowId);
-                            if (that.useVirtualList)
-                                that.rerender();
+                            that.rerender();
                         }
                     });
                     td.append(collapseIcon);
@@ -2839,7 +2656,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             while (stack.length > 0) {
                 const node = stack.at(-1);
 
-                if (node.isFolder && (!this.useVirtualList || !this.isCollapsed(node.rowId))) {
+                if (node.isFolder && !this.isCollapsed(node.rowId)) {
                     if (node._visited === undefined) {
                         node._visited = true;
                         stack.push(...node.children);
@@ -2920,15 +2737,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             // sort, then filter
             this.#sortNodesByColumn(root, this.columns[this.sortedColumn]);
-            const rows = (() => {
-                if (!this.useVirtualList && (this.filterTerms.length === 0)) {
-                    const nodeArray = this.fileTree.toArray();
-                    const filteredRows = nodeArray.map(node => this.getRow(node));
-                    return filteredRows;
-                }
-
-                return root.children.flatMap(node => this.#filterNodes(node, this.filterTerms));
-            })();
+            const rows = root.children.flatMap(node => this.#filterNodes(node, this.filterTerms));
 
             this.prevFilterTerms = this.filterTerms;
             this.prevRowsString = rowsString;
@@ -2980,8 +2789,8 @@ window.qBittorrent.DynamicTable ??= (() => {
             localPreferences.remove(`column_original_width_${this.dynamicTableDivId}`);
             localPreferences.remove(`column_renamed_width_${this.dynamicTableDivId}`);
             this.newColumn("checked", "", "", 50, true);
-            this.newColumn("original", "", "QBT_TR(Original)QBT_TR[CONTEXT=TrackerListWidget]", 270, true);
-            this.newColumn("renamed", "", "QBT_TR(Renamed)QBT_TR[CONTEXT=TrackerListWidget]", 220, true);
+            this.newColumn("original", "", "QBT_TR_JS(Original)QBT_TR[CONTEXT=TrackerListWidget]", 270, true);
+            this.newColumn("renamed", "", "QBT_TR_JS(Renamed)QBT_TR[CONTEXT=TrackerListWidget]", 220, true);
 
             this.initColumnsFunctions();
         }
@@ -3179,12 +2988,10 @@ window.qBittorrent.DynamicTable ??= (() => {
         setupCommonEvents() {
             this.dynamicTableDiv.addEventListener("scroll", (e) => {
                 // rerender on vertical scroll
-                if (this.useVirtualList) {
-                    const scrollTop = this.dynamicTableDiv.scrollTop;
-                    if (scrollTop !== this.renderedOffset) {
-                        this.renderedOffset = scrollTop;
-                        this.rerender();
-                    }
+                const scrollTop = this.dynamicTableDiv.scrollTop;
+                if (scrollTop !== this.renderedOffset) {
+                    this.renderedOffset = scrollTop;
+                    this.rerender();
                 }
             });
         }
@@ -3193,9 +3000,9 @@ window.qBittorrent.DynamicTable ??= (() => {
     class AddTorrentFilesTable extends TorrentFilesTable {
         initColumns() {
             this.newColumn("checked", "", "", 50, true);
-            this.newColumn("name", "", "QBT_TR(Name)QBT_TR[CONTEXT=TrackerListWidget]", 190, true);
-            this.newColumn("size", "", "QBT_TR(Total Size)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
-            this.newColumn("priority", "", "QBT_TR(Download Priority)QBT_TR[CONTEXT=TrackerListWidget]", 140, true);
+            this.newColumn("name", "", "QBT_TR_JS(Name)QBT_TR[CONTEXT=TrackerListWidget]", 190, true);
+            this.newColumn("size", "", "QBT_TR_JS(Total Size)QBT_TR[CONTEXT=TrackerListWidget]", 75, true);
+            this.newColumn("priority", "", "QBT_TR_JS(Download Priority)QBT_TR[CONTEXT=TrackerListWidget]", 140, true);
 
             this.initColumnsFunctions();
         }
@@ -3203,7 +3010,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
     class RssFeedTable extends DynamicTable {
         initColumns() {
-            this.newColumn("name", "", "QBT_TR(RSS feeds)QBT_TR[CONTEXT=FeedListWidget]", -1, true);
+            this.newColumn("name", "", "QBT_TR_JS(RSS feeds)QBT_TR[CONTEXT=FeedListWidget]", -1, true);
 
             // map name row to "[name] ([unread])"
             this.columns["name"].dataProperties.push("unread", "status");
@@ -3275,14 +3082,13 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
         updateRowElement(tr, rowId, top) {
             super.updateRowElement(tr, rowId, top);
-            if (this.useVirtualList)
-                tr.style.width = "100%";
+            tr.style.width = "100%";
         }
     }
 
     class RssArticleTable extends DynamicTable {
         initColumns() {
-            this.newColumn("name", "", "QBT_TR(Torrents: (double-click to download))QBT_TR[CONTEXT=RSSWidget]", -1, true);
+            this.newColumn("name", "", "QBT_TR_JS(Torrents: (double-click to download))QBT_TR[CONTEXT=RSSWidget]", -1, true);
 
             this.columns["name"].updateTd = (td, row) => {
                 td.style.display = "block";
@@ -3325,8 +3131,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
         updateRowElement(tr, rowId, top) {
             super.updateRowElement(tr, rowId, top);
-            if (this.useVirtualList)
-                tr.style.width = "100%";
+            tr.style.width = "100%";
         }
     }
 
@@ -3340,15 +3145,13 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (checkbox === null) {
                     checkbox = document.createElement("input");
                     checkbox.type = "checkbox";
-                    checkbox.dataset.id = row.rowId;
                     checkbox.addEventListener("click", (e) => {
-                        const targetId = e.target.dataset.id;
-                        const row = window.qBittorrent.RssDownloader.rssDownloaderRulesTable.getRow(targetId);
-                        window.qBittorrent.RssDownloader.rssDownloaderRulesTable.updateRowData({
-                            rowId: row.rowId,
+                        const rowId = td.parentElement.rowId;
+                        this.updateRowData({
+                            rowId: rowId,
                             checked: checkbox.checked
                         });
-                        window.qBittorrent.RssDownloader.modifyRuleState(row.full_data.name, "enabled", checkbox.checked);
+                        window.qBittorrent.RssDownloader.modifyRuleState(this.getRow(rowId).full_data.name, "enabled", checkbox.checked);
                         e.stopPropagation();
                     });
 
@@ -3383,8 +3186,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
         updateRowElement(tr, rowId, top) {
             super.updateRowElement(tr, rowId, top);
-            if (this.useVirtualList)
-                tr.style.width = "100%";
+            tr.style.width = "100%";
         }
     }
 
@@ -3398,12 +3200,9 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (checkbox === null) {
                     checkbox = document.createElement("input");
                     checkbox.type = "checkbox";
-                    checkbox.dataset.id = row.rowId;
                     checkbox.addEventListener("click", (e) => {
-                        const targetId = e.target.dataset.id;
-                        const row = window.qBittorrent.RssDownloader.rssDownloaderFeedSelectionTable.getRow(targetId);
-                        window.qBittorrent.RssDownloader.rssDownloaderFeedSelectionTable.updateRowData({
-                            rowId: row.rowId,
+                        this.updateRowData({
+                            rowId: td.parentElement.rowId,
                             checked: checkbox.checked
                         });
                         e.stopPropagation();
@@ -3423,8 +3222,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         selectRow() {}
         updateRowElement(tr, rowId, top) {
             super.updateRowElement(tr, rowId, top);
-            if (this.useVirtualList)
-                tr.style.width = "100%";
+            tr.style.width = "100%";
         }
     }
 
@@ -3451,8 +3249,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         selectRow() {}
         updateRowElement(tr, rowId, top) {
             super.updateRowElement(tr, rowId, top);
-            if (this.useVirtualList)
-                tr.style.width = "100%";
+            tr.style.width = "100%";
         }
     }
 
@@ -3460,10 +3257,10 @@ window.qBittorrent.DynamicTable ??= (() => {
         filterText = "";
 
         initColumns() {
-            this.newColumn("rowId", "", "QBT_TR(ID)QBT_TR[CONTEXT=ExecutionLogWidget]", 50, true);
-            this.newColumn("message", "", "QBT_TR(Message)QBT_TR[CONTEXT=ExecutionLogWidget]", 350, true);
-            this.newColumn("timestamp", "", "QBT_TR(Timestamp)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
-            this.newColumn("type", "", "QBT_TR(Log Type)QBT_TR[CONTEXT=ExecutionLogWidget]", 100, true);
+            this.newColumn("rowId", "", "QBT_TR_JS(ID)QBT_TR[CONTEXT=ExecutionLogWidget]", 50, true);
+            this.newColumn("message", "", "QBT_TR_JS(Message)QBT_TR[CONTEXT=ExecutionLogWidget]", 350, true);
+            this.newColumn("timestamp", "", "QBT_TR_JS(Timestamp)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
+            this.newColumn("type", "", "QBT_TR_JS(Log Type)QBT_TR[CONTEXT=ExecutionLogWidget]", 100, true);
             this.initColumnsFunctions();
         }
 
@@ -3479,23 +3276,23 @@ window.qBittorrent.DynamicTable ??= (() => {
                 let logLevel, addClass;
                 switch (Number(this.getRowValue(row))) {
                     case 1:
-                        logLevel = "QBT_TR(Normal)QBT_TR[CONTEXT=ExecutionLogWidget]";
+                        logLevel = "QBT_TR_JS(Normal)QBT_TR[CONTEXT=ExecutionLogWidget]";
                         addClass = "logNormal";
                         break;
                     case 2:
-                        logLevel = "QBT_TR(Info)QBT_TR[CONTEXT=ExecutionLogWidget]";
+                        logLevel = "QBT_TR_JS(Info)QBT_TR[CONTEXT=ExecutionLogWidget]";
                         addClass = "logInfo";
                         break;
                     case 4:
-                        logLevel = "QBT_TR(Warning)QBT_TR[CONTEXT=ExecutionLogWidget]";
+                        logLevel = "QBT_TR_JS(Warning)QBT_TR[CONTEXT=ExecutionLogWidget]";
                         addClass = "logWarning";
                         break;
                     case 8:
-                        logLevel = "QBT_TR(Critical)QBT_TR[CONTEXT=ExecutionLogWidget]";
+                        logLevel = "QBT_TR_JS(Critical)QBT_TR[CONTEXT=ExecutionLogWidget]";
                         addClass = "logCritical";
                         break;
                     default:
-                        logLevel = "QBT_TR(Unknown)QBT_TR[CONTEXT=ExecutionLogWidget]";
+                        logLevel = "QBT_TR_JS(Unknown)QBT_TR[CONTEXT=ExecutionLogWidget]";
                         addClass = "logUnknown";
                         break;
                 }
@@ -3535,11 +3332,11 @@ window.qBittorrent.DynamicTable ??= (() => {
 
     class LogPeerTable extends LogMessageTable {
         initColumns() {
-            this.newColumn("rowId", "", "QBT_TR(ID)QBT_TR[CONTEXT=ExecutionLogWidget]", 50, true);
-            this.newColumn("ip", "", "QBT_TR(IP)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
-            this.newColumn("timestamp", "", "QBT_TR(Timestamp)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
-            this.newColumn("blocked", "", "QBT_TR(Status)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
-            this.newColumn("reason", "", "QBT_TR(Reason)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
+            this.newColumn("rowId", "", "QBT_TR_JS(ID)QBT_TR[CONTEXT=ExecutionLogWidget]", 50, true);
+            this.newColumn("ip", "", "QBT_TR_JS(IP)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
+            this.newColumn("timestamp", "", "QBT_TR_JS(Timestamp)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
+            this.newColumn("blocked", "", "QBT_TR_JS(Status)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
+            this.newColumn("reason", "", "QBT_TR_JS(Reason)QBT_TR[CONTEXT=ExecutionLogWidget]", 150, true);
 
             this.columns["timestamp"].updateTd = function(td, row) {
                 const date = toDateString(this.getRowValue(row));
@@ -3550,11 +3347,11 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.columns["blocked"].updateTd = function(td, row) {
                 let status, addClass;
                 if (this.getRowValue(row)) {
-                    status = "QBT_TR(Blocked)QBT_TR[CONTEXT=ExecutionLogWidget]";
+                    status = "QBT_TR_JS(Blocked)QBT_TR[CONTEXT=ExecutionLogWidget]";
                     addClass = "peerBlocked";
                 }
                 else {
-                    status = "QBT_TR(Banned)QBT_TR[CONTEXT=ExecutionLogWidget]";
+                    status = "QBT_TR_JS(Banned)QBT_TR[CONTEXT=ExecutionLogWidget]";
                     addClass = "peerBanned";
                 }
                 td.textContent = status;
@@ -3587,28 +3384,28 @@ window.qBittorrent.DynamicTable ??= (() => {
 
     class TorrentWebseedsTable extends DynamicTable {
         initColumns() {
-            this.newColumn("url", "", "QBT_TR(URL)QBT_TR[CONTEXT=HttpServer]", 500, true);
+            this.newColumn("url", "", "QBT_TR_JS(URL)QBT_TR[CONTEXT=HttpServer]", 500, true);
         }
     }
 
     class TorrentCreationTasksTable extends DynamicTable {
         initColumns() {
-            this.newColumn("state_icon", "", "QBT_TR(Status Icon)QBT_TR[CONTEXT=TorrentCreator]", 30, false);
-            this.newColumn("source_path", "", "QBT_TR(Source Path)QBT_TR[CONTEXT=TorrentCreator]", 200, true);
-            this.newColumn("progress", "", "QBT_TR(Progress)QBT_TR[CONTEXT=TorrentCreator]", 85, true);
-            this.newColumn("status", "", "QBT_TR(Status)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("torrent_format", "", "QBT_TR(Format)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("piece_size", "", "QBT_TR(Piece Size)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("ignore_dotfiles", "", "QBT_TR(Ignore Dotfiles)QBT_TR[CONTEXT=TorrentCreator]", 30, true);
-            this.newColumn("private", "", "QBT_TR(Private)QBT_TR[CONTEXT=TorrentCreator]", 30, true);
-            this.newColumn("added_on", "", "QBT_TR(Added On)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("start_on", "", "QBT_TR(Started On)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("completion_on", "", "QBT_TR(Completed On)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("trackers", "", "QBT_TR(Trackers)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("web_seeds", "", "QBT_TR(Web Seeds)QBT_TR[CONTEXT=TorrentCreator]", 100, false);
-            this.newColumn("comment", "", "QBT_TR(Comment)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
-            this.newColumn("source", "", "QBT_TR(Source)QBT_TR[CONTEXT=TorrentCreator]", 100, false);
-            this.newColumn("error_message", "", "QBT_TR(Error Message)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("state_icon", "", "QBT_TR_JS(Status Icon)QBT_TR[CONTEXT=TorrentCreator]", 30, false);
+            this.newColumn("source_path", "", "QBT_TR_JS(Source Path)QBT_TR[CONTEXT=TorrentCreator]", 200, true);
+            this.newColumn("progress", "", "QBT_TR_JS(Progress)QBT_TR[CONTEXT=TorrentCreator]", 85, true);
+            this.newColumn("status", "", "QBT_TR_JS(Status)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("torrent_format", "", "QBT_TR_JS(Format)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("piece_size", "", "QBT_TR_JS(Piece Size)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("ignore_dotfiles", "", "QBT_TR_JS(Ignore Dotfiles)QBT_TR[CONTEXT=TorrentCreator]", 30, true);
+            this.newColumn("private", "", "QBT_TR_JS(Private)QBT_TR[CONTEXT=TorrentCreator]", 30, true);
+            this.newColumn("added_on", "", "QBT_TR_JS(Added On)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("start_on", "", "QBT_TR_JS(Started On)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("completion_on", "", "QBT_TR_JS(Completed On)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("trackers", "", "QBT_TR_JS(Trackers)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("web_seeds", "", "QBT_TR_JS(Web Seeds)QBT_TR[CONTEXT=TorrentCreator]", 100, false);
+            this.newColumn("comment", "", "QBT_TR_JS(Comment)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
+            this.newColumn("source", "", "QBT_TR_JS(Source)QBT_TR[CONTEXT=TorrentCreator]", 100, false);
+            this.newColumn("error_message", "", "QBT_TR_JS(Error Message)QBT_TR[CONTEXT=TorrentCreator]", 100, true);
 
             this.columns["state_icon"].dataProperties[0] = "status";
             this.columns["source_path"].dataProperties.push("status");
@@ -3679,19 +3476,19 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (!state)
                     return;
 
-                let status = "QBT_TR(Unknown)QBT_TR[CONTEXT=HttpServer]";
+                let status = "QBT_TR_JS(Unknown)QBT_TR[CONTEXT=HttpServer]";
                 switch (state) {
                     case "Queued":
-                        status = "QBT_TR(Queued)QBT_TR[CONTEXT=TorrentCreator]";
+                        status = "QBT_TR_JS(Queued)QBT_TR[CONTEXT=TorrentCreator]";
                         break;
                     case "Running":
-                        status = "QBT_TR(Running)QBT_TR[CONTEXT=TorrentCreator]";
+                        status = "QBT_TR_JS(Running)QBT_TR[CONTEXT=TorrentCreator]";
                         break;
                     case "Finished":
-                        status = "QBT_TR(Finished)QBT_TR[CONTEXT=TorrentCreator]";
+                        status = "QBT_TR_JS(Finished)QBT_TR[CONTEXT=TorrentCreator]";
                         break;
                     case "Failed":
-                        status = "QBT_TR(Failed)QBT_TR[CONTEXT=TorrentCreator]";
+                        status = "QBT_TR_JS(Failed)QBT_TR[CONTEXT=TorrentCreator]";
                         break;
                 }
 
@@ -3705,7 +3502,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 if (!torrentFormat)
                     return;
 
-                let format = "QBT_TR(Unknown)QBT_TR[CONTEXT=HttpServer]";
+                let format = "QBT_TR_JS(Unknown)QBT_TR[CONTEXT=HttpServer]";
                 switch (torrentFormat) {
                     case "v1":
                         format = "V1";
@@ -3714,7 +3511,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                         format = "V2";
                         break;
                     case "hybrid":
-                        format = "QBT_TR(Hybrid)QBT_TR[CONTEXT=TorrentCreator]";
+                        format = "QBT_TR_JS(Hybrid)QBT_TR[CONTEXT=TorrentCreator]";
                         break;
                 }
 
@@ -3740,7 +3537,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             // piece_size
             this.columns["piece_size"].updateTd = function(td, row) {
                 const pieceSize = this.getRowValue(row);
-                const size = (pieceSize === 0) ? "QBT_TR(N/A)QBT_TR[CONTEXT=TorrentCreator]" : window.qBittorrent.Misc.friendlyUnit(pieceSize, false);
+                const size = (pieceSize === 0) ? "QBT_TR_JS(N/A)QBT_TR[CONTEXT=TorrentCreator]" : window.qBittorrent.Misc.friendlyUnit(pieceSize, false);
                 td.textContent = size;
                 td.title = size;
             };
@@ -3748,8 +3545,8 @@ window.qBittorrent.DynamicTable ??= (() => {
             // ignore dotfiles
             this.columns["ignore_dotfiles"].updateTd = function(td, row) {
                 const text = this.getRowValue(row)
-                    ? "QBT_TR(Yes)QBT_TR[CONTEXT=TorrentCreator]"
-                    : "QBT_TR(No)QBT_TR[CONTEXT=TorrentCreator]";
+                    ? "QBT_TR_JS(Yes)QBT_TR[CONTEXT=TorrentCreator]"
+                    : "QBT_TR_JS(No)QBT_TR[CONTEXT=TorrentCreator]";
                 td.textContent = text;
                 td.title = text;
             };
@@ -3757,8 +3554,8 @@ window.qBittorrent.DynamicTable ??= (() => {
             // private
             this.columns["private"].updateTd = function(td, row) {
                 const text = this.getRowValue(row)
-                    ? "QBT_TR(Yes)QBT_TR[CONTEXT=TorrentCreator]"
-                    : "QBT_TR(No)QBT_TR[CONTEXT=TorrentCreator]";
+                    ? "QBT_TR_JS(Yes)QBT_TR[CONTEXT=TorrentCreator]"
+                    : "QBT_TR_JS(No)QBT_TR[CONTEXT=TorrentCreator]";
                 td.textContent = text;
                 td.title = text;
             };

@@ -629,6 +629,7 @@ SessionImpl::SessionImpl(QObject *parent)
     , m_maxOutstandingBlockRequests(BITTORRENT_SESSION_KEY(u"MaxOutstandingBlockRequests"_s), 2000)
     , m_isExcludedFileNamesEnabled(BITTORRENT_KEY(u"ExcludedFileNamesEnabled"_s), false)
     , m_excludedFileNames(BITTORRENT_SESSION_KEY(u"ExcludedFileNames"_s))
+    , m_isExcludeFilesWithoutExtensionEnabled(BITTORRENT_SESSION_KEY(u"ExcludeFilesWithoutExtension"_s), false)
     , m_bannedIPs(u"State/BannedIPs"_s, QStringList(), Algorithm::sorted<QStringList>)
     , m_resumeDataStorageType(BITTORRENT_SESSION_KEY(u"ResumeDataStorageType"_s), ResumeDataStorageType::Legacy)
     , m_isMergeTrackersEnabled(BITTORRENT_KEY(u"MergeTrackersEnabled"_s), false)
@@ -2717,19 +2718,31 @@ bool SessionImpl::removeTorrent(const TorrentID &id, const TorrentRemoveOption d
 
     if (removeTorrentFileBackup())
     {
-        const QString torrentBackupInfo = m_backupTorrentFilesRegistry->fetchValue(torrent->id().toString()).takeResult().toString();
-        if (!torrentBackupInfo.isEmpty() && !torrentBackupInfo.startsWith(u"magnet:", Qt::CaseInsensitive))
+        if (const KeyValueDataStorage::FetchValueResult fetchResult = m_backupTorrentFilesRegistry->fetchValue(torrent->id().toString()).takeResult())
         {
-            const Path torrentBackupPath = resolvePath(Path(torrentBackupInfo), specialFolderLocation(SpecialFolder::Data));
-            if (const auto removeResult = Utils::Fs::removeFile(torrentBackupPath); !removeResult)
+            const QString torrentBackupInfo = fetchResult->toString();
+            if (!torrentBackupInfo.isEmpty() && !torrentBackupInfo.startsWith(u"magnet:", Qt::CaseInsensitive))
             {
-                LogMsg(tr("Could not remove .torrent file backup. Torrent: \"%1\". File: \"%2\". Reason: %3")
-                       .arg(torrentName, torrentBackupPath.toString(), removeResult.error()));
+                const Path torrentBackupPath = resolvePath(Path(torrentBackupInfo), specialFolderLocation(SpecialFolder::Data));
+                if (const auto removeResult = Utils::Fs::removeFile(torrentBackupPath); !removeResult)
+                {
+                    LogMsg(tr("Could not remove .torrent file backup. Torrent: \"%1\". File: \"%2\". Reason: %3")
+                           .arg(torrentName, torrentBackupPath.toString(), removeResult.error()), Log::WARNING);
+                }
             }
+        }
+        else
+        {
+            LogMsg(fetchResult.error().message, Log::WARNING);
         }
     }
 
-    m_backupTorrentFilesRegistry->removeValue(torrent->id().toString());
+    m_backupTorrentFilesRegistry->removeValue(torrent->id().toString()).then(
+            [](const KeyValueDataStorage::RemoveValueResult &removeResult)
+    {
+        if (!removeResult)
+            LogMsg(removeResult.error().message, Log::WARNING);
+    });
 
     LogMsg(tr("Torrent removed. Torrent: \"%1\"").arg(torrentName));
     delete torrent;
@@ -3253,7 +3266,18 @@ void SessionImpl::addMappedPorts(const QSet<quint16> &ports)
         for (const quint16 port : ports)
         {
             if (!m_mappedPorts.contains(port))
-                m_mappedPorts.insert(port, m_nativeSession->add_port_mapping(lt::session::tcp, port, port));
+            {
+                std::vector<lt::port_mapping_t> handles = m_nativeSession->add_port_mapping(lt::session::tcp, port, port);
+                const bool hasInvalid = std::erase_if(handles, [](const lt::port_mapping_t handle)
+                {
+                    return (handle < lt::port_mapping_t {0});
+                }) > 0;
+                if (hasInvalid)
+                    LogMsg(tr("Failed to add port mapping. Port: %1").arg(QString::number(port)), Log::WARNING);
+
+                if (!handles.empty())
+                    m_mappedPorts.insert(port, handles);
+            }
         }
     });
 }
@@ -4350,6 +4374,16 @@ void SessionImpl::setExcludedFileNames(const QStringList &excludedFileNames)
     }
 }
 
+bool SessionImpl::isExcludeFilesWithoutExtensionEnabled() const
+{
+    return m_isExcludeFilesWithoutExtensionEnabled;
+}
+
+void SessionImpl::setExcludeFilesWithoutExtensionEnabled(const bool enabled)
+{
+    m_isExcludeFilesWithoutExtensionEnabled = enabled;
+}
+
 void SessionImpl::populateExcludedFileNamesRegExpList()
 {
     const QStringList excludedNames = excludedFileNames();
@@ -4370,8 +4404,13 @@ void SessionImpl::applyFilenameFilter(const PathList &files, QList<DownloadPrior
     if (!isExcludedFileNamesEnabled())
         return;
 
-    const auto isFilenameExcluded = [patterns = m_excludedFileNamesRegExpList](const Path &fileName)
+    const auto isFilenameExcluded = [patterns = m_excludedFileNamesRegExpList
+        , excludeFilesWithoutExtension = isExcludeFilesWithoutExtensionEnabled()](const Path &fileName)
     {
+        // Only the file itself is checked for an extension; its parent folders never have one
+        if (excludeFilesWithoutExtension && fileName.extension().isEmpty())
+            return true;
+
         return std::ranges::any_of(patterns, [&fileName](const QRegularExpression &re)
         {
             Path path = fileName;
@@ -5525,20 +5564,35 @@ void SessionImpl::backupTorrentFile(const Torrent *torrent, const TorrentDescrip
         const Path sourceFilePath {torrentSource};
         if (Utils::Fs::copyFile(sourceFilePath, torrentBackupPath))
         {
-            m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data());
+            m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data()).then(
+                    [](const KeyValueDataStorage::StoreValueResult &storeResult)
+            {
+                if (!storeResult)
+                    LogMsg(storeResult.error().message, Log::WARNING);
+            });
             return;
         }
     }
 
     if (const nonstd::expected<void, QString> result = torrentDescr.saveToFile(torrentBackupPath))
     {
-        m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data());
+        m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data()).then(
+                [](const KeyValueDataStorage::StoreValueResult &storeResult)
+        {
+            if (!storeResult)
+                LogMsg(storeResult.error().message, Log::WARNING);
+        });
     }
     else if (const QString torrentSource = torrentDescr.source();
             torrentSource.startsWith(u"magnet:", Qt::CaseInsensitive))
     {
         // Store original Magnet URI in order to generate .torrent file later
-        m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentSource);
+        m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentSource).then(
+                [](const KeyValueDataStorage::StoreValueResult &storeResult)
+        {
+            if (!storeResult)
+                LogMsg(storeResult.error().message, Log::WARNING);
+        });
     }
     else
     {
@@ -5561,7 +5615,12 @@ void SessionImpl::backupTorrentFile(const Torrent *torrent, const QString &magne
         if (const auto saveResult = torrentDescr.saveToFile(torrentBackupPath))
         {
             const Path torrentBackupPathConf = backupDirPathConf.isAbsolute() ? torrentBackupPath : (backupDirPathConf / Path(torrentBackupPath.filename()));
-            m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data());
+            m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data()).then(
+                    [](const KeyValueDataStorage::StoreValueResult &storeResult)
+            {
+                if (!storeResult)
+                    LogMsg(storeResult.error().message, Log::WARNING);
+            });
         }
         else
         {
@@ -5649,9 +5708,16 @@ void SessionImpl::handleTorrentMetadataReceived(TorrentImpl *const torrent)
     if (!isTorrentFileBackupEnabled() || torrent->infoHash().v2().isValid())
         return;
 
-    const QString torrentBackupInfo = m_backupTorrentFilesRegistry->fetchValue(torrent->id().toString()).takeResult().toString();
-    if (torrentBackupInfo.startsWith(u"magnet:", Qt::CaseInsensitive))
-        backupTorrentFile(torrent, torrentBackupInfo, torrentBackupDirectory());
+    if (const KeyValueDataStorage::FetchValueResult fetchResult = m_backupTorrentFilesRegistry->fetchValue(torrent->id().toString()).takeResult())
+    {
+        const QString torrentBackupInfo = fetchResult->toString();
+        if (torrentBackupInfo.startsWith(u"magnet:", Qt::CaseInsensitive))
+            backupTorrentFile(torrent, torrentBackupInfo, torrentBackupDirectory());
+    }
+    else
+    {
+        LogMsg(fetchResult.error().message, Log::WARNING);
+    }
 }
 
 void SessionImpl::handleTorrentStopped(TorrentImpl *const torrent)
@@ -5685,7 +5751,14 @@ void SessionImpl::handleTorrentFinished(TorrentImpl *const torrent)
 {
     m_pendingFinishedTorrents.append(torrent);
 
-    const QString torrentBackupInfo = m_backupTorrentFilesRegistry->fetchValue(torrent->id().toString()).takeResult().toString();
+    const KeyValueDataStorage::FetchValueResult fetchResult = m_backupTorrentFilesRegistry->fetchValue(torrent->id().toString()).takeResult();
+    if (!fetchResult)
+    {
+        LogMsg(fetchResult.error().message, Log::WARNING);
+        return;
+    }
+
+    const QString torrentBackupInfo = fetchResult->toString();
     if (torrentBackupInfo.isEmpty())
         return;
 
@@ -5710,7 +5783,12 @@ void SessionImpl::handleTorrentFinished(TorrentImpl *const torrent)
             if (Utils::Fs::renameFile(oldTorrentBackupPath, torrentBackupPath))
             {
                 const Path torrentBackupPathConf = backupDirPathConf.isAbsolute() ? torrentBackupPath : (backupDirPathConf / Path(torrentBackupPath.filename()));
-                m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data());
+                m_backupTorrentFilesRegistry->storeValue(torrent->id().toString(), torrentBackupPathConf.data()).then(
+                        [](const KeyValueDataStorage::StoreValueResult &storeResult)
+                {
+                    if (!storeResult)
+                        LogMsg(storeResult.error().message, Log::WARNING);
+                });
             }
             else
             {

@@ -35,6 +35,8 @@
 #include <QHostAddress>
 #include <QLabel>
 #include <QNetworkInterface>
+#include <QRegularExpression>
+#include <QTextDocumentFragment>
 
 #include <libtorrent/version.hpp>
 
@@ -51,6 +53,25 @@ namespace
     QString makeLink(const QStringView url, const QStringView linkLabel)
     {
          return u"<a href=\"%1\">%2</a>"_s.arg(url, linkLabel);
+    }
+
+    // the "(?)" documentation links are visual decoration, not something to spell out
+    QString toSpokenText(const QString &richText)
+    {
+        static const QRegularExpression linkPattern {uR"(<a\s[^>]*>[^<]*</a>)"_s};
+
+        QString text = richText;
+        text.remove(linkPattern);
+        return QTextDocumentFragment::fromHtml(text).toPlainText().simplified();
+    }
+
+    // the cells only hold widgets, so the model itself has to supply the text to announce
+    QTableWidgetItem *createAccessibleItem(const QString &name, const QString &description)
+    {
+        auto *item = new QTableWidgetItem;
+        item->setData(Qt::AccessibleTextRole, name);
+        item->setData(Qt::AccessibleDescriptionRole, description);
+        return item;
     }
 
     enum AdvSettingsCols
@@ -118,6 +139,9 @@ namespace
         LIBTORRENT_HEADER,
         BDECODE_DEPTH_LIMIT,
         BDECODE_TOKEN_LIMIT,
+#if LIBTORRENT_VERSION_NUM >= 20100
+        LOAD_TORRENT_MAX_DIRECTORY_DEPTH,
+#endif
         ASYNC_IO_THREADS,
 #ifdef QBT_USES_LIBTORRENT2
         HASHING_THREADS,
@@ -242,6 +266,10 @@ void AdvancedSettings::saveAdvancedSettings() const
     pref->setBdecodeDepthLimit(m_spinBoxBdecodeDepthLimit.value());
     // Bdecode token limit
     pref->setBdecodeTokenLimit(m_spinBoxBdecodeTokenLimit.value());
+#if LIBTORRENT_VERSION_NUM >= 20100
+    // Maximum directory depth when loading torrents
+    pref->setLoadTorrentMaxDirectoryDepth(m_spinBoxLoadTorrentMaxDirectoryDepth.value());
+#endif
     // Async IO threads
     session->setAsyncIOThreads(m_spinBoxAsyncIOThreads.value());
 #ifdef QBT_USES_LIBTORRENT2
@@ -564,6 +592,14 @@ void AdvancedSettings::loadAdvancedSettings()
     m_spinBoxBdecodeTokenLimit.setValue(pref->getBdecodeTokenLimit());
     addRow(BDECODE_TOKEN_LIMIT, (tr("Bdecode token limit") + u' ' + makeLink(u"https://www.libtorrent.org/reference-Bdecoding.html#bdecode()", u"(?)"))
             , &m_spinBoxBdecodeTokenLimit);
+#if LIBTORRENT_VERSION_NUM >= 20100
+    // Maximum directory depth when loading torrents
+    m_spinBoxLoadTorrentMaxDirectoryDepth.setMinimum(0);
+    m_spinBoxLoadTorrentMaxDirectoryDepth.setMaximum(std::numeric_limits<int>::max());
+    m_spinBoxLoadTorrentMaxDirectoryDepth.setValue(pref->getLoadTorrentMaxDirectoryDepth());
+    addRow(LOAD_TORRENT_MAX_DIRECTORY_DEPTH, (tr("Maximum directory depth when loading torrents") + u' ' + makeLink(u"https://www.libtorrent.org/reference-Torrent_Info.html#max_directory_depth", u"(?)"))
+        , &m_spinBoxLoadTorrentMaxDirectoryDepth);
+#endif
     // Async IO threads
     m_spinBoxAsyncIOThreads.setMinimum(1);
     m_spinBoxAsyncIOThreads.setMaximum(1024);
@@ -1104,4 +1140,15 @@ void AdvancedSettings::addRow(const int row, const QString &text, T *widget)
         connect(widget, &QLineEdit::textChanged, this, &AdvancedSettings::settingsChanged);
     else if constexpr (std::is_same_v<T, QSpinBox>)
         connect(widget, &QSpinBox::valueChanged, this, &AdvancedSettings::settingsChanged);
+
+    // accessibility: screen readers announce the value widget by its own name, and they walk
+    // the table through its model, which would otherwise be empty since the cells only hold widgets
+
+    const QString spokenName = toSpokenText(text);
+    // section headers are labels that already name themselves
+    if constexpr (!std::is_same_v<T, QLabel>)
+        widget->setAccessibleName(spokenName);
+
+    setItem(row, PROPERTY, createAccessibleItem(spokenName, widget->toolTip()));
+    setItem(row, VALUE, createAccessibleItem(spokenName, widget->toolTip()));
 }

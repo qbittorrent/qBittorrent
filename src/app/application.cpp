@@ -49,6 +49,7 @@
 #include <QLibraryInfo>
 #include <QMetaObject>
 #include <QProcess>
+#include <QSysInfo>
 
 #ifndef DISABLE_GUI
 #include <QAbstractButton>
@@ -63,6 +64,7 @@
 #ifdef Q_OS_MACOS
 #include <QAccessible>
 #include <QFileOpenEvent>
+#include <QShortcut>
 #endif // Q_OS_MACOS
 #endif
 
@@ -362,8 +364,8 @@ Application::Application(int &argc, char **argv)
     connect(this, &QGuiApplication::commitDataRequest, this, &Application::shutdownCleanup, Qt::DirectConnection);
 #endif
 
-    LogMsg(tr("qBittorrent %1 started. Process ID: %2", "qBittorrent v3.2.0alpha started")
-        .arg(QStringLiteral(QBT_VERSION), QString::number(QCoreApplication::applicationPid())));
+    LogMsg(tr("qBittorrent started. Version: %1. Build architecture: %2. Process ID: %3.")
+        .arg(QStringLiteral(QBT_VERSION), QSysInfo::buildCpuArchitecture(), QString::number(QCoreApplication::applicationPid())));
     if (portableModeEnabled)
     {
         LogMsg(tr("Running in portable mode. Auto detected profile folder at: %1").arg(profileDir.toString()));
@@ -1005,6 +1007,12 @@ int Application::exec()
                 ? WindowState::Minimized : WindowState::Normal;
 #endif
         m_window = new MainWindow(this, windowState, instanceName());
+
+#ifdef Q_OS_MACOS
+        // macOS convention: Cmd+0 brings the main window to the front (e.g. Apple Mail).
+        const auto *showMainWindowShortcut = new QShortcut((Qt::CTRL | Qt::Key_0), this, nullptr, nullptr, Qt::ApplicationShortcut);
+        connect(showMainWindowShortcut, &QShortcut::activated, m_window, &MainWindow::activate);
+#endif
 
         delete m_startupProgressDialog;
 #endif // DISABLE_GUI

@@ -91,7 +91,7 @@ public:
     SearchHandler *startSearch(const QString &pattern, const QString &category, const QStringList &usedPlugins);
     SearchDownloadHandler *downloadTorrent(const QString &pluginName, const QString &url);
 
-    QProcessEnvironment proxyEnvironment() const;
+    QProcessEnvironment processEnvironment() const;
 
     static SearchPluginVersion getPluginVersion(const Path &filePath);
     static QString categoryFullName(const QString &categoryName);
@@ -110,16 +110,21 @@ signals:
     void checkForUpdatesFinished(const QHash<QString, SearchPluginVersion> &updateInfo);
     void checkForUpdatesFailed(const QString &reason);
 
-private:
+private slots:
+    void versionInfoDownloadFinished(const Net::DownloadResult &result);
+    void pluginDownloadFinished(const Net::DownloadResult &result);
+
     void applyProxySettings();
+    void updateProcessEnvironment();
+
+private:
+    void applyProcessLimit();
+
     void update();
     void updateNova();
     void parseVersionInfo(const QByteArray &info);
     void installPlugin_impl(const QString &name, const Path &srcPath);
     bool isUpdateNeeded(const QString &pluginName, const SearchPluginVersion &newVersion) const;
-
-    void versionInfoDownloadFinished(const Net::DownloadResult &result);
-    void pluginDownloadFinished(const Net::DownloadResult &result);
 
     static Path pluginPath(const QString &name);
 
@@ -135,5 +140,5 @@ private:
             boost::multi_index::hashed_non_unique<boost::multi_index::tag<struct BySiteURL>, boost::multi_index::key<&SearchPluginInfo::url>>>>;
     Plugins m_plugins;
 
-    QProcessEnvironment m_proxyEnv;
+    QProcessEnvironment m_processEnvironment;
 };

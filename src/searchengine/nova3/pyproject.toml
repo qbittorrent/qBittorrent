@@ -44,3 +44,6 @@ ignore = ["FA100", "FA102", "UP045"]
 
 [tool.setuptools.packages.find]
 where = ["./"]
+
+[tool.uv]
+exclude-newer = "P3D"
