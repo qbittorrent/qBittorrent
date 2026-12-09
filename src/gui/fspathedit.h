@@ -81,8 +81,8 @@ public:
     QString fileNameFilter() const;
     void setFileNameFilter(const QString &val);
 
-    Path placeholder() const;
-    void setPlaceholder(const Path &val);
+    QString placeholder() const;
+    void setPlaceholder(const QString &val);
 
     /// The browse button caption is "..." if true, and "Browse" otherwise
     bool briefBrowseButtonCaption() const;
@@ -98,6 +98,8 @@ signals:
 
 protected:
     explicit FileSystemPathEdit(Private::IFileEditorWithCompletion *editor, QWidget *parent);
+
+    bool event(QEvent *event) override;
 
     template <class Widget>
     Widget *editWidget() const

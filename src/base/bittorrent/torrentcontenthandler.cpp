@@ -37,7 +37,7 @@
 
 void BitTorrent::TorrentContentHandler::renameFile(const Path &oldPath, const Path &newPath)
 {
-    if (!oldPath.isValid())
+    if (oldPath.isEmpty())
         throw RuntimeError(tr("The old path is invalid: '%1'.").arg(oldPath.toString()));
     if (!newPath.isValid())
         throw RuntimeError(tr("The new path is invalid: '%1'.").arg(newPath.toString()));
@@ -63,7 +63,7 @@ void BitTorrent::TorrentContentHandler::renameFile(const Path &oldPath, const Pa
 
 void BitTorrent::TorrentContentHandler::renameFolder(const Path &oldFolderPath, const Path &newFolderPath)
 {
-    if (!oldFolderPath.isValid())
+    if (oldFolderPath.isEmpty())
         throw RuntimeError(tr("The old path is invalid: '%1'.").arg(oldFolderPath.toString()));
     if (!newFolderPath.isValid())
         throw RuntimeError(tr("The new path is invalid: '%1'.").arg(newFolderPath.toString()));
@@ -74,7 +74,9 @@ void BitTorrent::TorrentContentHandler::renameFolder(const Path &oldFolderPath, 
     for (int i = 0; i < filesCount(); ++i)
     {
         const Path path = filePath(i);
-        if (path.hasAncestor(newFolderPath))
+        // We should compare path in a case sensitive manner even on case insensitive
+        // platforms since it can be renamed by only changing case of some character(s)
+        if (path.hasAncestor(newFolderPath, Qt::CaseSensitive))
             throw RuntimeError(tr("The folder already exists: '%1'.").arg(newFolderPath.toString()));
 
         if (!oldFolderExists && path.hasAncestor(oldFolderPath))

@@ -30,6 +30,7 @@
 
 #include "torrentcreator.h"
 
+#include <algorithm>
 #include <functional>
 #include <string_view>
 
@@ -160,8 +161,14 @@ void TorrentCreator::run()
 #endif
 
                 const QString dirPath = dirInfo.filePath();
-                if (m_params.ignoreDotfiles && isDotfile(Path(dirPath)))
-                    continue;
+                if (m_params.ignoreDotfiles)
+                {
+                    // iterator doesn't skip subdirs of a skipped dir, so check every path component
+                    const Path relDirPath = m_params.sourcePath.relativePathOf(Path(dirPath));
+                    const bool hasDot = std::any_of(relDirPath.begin(), relDirPath.end(), &isDotfile);
+                    if (hasDot)
+                        continue;
+                }
 
                 dirs.append(dirPath);
             }
@@ -282,7 +289,7 @@ void TorrentCreator::run()
 
             const nonstd::expected<void, QString> result = Utils::IO::saveToFile(torrentFilePath, entry);
             if (!result)
-                return nonstd::make_unexpected(result.error());
+                return nonstd::unexpected(result.error());
 
             return torrentFilePath;
         });
@@ -305,7 +312,11 @@ void TorrentCreator::run()
     }
     catch (const std::exception &err)
     {
+#if LIBTORRENT_VERSION_NUM >= 20100
+        emit creationFailure(tr("Create new torrent file failed. Reason: %1.").arg(QString::fromStdString(err.what())));
+#else
         emit creationFailure(tr("Create new torrent file failed. Reason: %1.").arg(QString::fromLocal8Bit(err.what())));
+#endif
     }
 }
 

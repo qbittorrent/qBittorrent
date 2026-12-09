@@ -31,6 +31,7 @@
 #include <cctype>
 
 #include <libtorrent/error_code.hpp>
+#include <libtorrent/version.hpp>
 
 #include <QDataStream>
 #include <QFile>
@@ -61,8 +62,9 @@ namespace
 
                     if (endptr != str)
                         return false;
+                    // A fourth dot means trailing data, e.g. "1.2.3.4.in-addr.arpa"
                     if (octetIndex == 4)
-                        return true;
+                        return false;
 
                     octetStart = str + 1;
                 }
@@ -103,6 +105,14 @@ namespace
             address = lt::make_address(data, ec);
 
         return !ec;
+    }
+
+    template <typename T>
+    bool readRawData(QDataStream &stream, T &value)
+    {
+        const int valueSize = sizeof(T);
+        const qint64 readSize = stream.readRawData(reinterpret_cast<char *>(&value), valueSize);
+        return (readSize == valueSize);
     }
 
     const int BUFFER_SIZE = 2 * 1024 * 1024; // 2 MiB
@@ -278,7 +288,11 @@ int FilterParserThread::parseDATFilterFile()
             {
                 ++parseErrorCount;
                 addLog(tr("IP filter exception thrown for line %1. Exception is: %2")
+#if LIBTORRENT_VERSION_NUM >= 20100
+                       .arg(nbLine).arg(QString::fromStdString(e.what())));
+#else
                        .arg(nbLine).arg(QString::fromLocal8Bit(e.what())));
+#endif
             }
         }
 
@@ -465,7 +479,11 @@ int FilterParserThread::parseP2PFilterFile()
             {
                 ++parseErrorCount;
                 addLog(tr("IP filter exception thrown for line %1. Exception is: %2")
+#if LIBTORRENT_VERSION_NUM >= 20100
+                       .arg(nbLine).arg(QString::fromStdString(e.what())));
+#else
                        .arg(nbLine).arg(QString::fromLocal8Bit(e.what())));
+#endif
             }
         }
 
@@ -523,9 +541,9 @@ int FilterParserThread::parseP2BFilterFile()
     // Read header
     char buf[7];
     unsigned char version;
-    if (!stream.readRawData(buf, sizeof(buf))
+    if (!readRawData(stream, buf)
         || (memcmp(buf, "\xFF\xFF\xFF\xFFP2B", 7) != 0)
-        || !stream.readRawData(reinterpret_cast<char*>(&version), sizeof(version)))
+        || !readRawData(stream, version))
     {
         LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
         return ruleCount;
@@ -539,9 +557,8 @@ int FilterParserThread::parseP2BFilterFile()
         std::string name;
         while (getlineInStream(stream, name, '\0') && !m_abort)
         {
-            if (!stream.readRawData(reinterpret_cast<char*>(&start), sizeof(start))
-                || !stream.readRawData(reinterpret_cast<char*>(&end), sizeof(end)))
-                {
+            if (!readRawData(stream, start) || !readRawData(stream, end))
+            {
                 LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
                 return ruleCount;
             }
@@ -558,13 +575,15 @@ int FilterParserThread::parseP2BFilterFile()
                 ++ruleCount;
             }
             catch (const std::exception &) {}
+
+            name.clear();
         }
     }
     else if (version == 3)
     {
         qDebug ("p2b version 3");
         unsigned int namecount;
-        if (!stream.readRawData(reinterpret_cast<char*>(&namecount), sizeof(namecount)))
+        if (!readRawData(stream, namecount))
         {
             LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
             return ruleCount;
@@ -586,7 +605,7 @@ int FilterParserThread::parseP2BFilterFile()
 
         // Reading the ranges
         unsigned int rangecount;
-        if (!stream.readRawData(reinterpret_cast<char*>(&rangecount), sizeof(rangecount)))
+        if (!readRawData(stream, rangecount))
         {
             LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
             return ruleCount;
@@ -596,10 +615,10 @@ int FilterParserThread::parseP2BFilterFile()
         unsigned int name, start, end;
         for (unsigned int i = 0; i < rangecount; ++i)
         {
-            if (!stream.readRawData(reinterpret_cast<char*>(&name), sizeof(name))
-                || !stream.readRawData(reinterpret_cast<char*>(&start), sizeof(start))
-                || !stream.readRawData(reinterpret_cast<char*>(&end), sizeof(end)))
-                {
+            if (!readRawData(stream, name)
+                || !readRawData(stream, start)
+                || !readRawData(stream, end))
+            {
                 LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
                 return ruleCount;
             }

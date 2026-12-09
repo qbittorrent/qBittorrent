@@ -36,6 +36,7 @@
 #include <QMetaObject>
 #include <QProcess>
 #include <QTimer>
+#include <QUrl>
 
 #include "base/global.h"
 #include "base/logger.h"
@@ -93,7 +94,7 @@ SearchHandler::SearchHandler(const QString &pattern, const QString &category, co
     , m_searchTimeout {new QTimer(this)}
 {
     // Load environment variables (proxy)
-    m_searchProcess->setProcessEnvironment(m_manager->proxyEnvironment());
+    m_searchProcess->setProcessEnvironment(m_manager->processEnvironment());
     m_searchProcess->setProgram(Utils::ForeignApps::pythonInfo().executablePath.data());
 #ifdef Q_OS_UNIX
     m_searchProcess->setUnixProcessParameters(QProcess::UnixProcessFlag::CloseFileDescriptors);
@@ -120,8 +121,7 @@ SearchHandler::SearchHandler(const QString &pattern, const QString &category, co
         }
     });
     connect(m_searchProcess, &QProcess::readyReadStandardOutput, this, &SearchHandler::readSearchOutput);
-    connect(m_searchProcess, qOverload<int, QProcess::ExitStatus>(&QProcess::finished)
-            , this, &SearchHandler::processFinished);
+    connect(m_searchProcess, &QProcess::finished, this, &SearchHandler::processFinished);
 
     m_searchTimeout->setSingleShot(true);
     connect(m_searchTimeout, &QTimer::timeout, this, &SearchHandler::cancelSearch);
@@ -214,7 +214,7 @@ bool SearchHandler::parseSearchResult(const QByteArrayView line, SearchResult &s
 
     searchResult = SearchResult();
     searchResult.fileUrl = QString::fromUtf8(parts.at(PL_DL_LINK).trimmed()); // download URL
-    searchResult.fileName = QString::fromUtf8(parts.at(PL_NAME).trimmed()); // Name
+    searchResult.fileName = QUrl::fromPercentEncoding(Utils::ByteArray::asQByteArray(parts.at(PL_NAME).trimmed())); // Name
     searchResult.fileSize = parts.at(PL_SIZE).trimmed().toLongLong(); // Size
 
     bool ok = false;
@@ -228,7 +228,12 @@ bool SearchHandler::parseSearchResult(const QByteArrayView line, SearchResult &s
         searchResult.nbLeechers = -1;
 
     searchResult.siteUrl = QString::fromUtf8(parts.at(PL_ENGINE_URL).trimmed()); // Search engine site URL
-    searchResult.engineName = m_manager->pluginNameBySiteURL(searchResult.siteUrl); // Search engine name
+
+    if (const SearchPluginInfo *plugin = m_manager->pluginInfoBySiteURL(searchResult.siteUrl))
+    {
+        searchResult.engineName = plugin->name; // Search engine name
+        searchResult.engineFullName = plugin->fullName; // Search engine full name
+    }
 
     if (nbFields > PL_DESC_LINK)
         searchResult.descrLink = QString::fromUtf8(parts.at(PL_DESC_LINK).trimmed()); // Description Link

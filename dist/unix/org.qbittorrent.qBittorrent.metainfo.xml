@@ -30,6 +30,11 @@
     </ul>
   </description>
   <launchable type="desktop-id">org.qbittorrent.qBittorrent.desktop</launchable>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
   <screenshots>
     <screenshot type="default">
       <caption>Main window (General tab collapsed)</caption>
@@ -62,6 +67,6 @@
   <url type="contribute">https://github.com/qbittorrent/qBittorrent/blob/master/CONTRIBUTING.md</url>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="5.3.0~alpha1" date="2026-03-23"/>
+    <release version="5.4.0~alpha1" date="2026-09-28"/>
   </releases>
 </component>

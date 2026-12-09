@@ -166,6 +166,7 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     , m_storeLastViewedPage {SETTINGS_KEY(u"LastViewedPage"_s)}
 {
     m_ui->setupUi(this);
+    Utils::Gui::nameNestedGroupBoxes(this);
     m_applyButton = m_ui->buttonBox->button(QDialogButtonBox::Apply);
 
 #ifdef Q_OS_UNIX
@@ -604,6 +605,20 @@ void OptionsDialog::loadDownloadsTabOptions()
         m_ui->checkConfirmMergeTrackers->setChecked(m_ui->checkConfirmMergeTrackers->isEnabled() ? pref->confirmMergeTrackers() : false);
     });
 
+    m_ui->backupDirCheckBox->setChecked(session->isTorrentFileBackupEnabled());
+    m_ui->backupDirPathEdit->setDialogCaption(tr("Choose backup directory"));
+    m_ui->backupDirPathEdit->setMode(FileSystemPathEdit::Mode::DirectorySave);
+    m_ui->backupDirPathEdit->setBasePath(specialFolderLocation(SpecialFolder::Data));
+    m_ui->backupDirPathEdit->setSelectedPath(session->torrentBackupDirectory());
+    m_ui->backupDirPathEdit->setEnabled(m_ui->backupDirCheckBox->isChecked());
+    m_ui->finishedBackupDirCheckBox->setChecked(session->isFinishedTorrentBackupDirectoryEnabled());
+    m_ui->finishedBackupDirPathEdit->setDialogCaption(tr("Choose backup directory"));
+    m_ui->finishedBackupDirPathEdit->setMode(FileSystemPathEdit::Mode::DirectorySave);
+    m_ui->finishedBackupDirPathEdit->setBasePath(specialFolderLocation(SpecialFolder::Data));
+    m_ui->finishedBackupDirPathEdit->setSelectedPath(session->finishedTorrentBackupDirectory());
+    m_ui->finishedBackupDirPathEdit->setEnabled(m_ui->finishedBackupDirCheckBox->isChecked());
+    m_ui->removeBackupTorrentFileCheckBox->setChecked(session->removeTorrentFileBackup());
+
     const TorrentFileGuard::AutoDeleteMode autoDeleteMode = TorrentFileGuard::autoDeleteMode();
     m_ui->deleteTorrentBox->setChecked(autoDeleteMode != TorrentFileGuard::Never);
     m_ui->deleteCancelledTorrentBox->setChecked(autoDeleteMode == TorrentFileGuard::Always);
@@ -645,22 +660,6 @@ void OptionsDialog::loadDownloadsTabOptions()
     m_ui->textDownloadPath->setMode(FileSystemPathEdit::Mode::DirectorySave);
     m_ui->textDownloadPath->setSelectedPath(session->downloadPath());
 
-    const bool isExportDirEmpty = session->torrentExportDirectory().isEmpty();
-    m_ui->checkExportDir->setChecked(!isExportDirEmpty);
-    m_ui->textExportDir->setDialogCaption(tr("Choose export directory"));
-    m_ui->textExportDir->setEnabled(m_ui->checkExportDir->isChecked());
-    m_ui->textExportDir->setMode(FileSystemPathEdit::Mode::DirectorySave);
-    if (!isExportDirEmpty)
-        m_ui->textExportDir->setSelectedPath(session->torrentExportDirectory());
-
-    const bool isExportDirFinEmpty = session->finishedTorrentExportDirectory().isEmpty();
-    m_ui->checkExportDirFin->setChecked(!isExportDirFinEmpty);
-    m_ui->textExportDirFin->setDialogCaption(tr("Choose export directory"));
-    m_ui->textExportDirFin->setEnabled(m_ui->checkExportDirFin->isChecked());
-    m_ui->textExportDirFin->setMode(FileSystemPathEdit::Mode::DirectorySave);
-    if (!isExportDirFinEmpty)
-        m_ui->textExportDirFin->setSelectedPath(session->finishedTorrentExportDirectory());
-
     auto *watchedFoldersModel = new WatchedFoldersModel(TorrentFilesWatcher::instance(), this);
     connect(watchedFoldersModel, &QAbstractListModel::dataChanged, this, &ThisType::enableApplyButton);
     m_ui->scanFoldersView->header()->setSectionResizeMode(QHeaderView::ResizeToContents);
@@ -670,6 +669,7 @@ void OptionsDialog::loadDownloadsTabOptions()
 
     m_ui->groupExcludedFileNames->setChecked(session->isExcludedFileNamesEnabled());
     m_ui->textExcludedFileNames->setPlainText(session->excludedFileNames().join(u'\n'));
+    m_ui->checkExcludeFilesWithoutExtension->setChecked(session->isExcludeFilesWithoutExtensionEnabled());
 
     m_ui->groupMailNotification->setChecked(pref->isMailNotificationEnabled());
     m_ui->senderEmailTxt->setText(pref->getMailNotificationSender());
@@ -718,7 +718,6 @@ void OptionsDialog::loadDownloadsTabOptions()
     changeSMTPEncryptionPortInfoLabel();
     m_ui->groupMailNotifAuth->setChecked(pref->getMailNotificationSMTPAuth());
     m_ui->mailNotifUsername->setText(pref->getMailNotificationSMTPUsername());
-    m_ui->mailNotifPassword->setText(pref->getMailNotificationSMTPPassword());
 
     m_ui->groupBoxRunOnAdded->setChecked(pref->isAutoRunOnTorrentAddedEnabled());
     m_ui->groupBoxRunOnFinished->setChecked(pref->isAutoRunOnTorrentFinishedEnabled());
@@ -762,6 +761,15 @@ void OptionsDialog::loadDownloadsTabOptions()
     connect(m_ui->stopConditionComboBox, qComboBoxCurrentIndexChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->checkMergeTrackers, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkConfirmMergeTrackers, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+
+    connect(m_ui->backupDirCheckBox, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->backupDirCheckBox, &QAbstractButton::toggled, m_ui->backupDirPathEdit, &QWidget::setEnabled);
+    connect(m_ui->finishedBackupDirCheckBox, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->finishedBackupDirCheckBox, &QAbstractButton::toggled, m_ui->finishedBackupDirPathEdit, &QWidget::setEnabled);
+    connect(m_ui->backupDirPathEdit, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->finishedBackupDirPathEdit, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->removeBackupTorrentFileCheckBox, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+
     connect(m_ui->deleteTorrentBox, &QGroupBox::toggled, m_ui->deleteTorrentWarningIcon, &QWidget::setVisible);
     connect(m_ui->deleteTorrentBox, &QGroupBox::toggled, m_ui->deleteTorrentWarningLabel, &QWidget::setVisible);
     connect(m_ui->deleteTorrentBox, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
@@ -782,12 +790,6 @@ void OptionsDialog::loadDownloadsTabOptions()
     connect(m_ui->textSavePath, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->textDownloadPath, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
 
-    connect(m_ui->checkExportDir, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
-    connect(m_ui->checkExportDir, &QAbstractButton::toggled, m_ui->textExportDir, &QWidget::setEnabled);
-    connect(m_ui->checkExportDirFin, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
-    connect(m_ui->checkExportDirFin, &QAbstractButton::toggled, m_ui->textExportDirFin, &QWidget::setEnabled);
-    connect(m_ui->textExportDir, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
-    connect(m_ui->textExportDirFin, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->checkUseDownloadPath, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkUseDownloadPath, &QAbstractButton::toggled, m_ui->textDownloadPath, &QWidget::setEnabled);
 
@@ -795,6 +797,7 @@ void OptionsDialog::loadDownloadsTabOptions()
 
     connect(m_ui->groupExcludedFileNames, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->textExcludedFileNames, &QPlainTextEdit::textChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->checkExcludeFilesWithoutExtension, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->removeWatchedFolderButton, &QAbstractButton::clicked, this, &ThisType::enableApplyButton);
 
     connect(m_ui->groupMailNotification, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
@@ -832,9 +835,17 @@ void OptionsDialog::saveDownloadsTabOptions() const
     session->setAddTorrentToQueueTop(m_ui->checkAddToQueueTop->isChecked());
     session->setAddTorrentStopped(addTorrentsStopped());
     session->setTorrentStopCondition(m_ui->stopConditionComboBox->currentData().value<BitTorrent::Torrent::StopCondition>());
+
+    session->setTorrentFileBackupEnabled(m_ui->backupDirCheckBox->isChecked());
+    session->setTorrentBackupDirectory(m_ui->backupDirPathEdit->selectedPath());
+    session->setFinishedTorrentBackupDirectoryEnabled(m_ui->finishedBackupDirCheckBox->isChecked());
+    session->setFinishedTorrentBackupDirectory(m_ui->finishedBackupDirPathEdit->selectedPath());
+    session->setRemoveTorrentFileBackup(m_ui->removeBackupTorrentFileCheckBox->isChecked());
+
     TorrentFileGuard::setAutoDeleteMode(!m_ui->deleteTorrentBox->isChecked() ? TorrentFileGuard::Never
-                             : !m_ui->deleteCancelledTorrentBox->isChecked() ? TorrentFileGuard::IfAdded
-                             : TorrentFileGuard::Always);
+            : !m_ui->deleteCancelledTorrentBox->isChecked() ? TorrentFileGuard::IfAdded
+            : TorrentFileGuard::Always);
+
     session->setMergeTrackersEnabled(m_ui->checkMergeTrackers->isChecked());
     if (m_ui->checkConfirmMergeTrackers->isEnabled())
         pref->setConfirmMergeTrackers(m_ui->checkConfirmMergeTrackers->isChecked());
@@ -854,14 +865,13 @@ void OptionsDialog::saveDownloadsTabOptions() const
     session->setSavePath(Path(m_ui->textSavePath->selectedPath()));
     session->setDownloadPathEnabled(m_ui->checkUseDownloadPath->isChecked());
     session->setDownloadPath(m_ui->textDownloadPath->selectedPath());
-    session->setTorrentExportDirectory(getTorrentExportDir());
-    session->setFinishedTorrentExportDirectory(getFinishedTorrentExportDir());
 
     auto *watchedFoldersModel = static_cast<WatchedFoldersModel *>(m_ui->scanFoldersView->model());
     watchedFoldersModel->apply();
 
     session->setExcludedFileNamesEnabled(m_ui->groupExcludedFileNames->isChecked());
     session->setExcludedFileNames(m_ui->textExcludedFileNames->toPlainText().split(u'\n', Qt::SkipEmptyParts));
+    session->setExcludeFilesWithoutExtensionEnabled(m_ui->checkExcludeFilesWithoutExtension->isChecked());
 
     pref->setMailNotificationEnabled(m_ui->groupMailNotification->isChecked());
     pref->setMailNotificationSender(m_ui->senderEmailTxt->text());
@@ -870,7 +880,8 @@ void OptionsDialog::saveDownloadsTabOptions() const
     pref->setMailNotificationSMTPEncryptionType(m_ui->comboSMTPEncryption->currentData().value<Net::SMTPEncryptionType>());
     pref->setMailNotificationSMTPAuth(m_ui->groupMailNotifAuth->isChecked());
     pref->setMailNotificationSMTPUsername(m_ui->mailNotifUsername->text());
-    pref->setMailNotificationSMTPPassword(m_ui->mailNotifPassword->text());
+    if (const QString password = m_ui->mailNotifPassword->text(); !password.isEmpty())
+        pref->setMailNotificationSMTPPassword(password);
 
     pref->setAutoRunOnTorrentAddedEnabled(m_ui->groupBoxRunOnAdded->isChecked());
     pref->setAutoRunOnTorrentAddedProgram(m_ui->lineEditRunOnAdded->text().trimmed());
@@ -951,6 +962,11 @@ void OptionsDialog::loadConnectionTabOptions()
     m_ui->spinI2PPort->setValue(session->I2PPort());
     m_ui->checkI2PMixed->setChecked(session->I2PMixedMode());
     m_ui->groupI2P->setChecked(session->isI2PEnabled());
+#if LIBTORRENT_VERSION_NUM >= 20100
+    m_ui->checkI2PPeX->setChecked(session->isI2PPeXEnabled());
+#else
+    m_ui->checkI2PPeX->hide();
+#endif // LIBTORRENT_VERSION_NUM >= 20100
 #else
     m_ui->groupI2P->hide();
 #endif
@@ -968,7 +984,6 @@ void OptionsDialog::loadConnectionTabOptions()
     m_ui->textProxyIP->setText(proxyConf.ip);
     m_ui->spinProxyPort->setValue(proxyConf.port);
     m_ui->textProxyUsername->setText(proxyConf.username);
-    m_ui->textProxyPassword->setText(proxyConf.password);
     m_ui->checkProxyAuth->setChecked(proxyConf.authEnabled);
     m_ui->checkProxyHostnameLookup->setChecked(proxyConf.hostnameLookupEnabled);
 
@@ -1013,6 +1028,9 @@ void OptionsDialog::loadConnectionTabOptions()
     connect(m_ui->textI2PHost, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->spinI2PPort, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->checkI2PMixed, &QCheckBox::toggled, this, &ThisType::enableApplyButton);
+#if LIBTORRENT_VERSION_NUM >= 20100
+    connect(m_ui->checkI2PPeX, &QCheckBox::toggled, this, &ThisType::enableApplyButton);
+#endif // LIBTORRENT_VERSION_NUM >= 20100
     connect(m_ui->groupI2P, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
 #endif
 
@@ -1052,16 +1070,20 @@ void OptionsDialog::saveConnectionTabOptions() const
     session->setI2PAddress(m_ui->textI2PHost->text().trimmed());
     session->setI2PPort(m_ui->spinI2PPort->value());
     session->setI2PMixedMode(m_ui->checkI2PMixed->isChecked());
+#if LIBTORRENT_VERSION_NUM >= 20100
+    session->setI2PPeXEnabled(m_ui->checkI2PPeX->isChecked());
+#endif // LIBTORRENT_VERSION_NUM >= 20100
 #endif
 
     auto *proxyConfigManager = Net::ProxyConfigurationManager::instance();
-    Net::ProxyConfiguration proxyConf;
+    Net::ProxyConfiguration proxyConf = proxyConfigManager->proxyConfiguration();
     proxyConf.type = getProxyType();
     proxyConf.ip = getProxyIp();
     proxyConf.port = getProxyPort();
     proxyConf.authEnabled = m_ui->checkProxyAuth->isChecked();
     proxyConf.username = getProxyUsername();
-    proxyConf.password = getProxyPassword();
+    if (const QString password = getProxyPassword(); !password.isEmpty())
+        proxyConf.password = password;
     proxyConf.hostnameLookupEnabled = m_ui->checkProxyHostnameLookup->isChecked();
     proxyConfigManager->setProxyConfiguration(proxyConf);
 
@@ -1269,7 +1291,7 @@ void OptionsDialog::loadBittorrentTabOptions()
     connect(m_ui->checkMaxRatio, &QAbstractButton::toggled, m_ui->spinMaxRatio, &QWidget::setEnabled);
     connect(m_ui->checkMaxRatio, &QAbstractButton::toggled, this, &ThisType::toggleComboRatioLimitAct);
     connect(m_ui->checkMaxRatio, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
-    connect(m_ui->spinMaxRatio, qOverload<double>(&QDoubleSpinBox::valueChanged),this, &ThisType::enableApplyButton);
+    connect(m_ui->spinMaxRatio, &QDoubleSpinBox::valueChanged,this, &ThisType::enableApplyButton);
     connect(m_ui->radioButtonShareLimitsModeAny, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkMaxSeedingMinutes, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkMaxSeedingMinutes, &QAbstractButton::toggled, m_ui->spinMaxSeedingMinutes, &QWidget::setEnabled);
@@ -1377,22 +1399,25 @@ void OptionsDialog::loadSearchTabOptions()
 {
     const auto *pref = Preferences::instance();
 
-    m_ui->groupStoreOpenedTabs->setChecked(pref->storeOpenedSearchTabs());
-    m_ui->checkStoreTabsSearchResults->setChecked(pref->storeOpenedSearchTabResults());
+    m_ui->groupStoreSearchJobs->setChecked(pref->storeSearchJobs());
+    m_ui->checkStoreSearchJobResults->setChecked(pref->storeSearchJobResults());
     m_ui->searchHistoryLengthSpinBox->setValue(pref->searchHistoryLength());
+    m_ui->checkCloseSearchTabWithMiddleClick->setChecked(pref->closeSearchTabWithMiddleClick());
 
-    connect(m_ui->groupStoreOpenedTabs, &QGroupBox::toggled, this, &OptionsDialog::enableApplyButton);
-    connect(m_ui->checkStoreTabsSearchResults, &QCheckBox::toggled, this, &OptionsDialog::enableApplyButton);
+    connect(m_ui->groupStoreSearchJobs, &QGroupBox::toggled, this, &OptionsDialog::enableApplyButton);
+    connect(m_ui->checkStoreSearchJobResults, &QCheckBox::toggled, this, &OptionsDialog::enableApplyButton);
     connect(m_ui->searchHistoryLengthSpinBox, qSpinBoxValueChanged, this, &OptionsDialog::enableApplyButton);
+    connect(m_ui->checkCloseSearchTabWithMiddleClick, &QCheckBox::toggled, this, &OptionsDialog::enableApplyButton);
 }
 
 void OptionsDialog::saveSearchTabOptions() const
 {
     auto *pref = Preferences::instance();
 
-    pref->setStoreOpenedSearchTabs(m_ui->groupStoreOpenedTabs->isChecked());
-    pref->setStoreOpenedSearchTabResults(m_ui->checkStoreTabsSearchResults->isChecked());
+    pref->setStoreSearchJobs(m_ui->groupStoreSearchJobs->isChecked());
+    pref->setStoreSearchJobResults(m_ui->checkStoreSearchJobResults->isChecked());
     pref->setSearchHistoryLength(m_ui->searchHistoryLengthSpinBox->value());
+    pref->setCloseSearchTabWithMiddleClick(m_ui->checkCloseSearchTabWithMiddleClick->isChecked());
 }
 
 #ifndef DISABLE_WEBUI
@@ -1436,6 +1461,7 @@ void OptionsDialog::loadWebUITabOptions()
     m_ui->spinBanCounter->setValue(pref->getWebUIMaxAuthFailCount());
     m_ui->spinBanDuration->setValue(pref->getWebUIBanDuration().count());
     m_ui->spinSessionTimeout->setValue(pref->getWebUISessionTimeout());
+    m_ui->spinBoxWebUISessionsCountLimit->setValue(pref->getWebUISessionsCountLimit());
     // Alternative UI
     m_ui->groupAltWebUI->setChecked(pref->isAltWebUIEnabled());
     m_ui->textWebUIRootFolder->setSelectedPath(pref->getWebUIRootFolder());
@@ -1456,7 +1482,6 @@ void OptionsDialog::loadWebUITabOptions()
     m_ui->comboDNSService->setCurrentIndex(static_cast<int>(pref->getDynDNSService()));
     m_ui->domainNameTxt->setText(pref->getDynDomainName());
     m_ui->DNSUsernameTxt->setText(pref->getDynDNSUsername());
-    m_ui->DNSPasswordTxt->setText(pref->getDynDNSPassword());
 
     connect(m_ui->checkWebUI, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->textWebUIAddress, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
@@ -1480,6 +1505,7 @@ void OptionsDialog::loadWebUITabOptions()
     connect(m_ui->spinBanCounter, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->spinBanDuration, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->spinSessionTimeout, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->spinBoxWebUISessionsCountLimit, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
 
     connect(m_ui->groupAltWebUI, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->textWebUIRootFolder, &FileSystemPathLineEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
@@ -1519,6 +1545,7 @@ void OptionsDialog::saveWebUITabOptions() const
     pref->setWebUIMaxAuthFailCount(m_ui->spinBanCounter->value());
     pref->setWebUIBanDuration(std::chrono::seconds {m_ui->spinBanDuration->value()});
     pref->setWebUISessionTimeout(m_ui->spinSessionTimeout->value());
+    pref->setWebUISessionsCountLimit(m_ui->spinBoxWebUISessionsCountLimit->value());
     // Authentication
     if (const QString username = webUIUsername(); isValidWebUIUsernameLength(username) && isValidWebUIUsernameCharacterSet(username))
         pref->setWebUIUsername(username);
@@ -1546,7 +1573,8 @@ void OptionsDialog::saveWebUITabOptions() const
     pref->setDynDNSService(static_cast<DNS::Service>(m_ui->comboDNSService->currentIndex()));
     pref->setDynDomainName(m_ui->domainNameTxt->text());
     pref->setDynDNSUsername(m_ui->DNSUsernameTxt->text());
-    pref->setDynDNSPassword(m_ui->DNSPasswordTxt->text());
+    if (const QString password = m_ui->DNSPasswordTxt->text(); !password.isEmpty())
+        pref->setDynDNSPassword(password);
 }
 
 void OptionsDialog::onBtnWebUIAPIKeyCopyClicked()
@@ -2005,15 +2033,12 @@ unsigned short OptionsDialog::getProxyPort() const
 
 QString OptionsDialog::getProxyUsername() const
 {
-    QString username = m_ui->textProxyUsername->text().trimmed();
-    return username;
+    return m_ui->textProxyUsername->text().trimmed();
 }
 
 QString OptionsDialog::getProxyPassword() const
 {
-    QString password = m_ui->textProxyPassword->text();
-    password = password.trimmed();
-    return password;
+    return m_ui->textProxyPassword->text().trimmed();
 }
 
 // Locale Settings
@@ -2064,20 +2089,6 @@ void OptionsDialog::setLocale(const QString &localeStr)
         Q_ASSERT(index >= 0);
     }
     m_ui->comboLanguage->setCurrentIndex(index);
-}
-
-Path OptionsDialog::getTorrentExportDir() const
-{
-    if (m_ui->checkExportDir->isChecked())
-        return m_ui->textExportDir->selectedPath();
-    return {};
-}
-
-Path OptionsDialog::getFinishedTorrentExportDir() const
-{
-    if (m_ui->checkExportDirFin->isChecked())
-        return m_ui->textExportDirFin->selectedPath();
-    return {};
 }
 
 void OptionsDialog::on_addWatchedFolderButton_clicked()
@@ -2238,6 +2249,17 @@ bool OptionsDialog::isAlternativeWebUIPathValid()
 void OptionsDialog::showConnectionTab()
 {
     m_ui->tabSelection->setCurrentRow(TAB_CONNECTION);
+}
+
+void OptionsDialog::showSpeedWidgetSetting()
+{
+    m_ui->tabSelection->setCurrentRow(TAB_ADVANCED);
+    m_advancedSettings->showSpeedWidgetSetting();
+}
+
+void OptionsDialog::showRSSTab()
+{
+    m_ui->tabSelection->setCurrentRow(TAB_RSS);
 }
 
 #ifndef DISABLE_WEBUI

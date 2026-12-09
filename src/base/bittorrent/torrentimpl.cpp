@@ -194,7 +194,11 @@ namespace
                 }
                 else if (ltAnnounceInfo.last_error)
                 {
+#if LIBTORRENT_VERSION_NUM >= 20100
+                    trackerEndpointStatus.message = QString::fromStdString(ltAnnounceInfo.last_error.message());
+#else
                     trackerEndpointStatus.message = QString::fromLocal8Bit(ltAnnounceInfo.last_error.message());
+#endif
                 }
                 else
                 {
@@ -856,7 +860,11 @@ bool TorrentImpl::connectPeer(const PeerAddress &peerAddress)
     catch (const lt::system_error &err)
     {
         LogMsg(tr("Failed to add peer \"%1\" to torrent \"%2\". Reason: %3")
+#if LIBTORRENT_VERSION_NUM >= 20100
+            .arg(peerAddress.toString(), name(), QString::fromStdString(err.what())), Log::WARNING);
+#else
             .arg(peerAddress.toString(), name(), QString::fromLocal8Bit(err.what())), Log::WARNING);
+#endif
         return false;
     }
 
@@ -945,13 +953,10 @@ QString TorrentImpl::category() const
 
 bool TorrentImpl::belongsToCategory(const QString &category) const
 {
-    if (m_category.isEmpty())
-        return category.isEmpty();
+    if (const qsizetype testLength = category.size(); testLength < m_category.size())
+        return (m_category.at(testLength) == u'/') && m_category.startsWith(category);
 
-    if (m_category == category)
-        return true;
-
-    return m_category.startsWith(category + u'/');
+    return (m_category == category);
 }
 
 TagSet TorrentImpl::tags() const
@@ -1361,12 +1366,22 @@ int TorrentImpl::queuePosition() const
 QString TorrentImpl::error() const
 {
     if (m_nativeStatus.errc)
+    {
+#if LIBTORRENT_VERSION_NUM >= 20100
+        return QString::fromStdString(m_nativeStatus.errc.message());
+#else
         return Utils::String::fromLocal8Bit(m_nativeStatus.errc.message());
+#endif
+    }
 
     if (m_nativeStatus.flags & lt::torrent_flags::upload_mode)
     {
         return tr("Couldn't write to file. Reason: \"%1\". Torrent is now in \"upload only\" mode.")
+#if LIBTORRENT_VERSION_NUM >= 20100
+            .arg(QString::fromStdString(m_lastFileError.error.message()));
+#else
             .arg(Utils::String::fromLocal8Bit(m_lastFileError.error.message()));
+#endif
     }
 
     return {};
@@ -1695,7 +1710,12 @@ void TorrentImpl::forceRecheck()
     if (!hasMetadata())
         return;
 
+    const lt::queue_position_t queuePos = m_nativeHandle.queue_position();
+
     m_nativeHandle.force_recheck();
+
+    if (queuePos >= lt::queue_position_t(0))
+        m_nativeHandle.queue_position_set(queuePos);
 
     // We have to force update the cached state, otherwise someone will be able to get
     // an incorrect one during the interval until the cached state is updated in a regular way.
@@ -1985,7 +2005,11 @@ void TorrentImpl::reload()
     catch (const lt::system_error &err)
     {
         throw RuntimeError(tr("Failed to reload torrent. Torrent: %1. Reason: %2")
-                .arg(id().toString(), QString::fromLocal8Bit(err.what())));
+#if LIBTORRENT_VERSION_NUM >= 20100
+                .arg(id().toString(),  QString::fromStdString(err.what())));
+#else
+                .arg(id().toString(),  QString::fromLocal8Bit(err.what())));
+#endif
     }
 }
 
@@ -2212,6 +2236,7 @@ void TorrentImpl::handleSaveResumeData(lt::add_torrent_params params)
         Q_ASSERT(m_indexMap.isEmpty());
 
         const auto isSeedMode = static_cast<bool>(m_ltAddTorrentParams.flags & lt::torrent_flags::seed_mode);
+        const bool needApplyContentLayout = m_ltAddTorrentParams.renamed_files.empty();
         m_ltAddTorrentParams = std::move(params);
         if (isSeedMode)
             m_ltAddTorrentParams.flags |= lt::torrent_flags::seed_mode;
@@ -2225,8 +2250,19 @@ void TorrentImpl::handleSaveResumeData(lt::add_torrent_params params)
         const auto metadata = TorrentInfo(*m_ltAddTorrentParams.ti);
 
         const auto &renamedFiles = m_ltAddTorrentParams.renamed_files;
+        const auto nativeIndexes = metadata.nativeIndexes();
         PathList filePaths = metadata.filePaths();
-        if (renamedFiles.empty() && (m_contentLayout != TorrentContentLayout::Original))
+        m_indexMap.reserve(filePaths.size());
+        for (qsizetype i = 0; i < filePaths.size(); ++i)
+        {
+            const auto nativeIndex = nativeIndexes.at(i);
+            m_indexMap[nativeIndex] = i;
+
+            if (const auto it = renamedFiles.find(nativeIndex); it != renamedFiles.cend())
+                filePaths[i] = Path(it->second);
+        }
+
+        if (needApplyContentLayout && (m_contentLayout != TorrentContentLayout::Original))
         {
             const Path originalRootFolder = Path::findRootFolder(filePaths);
             const auto originalContentLayout = (originalRootFolder.isEmpty()
@@ -2238,17 +2274,6 @@ void TorrentImpl::handleSaveResumeData(lt::add_torrent_params params)
                 else
                     Path::addRootFolder(filePaths, filePaths.at(0).removedExtension());
             }
-        }
-
-        const auto nativeIndexes = metadata.nativeIndexes();
-        m_indexMap.reserve(filePaths.size());
-        for (qsizetype i = 0; i < filePaths.size(); ++i)
-        {
-            const auto nativeIndex = nativeIndexes.at(i);
-            m_indexMap[nativeIndex] = i;
-
-            if (const auto it = renamedFiles.find(nativeIndex); it != renamedFiles.cend())
-                filePaths[i] = Path(it->second);
         }
 
         m_session->findIncompleteFiles(savePath(), downloadPath(), filePaths).then(this
@@ -2339,6 +2364,7 @@ void TorrentImpl::handleFileRenamed(const lt::file_index_t nativeFileIndex, cons
     const int fileIndex = fileIndexFromNative(nativeFileIndex);
     Q_ASSERT(fileIndex >= 0);
 
+    const FileRenameInfo currentFileRenameInfo = m_renamingFiles.dequeue();
     const Path oldFilePath = m_filePaths.at(fileIndex);
     const Path newFilePath = makeUserPath(newActualFilePath);
 
@@ -2390,7 +2416,6 @@ void TorrentImpl::handleFileRenamed(const lt::file_index_t nativeFileIndex, cons
             oldParentPath = oldParentPath.parentPath();
         }
 
-        const FileRenameInfo currentFileRenameInfo = m_renamingFiles.dequeue();
         if (currentFileRenameInfo.folderRenameJobID >= 0)
         {
             m_renamingFolders.head().renamedFiles.insert(fileIndex, oldFilePath);
@@ -2842,7 +2867,7 @@ QString TorrentImpl::createMagnetURI() const
 nonstd::expected<lt::entry, QString> TorrentImpl::exportTorrent() const
 {
     if (!hasMetadata())
-        return nonstd::make_unexpected(tr("Missing metadata"));
+        return nonstd::unexpected(tr("Missing metadata"));
 
     try
     {
@@ -2852,7 +2877,11 @@ nonstd::expected<lt::entry, QString> TorrentImpl::exportTorrent() const
     }
     catch (const lt::system_error &err)
     {
-        return nonstd::make_unexpected(QString::fromLocal8Bit(err.what()));
+#if LIBTORRENT_VERSION_NUM >= 20100
+        return nonstd::unexpected(QString::fromStdString(err.what()));
+#else
+        return nonstd::unexpected(QString::fromLocal8Bit(err.what()));
+#endif
     }
 }
 
@@ -2860,7 +2889,7 @@ nonstd::expected<QByteArray, QString> TorrentImpl::exportToBuffer() const
 {
     const nonstd::expected<lt::entry, QString> preparationResult = exportTorrent();
     if (!preparationResult)
-        return nonstd::make_unexpected(preparationResult.error());
+        return nonstd::unexpected(preparationResult.error());
 
     // usually torrent size should be smaller than 1 MB,
     // however there are >100 MB v2/hybrid torrent files out in the wild
@@ -2874,11 +2903,11 @@ nonstd::expected<void, QString> TorrentImpl::exportToFile(const Path &path) cons
 {
     const nonstd::expected<lt::entry, QString> preparationResult = exportTorrent();
     if (!preparationResult)
-        return nonstd::make_unexpected(preparationResult.error());
+        return nonstd::unexpected(preparationResult.error());
 
     const nonstd::expected<void, QString> saveResult = Utils::IO::saveToFile(path, preparationResult.value());
     if (!saveResult)
-        return nonstd::make_unexpected(saveResult.error());
+        return nonstd::unexpected(saveResult.error());
 
     return {};
 }
@@ -2924,6 +2953,9 @@ QFuture<QList<QUrl>> TorrentImpl::fetchURLSeeds() const
 
 QFuture<QList<int>> TorrentImpl::fetchPieceAvailability() const
 {
+    if (!hasMetadata())
+        return QtFuture::makeReadyValueFuture(QList<int>());
+
     return invokeAsync([nativeHandle = m_nativeHandle]() -> QList<int>
     {
         try
@@ -2940,6 +2972,9 @@ QFuture<QList<int>> TorrentImpl::fetchPieceAvailability() const
 
 QFuture<QBitArray> TorrentImpl::fetchDownloadingPieces() const
 {
+    if (!hasMetadata())
+        return QtFuture::makeReadyValueFuture(QBitArray());
+
     return invokeAsync([nativeHandle = m_nativeHandle, torrentInfo = m_torrentInfo]() -> QBitArray
     {
         try
@@ -2964,11 +2999,11 @@ QFuture<QBitArray> TorrentImpl::fetchDownloadingPieces() const
 
 QFuture<QList<qreal>> TorrentImpl::fetchAvailableFileFractions() const
 {
+    if (!hasMetadata())
+        return QtFuture::makeReadyValueFuture(QList<qreal>());
+
     return invokeAsync([nativeHandle = m_nativeHandle, torrentInfo = m_torrentInfo]() -> QList<qreal>
     {
-        if (!torrentInfo.isValid() || (torrentInfo.filesCount() <= 0))
-            return {};
-
         try
         {
             std::vector<int> piecesAvailability;

@@ -135,7 +135,7 @@ bool Utils::Fs::smartRemoveEmptyFolderTree(const Path &path)
     };
 
     // travel from the deepest folder and remove anything unwanted on the way out.
-    QStringList dirList(path.data() + u'/');  // get all sub directories paths
+    QStringList dirList(path.data() + u'/');  // get all subdirectory paths
     QDirIterator iter {path.data(), (QDir::AllDirs | QDir::NoDotAndDotDot), QDirIterator::Subdirectories};
     while (iter.hasNext())
         dirList << iter.next() + u'/';
@@ -312,7 +312,17 @@ QString Utils::Fs::toValidFileName(QStringView name, const QString &pad)
 
 qint64 Utils::Fs::freeDiskSpaceOnPath(const Path &path)
 {
-    return QStorageInfo(path.data()).bytesAvailable();
+    Path usedPath = path;
+    qint64 freeSpace = -1;
+    // For non-existent directories (which will be created on demand) `QStorageInfo::bytesAvailable()`
+    // will return invalid value so instead query its parent/ancestor paths
+    while ((freeSpace < 0) && !usedPath.isEmpty())
+    {
+        freeSpace = QStorageInfo(usedPath.data()).bytesAvailable();
+        usedPath = usedPath.parentPath();
+    }
+
+    return freeSpace;
 }
 
 Path Utils::Fs::tempPath()
@@ -324,8 +334,10 @@ Path Utils::Fs::tempPath()
 
 bool Utils::Fs::isRegularFile(const Path &path)
 {
+    // Do not follow symlink
     std::error_code ec;
-    return std::filesystem::is_regular_file(path.toStdFsPath(), ec);
+    const std::filesystem::file_status status = std::filesystem::symlink_status(path.toStdFsPath(), ec);
+    return std::filesystem::is_regular_file(status);
 }
 
 bool Utils::Fs::isNetworkFileSystem(const Path &path)
@@ -404,6 +416,12 @@ bool Utils::Fs::copyFile(const Path &from, const Path &to)
 
 bool Utils::Fs::renameFile(const Path &from, const Path &to)
 {
+    if (!from.exists())
+        return false;
+
+    if (!mkpath(to.parentPath()))
+        return false;
+
     return QFile::rename(from.data(), to.data());
 }
 
@@ -426,7 +444,7 @@ nonstd::expected<void, QString> Utils::Fs::removeFile(const Path &path)
     if (file.remove())
         return {};
 
-    return nonstd::make_unexpected(file.errorString());
+    return nonstd::unexpected(file.errorString());
 }
 
 nonstd::expected<void, QString> Utils::Fs::moveFileToTrash(const Path &path)
@@ -444,7 +462,7 @@ nonstd::expected<void, QString> Utils::Fs::moveFileToTrash(const Path &path)
         return {};
 
     const QString errorMessage = file.errorString();
-    return nonstd::make_unexpected(!errorMessage.isEmpty() ? errorMessage : QCoreApplication::translate("fs", "Unknown error"));
+    return nonstd::unexpected(!errorMessage.isEmpty() ? errorMessage : QCoreApplication::translate("fs", "Unknown error"));
 }
 
 bool Utils::Fs::isReadable(const Path &path)

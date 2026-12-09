@@ -32,9 +32,11 @@
 #include <memory>
 #include <stdexcept>
 
+#include <QAccessible>
 #include <QAction>
 #include <QApplication>
 #include <QCoreApplication>
+#include <QEvent>
 #include <QFileDialog>
 #include <QHBoxLayout>
 #include <QStyle>
@@ -76,6 +78,7 @@ private:
     void modeChanged();
     void browseActionTriggered();
     QString dialogCaptionOrDefault() const;
+    void updateAccessibleNames();
 
     FileSystemPathEdit *q_ptr = nullptr;
     std::unique_ptr<Private::IFileEditorWithCompletion> m_editor;
@@ -101,6 +104,7 @@ FileSystemPathEdit::FileSystemPathEditPrivate::FileSystemPathEditPrivate(
     m_browseAction->setToolTip(browseButtonFullText.tr().remove(u'&'));
 
     m_browseBtn->setDefaultAction(m_browseAction);
+    m_browseBtn->setAccessibleName(browseButtonFullText.tr().remove(u'&'));
 
     m_validator->setStrictMode(false);
 
@@ -108,6 +112,19 @@ FileSystemPathEdit::FileSystemPathEditPrivate::FileSystemPathEditPrivate(
     m_editor->setValidator(m_validator);
 
     modeChanged();
+}
+
+void FileSystemPathEdit::FileSystemPathEditPrivate::updateAccessibleNames()
+{
+    Q_Q(FileSystemPathEdit);
+
+    // accessibility clients reach the inner edit widget, not this composite widget,
+    // so hand it the name that Qt resolves for this widget, e.g. from its buddy label
+    const QAccessibleInterface *accessibleInterface = QAccessible::queryAccessibleInterface(q);
+    const QString name = accessibleInterface ? accessibleInterface->text(QAccessible::Name) : q->accessibleName();
+
+    m_editor->widget()->setAccessibleName(name);
+    m_editor->widget()->setAccessibleDescription(q->accessibleDescription());
 }
 
 void FileSystemPathEdit::FileSystemPathEditPrivate::browseActionTriggered()
@@ -195,6 +212,22 @@ FileSystemPathEdit::FileSystemPathEdit(Private::IFileEditorWithCompletion *edito
     connect(d->m_browseAction, &QAction::triggered, this, [this]() { this->d_func()->browseActionTriggered(); });
 }
 
+bool FileSystemPathEdit::event(QEvent *event)
+{
+    // buddies from setupUi() are in place at polish time; repeat on show for later names
+    switch (event->type())
+    {
+    case QEvent::Polish:
+    case QEvent::Show:
+        d_func()->updateAccessibleNames();
+        break;
+    default:
+        break;
+    }
+
+    return QWidget::event(event);
+}
+
 FileSystemPathEdit::~FileSystemPathEdit()
 {
     delete d_ptr;
@@ -264,13 +297,13 @@ void FileSystemPathEdit::setFileNameFilter(const QString &val)
 #endif
 }
 
-Path FileSystemPathEdit::placeholder() const
+QString FileSystemPathEdit::placeholder() const
 {
     Q_D(const FileSystemPathEdit);
     return d->m_editor->placeholder();
 }
 
-void FileSystemPathEdit::setPlaceholder(const Path &val)
+void FileSystemPathEdit::setPlaceholder(const QString &val)
 {
     Q_D(FileSystemPathEdit);
     d->m_editor->setPlaceholder(val);
