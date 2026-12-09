@@ -1,11 +1,5 @@
 # WebAPI Changelog
 
-## 2.17.1
-
-* [#24779](https://github.com/qbittorrent/qBittorrent/pull/24779)
-  * `app/preferences` endpoint includes `proxy_send_host_in_connect` (string) option
-  * `app/setPreferences` endpoint allows to set `proxy_send_host_in_connect` (string) option
-
 ## 2.17.0
 
 * [#25484](https://github.com/qbittorrent/qBittorrent/pull/25484)
@@ -27,6 +21,9 @@
   * `app/setPreferences` endpoint allows to set `exclude_files_without_extension` (bool) option
 * [#25207](https://github.com/qbittorrent/qBittorrent/pull/25207)
   * A request with Basic auth and an expired or unknown session cookie no longer starts a new session, except for `auth/login` and same-origin browser requests; it is rejected with `403` so the client logs in again
+* [#24779](https://github.com/qbittorrent/qBittorrent/pull/24779)
+  * `app/preferences` endpoint includes `proxy_send_host_in_connect` (string) option
+  * `app/setPreferences` endpoint allows to set `proxy_send_host_in_connect` (string) option
 
 ## 2.16.2
 
