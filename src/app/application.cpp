@@ -47,6 +47,7 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QLibraryInfo>
+#include <QLocale>
 #include <QMetaObject>
 #include <QProcess>
 
@@ -1395,8 +1396,11 @@ bool Application::loadTranslation(const QString &locale)
     }
     else
     {
-        LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
-            .arg(locale), Log::WARNING);
+        if (QLocale(locale).language() != QLocale::English)
+        {
+            LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
+                .arg(locale), Log::WARNING);
+        }
     }
 
     // Load qbt translation
