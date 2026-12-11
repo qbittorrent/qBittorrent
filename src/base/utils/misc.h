@@ -74,6 +74,12 @@ namespace Utils::Misc
     // return the best user-friendly storage unit (B, KiB, MiB, GiB, TiB)
     // value must be given in bytes
     QString friendlyUnit(qint64 bytes, bool isSpeed = false, int precision = -1);
+    QString friendlySpeed(qint64 bytesPerSecond, int precision = -1);
+    QString friendlyTransferSpeed(qint64 bytesPerSecond, int precision = -1);
+    qint64 speedLimitFromKibiBytes(qint64 kibiBytes);
+    qint64 speedLimitToKibiBytes(qint64 bytesPerSecond);
+    qint64 speedLimitFromKiloBits(qint64 kiloBits);
+    qint64 speedLimitToKiloBits(qint64 bytesPerSecond);
     QString friendlyUnitCompact(qint64 bytes);
     int friendlyUnitPrecision(SizeUnit unit);
     qint64 sizeInBytes(qreal size, SizeUnit unit);

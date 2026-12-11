@@ -1103,14 +1103,31 @@ void OptionsDialog::loadSpeedTabOptions()
 {
     const auto *pref = Preferences::instance();
     const auto *session = BitTorrent::Session::instance();
+    const bool useBitSpeedUnits = pref->useBitSpeedUnits();
 
     m_ui->labelGlobalRate->setPixmap(UIThemeManager::instance()->getScaledPixmap(u"slow_off"_s, Utils::Gui::mediumIconSize(this).height()));
-    m_ui->spinUploadLimit->setValue(session->globalUploadSpeedLimit() / 1024);
-    m_ui->spinDownloadLimit->setValue(session->globalDownloadSpeedLimit() / 1024);
+    m_ui->spinUploadLimit->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinDownloadLimit->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinUploadLimit->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinDownloadLimit->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinUploadLimit->setValue(useBitSpeedUnits
+            ? Utils::Misc::speedLimitToKiloBits(session->globalUploadSpeedLimit())
+            : Utils::Misc::speedLimitToKibiBytes(session->globalUploadSpeedLimit()));
+    m_ui->spinDownloadLimit->setValue(useBitSpeedUnits
+            ? Utils::Misc::speedLimitToKiloBits(session->globalDownloadSpeedLimit())
+            : Utils::Misc::speedLimitToKibiBytes(session->globalDownloadSpeedLimit()));
 
     m_ui->labelAltRate->setPixmap(UIThemeManager::instance()->getScaledPixmap(u"slow"_s, Utils::Gui::mediumIconSize(this).height()));
-    m_ui->spinUploadLimitAlt->setValue(session->altGlobalUploadSpeedLimit() / 1024);
-    m_ui->spinDownloadLimitAlt->setValue(session->altGlobalDownloadSpeedLimit() / 1024);
+    m_ui->spinUploadLimitAlt->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinDownloadLimitAlt->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinUploadLimitAlt->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinDownloadLimitAlt->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinUploadLimitAlt->setValue(useBitSpeedUnits
+            ? Utils::Misc::speedLimitToKiloBits(session->altGlobalUploadSpeedLimit())
+            : Utils::Misc::speedLimitToKibiBytes(session->altGlobalUploadSpeedLimit()));
+    m_ui->spinDownloadLimitAlt->setValue(useBitSpeedUnits
+            ? Utils::Misc::speedLimitToKiloBits(session->altGlobalDownloadSpeedLimit())
+            : Utils::Misc::speedLimitToKibiBytes(session->altGlobalDownloadSpeedLimit()));
 
     m_ui->comboBoxScheduleDays->addItems(translatedWeekdayNames());
 
@@ -1122,6 +1139,7 @@ void OptionsDialog::loadSpeedTabOptions()
     m_ui->checkLimituTPConnections->setChecked(session->isUTPRateLimited());
     m_ui->checkLimitTransportOverhead->setChecked(session->includeOverheadInLimits());
     m_ui->checkLimitLocalPeerRate->setChecked(!session->ignoreLimitsOnLAN());
+    m_ui->checkUseBitSpeedUnits->setChecked(useBitSpeedUnits);
 
 #ifdef Q_OS_MACOS
     m_ui->checkShowSpeedInDock->setChecked(pref->isSpeedInDockEnabled());
@@ -1145,6 +1163,29 @@ void OptionsDialog::loadSpeedTabOptions()
     connect(m_ui->checkLimituTPConnections, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkLimitTransportOverhead, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkLimitLocalPeerRate, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->checkUseBitSpeedUnits, &QAbstractButton::toggled, this, [this](const bool useBitSpeedUnits)
+    {
+        enableApplyButton();
+        const auto convertValue = [useBitSpeedUnits](const int value) -> int
+        {
+            if (useBitSpeedUnits)
+                return static_cast<int>(Utils::Misc::speedLimitToKiloBits(Utils::Misc::speedLimitFromKibiBytes(value)));
+            return static_cast<int>(Utils::Misc::speedLimitToKibiBytes(Utils::Misc::speedLimitFromKiloBits(value)));
+        };
+
+        const auto updateSpin = [this, useBitSpeedUnits, convertValue](QSpinBox *spin) -> void
+        {
+            const int convertedValue = convertValue(spin->value());
+            spin->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+            spin->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+            spin->setValue(convertedValue);
+        };
+
+        updateSpin(m_ui->spinUploadLimit);
+        updateSpin(m_ui->spinDownloadLimit);
+        updateSpin(m_ui->spinUploadLimitAlt);
+        updateSpin(m_ui->spinDownloadLimitAlt);
+    });
 
 #ifdef Q_OS_MACOS
     connect(m_ui->checkShowSpeedInDock, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
@@ -1156,12 +1197,20 @@ void OptionsDialog::saveSpeedTabOptions() const
 {
     auto *pref = Preferences::instance();
     auto *session = BitTorrent::Session::instance();
+    const bool useBitSpeedUnits = m_ui->checkUseBitSpeedUnits->isChecked();
+    const auto toBytes = [useBitSpeedUnits](const int value) -> int
+    {
+        return useBitSpeedUnits
+                ? static_cast<int>(Utils::Misc::speedLimitFromKiloBits(value))
+                : static_cast<int>(Utils::Misc::speedLimitFromKibiBytes(value));
+    };
 
-    session->setGlobalUploadSpeedLimit(m_ui->spinUploadLimit->value() * 1024);
-    session->setGlobalDownloadSpeedLimit(m_ui->spinDownloadLimit->value() * 1024);
+    session->setGlobalUploadSpeedLimit(toBytes(m_ui->spinUploadLimit->value()));
+    session->setGlobalDownloadSpeedLimit(toBytes(m_ui->spinDownloadLimit->value()));
 
-    session->setAltGlobalUploadSpeedLimit(m_ui->spinUploadLimitAlt->value() * 1024);
-    session->setAltGlobalDownloadSpeedLimit(m_ui->spinDownloadLimitAlt->value() * 1024);
+    session->setAltGlobalUploadSpeedLimit(toBytes(m_ui->spinUploadLimitAlt->value()));
+    session->setAltGlobalDownloadSpeedLimit(toBytes(m_ui->spinDownloadLimitAlt->value()));
+    pref->setUseBitSpeedUnits(useBitSpeedUnits);
 
     session->setBandwidthSchedulerEnabled(m_ui->groupBoxSchedule->isChecked());
     pref->setSchedulerStartTime(m_ui->timeEditScheduleFrom->time());

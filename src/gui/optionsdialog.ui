@@ -2919,6 +2919,13 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</st
                  </property>
                 </widget>
                </item>
+               <item>
+                <widget class="QCheckBox" name="checkUseBitSpeedUnits">
+                 <property name="text">
+                  <string>Display transfer speeds and rate limits in bits per second</string>
+                 </property>
+                </widget>
+               </item>
               </layout>
              </widget>
             </item>

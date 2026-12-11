@@ -64,6 +64,27 @@ private slots:
         QCOMPARE(Utils::Misc::friendlyUnitCompact(15000000), toNative(u"14.3 M"_s));
         QCOMPARE(Utils::Misc::friendlyUnitCompact(10000000000), toNative(u"9.31 G"_s));
     }
+
+    void testFriendlySpeed() const
+    {
+        const QString decimalPoint = QLocale::system().decimalPoint();
+        const auto toNative = [&decimalPoint](QString string) -> QString
+        {
+            return string.replace(u' ', QChar::Nbsp).replace(u'.', decimalPoint);
+        };
+
+        QCOMPARE(Utils::Misc::friendlySpeed(125), toNative(u"1.00 kbit/s"_s));
+        QCOMPARE(Utils::Misc::friendlySpeed(125000), toNative(u"1.00 Mbit/s"_s));
+        QCOMPARE(Utils::Misc::friendlySpeed(125000000), toNative(u"1.00 Gbit/s"_s));
+    }
+
+    void testSpeedLimitConversions() const
+    {
+        QCOMPARE(Utils::Misc::speedLimitFromKibiBytes(100), 102400);
+        QCOMPARE(Utils::Misc::speedLimitToKibiBytes(102400), 100);
+        QCOMPARE(Utils::Misc::speedLimitFromKiloBits(1000), 125000);
+        QCOMPARE(Utils::Misc::speedLimitToKiloBits(125000), 1000);
+    }
 };
 
 QTEST_APPLESS_MAIN(TestUtilsMisc)
