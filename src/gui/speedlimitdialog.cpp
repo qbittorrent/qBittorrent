@@ -72,6 +72,13 @@ SpeedLimitDialog::SpeedLimitDialog(QWidget *parent)
     m_ui->spinDownloadLimit->setSuffix(speedSuffix);
     m_ui->spinAltUploadLimit->setSuffix(speedSuffix);
     m_ui->spinAltDownloadLimit->setSuffix(speedSuffix);
+    if (useBitSpeedUnits)
+    {
+        m_ui->spinUploadLimit->setMaximum(16384000);
+        m_ui->spinDownloadLimit->setMaximum(16384000);
+        m_ui->spinAltUploadLimit->setMaximum(16384000);
+        m_ui->spinAltDownloadLimit->setMaximum(16384000);
+    }
 
     const auto initSlider = [](QSlider *slider, const int value, const int maximum) -> void
     {

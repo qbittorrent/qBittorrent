@@ -31,6 +31,7 @@
 #include <QTest>
 
 #include "base/utils/misc.h"
+#include "gui/speedlimitvalue.h"
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -84,6 +85,48 @@ private slots:
         QCOMPARE(Utils::Misc::speedLimitToKibiBytes(102400), 100);
         QCOMPARE(Utils::Misc::speedLimitFromKiloBits(1000), 125000);
         QCOMPARE(Utils::Misc::speedLimitToKiloBits(125000), 1000);
+        QCOMPARE(Utils::Misc::speedLimitToKiloBits(2000000LL * 1024), 16384000);
+        QCOMPARE(Utils::Misc::speedLimitFromKiloBits(16384000), 2000000LL * 1024);
+    }
+
+    void testSpeedLimitValue() const
+    {
+        SpeedLimitValue limit;
+        limit.reset(100 * 1024);
+        QCOMPARE(limit.displayValue(true), 819);
+        QCOMPARE(limit.displayValue(false), 100);
+        QCOMPARE(limit.displayValue(true), 819);
+        QVERIFY(!limit.isModified());
+        QCOMPARE(limit.value(), 102400);
+
+        limit.setDisplayValue(820, true);
+        QVERIFY(limit.isModified());
+        QCOMPARE(limit.value(), 102500);
+        QCOMPARE(limit.displayValue(false), 100);
+        QCOMPARE(limit.displayValue(true), 820);
+
+        limit.reset(100 * 1024);
+        QVERIFY(!limit.isModified());
+        QCOMPARE(limit.displayValue(true), 819);
+
+        limit.setDisplayValue(820, true);
+        limit.setDisplayValue(819, true);
+        QVERIFY(!limit.isModified());
+        QCOMPARE(limit.value(), 102400);
+
+        limit.setDisplayValue(0, true);
+        QVERIFY(limit.isModified());
+        QCOMPARE(limit.value(), 0);
+        limit.reset(0);
+        QVERIFY(!limit.isModified());
+        QCOMPARE(limit.displayValue(false), 0);
+        QCOMPARE(limit.displayValue(true), 0);
+
+        limit.setDisplayValue(16384000, true);
+        QCOMPARE(limit.value(), 2048000000);
+        limit.reset(limit.value());
+        QVERIFY(!limit.isModified());
+        QCOMPARE(limit.displayValue(false), 2000000);
     }
 };
 

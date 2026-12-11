@@ -72,6 +72,11 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
     const QString speedSuffix = useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s;
     m_ui->spinUploadLimit->setSuffix(speedSuffix);
     m_ui->spinDownloadLimit->setSuffix(speedSuffix);
+    if (useBitSpeedUnits)
+    {
+        m_ui->spinUploadLimit->setMaximum(16384000);
+        m_ui->spinDownloadLimit->setMaximum(16384000);
+    }
 
     connect(m_ui->buttonBox, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(m_ui->buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
