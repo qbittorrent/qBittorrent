@@ -26,6 +26,8 @@
  * exception statement from your version.
  */
 
+#include <limits>
+
 #include <QLocale>
 #include <QObject>
 #include <QTest>
@@ -77,6 +79,23 @@ private slots:
         QCOMPARE(Utils::Misc::friendlySpeed(125), toNative(u"1.00 kbit/s"_s));
         QCOMPARE(Utils::Misc::friendlySpeed(125000), toNative(u"1.00 Mbit/s"_s));
         QCOMPARE(Utils::Misc::friendlySpeed(125000000), toNative(u"1.00 Gbit/s"_s));
+    }
+
+    void testFriendlySpeedCompact() const
+    {
+        const QString decimalPoint = QLocale::system().decimalPoint();
+        const auto toNative = [&decimalPoint](QString string) -> QString
+        {
+            return string.replace(u' ', QChar::Nbsp).replace(u'.', decimalPoint);
+        };
+
+        QCOMPARE(Utils::Misc::friendlySpeedCompact(-1), u"Unknown"_s);
+        QCOMPARE(Utils::Misc::friendlySpeedCompact(0), toNative(u"0 b"_s));
+        QCOMPARE(Utils::Misc::friendlySpeedCompact(124), toNative(u"992 b"_s));
+        QCOMPARE(Utils::Misc::friendlySpeedCompact(125), toNative(u"1.00 kb"_s));
+        QCOMPARE(Utils::Misc::friendlySpeedCompact(125000), toNative(u"1.00 Mb"_s));
+        QCOMPARE(Utils::Misc::friendlySpeedCompact(125000000), toNative(u"1.00 Gb"_s));
+        QCOMPARE(Utils::Misc::friendlySpeedCompact(std::numeric_limits<qint64>::max()), toNative(u"73.7 Eb"_s));
     }
 
     void testSpeedLimitConversions() const
