@@ -32,26 +32,26 @@ import "../../private/scripts/file-tree.js";
 
 const { FileNode, FilePriority, FolderNode, TriState } = window.qBittorrent.FileTree;
 
-const createFile = (size, progress, availability, priority = FilePriority.Normal) => {
-    const file = new FileNode();
-    file.size = size;
-    file.progress = progress;
-    file.availability = availability;
-    file.priority = priority;
-    file.checked = file.isIgnored() ? TriState.Unchecked : TriState.Checked;
-    return file;
-};
-
-const createFolder = (...children) => {
-    const folder = new FolderNode();
-    for (const child of children) {
-        child.root = folder;
-        folder.addChild(child);
-    }
-    return folder;
-};
-
 test("Test FolderNode.calculateSize()", () => {
+    const createFile = (size, progress, availability, priority = FilePriority.Normal) => {
+        const file = new FileNode();
+        file.size = size;
+        file.progress = progress;
+        file.availability = availability;
+        file.priority = priority;
+        file.checked = file.isIgnored() ? TriState.Unchecked : TriState.Checked;
+        return file;
+    };
+
+    const createFolder = (...children) => {
+        const folder = new FolderNode();
+        for (const child of children) {
+            child.root = folder;
+            folder.addChild(child);
+        }
+        return folder;
+    };
+
     // Weight progress and availability by file size.
     {
         const folder = createFolder(createFile(100, 40, 0.25), createFile(300, 80, 0.75));
