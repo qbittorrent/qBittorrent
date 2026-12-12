@@ -41,21 +41,10 @@
 #include "base/bittorrent/session.h"
 #include "base/bittorrent/torrent.h"
 #include "base/global.h"
-#include "base/unicodestrings.h"
 #include "ui_torrentoptionsdialog.h"
 #include "utils.h"
 
 #define SETTINGS_KEY(name) u"TorrentOptionsDialog/" name
-
-namespace
-{
-    void updateSliderValue(QSlider *slider, const int value)
-    {
-        if (value > slider->maximum())
-            slider->setMaximum(value);
-        slider->setValue(value);
-    }
-}
 
 TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorrent::Torrent *> &torrents)
     : QDialog {parent}
@@ -244,52 +233,15 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
         m_ui->comboCategory->addItem(category);
     }
 
-    const bool isAltLimitEnabled = session->isAltGlobalSpeedLimitEnabled();
-    const int globalUploadLimit = isAltLimitEnabled
-            ? (session->altGlobalUploadSpeedLimit() / 1024)
-            : (session->globalUploadSpeedLimit() / 1024);
-    const int globalDownloadLimit = isAltLimitEnabled
-            ? (session->altGlobalDownloadSpeedLimit() / 1024)
-            : (session->globalDownloadSpeedLimit() / 1024);
-
-    const int uploadVal = std::max(0, (firstTorrentUpLimit / 1024));
-    const int downloadVal = std::max(0, (firstTorrentDownLimit / 1024));
-    int maxUpload = (globalUploadLimit <= 0) ? 10000 : globalUploadLimit;
-    int maxDownload = (globalDownloadLimit <= 0) ? 10000 : globalDownloadLimit;
-
-    // This can happen for example if global rate limit is lower than torrent rate limit.
-    if (uploadVal > maxUpload)
-        maxUpload = uploadVal;
-    if (downloadVal > maxDownload)
-        maxDownload = downloadVal;
-
-    m_ui->sliderUploadLimit->setMaximum(maxUpload);
-    m_ui->sliderUploadLimit->setValue(allSameUpLimit ? uploadVal : (maxUpload / 2));
     if (allSameUpLimit)
-    {
-        m_ui->spinUploadLimit->setValue(uploadVal);
-    }
+        m_ui->spinUploadLimit->setValue(firstTorrentUpLimit / 1024);
     else
-    {
-        m_ui->spinUploadLimit->setSpecialValueText(C_INEQUALITY);
-        m_ui->spinUploadLimit->setMinimum(-1);
-        m_ui->spinUploadLimit->setValue(-1);
-        connect(m_ui->spinUploadLimit, &QSpinBox::valueChanged, this, &TorrentOptionsDialog::handleUpSpeedLimitChanged);
-    }
+        m_ui->spinUploadLimit->setMixedValue();
 
-    m_ui->sliderDownloadLimit->setMaximum(maxDownload);
-    m_ui->sliderDownloadLimit->setValue(allSameDownLimit ? downloadVal : (maxDownload / 2));
     if (allSameDownLimit)
-    {
-        m_ui->spinDownloadLimit->setValue(downloadVal);
-    }
+        m_ui->spinDownloadLimit->setValue(firstTorrentDownLimit / 1024);
     else
-    {
-        m_ui->spinDownloadLimit->setSpecialValueText(C_INEQUALITY);
-        m_ui->spinDownloadLimit->setMinimum(-1);
-        m_ui->spinDownloadLimit->setValue(-1);
-        connect(m_ui->spinDownloadLimit, &QSpinBox::valueChanged, this, &TorrentOptionsDialog::handleDownSpeedLimitChanged);
-    }
+        m_ui->spinDownloadLimit->setMixedValue();
 
     if (m_allSameCategory)
     {
@@ -378,12 +330,6 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
     connect(m_ui->checkUseDownloadPath, &QCheckBox::clicked, this, &TorrentOptionsDialog::handleUseDownloadPathChanged);
     connect(m_ui->comboCategory, &QComboBox::activated, this, &TorrentOptionsDialog::handleCategoryChanged);
 
-    // Sync up/down speed limit sliders with their corresponding spinboxes
-    connect(m_ui->sliderUploadLimit, &QSlider::valueChanged, m_ui->spinUploadLimit, &QSpinBox::setValue);
-    connect(m_ui->sliderDownloadLimit, &QSlider::valueChanged, m_ui->spinDownloadLimit, &QSpinBox::setValue);
-    connect(m_ui->spinUploadLimit, &QSpinBox::valueChanged, this, [this](const int value) { updateSliderValue(m_ui->sliderUploadLimit, value); });
-    connect(m_ui->spinDownloadLimit, &QSpinBox::valueChanged, this, [this](const int value) { updateSliderValue(m_ui->sliderDownloadLimit, value); });
-
     m_ui->scrollArea->widget()->adjustSize();
 
     if (const QSize dialogSize = m_storeDialogSize; dialogSize.isValid())
@@ -410,6 +356,9 @@ QSize TorrentOptionsDialog::sizeHint() const
 
 void TorrentOptionsDialog::accept()
 {
+    const int uploadLimit = m_ui->spinUploadLimit->value();
+    const int downloadLimit = m_ui->spinDownloadLimit->value();
+
     auto *session = BitTorrent::Session::instance();
     for (const BitTorrent::TorrentID &id : asConst(m_torrentIDs))
     {
@@ -448,10 +397,10 @@ void TorrentOptionsDialog::accept()
             torrent->setCategory(category);
         }
 
-        if (m_initialValues.upSpeedLimit != m_ui->spinUploadLimit->value())
-            torrent->setUploadLimit(m_ui->spinUploadLimit->value() * 1024);
-        if (m_initialValues.downSpeedLimit != m_ui->spinDownloadLimit->value())
-            torrent->setDownloadLimit(m_ui->spinDownloadLimit->value() * 1024);
+        if (m_initialValues.upSpeedLimit != uploadLimit)
+            torrent->setUploadLimit(uploadLimit * 1024);
+        if (m_initialValues.downSpeedLimit != downloadLimit)
+            torrent->setDownloadLimit(downloadLimit * 1024);
 
         BitTorrent::ShareLimits shareLimits = torrent->shareLimits();
 
@@ -589,18 +538,4 @@ void TorrentOptionsDialog::handleUseDownloadPathChanged()
     m_ui->downloadPath->setEnabled(isChecked);
     if (isChecked && m_ui->downloadPath->selectedPath().isEmpty())
         m_ui->downloadPath->setSelectedPath(BitTorrent::Session::instance()->downloadPath());
-}
-
-void TorrentOptionsDialog::handleUpSpeedLimitChanged()
-{
-    m_ui->spinUploadLimit->setMinimum(0);
-    m_ui->spinUploadLimit->setSpecialValueText(C_INFINITY);
-    disconnect(m_ui->spinUploadLimit, &QSpinBox::valueChanged, this, &TorrentOptionsDialog::handleUpSpeedLimitChanged);
-}
-
-void TorrentOptionsDialog::handleDownSpeedLimitChanged()
-{
-    m_ui->spinDownloadLimit->setMinimum(0);
-    m_ui->spinDownloadLimit->setSpecialValueText(C_INFINITY);
-    disconnect(m_ui->spinDownloadLimit, &QSpinBox::valueChanged, this, &TorrentOptionsDialog::handleDownSpeedLimitChanged);
 }

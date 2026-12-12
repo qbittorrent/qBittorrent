@@ -106,7 +106,7 @@
          <property name="title">
           <string>Torrent Speed Limits</string>
          </property>
-         <layout class="QGridLayout" name="gridLayout_2">
+         <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1">
           <item row="0" column="0">
            <widget class="QLabel" name="label">
             <property name="text">
@@ -118,30 +118,7 @@
            </widget>
           </item>
           <item row="0" column="1">
-           <widget class="QSlider" name="sliderUploadLimit">
-            <property name="orientation">
-             <enum>Qt::Orientation::Horizontal</enum>
-            </property>
-            <property name="accessibleName">
-             <string>Upload:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="2">
-           <widget class="QSpinBox" name="spinUploadLimit">
-            <property name="specialValueText">
-             <string>∞</string>
-            </property>
-            <property name="suffix">
-             <string> KiB/s</string>
-            </property>
-            <property name="maximum">
-             <number>2000000</number>
-            </property>
-            <property name="stepType">
-             <enum>QAbstractSpinBox::StepType::AdaptiveDecimalStepType</enum>
-            </property>
-           </widget>
+           <widget class="SpeedLimitWidget" name="spinUploadLimit"/>
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="label_2">
@@ -154,32 +131,9 @@
            </widget>
           </item>
           <item row="1" column="1">
-           <widget class="QSlider" name="sliderDownloadLimit">
-            <property name="orientation">
-             <enum>Qt::Orientation::Horizontal</enum>
-            </property>
-            <property name="accessibleName">
-             <string>Download:</string>
-            </property>
-           </widget>
+           <widget class="SpeedLimitWidget" name="spinDownloadLimit"/>
           </item>
-          <item row="1" column="2">
-           <widget class="QSpinBox" name="spinDownloadLimit">
-            <property name="specialValueText">
-             <string>∞</string>
-            </property>
-            <property name="suffix">
-             <string> KiB/s</string>
-            </property>
-            <property name="maximum">
-             <number>2000000</number>
-            </property>
-            <property name="stepType">
-             <enum>QAbstractSpinBox::StepType::AdaptiveDecimalStepType</enum>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1" colspan="2">
+          <item row="2" column="1">
            <widget class="QLabel" name="labelWarning">
             <property name="text">
              <string>These will not exceed the global limits</string>
@@ -280,6 +234,11 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>SpeedLimitWidget</class>
+   <extends>QWidget</extends>
+   <header>gui/speedlimitwidget.h</header>
+  </customwidget>
   <customwidget>
    <class>FileSystemPathComboEdit</class>
    <extends>QWidget</extends>
