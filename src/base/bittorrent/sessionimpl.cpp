@@ -866,10 +866,6 @@ void SessionImpl::setMinSeeders(int minSeeders)
     if (minSeeders != m_minSeeders)
     {
         m_minSeeders = minSeeders;
-        if (minSeeders == 0)
-            LogMsg(tr("[MinSeeders] Disabled."), Log::INFO);
-        else
-            LogMsg(tr("[MinSeeders] Threshold set to %1 seeder(s).").arg(minSeeders), Log::INFO);
         updateShareLimitsTimer();
     }
 }
@@ -2634,18 +2630,10 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
 
     if (reached)
     {
-        // MinSeeders: keep contributing past share limits if the swarm still
-        // needs seeders. Only log when we actually override the action.
-        if (minSeeders > 0)
-        {
-            const int totalSeeders = torrent->totalSeedsCount();
-            if (totalSeeders >= 0 && totalSeeders < minSeeders)
-            {
-                LogMsg(tr("[MinSeeders] Overriding share limit for \"%1\": swarm has only %2 seeder(s) (threshold: %3).")
-                    .arg(torrent->name()).arg(totalSeeders).arg(minSeeders));
-                return;
-            }
-        }
+        // MinSeeders: keep contributing past share limits if the swarm still needs seeders
+        const int totalSeeders = torrent->totalSeedsCount();
+        if (minSeeders > 0 && totalSeeders >= 0 && totalSeeders < minSeeders)
+            return;
 
         const QString torrentName = tr("Torrent: \"%1\".").arg(torrent->name());
 
