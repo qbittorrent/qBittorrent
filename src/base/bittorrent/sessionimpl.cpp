@@ -3256,10 +3256,13 @@ void SessionImpl::disablePortMapping()
 void SessionImpl::setNATPMPGateway(const QString &gateway)
 {
     QString gatewayAddrStr = gateway.trimmed();
-    if (const QHostAddress gatewayAddr {gatewayAddrStr}; gatewayAddr.isNull() && !gatewayAddrStr.isEmpty())
+    if (!gatewayAddrStr.isEmpty())
     {
-        gatewayAddrStr.clear();
-        LogMsg(tr("Invalid NAT-PMP gateway in settings, the default gateway is used. Address: \"%1\"").arg(gateway), Log::WARNING);
+        if (const QHostAddress gatewayAddr {gatewayAddrStr}; gatewayAddr.isNull())
+        {
+            gatewayAddrStr.clear();
+            LogMsg(tr("Invalid NAT-PMP gateway in settings, the default gateway is used. Address: \"%1\"").arg(gateway), Log::WARNING);
+        }
     }
 
     invokeAsync([this, gatewayAddrStr]
