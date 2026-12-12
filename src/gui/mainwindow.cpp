@@ -1219,8 +1219,20 @@ void MainWindow::closeEvent(QCloseEvent *e)
 #ifdef Q_OS_MACOS
     if (!m_forceExit)
     {
-        hide();
         e->ignore();
+        if (m_hideOnFullScreenExit)
+            return;
+
+        if (isFullScreen())
+        {
+            m_hideOnFullScreenExit = true;
+            // Let AppKit close the full-screen window while keeping the Qt window alive.
+            MacUtils::closeNativeWindow(this);
+        }
+        else
+        {
+            hide();
+        }
         return;
     }
 #else
@@ -1299,7 +1311,17 @@ void MainWindow::createTorrentTriggered(const Path &path)
 
 bool MainWindow::event(QEvent *e)
 {
-#ifndef Q_OS_MACOS
+#ifdef Q_OS_MACOS
+    if ((e->type() == QEvent::WindowStateChange) && m_hideOnFullScreenExit && !isFullScreen())
+    {
+        m_hideOnFullScreenExit = false;
+        QMetaObject::invokeMethod(this, [this]
+        {
+            if (!m_forceExit)
+                hide();
+        }, Qt::QueuedConnection);
+    }
+#else
     switch (e->type())
     {
     case QEvent::WindowStateChange:
