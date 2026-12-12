@@ -180,6 +180,7 @@ namespace BitTorrent
         virtual bool hasTag(const Tag &tag) const = 0;
         virtual bool addTag(const Tag &tag) = 0;
         virtual bool removeTag(const Tag &tag) = 0;
+        virtual bool renameTag(const Tag &tag, const Tag &newTag) = 0;
 
         // Torrent Management Mode subsystem (TMM)
         //
