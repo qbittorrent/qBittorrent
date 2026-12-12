@@ -494,6 +494,8 @@ void AppController::preferencesAction()
     // Outgoing ports
     data[u"outgoing_ports_min"_s] = session->outgoingPortsMin();
     data[u"outgoing_ports_max"_s] = session->outgoingPortsMax();
+    // Override default NAT-PMP gateway
+    data[u"natpmp_gateway"_s] = Net::PortForwarder::instance()->NATPMPGateway();
     // UPnP lease duration
     data[u"upnp_lease_duration"_s] = session->UPnPLeaseDuration();
     // Type of service
@@ -1206,6 +1208,9 @@ void AppController::setPreferencesAction()
         session->setOutgoingPortsMin(it.value().toInt());
     if (hasKey(u"outgoing_ports_max"_s))
         session->setOutgoingPortsMax(it.value().toInt());
+    // Override default NAT-PMP gateway
+    if (hasKey(u"natpmp_gateway"_s))
+        Net::PortForwarder::instance()->setNATPMPGateway(it.value().toString());
     // UPnP lease duration
     if (hasKey(u"upnp_lease_duration"_s))
         session->setUPnPLeaseDuration(it.value().toInt());

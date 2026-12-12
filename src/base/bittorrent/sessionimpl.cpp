@@ -3258,6 +3258,54 @@ void SessionImpl::disablePortMapping()
     });
 }
 
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
+void SessionImpl::setNATPMPGateway(const QString &gateway)
+{
+    QString gatewayAddrStr = gateway.trimmed();
+    if (!gatewayAddrStr.isEmpty())
+    {
+        if (const QHostAddress gatewayAddr {gatewayAddrStr}; gatewayAddr.isNull())
+        {
+            gatewayAddrStr.clear();
+            LogMsg(tr("Invalid NAT-PMP gateway in settings, the default gateway is used. Address: \"%1\"").arg(gateway), Log::WARNING);
+        }
+    }
+
+    invokeAsync([this, gatewayAddrStr]
+    {
+        lt::settings_pack settingsPack;
+        settingsPack.set_str(lt::settings_pack::natpmp_gateway, gatewayAddrStr.toStdString());
+        // libtorrent reads `natpmp_gateway` only when NAT-PMP starts,
+        // so a changed gateway takes effect after NAT-PMP is stopped and started again.
+        // https://www.libtorrent.org/reference-Settings.html#natpmp_gateway
+        settingsPack.set_bool(lt::settings_pack::enable_natpmp, false);
+        m_nativeSession->apply_settings(std::move(settingsPack));
+
+        if (!m_isPortMappingEnabled)
+            return;
+
+        // Closing NAT-PMP drops the extra mappings that were added to it, so add them again.
+        // Add them in this task, so that a removeMappedPorts() queued meanwhile still finds them.
+        QSet<quint16> ports;
+        for (const auto &[port, handles] : asConst(m_mappedPorts).asKeyValueRange())
+        {
+            ports.insert(port);
+            for (const lt::port_mapping_t &handle : handles)
+                m_nativeSession->delete_port_mapping(handle);
+        }
+        m_mappedPorts.clear();
+
+        lt::settings_pack enablePack;
+        enablePack.set_bool(lt::settings_pack::enable_natpmp, true);
+        m_nativeSession->apply_settings(std::move(enablePack));
+
+        doAddMappedPorts(ports);
+
+        LogMsg(tr("NAT-PMP restarted to apply the gateway change"), Log::INFO);
+    });
+}
+#endif
+
 void SessionImpl::addMappedPorts(const QSet<quint16> &ports)
 {
     invokeAsync([this, ports]
@@ -3265,23 +3313,28 @@ void SessionImpl::addMappedPorts(const QSet<quint16> &ports)
         if (!m_isPortMappingEnabled)
             return;
 
-        for (const quint16 port : ports)
-        {
-            if (!m_mappedPorts.contains(port))
-            {
-                std::vector<lt::port_mapping_t> handles = m_nativeSession->add_port_mapping(lt::session::tcp, port, port);
-                const bool hasInvalid = std::erase_if(handles, [](const lt::port_mapping_t handle)
-                {
-                    return (handle < lt::port_mapping_t {0});
-                }) > 0;
-                if (hasInvalid)
-                    LogMsg(tr("Failed to add port mapping. Port: %1").arg(QString::number(port)), Log::WARNING);
-
-                if (!handles.empty())
-                    m_mappedPorts.insert(port, handles);
-            }
-        }
+        doAddMappedPorts(ports);
     });
+}
+
+void SessionImpl::doAddMappedPorts(const QSet<quint16> &ports)
+{
+    for (const quint16 port : ports)
+    {
+        if (!m_mappedPorts.contains(port))
+        {
+            std::vector<lt::port_mapping_t> handles = m_nativeSession->add_port_mapping(lt::session::tcp, port, port);
+            const bool hasInvalid = std::erase_if(handles, [](const lt::port_mapping_t handle)
+            {
+                return (handle < lt::port_mapping_t {0});
+            }) > 0;
+            if (hasInvalid)
+                LogMsg(tr("Failed to add port mapping. Port: %1").arg(QString::number(port)), Log::WARNING);
+
+            if (!handles.empty())
+                m_mappedPorts.insert(port, handles);
+        }
+    }
 }
 
 void SessionImpl::removeMappedPorts(const QSet<quint16> &ports)

@@ -35,6 +35,7 @@
 PortForwarderImpl::PortForwarderImpl(BitTorrent::SessionImpl *provider, QObject *parent)
     : Net::PortForwarder(parent)
     , m_storeActive {u"Network/PortForwardingEnabled"_s, true}
+    , m_storeNATPMPGateway {u"Network/PortForwardingNATPMPGateway"_s}
     , m_provider {provider}
 {
     if (isEnabled())
@@ -63,6 +64,23 @@ void PortForwarderImpl::setEnabled(const bool enabled)
     m_storeActive = enabled;
 }
 
+QString PortForwarderImpl::NATPMPGateway() const
+{
+    return m_storeNATPMPGateway;
+}
+
+void PortForwarderImpl::setNATPMPGateway(const QString &gateway)
+{
+    if (gateway == NATPMPGateway())
+        return;
+
+    m_storeNATPMPGateway = gateway;
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
+    if (isEnabled())
+        m_provider->setNATPMPGateway(gateway);
+#endif
+}
+
 void PortForwarderImpl::setPorts(const QString &profile, QSet<quint16> ports)
 {
     const QSet<quint16> oldForwardedPorts = std::accumulate(m_portProfiles.cbegin(), m_portProfiles.cend(), QSet<quint16>());
@@ -81,6 +99,9 @@ void PortForwarderImpl::removePorts(const QString &profile)
 
 void PortForwarderImpl::start()
 {
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
+    m_provider->setNATPMPGateway(NATPMPGateway());
+#endif
     m_provider->enablePortMapping();
     for (const QSet<quint16> &ports : asConst(m_portProfiles))
         m_provider->addMappedPorts(ports);
