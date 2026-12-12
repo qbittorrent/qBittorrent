@@ -1832,6 +1832,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("relevance", "", "QBT_TR_JS(Relevance)QBT_TR[CONTEXT=PeerListWidget]", 30, true);
             this.newColumn("contribution", "", "QBT_TR_JS(Contribution)QBT_TR[CONTEXT=PeerListWidget]", 30, true);
             this.newColumn("files", "", "QBT_TR_JS(Files)QBT_TR[CONTEXT=PeerListWidget]", 100, true);
+            this.newColumn("shadowbanned", "", "QBT_TR_JS(Files)QBT_TR[CONTEXT=PeerListWidget]", 100, false);
 
             this.columns["country"].dataProperties.push("country_code");
             this.columns["ip"].dataProperties.push("host_name");
