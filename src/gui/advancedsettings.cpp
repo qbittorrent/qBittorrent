@@ -206,6 +206,7 @@ namespace
 #if LIBTORRENT_VERSION_NUM >= 20100
         WEBTORRENT_STUN_SERVER,
 #endif
+        MIN_SEEDERS,
 #if defined(QBT_USES_LIBTORRENT2) && TORRENT_USE_I2P
         I2P_INBOUND_QUANTITY,
         I2P_OUTBOUND_QUANTITY,
@@ -434,6 +435,8 @@ void AdvancedSettings::saveAdvancedSettings() const
     // STUN server for WebTorrent NAT traversal
     session->setWebTorrentSTUNServer(m_lineEditWebTorrentSTUNServer.text());
 #endif
+    // MinSeeders
+    session->setMinSeeders(m_spinBoxMinSeeders.value());
 #if defined(QBT_USES_LIBTORRENT2) && TORRENT_USE_I2P
     // I2P session options
     session->setI2PInboundQuantity(m_spinBoxI2PInboundQuantity.value());
@@ -1077,6 +1080,11 @@ void AdvancedSettings::loadAdvancedSettings()
     addRow(WEBTORRENT_STUN_SERVER, (tr("STUN server for WebTorrent NAT traversal") + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#webtorrent_stun_server", u"(?)"))
         , &m_lineEditWebTorrentSTUNServer);
 #endif
+    // MinSeeders
+    m_spinBoxMinSeeders.setMinimum(0);
+    m_spinBoxMinSeeders.setMaximum(std::numeric_limits<int>::max());
+    m_spinBoxMinSeeders.setValue(session->minSeeders());
+    addRow(MIN_SEEDERS, tr("Minimum seeders"), &m_spinBoxMinSeeders);
 #if defined(QBT_USES_LIBTORRENT2) && TORRENT_USE_I2P
     // I2P session options
     m_spinBoxI2PInboundQuantity.setMinimum(1);
