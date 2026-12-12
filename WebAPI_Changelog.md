@@ -2,6 +2,10 @@
 
 ## 2.17.0
 
+* [#24896](https://github.com/qbittorrent/qBittorrent/pull/24896)
+  * Torrent `state` can be `stalledMetaDL`, reported for a torrent that has been running for `metadata_stalled_timeout` seconds without receiving any of its metadata. Clients matching on `metaDL`/`forcedMetaDL` to detect a metadata download should also match `stalledMetaDL`
+  * `app/preferences` endpoint includes `metadata_stalled_timeout` (int) option
+  * `app/setPreferences` endpoint allows to set `metadata_stalled_timeout` (int) option
 * [#25484](https://github.com/qbittorrent/qBittorrent/pull/25484)
   * `app/preferences` endpoint omits the following keys: `dyndns_password`, `mail_notification_password` and `proxy_password`.
     These fields now behave like the `web_ui_password` field. The client should only set them via `app/setPreferences` when the user updates them.
