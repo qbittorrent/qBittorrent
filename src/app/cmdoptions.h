@@ -51,6 +51,7 @@ struct QBtCommandLineParameters
     bool relativeFastresumePaths = false;
 #ifndef DISABLE_GUI
     bool noSplash = false;
+    QString windowState;
 #elif !defined(Q_OS_WIN)
     bool shouldDaemonize = false;
 #endif

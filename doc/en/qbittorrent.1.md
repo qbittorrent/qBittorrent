@@ -35,6 +35,10 @@ FAST extension (mainline) and PeX support (utorrent compatible).
 
 **`--no-splash`** Disable splash screen.
 
+**`--window-state=<state>`** Start the application in the specified window state.
+Valid states are 'Normal', 'Minimized' and 'Hidden' ('Hidden' is not available
+on macOS). Overrides the 'Window state on start up' setting.
+
 **`--profile=<dir>`** Store configuration files in `<dir>`.
 
 **`--configuration=<name>`** Store configuration files in directories qBittorrent_`<name>`.

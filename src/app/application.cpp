@@ -922,6 +922,14 @@ int Application::exec()
 
     m_desktopIntegration = new DesktopIntegration;
     m_desktopIntegration->setToolTip(tr("Loading torrents..."));
+
+    // The '--window-state' command line option overrides the startup state
+    // configured by the user.
+    WindowState startupState = startUpWindowState();
+    if (const auto windowState = toWindowState(commandLineArgs().windowState)
+        ; windowState)
+        startupState = *windowState;
+
 #ifndef Q_OS_MACOS
     auto *desktopIntegrationMenu = m_desktopIntegration->menu();
     auto *actionExit = new QAction(tr("E&xit"), desktopIntegrationMenu);
@@ -934,7 +942,7 @@ int Application::exec()
     });
     desktopIntegrationMenu->addAction(actionExit);
 
-    const bool isHidden = m_desktopIntegration->isActive() && (startUpWindowState() == WindowState::Hidden);
+    const bool isHidden = m_desktopIntegration->isActive() && (startupState == WindowState::Hidden);
 #else
     const bool isHidden = false;
 #endif
@@ -944,7 +952,7 @@ int Application::exec()
         createStartupProgressDialog();
         // Add a small delay to avoid "flashing" the progress dialog in case there are not many torrents to restore.
         m_startupProgressDialog->setMinimumDuration(1000);
-        if (startUpWindowState() != WindowState::Normal)
+        if (startupState != WindowState::Normal)
             m_startupProgressDialog->setWindowState(Qt::WindowMinimized);
     }
     else
