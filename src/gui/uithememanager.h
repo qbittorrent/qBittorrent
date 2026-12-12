@@ -40,16 +40,9 @@
 #include <QString>
 
 #include "base/settingvalue.h"
+#include "colorscheme.h"
 #include "trayiconstyle.h"
 #include "uithemesource.h"
-
-#if (QT_VERSION >= QT_VERSION_CHECK(6, 8, 0))
-#define QBT_HAS_COLORSCHEME_OPTION
-#endif
-
-#ifdef QBT_HAS_COLORSCHEME_OPTION
-#include "colorscheme.h"
-#endif
 
 class UIThemeManager final : public QObject
 {
@@ -61,10 +54,8 @@ public:
     static void freeInstance();
     static UIThemeManager *instance();
 
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     ColorScheme colorScheme() const;
     void setColorScheme(ColorScheme value);
-#endif
     TrayIconStyle trayIconStyle() const;
     void setTrayIconStyle(TrayIconStyle value);
 
@@ -89,17 +80,13 @@ private:
     void applyStyleSheet() const;
     void onColorSchemeChanged();
 
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     void applyColorScheme() const;
-#endif
 
     QIcon getIcon(const QString &iconId, const QString &fallback, ColorMode colorMode) const;
 
     static UIThemeManager *m_instance;
     const bool m_useCustomTheme;
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     SettingValue<ColorScheme> m_colorSchemeSetting;
-#endif
     SettingValue<TrayIconStyle> m_trayIconStyleSetting;
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     const bool m_useSystemIcons;

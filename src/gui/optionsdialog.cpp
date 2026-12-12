@@ -394,9 +394,7 @@ void OptionsDialog::loadBehaviorTabOptions()
 
     connect(m_ui->comboLanguage, qComboBoxCurrentIndexChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->comboStyle, qComboBoxCurrentIndexChanged, this, &ThisType::enableApplyButton);
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     connect(m_ui->comboColorScheme, qComboBoxCurrentIndexChanged, this, &ThisType::enableApplyButton);
-#endif
 
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     connect(m_ui->checkUseSystemIcon, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
@@ -494,9 +492,7 @@ void OptionsDialog::saveBehaviorTabOptions() const
 
     pref->setStyle(m_ui->comboStyle->currentData().toString());
 
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     UIThemeManager::instance()->setColorScheme(m_ui->comboColorScheme->currentData().value<ColorScheme>());
-#endif
 
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     pref->useSystemIcons(m_ui->checkUseSystemIcon->isChecked());
@@ -1984,18 +1980,10 @@ void OptionsDialog::initializeStyleCombo()
 
 void OptionsDialog::initializeColorSchemeOptions()
 {
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     m_ui->comboColorScheme->addItem(tr("Dark", "Dark color scheme"), QVariant::fromValue(ColorScheme::Dark));
     m_ui->comboColorScheme->addItem(tr("Light", "Light color scheme"), QVariant::fromValue(ColorScheme::Light));
     m_ui->comboColorScheme->addItem(tr("System", "System color scheme"), QVariant::fromValue(ColorScheme::System));
     m_ui->comboColorScheme->setCurrentIndex(m_ui->comboColorScheme->findData(QVariant::fromValue(UIThemeManager::instance()->colorScheme())));
-#else
-    m_ui->labelColorScheme->hide();
-    m_ui->comboColorScheme->hide();
-    m_ui->layoutStyle->removeWidget(m_ui->labelColorScheme);
-    m_ui->layoutStyle->removeWidget(m_ui->comboColorScheme);
-    m_ui->layoutStyle->removeItem(m_ui->spacerColorScheme);
-#endif
 }
 
 #ifdef Q_OS_WIN
