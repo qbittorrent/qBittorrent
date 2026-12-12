@@ -565,6 +565,13 @@ void PropertiesWidget::configure()
 {
     const auto *preferences = Preferences::instance();
 
+    const int tabBarIndex = preferences->showTorrentDetailsTabsOnTop() ? 0 : 1;
+    if (m_ui->verticalLayout->itemAt(tabBarIndex) != m_tabBar)
+    {
+        m_ui->verticalLayout->removeItem(m_tabBar);
+        m_ui->verticalLayout->insertLayout(tabBarIndex, m_tabBar);
+    }
+
     // Torrent Content Widget
     m_ui->filesList->setContentDragEnabled(preferences->isTorrentContentDragEnabled());
 
