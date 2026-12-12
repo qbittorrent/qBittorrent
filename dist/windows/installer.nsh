@@ -142,6 +142,25 @@ Function check_instance
     StrCmp $R0 "0" notFound
     StrCmp $R0 "1" 0 otherError
 
+    ; The running instance keeps the files we are about to overwrite locked.
+    ; Offer to close it instead of making the user do it and retry manually.
+    MessageBox MB_YESNO|MB_ICONQUESTION $(inst_close_running_instance) /SD IDYES IDNO stillRunning
+
+    DetailPrint $(inst_closing_running_instance)
+    ; `taskkill` without `/F` only asks the application to exit, so it can save
+    ; its state. Then wait until the process is really gone.
+    nsExec::Exec '"$SYSDIR\taskkill.exe" /IM qbittorrent.exe'
+    Pop $0
+    FindProcDLL::WaitProcEnd "qbittorrent.exe" 15000
+    StrCmp $R0 "100" 0 notFound
+
+    ; The application is still running, e.g. it was minimized to the tray and
+    ; ignored the close request. Terminate it.
+    FindProcDLL::KillProc "qbittorrent.exe"
+    FindProcDLL::WaitProcEnd "qbittorrent.exe" 5000
+    StrCmp $R0 "100" 0 notFound
+
+    stillRunning:
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION $(inst_warning) /SD IDCANCEL IDRETRY check
     SetErrorLevel 15618 # WinError.h: `ERROR_PACKAGES_IN_USE`
     Abort
