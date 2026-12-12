@@ -32,7 +32,9 @@
 
 #include <QStyle>
 
+#include "base/global.h"
 #include "base/bittorrent/session.h"
+#include "dialoggeometry.h"
 #include "ui_speedlimitdialog.h"
 #include "uithememanager.h"
 #include "utils.h"
@@ -52,7 +54,6 @@ namespace
 SpeedLimitDialog::SpeedLimitDialog(QWidget *parent)
     : QDialog {parent}
     , m_ui {new Ui::SpeedLimitDialog}
-    , m_storeDialogSize {SETTINGS_KEY(u"Size"_s)}
 {
     m_ui->setupUi(this);
 
@@ -107,13 +108,12 @@ SpeedLimitDialog::SpeedLimitDialog(QWidget *parent)
     connect(m_ui->spinAltUploadLimit, &QSpinBox::valueChanged, this, [this](const int value) { updateSliderValue(m_ui->sliderAltUploadLimit, value); });
     connect(m_ui->spinAltDownloadLimit, &QSpinBox::valueChanged, this, [this](const int value) { updateSliderValue(m_ui->sliderAltDownloadLimit, value); });
 
-    if (const QSize dialogSize = m_storeDialogSize; dialogSize.isValid())
-        resize(dialogSize);
+    DialogGeometry::restore(this, SETTINGS_KEY(u"Geometry"_s), SETTINGS_KEY(u"Size"_s));
 }
 
 SpeedLimitDialog::~SpeedLimitDialog()
 {
-    m_storeDialogSize = size();
+    DialogGeometry::save(this, SETTINGS_KEY(u"Geometry"_s));
     delete m_ui;
 }
 
