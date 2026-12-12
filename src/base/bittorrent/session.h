@@ -170,6 +170,7 @@ namespace BitTorrent
         virtual ShareLimits categoryShareLimits(const QString &categoryName) const = 0;
         virtual bool addCategory(const QString &name, const CategoryOptions &options = {}) = 0;
         virtual bool removeCategory(const QString &name) = 0;
+        virtual bool renameCategory(const QString &name, const QString &newName) = 0;
         virtual bool useCategoryPathsInManualMode() const = 0;
         virtual void setUseCategoryPathsInManualMode(bool value) = 0;
 

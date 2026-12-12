@@ -164,6 +164,7 @@ namespace BitTorrent
         ShareLimits categoryShareLimits(const QString &categoryName) const override;
         bool addCategory(const QString &name, const CategoryOptions &options = {}) override;
         bool removeCategory(const QString &name) override;
+        bool renameCategory(const QString &name, const QString &newName) override;
         bool useCategoryPathsInManualMode() const override;
         void setUseCategoryPathsInManualMode(bool value) override;
 

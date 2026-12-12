@@ -1250,6 +1250,31 @@ bool SessionImpl::removeCategory(const QString &name)
     return result;
 }
 
+bool SessionImpl::renameCategory(const QString &name, const QString &newName)
+{
+    const QString prefix = name + u'/';
+    if (!m_categories.contains(name) || newName.isEmpty() || !isValidCategoryName(newName)
+            || m_categories.contains(newName) || newName.startsWith(prefix))
+    {
+        return false;
+    }
+
+    for (const QString &category : asConst(m_categories.keys()))
+    {
+        if ((category == name) || category.startsWith(prefix))
+            addCategory(newName + category.sliced(name.size()), categoryOptions(category));
+    }
+
+    for (TorrentImpl *const torrent : asConst(m_torrents))
+    {
+        if (torrent->belongsToCategory(name))
+            torrent->setCategory(newName + torrent->category().sliced(name.size()));
+    }
+
+    removeCategory(name);
+    return true;
+}
+
 bool SessionImpl::useCategoryPathsInManualMode() const
 {
     return m_useCategoryPathsInManualMode;
