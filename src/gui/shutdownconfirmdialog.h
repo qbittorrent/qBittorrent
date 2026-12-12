@@ -47,8 +47,6 @@ public:
     ShutdownConfirmDialog(QWidget *parent, const ShutdownDialogAction &action);
     ~ShutdownConfirmDialog();
 
-    static bool askForConfirmation(QWidget *parent, const ShutdownDialogAction &action);
-
 protected:
     void showEvent(QShowEvent *event) override;
 

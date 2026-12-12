@@ -47,6 +47,7 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QLibraryInfo>
+#include <QLocale>
 #include <QMetaObject>
 #include <QProcess>
 
@@ -844,7 +845,15 @@ void Application::allTorrentsFinished()
     }
     else
     {
-        if (!ShutdownConfirmDialog::askForConfirmation(m_window, action)) return;
+        // the dialog runs its own event loop, so this can be called again while it is still showing
+        if (m_shutdownConfirmDialog)
+            return;
+
+        m_shutdownConfirmDialog = new ShutdownConfirmDialog(m_window, action);
+        m_shutdownConfirmDialog->setAttribute(Qt::WA_DeleteOnClose);
+        const bool isConfirmed = (m_shutdownConfirmDialog->exec() == QDialog::Accepted);
+        if (!isConfirmed)
+            return;
     }
 #endif // DISABLE_GUI
 
@@ -1395,8 +1404,11 @@ bool Application::loadTranslation(const QString &locale)
     }
     else
     {
-        LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
-            .arg(locale), Log::WARNING);
+        if (QLocale(locale).language() != QLocale::English)
+        {
+            LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
+                .arg(locale), Log::WARNING);
+        }
     }
 
     // Load qbt translation

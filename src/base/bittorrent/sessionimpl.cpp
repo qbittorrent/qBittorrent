@@ -771,7 +771,7 @@ SessionImpl::~SessionImpl()
 
     if (m_torrentsQueueChanged)
     {
-        m_nativeSession->post_torrent_updates();
+        postTorrentUpdates();
         m_torrentsQueueChanged = false;
         m_needSaveTorrentsQueue = true;
     }
@@ -1521,7 +1521,7 @@ void SessionImpl::prepareStartup()
 
         if (!m_refreshEnqueued)
         {
-            m_nativeSession->post_torrent_updates();
+            postTorrentUpdates();
             m_refreshEnqueued = true;
         }
 
@@ -2495,6 +2495,12 @@ void SessionImpl::populateAdditionalTrackersFromURL()
     m_additionalTrackerEntriesFromURL = parseTrackerEntries(additionalTrackersFromURL());
 }
 
+void SessionImpl::postTorrentUpdates()
+{
+    // Query torrent progress with piece granularity
+    m_nativeSession->post_torrent_updates(lt::status_flags_t::all() & ~lt::torrent_handle::query_accurate_download_counters);
+}
+
 void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
 {
     if (!torrent->isFinished() || torrent->isForced())
@@ -3241,7 +3247,18 @@ void SessionImpl::addMappedPorts(const QSet<quint16> &ports)
         for (const quint16 port : ports)
         {
             if (!m_mappedPorts.contains(port))
-                m_mappedPorts.insert(port, m_nativeSession->add_port_mapping(lt::session::tcp, port, port));
+            {
+                std::vector<lt::port_mapping_t> handles = m_nativeSession->add_port_mapping(lt::session::tcp, port, port);
+                const bool hasInvalid = std::erase_if(handles, [](const lt::port_mapping_t handle)
+                {
+                    return (handle < lt::port_mapping_t {0});
+                }) > 0;
+                if (hasInvalid)
+                    LogMsg(tr("Failed to add port mapping. Port: %1").arg(QString::number(port)), Log::WARNING);
+
+                if (!handles.empty())
+                    m_mappedPorts.insert(port, handles);
+            }
         }
     });
 }
@@ -6018,7 +6035,7 @@ void SessionImpl::enqueueRefresh()
 
     QTimer::singleShot(refreshInterval(), Qt::CoarseTimer, this, [this]
     {
-        m_nativeSession->post_torrent_updates();
+        postTorrentUpdates();
         m_nativeSession->post_session_stats();
 
         if (m_torrentsQueueChanged)
