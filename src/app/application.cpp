@@ -30,6 +30,8 @@
 #include "application.h"
 
 #include <algorithm>
+#include <chrono>
+#include <optional>
 
 #ifdef DISABLE_GUI
 #include <cstdio>
@@ -294,6 +296,31 @@ namespace
         }
 
         return parsedParams;
+    }
+
+    std::optional<ShutdownDialogAction> selectedAutoShutdownAction()
+    {
+        const Preferences *pref = Preferences::instance();
+        if (pref->suspendWhenDownloadsComplete())
+            return ShutdownDialogAction::Suspend;
+        if (pref->hibernateWhenDownloadsComplete())
+            return ShutdownDialogAction::Hibernate;
+        if (pref->shutdownWhenDownloadsComplete())
+            return ShutdownDialogAction::Shutdown;
+        if (pref->rebootWhenDownloadsComplete())
+            return ShutdownDialogAction::Reboot;
+        if (pref->shutdownqBTWhenDownloadsComplete())
+            return ShutdownDialogAction::Exit;
+        return std::nullopt;
+    }
+
+    bool hasUnfinishedTorrents()
+    {
+        const QList<BitTorrent::Torrent *> torrents = BitTorrent::Session::instance()->torrents();
+        return std::ranges::any_of(torrents, [](const BitTorrent::Torrent *torrent)
+        {
+            return !(torrent->isFinished() || torrent->isStopped() || torrent->isErrored());
+        });
     }
 }
 
@@ -819,25 +846,44 @@ void Application::torrentFinished(const BitTorrent::Torrent *torrent)
 
 void Application::allTorrentsFinished()
 {
+    if (!selectedAutoShutdownAction()) return;
+
+    const int delay = Preferences::instance()->autoShutdownDelay();
+    if (delay <= 0)
+    {
+        performAutoShutdownAction();
+        return;
+    }
+
+    // (Re)start the countdown so that torrents can keep seeding for a while
+    m_autoShutdownDelayTimer.start(std::chrono::minutes(delay));
+    LogMsg(tr("All downloads are complete. The action selected in \"On Downloads Done\" will be performed in %n minute(s).", nullptr, delay));
+}
+
+void Application::autoShutdownDelayElapsed()
+{
+    if (!selectedAutoShutdownAction())
+    {
+        LogMsg(tr("Delayed action on downloads done was canceled because no action is selected anymore."));
+        return;
+    }
+
+    if (hasUnfinishedTorrents())
+    {
+        LogMsg(tr("Delayed action on downloads done was postponed because there are unfinished downloads."));
+        return;
+    }
+
+    performAutoShutdownAction();
+}
+
+void Application::performAutoShutdownAction()
+{
+    const std::optional<ShutdownDialogAction> selectedAction = selectedAutoShutdownAction();
+    if (!selectedAction) return;
+
     Preferences *const pref = Preferences::instance();
-    bool isExit = pref->shutdownqBTWhenDownloadsComplete();
-    bool isShutdown = pref->shutdownWhenDownloadsComplete();
-    bool isSuspend = pref->suspendWhenDownloadsComplete();
-    bool isHibernate = pref->hibernateWhenDownloadsComplete();
-    bool isReboot = pref->rebootWhenDownloadsComplete();
-
-    const bool haveAction = isExit || isShutdown || isSuspend || isHibernate || isReboot;
-    if (!haveAction) return;
-
-    ShutdownDialogAction action = ShutdownDialogAction::Exit;
-    if (isSuspend)
-        action = ShutdownDialogAction::Suspend;
-    else if (isHibernate)
-        action = ShutdownDialogAction::Hibernate;
-    else if (isShutdown)
-        action = ShutdownDialogAction::Shutdown;
-    else if (isReboot)
-        action = ShutdownDialogAction::Reboot;
+    const ShutdownDialogAction action = *selectedAction;
 
 #ifndef DISABLE_GUI
     // ask confirm
@@ -957,6 +1003,8 @@ int Application::exec()
         connect(BitTorrent::Session::instance(), &BitTorrent::Session::torrentAdded, this, &Application::torrentAdded);
         connect(BitTorrent::Session::instance(), &BitTorrent::Session::torrentFinished, this, &Application::torrentFinished);
         connect(BitTorrent::Session::instance(), &BitTorrent::Session::allTorrentsFinished, this, &Application::allTorrentsFinished, Qt::QueuedConnection);
+        m_autoShutdownDelayTimer.setSingleShot(true);
+        connect(&m_autoShutdownDelayTimer, &QTimer::timeout, this, &Application::autoShutdownDelayElapsed);
 
         m_addTorrentManager = new AddTorrentManagerImpl(this, BitTorrent::Session::instance(), this);
 

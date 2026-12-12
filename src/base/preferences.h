@@ -41,6 +41,9 @@ class QDateTime;
 class QNetworkCookie;
 class QTime;
 
+// Maximum delay (in minutes) before the auto shutdown action is performed
+inline const int MAX_AUTO_SHUTDOWN_DELAY = 7 * 24 * 60;
+
 namespace Scheduler
 {
     Q_NAMESPACE
@@ -287,6 +290,8 @@ public:
     void setHibernateWhenDownloadsComplete(bool hibernate);
     bool shutdownqBTWhenDownloadsComplete() const;
     void setShutdownqBTWhenDownloadsComplete(bool shutdown);
+    int autoShutdownDelay() const;
+    void setAutoShutdownDelay(int minutes);
     bool dontConfirmAutoExit() const;
     void setDontConfirmAutoExit(bool dontConfirmAutoExit);
     bool recheckTorrentsOnCompletion() const;
