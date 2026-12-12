@@ -53,6 +53,8 @@ void BitTorrent::TorrentContentHandler::renameFile(const Path &oldPath, const Pa
             renamingFileIndex = i;
         else if (path == newPath)
             throw RuntimeError(tr("The file already exists: '%1'.").arg(newPath.toString()));
+        else if (path.hasAncestor(newPath) || newPath.hasAncestor(path))
+            throw RuntimeError(tr("The path conflicts with an existing file or folder: '%1'.").arg(newPath.toString()));
     }
 
     if (renamingFileIndex < 0)
@@ -78,6 +80,9 @@ void BitTorrent::TorrentContentHandler::renameFolder(const Path &oldFolderPath, 
         // platforms since it can be renamed by only changing case of some character(s)
         if (path.hasAncestor(newFolderPath, Qt::CaseSensitive))
             throw RuntimeError(tr("The folder already exists: '%1'.").arg(newFolderPath.toString()));
+
+        if ((path == newFolderPath) || newFolderPath.hasAncestor(path))
+            throw RuntimeError(tr("The path conflicts with an existing file: '%1'.").arg(newFolderPath.toString()));
 
         if (!oldFolderExists && path.hasAncestor(oldFolderPath))
             oldFolderExists = true;
