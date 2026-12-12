@@ -989,7 +989,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             for (const [index, element] of elements.entries()) {
                 const current = tableRows[index];
                 if (element !== current)
-                    this.tableBody.insertBefore(element, current ?? null);
+                    this.tableBody.insertBefore(element, (current ?? null));
             }
             while (tableRows.length > elements.length)
                 this.tableBody.lastElementChild.remove();
