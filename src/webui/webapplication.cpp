@@ -228,7 +228,8 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
 
     if (m_isAltUIUsed)
     {
-        if (!Utils::Fs::isRegularFile(localPath))
+        QString errorString;
+        if (const auto ret = Utils::Fs::isRegularFile(localPath); !ret)
         {
 #ifdef DISABLE_GUI
             if (path == INDEX_HTML)
@@ -238,7 +239,8 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
                 preferences->apply();
             }
 #endif
-            throw InternalServerErrorHTTPError(tr("Unacceptable file type, only regular file is allowed."));
+            throw InternalServerErrorHTTPError(tr("Unacceptable file type, only regular file is allowed. Path: '%1'. Error: '%2'.")
+                .arg(localPath.toString(), ret.error()));
         }
 
         const QString rootFolder = m_rootFolder.data();
