@@ -6281,6 +6281,8 @@ void SessionImpl::handleAlert(lt::alert *alert)
         case lt::session_stats_alert::alert_type:
             handleSessionStatsAlert(static_cast<const lt::session_stats_alert *>(alert));
             break;
+        case lt::scrape_failed_alert::alert_type:
+        case lt::scrape_reply_alert::alert_type:
         case lt::tracker_announce_alert::alert_type:
         case lt::tracker_error_alert::alert_type:
         case lt::tracker_reply_alert::alert_type:
@@ -7084,11 +7086,12 @@ void SessionImpl::updateTrackerEntryStatuses(lt::torrent_handle torrentHandle)
     {
         try
         {
-            std::vector<lt::announce_entry> nativeTrackers = torrentHandle.trackers();
-
             QMutexLocker updatedTrackerStatusesLocker {&m_updatedTrackerStatusesMutex};
             QHash<std::string, QHash<lt::tcp::endpoint, QMap<int, int>>> updatedTrackers = m_updatedTrackerStatuses.take(torrentHandle);
             updatedTrackerStatusesLocker.unlock();
+
+            // fetch trackers after taking the pending updates
+            std::vector<lt::announce_entry> nativeTrackers = torrentHandle.trackers();
 
             invoke([this, infoHash = torrentHandle.info_hash(), nativeTrackers = std::move(nativeTrackers), updatedTrackers = std::move(updatedTrackers)]
             {
