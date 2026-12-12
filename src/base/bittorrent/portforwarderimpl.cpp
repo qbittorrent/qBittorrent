@@ -38,10 +38,6 @@ PortForwarderImpl::PortForwarderImpl(BitTorrent::SessionImpl *provider, QObject 
     , m_storeNATPMPGateway {u"Network/PortForwardingNATPMPGateway"_s}
     , m_provider {provider}
 {
-#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
-    m_provider->setNATPMPGateway(NATPMPGateway());
-#endif
-
     if (isEnabled())
         start();
 }
@@ -80,7 +76,8 @@ void PortForwarderImpl::setNATPMPGateway(const QString &gateway)
 
     m_storeNATPMPGateway = gateway;
 #ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
-    m_provider->setNATPMPGateway(gateway);
+    if (isEnabled())
+        m_provider->setNATPMPGateway(gateway);
 #endif
 }
 
@@ -102,6 +99,9 @@ void PortForwarderImpl::removePorts(const QString &profile)
 
 void PortForwarderImpl::start()
 {
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
+    m_provider->setNATPMPGateway(NATPMPGateway());
+#endif
     m_provider->enablePortMapping();
     for (const QSet<quint16> &ports : asConst(m_portProfiles))
         m_provider->addMappedPorts(ports);
