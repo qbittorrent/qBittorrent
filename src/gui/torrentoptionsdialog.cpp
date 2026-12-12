@@ -41,7 +41,9 @@
 #include "base/bittorrent/session.h"
 #include "base/bittorrent/torrent.h"
 #include "base/global.h"
+#include "base/preferences.h"
 #include "base/unicodestrings.h"
+#include "base/utils/misc.h"
 #include "ui_torrentoptionsdialog.h"
 #include "utils.h"
 
@@ -66,6 +68,15 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
     Q_ASSERT(!torrents.empty());
 
     m_ui->setupUi(this);
+    const bool useBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
+    const QString speedSuffix = useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s;
+    m_ui->spinUploadLimit->setSuffix(speedSuffix);
+    m_ui->spinDownloadLimit->setSuffix(speedSuffix);
+    if (useBitSpeedUnits)
+    {
+        m_ui->spinUploadLimit->setMaximum(16384000);
+        m_ui->spinDownloadLimit->setMaximum(16384000);
+    }
 
     connect(m_ui->buttonBox, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(m_ui->buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
@@ -245,15 +256,21 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
     }
 
     const bool isAltLimitEnabled = session->isAltGlobalSpeedLimitEnabled();
+    const auto speedToUi = [useBitSpeedUnits](const int bytesPerSecond) -> int
+    {
+        return useBitSpeedUnits
+                ? Utils::Misc::speedLimitToKiloBits(bytesPerSecond)
+                : Utils::Misc::speedLimitToKibiBytes(bytesPerSecond);
+    };
     const int globalUploadLimit = isAltLimitEnabled
-            ? (session->altGlobalUploadSpeedLimit() / 1024)
-            : (session->globalUploadSpeedLimit() / 1024);
+            ? speedToUi(session->altGlobalUploadSpeedLimit())
+            : speedToUi(session->globalUploadSpeedLimit());
     const int globalDownloadLimit = isAltLimitEnabled
-            ? (session->altGlobalDownloadSpeedLimit() / 1024)
-            : (session->globalDownloadSpeedLimit() / 1024);
+            ? speedToUi(session->altGlobalDownloadSpeedLimit())
+            : speedToUi(session->globalDownloadSpeedLimit());
 
-    const int uploadVal = std::max(0, (firstTorrentUpLimit / 1024));
-    const int downloadVal = std::max(0, (firstTorrentDownLimit / 1024));
+    const int uploadVal = std::max(0, speedToUi(firstTorrentUpLimit));
+    const int downloadVal = std::max(0, speedToUi(firstTorrentDownLimit));
     int maxUpload = (globalUploadLimit <= 0) ? 10000 : globalUploadLimit;
     int maxDownload = (globalDownloadLimit <= 0) ? 10000 : globalDownloadLimit;
 
@@ -448,10 +465,17 @@ void TorrentOptionsDialog::accept()
             torrent->setCategory(category);
         }
 
+        const bool useBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
+        const auto speedFromUi = [useBitSpeedUnits](const int value) -> int
+        {
+            return useBitSpeedUnits
+                    ? static_cast<int>(Utils::Misc::speedLimitFromKiloBits(value))
+                    : static_cast<int>(Utils::Misc::speedLimitFromKibiBytes(value));
+        };
         if (m_initialValues.upSpeedLimit != m_ui->spinUploadLimit->value())
-            torrent->setUploadLimit(m_ui->spinUploadLimit->value() * 1024);
+            torrent->setUploadLimit(speedFromUi(m_ui->spinUploadLimit->value()));
         if (m_initialValues.downSpeedLimit != m_ui->spinDownloadLimit->value())
-            torrent->setDownloadLimit(m_ui->spinDownloadLimit->value() * 1024);
+            torrent->setDownloadLimit(speedFromUi(m_ui->spinDownloadLimit->value()));
 
         BitTorrent::ShareLimits shareLimits = torrent->shareLimits();
 

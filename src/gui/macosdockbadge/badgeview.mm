@@ -31,6 +31,7 @@
 
 #include <QString>
 
+#include "base/preferences.h"
 #include "base/utils/misc.h"
 
 static const CGFloat kBetweenPadding = 2.0;
@@ -48,6 +49,7 @@ static CGSize kArrowSize;
 
 @property(nonatomic) int64_t fDownloadRate;
 @property(nonatomic) int64_t fUploadRate;
+@property(nonatomic) BOOL fUseBitSpeedUnits;
 
 @end
 
@@ -59,6 +61,7 @@ static CGSize kArrowSize;
     {
         _fDownloadRate = 0.0;
         _fUploadRate = 0.0;
+        _fUseBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
 
         NSShadow *stringShadow = [[NSShadow alloc] init];
         stringShadow.shadowOffset = NSMakeSize(2.0, -2.0);
@@ -79,14 +82,16 @@ static CGSize kArrowSize;
 
 - (BOOL)setRatesWithDownload:(int64_t)downloadRate upload:(int64_t)uploadRate
 {
-    // only needs update if the badges were displayed or are displayed now
-    if ((self.fDownloadRate == downloadRate) && (self.fUploadRate == uploadRate))
+    const bool useBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
+    if ((self.fDownloadRate == downloadRate) && (self.fUploadRate == uploadRate)
+        && (self.fUseBitSpeedUnits == useBitSpeedUnits))
     {
         return NO;
     }
 
     self.fDownloadRate = downloadRate;
     self.fUploadRate = uploadRate;
+    self.fUseBitSpeedUnits = useBitSpeedUnits;
 
     return YES;
 }
@@ -97,11 +102,18 @@ static CGSize kArrowSize;
 
     const BOOL upload = self.fUploadRate >= 0.1;
     const BOOL download = self.fDownloadRate >= 0.1;
+    const bool useBitSpeedUnits = self.fUseBitSpeedUnits;
+    const auto formattedSpeed = [useBitSpeedUnits](const int64_t rate) -> QString
+    {
+        return useBitSpeedUnits
+                ? Utils::Misc::friendlySpeedCompact(rate)
+                : Utils::Misc::friendlyUnitCompact(rate);
+    };
     CGFloat bottom = 0.0;
     if (download)
     {
         [self badge:kDownloadBadgeColor arrow:kDownloadArrow
-            string:Utils::Misc::friendlyUnitCompact(self.fDownloadRate).toNSString()
+            string:formattedSpeed(self.fDownloadRate).toNSString()
             atHeight:bottom];
 
         if (upload)
@@ -112,7 +124,7 @@ static CGSize kArrowSize;
     if (upload)
     {
         [self badge:kUploadBadgeColor arrow:kUploadArrow
-            string:Utils::Misc::friendlyUnitCompact(self.fUploadRate).toNSString()
+            string:formattedSpeed(self.fUploadRate).toNSString()
             atHeight:bottom];
     }
 }

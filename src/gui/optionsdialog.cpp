@@ -42,6 +42,7 @@
 #include <QEvent>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QSignalBlocker>
 #include <QStyleFactory>
 #include <QSystemTrayIcon>
 
@@ -1103,14 +1104,28 @@ void OptionsDialog::loadSpeedTabOptions()
 {
     const auto *pref = Preferences::instance();
     const auto *session = BitTorrent::Session::instance();
+    const bool useBitSpeedUnits = pref->useBitSpeedUnits();
+
+    m_uploadLimit.reset(session->globalUploadSpeedLimit());
+    m_downloadLimit.reset(session->globalDownloadSpeedLimit());
+    m_altUploadLimit.reset(session->altGlobalUploadSpeedLimit());
+    m_altDownloadLimit.reset(session->altGlobalDownloadSpeedLimit());
 
     m_ui->labelGlobalRate->setPixmap(UIThemeManager::instance()->getScaledPixmap(u"slow_off"_s, Utils::Gui::mediumIconSize(this).height()));
-    m_ui->spinUploadLimit->setValue(session->globalUploadSpeedLimit() / 1024);
-    m_ui->spinDownloadLimit->setValue(session->globalDownloadSpeedLimit() / 1024);
+    m_ui->spinUploadLimit->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinDownloadLimit->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinUploadLimit->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinDownloadLimit->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinUploadLimit->setValue(m_uploadLimit.displayValue(useBitSpeedUnits));
+    m_ui->spinDownloadLimit->setValue(m_downloadLimit.displayValue(useBitSpeedUnits));
 
     m_ui->labelAltRate->setPixmap(UIThemeManager::instance()->getScaledPixmap(u"slow"_s, Utils::Gui::mediumIconSize(this).height()));
-    m_ui->spinUploadLimitAlt->setValue(session->altGlobalUploadSpeedLimit() / 1024);
-    m_ui->spinDownloadLimitAlt->setValue(session->altGlobalDownloadSpeedLimit() / 1024);
+    m_ui->spinUploadLimitAlt->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinDownloadLimitAlt->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+    m_ui->spinUploadLimitAlt->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinDownloadLimitAlt->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+    m_ui->spinUploadLimitAlt->setValue(m_altUploadLimit.displayValue(useBitSpeedUnits));
+    m_ui->spinDownloadLimitAlt->setValue(m_altDownloadLimit.displayValue(useBitSpeedUnits));
 
     m_ui->comboBoxScheduleDays->addItems(translatedWeekdayNames());
 
@@ -1122,6 +1137,7 @@ void OptionsDialog::loadSpeedTabOptions()
     m_ui->checkLimituTPConnections->setChecked(session->isUTPRateLimited());
     m_ui->checkLimitTransportOverhead->setChecked(session->includeOverheadInLimits());
     m_ui->checkLimitLocalPeerRate->setChecked(!session->ignoreLimitsOnLAN());
+    m_ui->checkUseBitSpeedUnits->setChecked(useBitSpeedUnits);
 
 #ifdef Q_OS_MACOS
     m_ui->checkShowSpeedInDock->setChecked(pref->isSpeedInDockEnabled());
@@ -1131,11 +1147,18 @@ void OptionsDialog::loadSpeedTabOptions()
     m_ui->checkShowMenuBarIcon->hide();
 #endif
 
-    connect(m_ui->spinUploadLimit, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
-    connect(m_ui->spinDownloadLimit, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
-
-    connect(m_ui->spinUploadLimitAlt, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
-    connect(m_ui->spinDownloadLimitAlt, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
+    const auto connectLimit = [this](QSpinBox *spin, SpeedLimitValue *limit) -> void
+    {
+        connect(spin, qSpinBoxValueChanged, this, [this, limit](const int value)
+        {
+            limit->setDisplayValue(value, m_ui->checkUseBitSpeedUnits->isChecked());
+            enableApplyButton();
+        });
+    };
+    connectLimit(m_ui->spinUploadLimit, &m_uploadLimit);
+    connectLimit(m_ui->spinDownloadLimit, &m_downloadLimit);
+    connectLimit(m_ui->spinUploadLimitAlt, &m_altUploadLimit);
+    connectLimit(m_ui->spinDownloadLimitAlt, &m_altDownloadLimit);
 
     connect(m_ui->groupBoxSchedule, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->timeEditScheduleFrom, &QDateTimeEdit::timeChanged, this, &ThisType::enableApplyButton);
@@ -1145,6 +1168,22 @@ void OptionsDialog::loadSpeedTabOptions()
     connect(m_ui->checkLimituTPConnections, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkLimitTransportOverhead, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkLimitLocalPeerRate, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->checkUseBitSpeedUnits, &QAbstractButton::toggled, this, [this](const bool useBitSpeedUnits)
+    {
+        enableApplyButton();
+        const auto updateSpin = [useBitSpeedUnits](QSpinBox *spin, const SpeedLimitValue &limit) -> void
+        {
+            const QSignalBlocker blocker {spin};
+            spin->setMaximum(useBitSpeedUnits ? 16384000 : 2000000);
+            spin->setSuffix(useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s);
+            spin->setValue(limit.displayValue(useBitSpeedUnits));
+        };
+
+        updateSpin(m_ui->spinUploadLimit, m_uploadLimit);
+        updateSpin(m_ui->spinDownloadLimit, m_downloadLimit);
+        updateSpin(m_ui->spinUploadLimitAlt, m_altUploadLimit);
+        updateSpin(m_ui->spinDownloadLimitAlt, m_altDownloadLimit);
+    });
 
 #ifdef Q_OS_MACOS
     connect(m_ui->checkShowSpeedInDock, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
@@ -1152,16 +1191,38 @@ void OptionsDialog::loadSpeedTabOptions()
 #endif
 }
 
-void OptionsDialog::saveSpeedTabOptions() const
+void OptionsDialog::saveSpeedTabOptions()
 {
     auto *pref = Preferences::instance();
     auto *session = BitTorrent::Session::instance();
-
-    session->setGlobalUploadSpeedLimit(m_ui->spinUploadLimit->value() * 1024);
-    session->setGlobalDownloadSpeedLimit(m_ui->spinDownloadLimit->value() * 1024);
-
-    session->setAltGlobalUploadSpeedLimit(m_ui->spinUploadLimitAlt->value() * 1024);
-    session->setAltGlobalDownloadSpeedLimit(m_ui->spinDownloadLimitAlt->value() * 1024);
+    const bool useBitSpeedUnits = m_ui->checkUseBitSpeedUnits->isChecked();
+    const auto syncLimit = [useBitSpeedUnits](QSpinBox *spin, SpeedLimitValue &limit, const int value) -> void
+    {
+        limit.reset(value);
+        const QSignalBlocker blocker {spin};
+        spin->setValue(limit.displayValue(useBitSpeedUnits));
+    };
+    if (m_uploadLimit.isModified())
+    {
+        session->setGlobalUploadSpeedLimit(m_uploadLimit.value());
+        syncLimit(m_ui->spinUploadLimit, m_uploadLimit, session->globalUploadSpeedLimit());
+    }
+    if (m_downloadLimit.isModified())
+    {
+        session->setGlobalDownloadSpeedLimit(m_downloadLimit.value());
+        syncLimit(m_ui->spinDownloadLimit, m_downloadLimit, session->globalDownloadSpeedLimit());
+    }
+    if (m_altUploadLimit.isModified())
+    {
+        session->setAltGlobalUploadSpeedLimit(m_altUploadLimit.value());
+        syncLimit(m_ui->spinUploadLimitAlt, m_altUploadLimit, session->altGlobalUploadSpeedLimit());
+    }
+    if (m_altDownloadLimit.isModified())
+    {
+        session->setAltGlobalDownloadSpeedLimit(m_altDownloadLimit.value());
+        syncLimit(m_ui->spinDownloadLimitAlt, m_altDownloadLimit, session->altGlobalDownloadSpeedLimit());
+    }
+    pref->setUseBitSpeedUnits(useBitSpeedUnits);
 
     session->setBandwidthSchedulerEnabled(m_ui->groupBoxSchedule->isChecked());
     pref->setSchedulerStartTime(m_ui->timeEditScheduleFrom->time());
@@ -1683,7 +1744,7 @@ void OptionsDialog::showEvent(QShowEvent *e)
     loadSplitterState();
 }
 
-void OptionsDialog::saveOptions() const
+void OptionsDialog::saveOptions()
 {
     auto *pref = Preferences::instance();
 
