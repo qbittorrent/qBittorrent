@@ -54,6 +54,9 @@ public:
         COL_PRIO,
         COL_REMAINING,
         COL_AVAILABILITY,
+        COL_DOWNLOADED,
+        COL_DOWNLOADED_PERCENT,
+        COL_PIECES,
         NB_COL
     };
 
@@ -74,6 +77,7 @@ public:
     void setName(const QString &name);
 
     qulonglong size() const;
+    qulonglong downloaded() const;
     qreal progress() const;
     qulonglong remaining() const;
 
@@ -93,6 +97,7 @@ protected:
     // Non-root item members
     QString m_name;
     qulonglong m_size = 0;
+    qulonglong m_downloaded = 0;
     qulonglong m_remaining = 0;
     BitTorrent::DownloadPriority m_priority = BitTorrent::DownloadPriority::Normal;
     qreal m_progress = 0;

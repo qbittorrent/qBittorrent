@@ -62,6 +62,13 @@ qulonglong TorrentContentModelItem::size() const
     return m_size;
 }
 
+qulonglong TorrentContentModelItem::downloaded() const
+{
+    Q_ASSERT(!isRootItem());
+
+    return m_downloaded;
+}
+
 qreal TorrentContentModelItem::progress() const
 {
     Q_ASSERT(!isRootItem());
@@ -117,13 +124,18 @@ QString TorrentContentModelItem::displayData(const int column) const
             return tr("Normal", "Normal (priority)");
         }
     case COL_PROGRESS:
+    case COL_DOWNLOADED_PERCENT:
         return (m_progress >= 1)
                ? u"100%"_s
                : (Utils::String::fromDouble((m_progress * 100), 1) + u'%');
     case COL_SIZE:
         return Utils::Misc::friendlyUnit(m_size);
+    case COL_DOWNLOADED:
+        return Utils::Misc::friendlyUnit(downloaded());
     case COL_REMAINING:
         return Utils::Misc::friendlyUnit(remaining());
+    case COL_PIECES:
+        return {};
     case COL_AVAILABILITY:
         {
             const qreal avail = availability();
@@ -155,9 +167,13 @@ QVariant TorrentContentModelItem::underlyingData(const int column) const
     case COL_PRIO:
         return static_cast<int>(m_priority);
     case COL_PROGRESS:
+    case COL_DOWNLOADED_PERCENT:
+    case COL_PIECES:
         return progress() * 100;
     case COL_SIZE:
         return m_size;
+    case COL_DOWNLOADED:
+        return downloaded();
     case COL_REMAINING:
         return remaining();
     case COL_AVAILABILITY:

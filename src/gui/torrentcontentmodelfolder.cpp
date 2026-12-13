@@ -153,6 +153,7 @@ void TorrentContentModelFolder::recalculateProgress()
 {
     qreal tProgress = 0;
     qulonglong tSize = 0;
+    qulonglong tDownloaded = 0;
     qulonglong tRemaining = 0;
     for (TorrentContentModelItem *child : asConst(m_childItems))
     {
@@ -163,6 +164,7 @@ void TorrentContentModelFolder::recalculateProgress()
             static_cast<TorrentContentModelFolder *>(child)->recalculateProgress();
         tProgress += child->progress() * child->size();
         tSize += child->size();
+        tDownloaded += child->downloaded();
         tRemaining += child->remaining();
     }
 
@@ -171,11 +173,13 @@ void TorrentContentModelFolder::recalculateProgress()
         if (tSize > 0)
         {
             m_progress = tProgress / tSize;
+            m_downloaded = tDownloaded;
             m_remaining = tRemaining;
         }
         else
         {
             m_progress = 1.0;
+            m_downloaded = 0;
             m_remaining = 0;
         }
 

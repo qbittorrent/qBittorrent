@@ -31,6 +31,7 @@
 
 #include <QtContainerFwd>
 #include <QAbstractItemModel>
+#include <QBitArray>
 #include <QList>
 
 #include "base/indexrange.h"
@@ -57,7 +58,9 @@ class TorrentContentModel final : public QAbstractItemModel
 public:
     enum Roles
     {
-        UnderlyingDataRole = Qt::UserRole
+        UnderlyingDataRole = Qt::UserRole,
+        PiecesBitfieldRole,
+        DownloadingPiecesBitfieldRole
     };
 
     explicit TorrentContentModel(QObject *parent = nullptr);
@@ -114,6 +117,8 @@ private:
     void updateFilesProgress();
     void updateFilesPriorities();
     void updateFilesAvailability();
+    void updateFilesPieces();
+    QBitArray filePiecesBitfield(int fileIndex, const QBitArray &torrentBitfield) const;
     bool setItemPriority(const QModelIndex &index, BitTorrent::DownloadPriority priority);
     void notifySubtreeUpdated(const QModelIndex &index, const QList<ColumnInterval> &columns);
 
@@ -122,4 +127,6 @@ private:
     QList<TorrentContentModelFile *> m_filesIndex;
     QHash<Path, TorrentContentModelItem *> m_itemByPath;
     QFileIconProvider *m_fileIconProvider = nullptr;
+    QBitArray m_torrentPieces;
+    QBitArray m_torrentDownloadingPieces;
 };

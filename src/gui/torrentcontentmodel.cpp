@@ -50,7 +50,9 @@
 #endif
 
 #include "base/bittorrent/downloadpriority.h"
+#include "base/bittorrent/torrent.h"
 #include "base/bittorrent/torrentcontenthandler.h"
+#include "base/bittorrent/torrentinfo.h"
 #include "base/exceptions.h"
 #include "base/global.h"
 #include "base/path.h"
@@ -167,7 +169,7 @@ namespace
 
 TorrentContentModel::TorrentContentModel(QObject *parent)
     : QAbstractItemModel(parent)
-    , m_rootItem {new TorrentContentModelFolder(QList<QString>({ tr("Name"), tr("Total Size"), tr("Progress"), tr("Download Priority"), tr("Remaining"), tr("Availability") }))}
+    , m_rootItem {new TorrentContentModelFolder(QList<QString>({ tr("Name"), tr("Total Size"), tr("Progress"), tr("Download Priority"), tr("Remaining"), tr("Availability"), tr("Downloaded"), tr("%"), tr("Pieces") }))}
 #if defined(Q_OS_WIN)
     , m_fileIconProvider {new QFileIconProvider}
 #elif defined(Q_OS_MACOS)
@@ -233,6 +235,64 @@ void TorrentContentModel::updateFilesAvailability()
     });
 }
 
+void TorrentContentModel::updateFilesPieces()
+{
+    const auto *torrent = qobject_cast<const BitTorrent::Torrent *>(m_contentHandler);
+    if (!torrent || !torrent->hasMetadata())
+    {
+        m_torrentPieces.clear();
+        m_torrentDownloadingPieces.clear();
+        return;
+    }
+
+    m_torrentPieces = torrent->pieces();
+    torrent->fetchDownloadingPieces().then(this
+            , [this, handler = QPointer(m_contentHandler)](const QBitArray &downloadingPieces)
+    {
+        if (!m_contentHandler || (m_contentHandler != handler))
+            return;
+
+        m_torrentDownloadingPieces = downloadingPieces;
+        if (!m_filesIndex.isEmpty() && index(0, 0).isValid())
+        {
+            const QList<ColumnInterval> columns =
+            {
+                {TorrentContentModelItem::COL_PIECES, TorrentContentModelItem::COL_PIECES}
+            };
+            notifySubtreeUpdated(index(0, 0), columns);
+        }
+    });
+}
+
+QBitArray TorrentContentModel::filePiecesBitfield(const int fileIndex, const QBitArray &torrentBitfield) const
+{
+    if (torrentBitfield.isEmpty())
+        return {};
+
+    const auto *torrent = qobject_cast<const BitTorrent::Torrent *>(m_contentHandler);
+    if (!torrent || !torrent->hasMetadata())
+        return {};
+
+    const BitTorrent::TorrentInfo info = torrent->info();
+    if (!info.isValid() || (fileIndex < 0) || (fileIndex >= info.filesCount()))
+        return {};
+
+    const BitTorrent::TorrentInfo::PieceRange pieceRange = info.filePieces(fileIndex);
+    if (pieceRange.isEmpty())
+        return {};
+
+    const int first = pieceRange.first();
+    const int count = pieceRange.size();
+    QBitArray result(count, false);
+    for (int i = 0; i < count; ++i)
+    {
+        const int pieceIndex = first + i;
+        if ((pieceIndex >= 0) && (pieceIndex < torrentBitfield.size()) && torrentBitfield.testBit(pieceIndex))
+            result.setBit(i);
+    }
+    return result;
+}
+
 bool TorrentContentModel::setItemPriority(const QModelIndex &index, BitTorrent::DownloadPriority priority)
 {
     Q_ASSERT(index.isValid());
@@ -252,7 +312,7 @@ bool TorrentContentModel::setItemPriority(const QModelIndex &index, BitTorrent::
     const QList<ColumnInterval> columns =
     {
         {TorrentContentModelItem::COL_NAME, TorrentContentModelItem::COL_NAME},
-        {TorrentContentModelItem::COL_PROGRESS, TorrentContentModelItem::COL_AVAILABILITY}
+        {TorrentContentModelItem::COL_PROGRESS, TorrentContentModelItem::COL_PIECES}
     };
     notifySubtreeUpdated(index, columns);
 
@@ -434,7 +494,9 @@ QVariant TorrentContentModel::data(const QModelIndex &index, const int role) con
 
     case Qt::TextAlignmentRole:
         if ((index.column() == TorrentContentModelItem::COL_SIZE)
-            || (index.column() == TorrentContentModelItem::COL_REMAINING))
+            || (index.column() == TorrentContentModelItem::COL_REMAINING)
+            || (index.column() == TorrentContentModelItem::COL_DOWNLOADED)
+            || (index.column() == TorrentContentModelItem::COL_DOWNLOADED_PERCENT))
         {
             return QVariant {Qt::AlignRight | Qt::AlignVCenter};
         }
@@ -443,10 +505,36 @@ QVariant TorrentContentModel::data(const QModelIndex &index, const int role) con
 
     case Qt::DisplayRole:
     case Qt::ToolTipRole:
+        if ((role == Qt::ToolTipRole) && (index.column() == TorrentContentModelItem::COL_PIECES)
+            && (item->itemType() == TorrentContentModelItem::FileType))
+        {
+            const int fileIndex = static_cast<const TorrentContentModelFile *>(item)->fileIndex();
+            const QBitArray pieces = filePiecesBitfield(fileIndex, m_torrentPieces);
+            if (!pieces.isEmpty())
+                return tr("%1 / %2 pieces").arg(pieces.count(true)).arg(pieces.size());
+        }
         return item->displayData(index.column());
 
     case Roles::UnderlyingDataRole:
         return item->underlyingData(index.column());
+
+    case Roles::PiecesBitfieldRole:
+        if ((index.column() == TorrentContentModelItem::COL_PIECES)
+            && (item->itemType() == TorrentContentModelItem::FileType))
+        {
+            const int fileIndex = static_cast<const TorrentContentModelFile *>(item)->fileIndex();
+            return filePiecesBitfield(fileIndex, m_torrentPieces);
+        }
+        return {};
+
+    case Roles::DownloadingPiecesBitfieldRole:
+        if ((index.column() == TorrentContentModelItem::COL_PIECES)
+            && (item->itemType() == TorrentContentModelItem::FileType))
+        {
+            const int fileIndex = static_cast<const TorrentContentModelFile *>(item)->fileIndex();
+            return filePiecesBitfield(fileIndex, m_torrentDownloadingPieces);
+        }
+        return {};
 
     default:
         break;
@@ -481,7 +569,9 @@ QVariant TorrentContentModel::headerData(int section, Qt::Orientation orientatio
 
     case Qt::TextAlignmentRole:
         if ((section == TorrentContentModelItem::COL_SIZE)
-            || (section == TorrentContentModelItem::COL_REMAINING))
+            || (section == TorrentContentModelItem::COL_REMAINING)
+            || (section == TorrentContentModelItem::COL_DOWNLOADED)
+            || (section == TorrentContentModelItem::COL_DOWNLOADED_PERCENT))
         {
             return QVariant {Qt::AlignRight | Qt::AlignVCenter};
         }
@@ -636,6 +726,7 @@ void TorrentContentModel::populate()
     updateFilesProgress();
     updateFilesPriorities();
     updateFilesAvailability();
+    updateFilesPieces();
 }
 
 TorrentContentModelFolder *TorrentContentModel::populateFolder(const Path &folderPath, const PopulateFolderFlags flags)
@@ -815,6 +906,9 @@ void TorrentContentModel::setContentHandler(BitTorrent::TorrentContentHandler *c
         m_rootItem->deleteAllChildren();
     }
 
+    m_torrentPieces.clear();
+    m_torrentDownloadingPieces.clear();
+
     m_contentHandler = contentHandler;
     m_itemByPath.insert(Path(), m_rootItem);
 
@@ -856,11 +950,12 @@ void TorrentContentModel::refresh()
     updateFilesProgress();
     updateFilesPriorities();
     updateFilesAvailability();
+    updateFilesPieces();
 
     const QList<ColumnInterval> columns =
     {
         {TorrentContentModelItem::COL_NAME, TorrentContentModelItem::COL_NAME},
-        {TorrentContentModelItem::COL_PROGRESS, TorrentContentModelItem::COL_AVAILABILITY}
+        {TorrentContentModelItem::COL_PROGRESS, TorrentContentModelItem::COL_PIECES}
     };
     notifySubtreeUpdated(index(0, 0), columns);
 }

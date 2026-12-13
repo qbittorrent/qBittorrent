@@ -60,7 +60,10 @@ public:
         Progress,
         Priority,
         Remaining,
-        Availability
+        Availability,
+        Downloaded,
+        DownloadedPercent,
+        Pieces
     };
 
     enum class DoubleClickAction

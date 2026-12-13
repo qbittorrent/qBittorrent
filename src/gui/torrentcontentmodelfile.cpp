@@ -61,6 +61,7 @@ void TorrentContentModelFile::setPriority(BitTorrent::DownloadPriority newPriori
 void TorrentContentModelFile::setProgress(qreal progress)
 {
     m_progress = progress;
+    m_downloaded = static_cast<qulonglong>(m_size * m_progress);
     m_remaining = static_cast<qulonglong>(m_size * (1.0 - m_progress));
     Q_ASSERT(m_progress <= 1.);
 }

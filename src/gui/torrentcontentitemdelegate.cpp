@@ -29,19 +29,184 @@
 
 #include "torrentcontentitemdelegate.h"
 
+#include <algorithm>
+#include <cmath>
+
+#include <QApplication>
+#include <QBitArray>
+#include <QColor>
 #include <QComboBox>
+#include <QImage>
 #include <QModelIndex>
 #include <QPainter>
 #include <QProgressBar>
-
-#if defined(Q_OS_MACOS) && (QT_VERSION < QT_VERSION_CHECK(6, 12, 1))
-#include <QApplication>
 #include <QStyle>
-#endif
 
 #include "base/bittorrent/downloadpriority.h"
 #include "base/bittorrent/torrent.h"
+#include "base/global.h"
 #include "gui/torrentcontentmodel.h"
+#include "gui/uithememanager.h"
+
+using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+    QRgb mixTwoColors(const QRgb rgb1, const QRgb rgb2, const float ratio)
+    {
+        const int r1 = qRed(rgb1);
+        const int g1 = qGreen(rgb1);
+        const int b1 = qBlue(rgb1);
+
+        const int r2 = qRed(rgb2);
+        const int g2 = qGreen(rgb2);
+        const int b2 = qBlue(rgb2);
+
+        const float ratioN = 1.0f - ratio;
+        const int r = static_cast<int>((r1 * ratioN) + (r2 * ratio));
+        const int g = static_cast<int>((g1 * ratioN) + (g2 * ratio));
+        const int b = static_cast<int>((b1 * ratioN) + (b2 * ratio));
+
+        return qRgb(r, g, b);
+    }
+
+    QList<float> bitfieldToFloatVector(const QBitArray &vecin, const int reqSize)
+    {
+        QList<float> result(reqSize, 0.0f);
+        if (vecin.isEmpty() || (reqSize <= 0))
+            return result;
+
+        const float ratio = vecin.size() / static_cast<float>(reqSize);
+        for (int x = 0; x < reqSize; ++x)
+        {
+            const float fromR = x * ratio;
+            const float toR = (x + 1) * ratio;
+
+            const int fromC = std::min(static_cast<int>(fromR), static_cast<int>(vecin.size()) - 1);
+            int toC = static_cast<int>(std::ceil(toR));
+            if (toC > vecin.size())
+                toC = static_cast<int>(vecin.size());
+            if (toC <= fromC)
+                toC = fromC + 1;
+
+            int x2 = fromC;
+            const int toCMinusOne = toC - 1;
+            float value = 0.0f;
+
+            if (x2 == toCMinusOne)
+            {
+                if (vecin[x2])
+                    value += ratio;
+                ++x2;
+            }
+            else
+            {
+                if (x2 != fromR)
+                {
+                    if (vecin[x2])
+                        value += 1.0f - (fromR - fromC);
+                    ++x2;
+                }
+
+                for (; x2 < toCMinusOne; ++x2)
+                {
+                    if (vecin[x2])
+                        value += 1.0f;
+                }
+
+                if (x2 == toCMinusOne)
+                {
+                    if (vecin[x2])
+                        value += 1.0f - (toC - toR);
+                    ++x2;
+                }
+            }
+
+            value = std::min(value / ratio, 1.0f);
+            result[x] = value;
+        }
+
+        return result;
+    }
+
+    void paintFilePiecesBar(QPainter *painter, const QStyleOptionViewItem &option
+            , const QBitArray &pieces, const QBitArray &dlPieces, const bool isEnabled)
+    {
+        const QWidget *widget = option.widget;
+        const QStyle *style = widget ? widget->style() : QApplication::style();
+
+        painter->save();
+        style->drawPrimitive(QStyle::PE_PanelItemViewItem, &option, painter, widget);
+
+        const QRect barRect = option.rect.adjusted(2, 3, -2, -3);
+        if (!pieces.isEmpty() && (barRect.width() > 2) && (barRect.height() > 2))
+        {
+            const auto *theme = UIThemeManager::instance();
+            const QPalette::ColorGroup colorGroup = isEnabled ? QPalette::Active : QPalette::Disabled;
+
+            QColor bgColor = theme->getColor(u"PiecesBar.MissingPiece"_s);
+            if (!bgColor.isValid())
+                bgColor = option.palette.color(colorGroup, QPalette::Base);
+
+            QColor pieceColor = theme->getColor(u"PiecesBar.Piece"_s);
+            if (!pieceColor.isValid())
+                pieceColor = option.palette.color(colorGroup, QPalette::Highlight);
+
+            QColor dlPieceColor = theme->getColor(u"PiecesBar.PartialPiece"_s);
+            if (!dlPieceColor.isValid())
+            {
+                const QColor green {Qt::green};
+                dlPieceColor = QColor::fromHsl(green.hslHue(), pieceColor.hslSaturation(), pieceColor.lightness());
+            }
+
+            QColor borderColor = theme->getColor(u"PiecesBar.Border"_s);
+            if (!borderColor.isValid())
+                borderColor = option.palette.color(colorGroup, QPalette::Mid);
+
+            if (!isEnabled)
+            {
+                pieceColor = pieceColor.darker(140);
+                dlPieceColor = dlPieceColor.darker(140);
+            }
+
+            const QRect innerRect = barRect.adjusted(1, 1, -1, -1);
+            const int imgWidth = innerRect.width();
+            QImage image {imgWidth, 1, QImage::Format_RGB888};
+            if (!image.isNull())
+            {
+                const QList<float> scaledPieces = bitfieldToFloatVector(pieces, imgWidth);
+                const QList<float> scaledPiecesDl = bitfieldToFloatVector(dlPieces, imgWidth);
+
+                for (int x = 0; x < imgWidth; ++x)
+                {
+                    const float haveRatio = scaledPieces.at(x);
+                    const float dlRatio = scaledPiecesDl.at(x);
+                    if (dlRatio > 0.0f)
+                    {
+                        const float fillRatio = std::min(haveRatio + dlRatio, 1.0f);
+                        const float mixRatio = dlRatio / (haveRatio + dlRatio);
+                        QRgb mixed = mixTwoColors(pieceColor.rgb(), dlPieceColor.rgb(), mixRatio);
+                        mixed = mixTwoColors(bgColor.rgb(), mixed, fillRatio);
+                        image.setPixel(x, 0, mixed);
+                    }
+                    else
+                    {
+                        const QRgb pixel = mixTwoColors(bgColor.rgb(), pieceColor.rgb(), haveRatio);
+                        image.setPixel(x, 0, pixel);
+                    }
+                }
+
+                painter->drawImage(innerRect, image);
+            }
+
+            painter->setPen(borderColor);
+            painter->setBrush(Qt::NoBrush);
+            painter->drawRect(barRect.adjusted(0, 0, -1, -1));
+        }
+
+        painter->restore();
+    }
+}
 
 TorrentContentItemDelegate::TorrentContentItemDelegate(QWidget *parent)
     : QStyledItemDelegate(parent)
@@ -150,6 +315,16 @@ void TorrentContentItemDelegate::paint(QPainter *painter, const QStyleOptionView
             customOption.state.setFlag(QStyle::State_Enabled, isEnabled);
 
             m_progressBarPainter.paint(painter, customOption, index.data().toString(), progress);
+        }
+        break;
+    case TorrentContentModelItem::COL_PIECES:
+        {
+            const int priority = index.sibling(index.row(), TorrentContentModelItem::COL_PRIO).data(TorrentContentModel::UnderlyingDataRole).toInt();
+            const bool isEnabled = static_cast<BitTorrent::DownloadPriority>(priority) != BitTorrent::DownloadPriority::Ignored;
+            const QBitArray pieces = index.data(TorrentContentModel::PiecesBitfieldRole).toBitArray();
+            const QBitArray dlPieces = index.data(TorrentContentModel::DownloadingPiecesBitfieldRole).toBitArray();
+
+            paintFilePiecesBar(painter, option, pieces, dlPieces, isEnabled);
         }
         break;
 #if defined(Q_OS_MACOS) && (QT_VERSION < QT_VERSION_CHECK(6, 12, 1))
