@@ -3278,24 +3278,21 @@ void SessionImpl::setNATPMPGateway(const QString &gateway)
         // libtorrent reads `natpmp_gateway` only when NAT-PMP starts,
         // so a changed gateway takes effect after NAT-PMP is stopped and started again.
         // https://www.libtorrent.org/reference-Settings.html#natpmp_gateway
+        // UPnP is restarted too, so that both give the same handles to the mappings added again.
+        settingsPack.set_bool(lt::settings_pack::enable_upnp, false);
         settingsPack.set_bool(lt::settings_pack::enable_natpmp, false);
         m_nativeSession->apply_settings(std::move(settingsPack));
 
         if (!m_isPortMappingEnabled)
             return;
 
-        // Closing NAT-PMP drops the extra mappings that were added to it, so add them again.
+        // Closing UPnP and NAT-PMP drops the extra mappings, so add them again.
         // Add them in this task, so that a removeMappedPorts() queued meanwhile still finds them.
-        QSet<quint16> ports;
-        for (const auto &[port, handles] : asConst(m_mappedPorts).asKeyValueRange())
-        {
-            ports.insert(port);
-            for (const lt::port_mapping_t &handle : handles)
-                m_nativeSession->delete_port_mapping(handle);
-        }
+        const auto ports = QSet<quint16>(m_mappedPorts.keyBegin(), m_mappedPorts.keyEnd());
         m_mappedPorts.clear();
 
         lt::settings_pack enablePack;
+        enablePack.set_bool(lt::settings_pack::enable_upnp, true);
         enablePack.set_bool(lt::settings_pack::enable_natpmp, true);
         m_nativeSession->apply_settings(std::move(enablePack));
 
