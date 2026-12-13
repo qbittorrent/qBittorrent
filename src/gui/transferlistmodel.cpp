@@ -29,6 +29,7 @@
 
 #include "transferlistmodel.h"
 
+#include <limits>
 #include <optional>
 
 #include <QApplication>
@@ -168,6 +169,7 @@ QVariant TransferListModel::headerData(const int section, const Qt::Orientation 
             case TR_STATUS: return tr("Status", "Torrent status (e.g. downloading, seeding, stopped)");
             case TR_SEEDS: return tr("Seeds", "i.e. full sources (often untranslated)");
             case TR_PEERS: return tr("Peers", "i.e. partial sources (often untranslated)");
+            case TR_SEEDS_PEERS: return tr("Seeds/Peers", "i.e. full sources / partial sources");
             case TR_DLSPEED: return tr("Down Speed", "i.e: Download speed");
             case TR_UPSPEED: return tr("Up Speed", "i.e: Upload speed");
             case TR_RATIO: return tr("Ratio", "Share ratio");
@@ -226,6 +228,7 @@ QVariant TransferListModel::headerData(const int section, const Qt::Orientation 
             case TR_ETA:
             case TR_SEEDS:
             case TR_PEERS:
+            case TR_SEEDS_PEERS:
             case TR_UPSPEED:
             case TR_DLSPEED:
             case TR_UPLIMIT:
@@ -336,6 +339,19 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
                      , Utils::Misc::userFriendlyDuration(seedingTime));
     };
 
+    const auto seedsPeersRatioString = [hideValues](const int totalSeeds, const int totalPeers) -> QString
+    {
+        if ((totalSeeds < 0) || (totalPeers < 0))
+            return tr("N/A");
+        if (totalPeers == 0)
+        {
+            if (totalSeeds > 0)
+                return C_INFINITY;
+            return hideValues ? QString {} : u"0.000"_s;
+        }
+        return Utils::String::fromDouble((static_cast<qreal>(totalSeeds) / totalPeers), 3);
+    };
+
     const auto progressString = [](const qreal progress) -> QString
     {
         return (progress >= 1)
@@ -389,6 +405,8 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
         return amountString(torrent->seedsCount(), torrent->totalSeedsCount());
     case TR_PEERS:
         return amountString(torrent->leechsCount(), torrent->totalLeechersCount());
+    case TR_SEEDS_PEERS:
+        return seedsPeersRatioString(torrent->totalSeedsCount(), torrent->totalLeechersCount());
     case TR_DLSPEED:
         return unitString(torrent->downloadPayloadRate(), true);
     case TR_UPSPEED:
@@ -476,6 +494,16 @@ QVariant TransferListModel::internalValue(const BitTorrent::Torrent *torrent, co
         return !alt ? torrent->seedsCount() : torrent->totalSeedsCount();
     case TR_PEERS:
         return !alt ? torrent->leechsCount() : torrent->totalLeechersCount();
+    case TR_SEEDS_PEERS:
+        {
+            const int totalSeeds = torrent->totalSeedsCount();
+            const int totalPeers = torrent->totalLeechersCount();
+            if ((totalSeeds < 0) || (totalPeers < 0))
+                return -1.0;
+            if (totalPeers == 0)
+                return (totalSeeds > 0) ? std::numeric_limits<qreal>::infinity() : 0.0;
+            return static_cast<qreal>(totalSeeds) / totalPeers;
+        }
     case TR_DLSPEED:
         return torrent->downloadPayloadRate();
     case TR_UPSPEED:
