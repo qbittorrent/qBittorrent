@@ -72,8 +72,11 @@ namespace
 
     QList<float> bitfieldToFloatVector(const QBitArray &vecin, const int reqSize)
     {
+        if (reqSize <= 0)
+            return {};
+
         QList<float> result(reqSize, 0.0f);
-        if (vecin.isEmpty() || (reqSize <= 0))
+        if (vecin.isEmpty())
             return result;
 
         const float ratio = vecin.size() / static_cast<float>(reqSize);
