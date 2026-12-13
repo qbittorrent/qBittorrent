@@ -37,8 +37,4 @@ namespace RSS
     QString computeSmartFilterRegex(const QStringList &filters);
 
     QStringList defaultSmartEpisodeFilters();
-
-    // Returns the smart episode filters to actually use: previously stored default
-    // filters are migrated to the current defaults, custom filters are left unchanged
-    QStringList resolveSmartEpisodeFilters(const QStringList &storedFilters);
 }

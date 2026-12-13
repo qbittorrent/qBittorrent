@@ -26,7 +26,6 @@
  * exception statement from your version.
  */
 
-#include <QList>
 #include <QObject>
 #include <QRegularExpression>
 #include <QStringList>
@@ -63,28 +62,10 @@ private slots:
         const QStringList defaultFilters = RSS::defaultSmartEpisodeFilters();
 
         QCOMPARE(defaultFilters.size(), 5);
-        // the new pattern is appended after the previously shipped defaults
+        // the first four entries must remain exactly the previously shipped
+        // defaults: the one-time migration detects them by that
         QCOMPARE(defaultFilters.mid(0, 4), legacyDefaultSmartEpisodeFilters());
         QCOMPARE(defaultFilters.last(), u"\\s-\\s(\\d{2,3})"_s);
-    }
-
-    void testLegacyDefaultFiltersAreMigrated() const
-    {
-        // filters stored by installations that used the previous defaults
-        // are migrated to the current ones
-        QCOMPARE(RSS::resolveSmartEpisodeFilters(legacyDefaultSmartEpisodeFilters()),
-            RSS::defaultSmartEpisodeFilters());
-    }
-
-    void testCustomFiltersAreUntouched() const
-    {
-        // filters customized by the user must not be overridden
-        QCOMPARE(RSS::resolveSmartEpisodeFilters({}), QStringList {});
-        QCOMPARE(RSS::resolveSmartEpisodeFilters({u"s(\\d+)e(\\d+)"_s}),
-            QStringList {u"s(\\d+)e(\\d+)"_s});
-
-        const QStringList customFilters = {u"foo(\\d+)"_s, u"\\s-\\s(\\d{2,3})"_s};
-        QCOMPARE(RSS::resolveSmartEpisodeFilters(customFilters), customFilters);
     }
 
     void testRegexMatching() const

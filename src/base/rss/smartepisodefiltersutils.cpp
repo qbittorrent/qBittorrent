@@ -45,21 +45,3 @@ QStringList RSS::defaultSmartEpisodeFilters()
         u"\\s-\\s(\\d{2,3})"_s                     // Format 5: Title - 01
     };
 }
-
-QStringList RSS::resolveSmartEpisodeFilters(const QStringList &storedFilters)
-{
-    // Installations that used the previous default filters are migrated to the
-    // current ones, whereas custom filters are left unchanged
-    const QStringList legacyDefaultFilters =
-    {
-        u"s(\\d+)e(\\d+)"_s,
-        u"(\\d+)x(\\d+)"_s,
-        u"(\\d{4}[.\\-]\\d{1,2}[.\\-]\\d{1,2})"_s,
-        u"(\\d{1,2}[.\\-]\\d{1,2}[.\\-]\\d{4})"_s
-    };
-
-    if (storedFilters == legacyDefaultFilters)
-        return defaultSmartEpisodeFilters();
-
-    return storedFilters;
-}

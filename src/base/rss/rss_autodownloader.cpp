@@ -330,7 +330,7 @@ QStringList AutoDownloader::smartEpisodeFilters() const
     const QVariant filter = m_storeSmartEpisodeFilter.get();
     if (filter.isNull())
         return defaultSmartEpisodeFilters();
-    return resolveSmartEpisodeFilters(filter.toStringList());
+    return filter.toStringList();
 }
 
 QRegularExpression AutoDownloader::smartEpisodeRegex() const
