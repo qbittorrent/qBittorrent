@@ -54,6 +54,10 @@
 #include <QStringListModel>
 #include <QThread>
 
+#ifdef Q_OS_MACOS
+#include <QKeyEvent>
+#endif
+
 #include "base/global.h"
 #include "base/logger.h"
 #include "base/preferences.h"
@@ -465,6 +469,31 @@ SearchWidget::SearchWidget(IGUIApplication *app, QWidget *parent)
     loadHistory();
     restoreSession();
 }
+
+#ifdef Q_OS_MACOS
+bool SearchWidget::event(QEvent *event)
+{
+    switch (event->type())
+    {
+    case QEvent::KeyPress:
+    case QEvent::ShortcutOverride:
+        if ((m_ui->tabWidget->currentIndex() >= 0)
+                && static_cast<QKeyEvent *>(event)->matches(QKeySequence::Close))
+        {
+            event->accept();
+            if (event->type() == QEvent::KeyPress)
+                closeTab(m_ui->tabWidget->currentIndex());
+
+            return true;
+        }
+        break;
+    default:
+        break;
+    }
+
+    return GUIApplicationComponent<QWidget>::event(event);
+}
+#endif
 
 bool SearchWidget::eventFilter(QObject *object, QEvent *event)
 {
