@@ -33,7 +33,7 @@
 #include <QTest>
 
 #include "base/global.h"
-#include "base/rss/rss_autodownloader.h"
+#include "base/rss/smartepisodefiltersutils.h"
 
 namespace
 {

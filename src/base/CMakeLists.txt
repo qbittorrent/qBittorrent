@@ -103,6 +103,7 @@ add_library(qbt_base STATIC
     rss/rss_item.h
     rss/rss_parser.h
     rss/rss_session.h
+    rss/smartepisodefiltersutils.h
     search/searchdownloadhandler.h
     search/searchhandler.h
     search/searchpluginmanager.h
@@ -207,6 +208,7 @@ add_library(qbt_base STATIC
     rss/rss_item.cpp
     rss/rss_parser.cpp
     rss/rss_session.cpp
+    rss/smartepisodefiltersutils.cpp
     search/searchdownloadhandler.cpp
     search/searchhandler.cpp
     search/searchpluginmanager.cpp
