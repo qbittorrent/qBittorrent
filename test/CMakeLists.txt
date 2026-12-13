@@ -41,6 +41,10 @@ if (WEBUI)
     list(APPEND testFiles ${webUITestFiles})
 endif()
 
+if (GUI)
+    list(APPEND testFiles testsearchjobwidget.cpp)
+endif()
+
 foreach(testFile ${testFiles})
     get_filename_component(testFilename "${testFile}" NAME_WLE)
 
@@ -54,3 +58,9 @@ foreach(testFile ${testFiles})
 
     add_dependencies(check "${testFilename}")
 endforeach()
+
+if (GUI)
+    target_link_libraries(testsearchjobwidget PRIVATE qbt_gui $<TARGET_NAME_IF_EXISTS:qbt_webui>)
+    target_sources(testsearchjobwidget PRIVATE ../src/searchengine/searchengine.qrc)
+    set_tests_properties(testsearchjobwidget PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()

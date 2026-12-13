@@ -37,6 +37,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QPalette>
+#include <QPersistentModelIndex>
 #include <QStandardItemModel>
 #include <QUrl>
 
@@ -236,36 +237,26 @@ QHeaderView *SearchJobWidget::header() const
     return m_ui->resultsBrowser->header();
 }
 
-// Set the color of a row in data model
-void SearchJobWidget::setRowColor(int row, const QColor &color)
+void SearchJobWidget::setRowColor(const int sourceRow, const QColor &color)
 {
-    for (int i = 0; i < m_proxyModel->columnCount(); ++i)
-        m_proxyModel->setData(m_proxyModel->index(row, i), color, Qt::ForegroundRole);
+    for (int i = 0; i < m_searchListModel->columnCount(); ++i)
+        m_searchListModel->setData(m_searchListModel->index(sourceRow, i), color, Qt::ForegroundRole);
 }
 
-void SearchJobWidget::setRowVisited(const int row)
+void SearchJobWidget::setRowVisited(const int sourceRow)
 {
-    m_proxyModel->setDynamicSortFilter(false);
-
-    m_proxyModel->setData(m_proxyModel->index(row, 0), true, LinkVisitedRole);
-    setRowColor(row, visitedRowColor());
-
-    m_proxyModel->setDynamicSortFilter(true);
+    m_searchListModel->setData(m_searchListModel->index(sourceRow, SearchSortModel::NAME), true, LinkVisitedRole);
+    setRowColor(sourceRow, visitedRowColor());
 }
 
 void SearchJobWidget::onUIThemeChanged()
 {
-    m_proxyModel->setDynamicSortFilter(false);
-
-    for (int row = 0; row < m_proxyModel->rowCount(); ++row)
+    const QColor color = visitedRowColor();
+    for (int row = 0; row < m_searchListModel->rowCount(); ++row)
     {
-        const QVariant userData = m_proxyModel->data(m_proxyModel->index(row, 0), LinkVisitedRole);
-        const bool isVisited = userData.toBool();
-        if (isVisited)
-            setRowColor(row, visitedRowColor());
+        if (m_searchListModel->index(row, SearchSortModel::NAME).data(LinkVisitedRole).toBool())
+            setRowColor(row, color);
     }
-
-    m_proxyModel->setDynamicSortFilter(true);
 }
 
 SearchJobWidget::Status SearchJobWidget::status() const
@@ -416,32 +407,40 @@ void SearchJobWidget::setStatus(const Status value)
 
 void SearchJobWidget::downloadTorrent(const QModelIndex &rowIndex, const AddTorrentOption option)
 {
-    const QString torrentUrl = m_proxyModel->data(
-                m_proxyModel->index(rowIndex.row(), SearchSortModel::DL_LINK)).toString();
-    const QString engineName = m_proxyModel->data(
-                m_proxyModel->index(rowIndex.row(), SearchSortModel::ENGINE_NAME), SearchSortModel::UnderlyingDataRole).toString();
+    const QPersistentModelIndex sourceIndex = m_proxyModel->mapToSource(rowIndex);
+    const SearchResult &result = m_searchResults.at(sourceIndex.row());
+    const auto addTorrent = [this, sourceIndex, option](const QString &source) -> void
+    {
+        const bool accepted = app()->addTorrentManager()->addTorrent(source, {}, option);
+        if (accepted && sourceIndex.isValid())
+            setRowVisited(sourceIndex.row());
+    };
 
-    if (torrentUrl.startsWith(u"magnet:", Qt::CaseInsensitive))
+    if (result.fileUrl.startsWith(u"magnet:", Qt::CaseInsensitive))
     {
-        addTorrentToSession(torrentUrl, option);
+        addTorrent(result.fileUrl);
+        return;
     }
-    else
+
+    SearchDownloadHandler *handler = SearchPluginManager::instance()->downloadTorrent(result.engineName, result.fileUrl);
+    connect(handler, &SearchDownloadHandler::downloadFinished, handler, &QObject::deleteLater);
+    connect(handler, &SearchDownloadHandler::downloadFinished, this
+        , [this, addTorrent, result](const QString &source, const QString &errorMessage)
     {
-        SearchDownloadHandler *downloadHandler = SearchPluginManager::instance()->downloadTorrent(engineName, torrentUrl);
-        connect(downloadHandler, &SearchDownloadHandler::downloadFinished, this
-            , [this, downloadHandler, option](const QString &source, [[maybe_unused]] const QString &errorMessage)
+        if (!source.isEmpty())
         {
-            addTorrentToSession(source, option);
-            downloadHandler->deleteLater();
-        });
-    }
+            addTorrent(source);
+            return;
+        }
 
-    setRowVisited(rowIndex.row());
-}
-
-void SearchJobWidget::addTorrentToSession(const QString &source, const AddTorrentOption option)
-{
-    app()->addTorrentManager()->addTorrent(source, {}, option);
+        auto *warning = new QMessageBox(QMessageBox::Warning, tr("Download failed"), {}, QMessageBox::Ok, this);
+        warning->setAttribute(Qt::WA_DeleteOnClose);
+        warning->setTextFormat(Qt::PlainText);
+        warning->setText(tr("Could not retrieve a torrent file or magnet link for \"%1\" from \"%2\".")
+                .arg(result.fileName, result.engineFullName));
+        warning->setDetailedText(errorMessage);
+        warning->open();
+    });
 }
 
 void SearchJobWidget::updateResultsCount()

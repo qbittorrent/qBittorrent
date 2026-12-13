@@ -50,6 +50,14 @@ SearchDownloadHandler::SearchDownloadHandler(const QString &pluginName, const QS
     m_downloadProcess->setUnixProcessParameters(QProcess::UnixProcessFlag::CloseFileDescriptors);
 #endif
     connect(m_downloadProcess, &QProcess::finished, this, &SearchDownloadHandler::downloadProcessFinished);
+
+    // A failed start can be reported before the caller connects to downloadFinished.
+    connect(m_downloadProcess, &QProcess::errorOccurred, this, [this](const QProcess::ProcessError error)
+    {
+        if (error == QProcess::FailedToStart)
+            emit downloadFinished({}, m_downloadProcess->errorString());
+    }, Qt::QueuedConnection);
+
     const QStringList params
     {
         Utils::ForeignApps::PYTHON_ISOLATE_MODE_FLAG,
@@ -58,7 +66,6 @@ SearchDownloadHandler::SearchDownloadHandler(const QString &pluginName, const QS
         pluginName,
         url
     };
-    // Launch search
     m_downloadProcess->start(Utils::ForeignApps::pythonInfo().executablePath.data(), params, QIODevice::ReadOnly);
 }
 
