@@ -195,9 +195,9 @@ namespace MacUtils
         NSApp.dockTile.badgeLabel = text.toNSString();
     }
 
-    void closeNativeWindow(QWidget *widget)
+    void closeNativeWindow(const QWidget *widget)
     {
-        NSView *view = reinterpret_cast<NSView *>(widget->winId());
+        auto *view = reinterpret_cast<NSView *>(widget->winId());
         [view.window close];
     }
 
