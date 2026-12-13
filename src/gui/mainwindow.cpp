@@ -1208,7 +1208,6 @@ void MainWindow::closeEvent(QCloseEvent *e)
     {
         e->ignore();
 
-
         if (m_hideOnFullScreenExit)
             return;
 
