@@ -31,12 +31,66 @@
 
 #include <QModelIndex>
 
+#include "base/global.h"
 #include "base/preferences.h"
 #include "transferlistmodel.h"
+#include "uithememanager.h"
+
+using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+    QHash<BitTorrent::TorrentState, QColor> progressBarStateColorsFromUITheme()
+    {
+        struct StateColorDescriptor
+        {
+            const BitTorrent::TorrentState state;
+            const QString id;
+        };
+
+        const StateColorDescriptor colorDescriptors[] =
+        {
+            {BitTorrent::TorrentState::Downloading, u"TransferList.ProgressBar.Downloading"_s},
+            {BitTorrent::TorrentState::StalledDownloading, u"TransferList.ProgressBar.StalledDownloading"_s},
+            {BitTorrent::TorrentState::DownloadingMetadata, u"TransferList.ProgressBar.DownloadingMetadata"_s},
+            {BitTorrent::TorrentState::ForcedDownloadingMetadata, u"TransferList.ProgressBar.ForcedDownloadingMetadata"_s},
+            {BitTorrent::TorrentState::ForcedDownloading, u"TransferList.ProgressBar.ForcedDownloading"_s},
+            {BitTorrent::TorrentState::Uploading, u"TransferList.ProgressBar.Uploading"_s},
+            {BitTorrent::TorrentState::StalledUploading, u"TransferList.ProgressBar.StalledUploading"_s},
+            {BitTorrent::TorrentState::ForcedUploading, u"TransferList.ProgressBar.ForcedUploading"_s},
+            {BitTorrent::TorrentState::QueuedDownloading, u"TransferList.ProgressBar.QueuedDownloading"_s},
+            {BitTorrent::TorrentState::QueuedUploading, u"TransferList.ProgressBar.QueuedUploading"_s},
+            {BitTorrent::TorrentState::CheckingDownloading, u"TransferList.ProgressBar.CheckingDownloading"_s},
+            {BitTorrent::TorrentState::CheckingUploading, u"TransferList.ProgressBar.CheckingUploading"_s},
+            {BitTorrent::TorrentState::CheckingResumeData, u"TransferList.ProgressBar.CheckingResumeData"_s},
+            {BitTorrent::TorrentState::StoppedDownloading, u"TransferList.ProgressBar.StoppedDownloading"_s},
+            {BitTorrent::TorrentState::StoppedUploading, u"TransferList.ProgressBar.StoppedUploading"_s},
+            {BitTorrent::TorrentState::Moving, u"TransferList.ProgressBar.Moving"_s},
+            {BitTorrent::TorrentState::MissingFiles, u"TransferList.ProgressBar.MissingFiles"_s},
+            {BitTorrent::TorrentState::Error, u"TransferList.ProgressBar.Error"_s}
+        };
+
+        QHash<BitTorrent::TorrentState, QColor> colors;
+        for (const StateColorDescriptor &colorDescriptor : colorDescriptors)
+        {
+            const QColor themeColor = UIThemeManager::instance()->getColor(colorDescriptor.id);
+            if (themeColor.isValid())
+                colors.insert(colorDescriptor.state, themeColor);
+        }
+        return colors;
+    }
+}
 
 TransferListDelegate::TransferListDelegate(QObject *parent)
     : QStyledItemDelegate(parent)
 {
+    loadUIThemeResources();
+    connect(UIThemeManager::instance(), &UIThemeManager::themeChanged, this, &TransferListDelegate::loadUIThemeResources);
+}
+
+void TransferListDelegate::loadUIThemeResources()
+{
+    m_stateProgressBarColors = progressBarStateColorsFromUITheme();
 }
 
 QSize TransferListDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
@@ -86,7 +140,9 @@ void TransferListDelegate::paint(QPainter *painter, const QStyleOptionViewItem &
             QStyleOptionViewItem customOption {option};
             customOption.state.setFlag(QStyle::State_Enabled, isEnableState(torrentState));
 
-            const QColor color = Preferences::instance()->getProgressBarFollowsTextColor() ? index.data(Qt::ForegroundRole).value<QColor>() : QColor();
+            QColor color = m_stateProgressBarColors.value(torrentState);
+            if (!color.isValid() && Preferences::instance()->getProgressBarFollowsTextColor())
+                color = index.data(Qt::ForegroundRole).value<QColor>();
 
             m_progressBarPainter.paint(painter, customOption, index.data().toString(), progress, color);
         }
