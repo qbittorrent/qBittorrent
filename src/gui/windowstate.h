@@ -28,7 +28,12 @@
 
 #pragma once
 
+#include <optional>
+
 #include <QMetaObject>
+#include <QString>
+#include <QStringList>
+#include <QStringView>
 
 inline namespace WindowStateNS
 {
@@ -43,4 +48,29 @@ inline namespace WindowStateNS
 #endif
     };
     Q_ENUM_NS(WindowState)
+
+    // Returns the names of all window states available on the current platform.
+    inline QStringList windowStateNames()
+    {
+        QStringList names {u"Normal"_s, u"Minimized"_s};
+#ifndef Q_OS_MACOS
+        names << u"Hidden"_s;
+#endif
+        return names;
+    }
+
+    // Parses a window state name, case-insensitively. Returns std::nullopt
+    // if the name doesn't match any of the available window states.
+    inline std::optional<WindowState> toWindowState(const QStringView name)
+    {
+        if (name.compare(u"Normal"_s, Qt::CaseInsensitive) == 0)
+            return WindowState::Normal;
+        if (name.compare(u"Minimized"_s, Qt::CaseInsensitive) == 0)
+            return WindowState::Minimized;
+#ifndef Q_OS_MACOS
+        if (name.compare(u"Hidden"_s, Qt::CaseInsensitive) == 0)
+            return WindowState::Hidden;
+#endif
+        return std::nullopt;
+    }
 }
