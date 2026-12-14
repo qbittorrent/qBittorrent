@@ -57,6 +57,7 @@ void TrackerListItemDelegate::initStyleOption(QStyleOptionViewItem *option, cons
     case TrackerListModel::COL_MSG:
     case TrackerListModel::COL_NEXT_ANNOUNCE:
     case TrackerListModel::COL_MIN_ANNOUNCE:
+    case TrackerListModel::COL_RETRIES:
         option->text.clear();
         break;
     default:
