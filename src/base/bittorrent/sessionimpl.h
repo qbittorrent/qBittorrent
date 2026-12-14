@@ -164,6 +164,7 @@ namespace BitTorrent
         ShareLimits categoryShareLimits(const QString &categoryName) const override;
         bool addCategory(const QString &name, const CategoryOptions &options = {}) override;
         bool removeCategory(const QString &name) override;
+        bool renameCategory(const QString &name, const QString &newName) override;
         bool useCategoryPathsInManualMode() const override;
         void setUseCategoryPathsInManualMode(bool value) override;
 
@@ -174,6 +175,7 @@ namespace BitTorrent
         bool hasTag(const Tag &tag) const override;
         bool addTag(const Tag &tag) override;
         bool removeTag(const Tag &tag) override;
+        bool renameTag(const Tag &tag, const Tag &newTag) override;
 
         bool isAutoTMMDisabledByDefault() const override;
         void setAutoTMMDisabledByDefault(bool value) override;

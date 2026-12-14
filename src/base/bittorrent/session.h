@@ -170,6 +170,7 @@ namespace BitTorrent
         virtual ShareLimits categoryShareLimits(const QString &categoryName) const = 0;
         virtual bool addCategory(const QString &name, const CategoryOptions &options = {}) = 0;
         virtual bool removeCategory(const QString &name) = 0;
+        virtual bool renameCategory(const QString &name, const QString &newName) = 0;
         virtual bool useCategoryPathsInManualMode() const = 0;
         virtual void setUseCategoryPathsInManualMode(bool value) = 0;
 
@@ -180,6 +181,7 @@ namespace BitTorrent
         virtual bool hasTag(const Tag &tag) const = 0;
         virtual bool addTag(const Tag &tag) = 0;
         virtual bool removeTag(const Tag &tag) = 0;
+        virtual bool renameTag(const Tag &tag, const Tag &newTag) = 0;
 
         // Torrent Management Mode subsystem (TMM)
         //

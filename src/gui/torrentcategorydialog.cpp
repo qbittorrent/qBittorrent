@@ -36,6 +36,33 @@
 #include "torrentsharelimitswidget.h"
 #include "ui_torrentcategorydialog.h"
 
+namespace
+{
+    bool validateCategoryName(QWidget *parent, const QString &categoryName)
+    {
+        if (!BitTorrent::Session::isValidCategoryName(categoryName))
+        {
+            QMessageBox::critical(
+                        parent, TorrentCategoryDialog::tr("Invalid category name")
+                        , TorrentCategoryDialog::tr("Category name cannot contain '\\'.\n"
+                             "Category name cannot start/end with '/'.\n"
+                             "Category name cannot contain '//' sequence."));
+            return false;
+        }
+
+        if (BitTorrent::Session::instance()->categories().contains(categoryName))
+        {
+            QMessageBox::critical(
+                        parent, TorrentCategoryDialog::tr("Category creation error")
+                        , TorrentCategoryDialog::tr("Category with the given name already exists.\n"
+                             "Please choose a different name and try again."));
+            return false;
+        }
+
+        return true;
+    }
+}
+
 TorrentCategoryDialog::TorrentCategoryDialog(QWidget *parent)
     : QDialog(parent)
     , m_ui {new Ui::TorrentCategoryDialog}
@@ -88,22 +115,7 @@ QString TorrentCategoryDialog::createCategory(QWidget *parent, const QString &pa
     {
         newCategoryName = dialog.categoryName();
 
-        if (!Session::isValidCategoryName(newCategoryName))
-        {
-            QMessageBox::critical(
-                        parent, tr("Invalid category name")
-                        , tr("Category name cannot contain '\\'.\n"
-                             "Category name cannot start/end with '/'.\n"
-                             "Category name cannot contain '//' sequence."));
-        }
-        else if (Session::instance()->categories().contains(newCategoryName))
-        {
-            QMessageBox::critical(
-                        parent, tr("Category creation error")
-                        , tr("Category with the given name already exists.\n"
-                             "Please choose a different name and try again."));
-        }
-        else
+        if (validateCategoryName(parent, newCategoryName))
         {
             Session::instance()->addCategory(newCategoryName, dialog.categoryOptions());
             return newCategoryName;
@@ -121,17 +133,21 @@ void TorrentCategoryDialog::editCategory(QWidget *parent, const QString &categor
 
     auto *dialog = new TorrentCategoryDialog(parent, categoryName, Session::instance()->categoryOptions(categoryName));
     dialog->setAttribute(Qt::WA_DeleteOnClose);
-    dialog->setCategoryNameEditable(false);
-    connect(dialog, &TorrentCategoryDialog::accepted, parent, [dialog, categoryName]()
+    connect(dialog, &TorrentCategoryDialog::accepted, parent, [parent, dialog, categoryName]()
     {
-        Session::instance()->setCategoryOptions(categoryName, dialog->categoryOptions());
+        const QString newCategoryName = dialog->categoryName();
+        if (newCategoryName != categoryName)
+        {
+            if (!validateCategoryName(parent, newCategoryName)
+                    || !Session::instance()->renameCategory(categoryName, newCategoryName))
+            {
+                return;
+            }
+        }
+
+        Session::instance()->setCategoryOptions(newCategoryName, dialog->categoryOptions());
     });
     dialog->open();
-}
-
-void TorrentCategoryDialog::setCategoryNameEditable(bool editable)
-{
-    m_ui->textCategoryName->setEnabled(editable);
 }
 
 QString TorrentCategoryDialog::categoryName() const
