@@ -32,7 +32,6 @@
 #include <algorithm>
 #include <functional>
 
-#include <QtVersionChecks>
 #include <QAction>
 #include <QByteArray>
 #include <QDateTime>
