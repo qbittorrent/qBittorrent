@@ -100,6 +100,7 @@ private slots:
         QCOMPARE(Utils::String::normalizeSearchPattern(u"2026 AND h265"_s), u"2026 h265"_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(u"2026 AND h265 AND 1080"_s), u"2026 h265 1080"_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(u"2026   AND   h265"_s), u"2026 h265"_s);
+        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026\tAND\nh265"_s), u"2026 h265"_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(u"2026 and h265"_s), u"2026 h265"_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(u"AND 2026 h265 AND"_s), u"2026 h265"_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(u"AND"_s), u""_s);
@@ -120,6 +121,7 @@ private slots:
         QCOMPARE(terms({}), {});
         QCOMPARE(terms(u"   "_s), {});
         QCOMPARE(terms(u"1080 2026 265"_s), QStringList({u"1080"_s, u"2026"_s, u"265"_s}));
+        QCOMPARE(terms(u"2026\tAND\nh265"_s), QStringList({u"2026"_s, u"AND"_s, u"h265"_s}));
         QCOMPARE(terms(uR"("1080 2026" 265)"_s), QStringList({u"1080 2026"_s, u"265"_s}));
         QCOMPARE(terms(u"doe -john"_s), QStringList({u"doe"_s, u"-john"_s}));
         QCOMPARE(terms(u"doe +john"_s), QStringList({u"doe"_s, u"john"_s}));
@@ -148,6 +150,7 @@ private slots:
         QVERIFY(!matches(u"1080 2026 265"_s, u"Movie.2025.1080p.H265"_s));
 
         QVERIFY(matches(u"2026 x265"_s, u"Movie.2026.1080p.x265"_s));
+        QVERIFY(matches(u"2026\t1080"_s, u"Movie.2026.1080p.x265"_s));
         QVERIFY(matches(u"2026 "_s, u"Movie.2026.1080p.x265"_s));
 
         QVERIFY(matches(u"1080 AND 2026"_s, u"Movie.2026.1080p.H265"_s));

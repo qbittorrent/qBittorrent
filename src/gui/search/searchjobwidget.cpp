@@ -195,7 +195,7 @@ SearchJobWidget::SearchJobWidget(const QString &id, const QString &searchPattern
         , const QList<SearchResult> &searchResults, IGUIApplication *app, QWidget *parent)
     : SearchJobWidget(id, app, parent)
 {
-    m_searchPattern = searchPattern;
+    m_searchPattern = Utils::String::normalizeSearchPattern(searchPattern);
     m_proxyModel->setNameFilter(m_searchPattern);
 
     appendSearchResults(searchResults);
@@ -301,7 +301,7 @@ void SearchJobWidget::assignSearchHandler(SearchHandler *searchHandler)
     connect(m_searchHandler, &SearchHandler::searchFinished, this, &SearchJobWidget::searchFinished);
     connect(m_searchHandler, &SearchHandler::searchFailed, this, &SearchJobWidget::searchFailed);
 
-    m_searchPattern = m_searchHandler->pattern();
+    m_searchPattern = Utils::String::normalizeSearchPattern(m_searchHandler->pattern());
 
     m_proxyModel->setNameFilter(m_searchPattern);
 

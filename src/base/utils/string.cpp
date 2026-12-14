@@ -115,7 +115,7 @@ namespace
 
         for (const QChar c : pattern)
         {
-            if ((c == u' ') && !inQuotes)
+            if (c.isSpace() && !inQuotes)
             {
                 if (!token.isEmpty())
                 {
