@@ -164,6 +164,7 @@ private slots:
     void on_actionAutoHibernate_toggled(bool);
     void on_actionAutoShutdown_toggled(bool);
     void on_actionAutoReboot_toggled(bool);
+    void on_actionAutoShutdownDelay_triggered();
     void on_actionAbout_triggered();
     void on_actionStatistics_triggered();
     void on_actionCreateTorrent_triggered();
@@ -194,6 +195,7 @@ private slots:
 
 private:
     void populateDesktopIntegrationMenu();
+    void updateAutoShutdownDelayActionText();
 
     void closeEvent(QCloseEvent *) override;
     void showEvent(QShowEvent *) override;

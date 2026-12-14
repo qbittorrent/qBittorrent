@@ -1387,6 +1387,21 @@ void Preferences::setShutdownqBTWhenDownloadsComplete(const bool shutdown)
     setValue(u"Preferences/Downloads/AutoShutDownqBTOnCompletion"_s, shutdown);
 }
 
+int Preferences::autoShutdownDelay() const
+{
+    const int val = value<int>(u"Preferences/Downloads/AutoShutDownDelay"_s, 0);
+    return std::clamp(val, 0, MAX_AUTO_SHUTDOWN_DELAY);
+}
+
+void Preferences::setAutoShutdownDelay(const int minutes)
+{
+    const int clampedMinutes = std::clamp(minutes, 0, MAX_AUTO_SHUTDOWN_DELAY);
+    if (clampedMinutes == autoShutdownDelay())
+        return;
+
+    setValue(u"Preferences/Downloads/AutoShutDownDelay"_s, clampedMinutes);
+}
+
 bool Preferences::dontConfirmAutoExit() const
 {
     return value(u"ShutdownConfirmDlg/DontConfirmAutoExit"_s, false);

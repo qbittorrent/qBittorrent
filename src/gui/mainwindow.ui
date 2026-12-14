@@ -78,6 +78,8 @@
      <addaction name="actionAutoHibernate"/>
      <addaction name="actionAutoReboot"/>
      <addaction name="actionAutoShutdown"/>
+     <addaction name="separator"/>
+     <addaction name="actionAutoShutdownDelay"/>
     </widget>
     <addaction name="actionCreateTorrent"/>
     <addaction name="separator"/>
@@ -421,6 +423,14 @@
    </property>
    <property name="text">
     <string>&amp;Do nothing</string>
+   </property>
+  </action>
+  <action name="actionAutoShutdownDelay">
+   <property name="text">
+    <string>Set De&amp;lay...</string>
+   </property>
+   <property name="toolTip">
+    <string>Wait for the specified time after all downloads are complete before performing the selected action</string>
    </property>
   </action>
   <action name="actionToggleVisibility">
