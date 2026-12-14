@@ -1243,10 +1243,10 @@
                <item>
                 <widget class="QGroupBox" name="deleteTorrentBox">
                  <property name="toolTip">
-                  <string>Whether the .torrent file should be deleted after adding it</string>
+                  <string>Watched folders remove imported .torrent files regardless of this setting.</string>
                  </property>
                  <property name="title">
-                  <string>De&amp;lete .torrent file afterwards </string>
+                  <string>De&amp;lete .torrent files afterwards (does not apply to watched folders)</string>
                  </property>
                  <property name="checkable">
                   <bool>true</bool>
