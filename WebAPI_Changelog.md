@@ -21,6 +21,8 @@
   * `app/setPreferences` endpoint allows to set `exclude_files_without_extension` (bool) option
 * [#25207](https://github.com/qbittorrent/qBittorrent/pull/25207)
   * A request with Basic auth and an expired or unknown session cookie no longer starts a new session, except for `auth/login` and same-origin browser requests; it is rejected with `403` so the client logs in again
+* [#25476](https://github.com/qbittorrent/qBittorrent/pull/25476)
+  * `app/getDirectoryContent` endpoint responds with `403` instead of an empty list when `dirPath` is a directory that is not readable
 
 ## 2.16.2
 
