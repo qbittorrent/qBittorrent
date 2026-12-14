@@ -2000,6 +2000,8 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                         return;
                     if (event.target.isContentEditable)
                         return;
+                    if ((Object.keys(MochaUI.Windows.instances).length > 0) || document.getElementById("mainColumn").classList.contains("invisible"))
+                        return;
                     event.preventDefault();
                     torrentsTable.selectAll();
                 }
@@ -2009,6 +2011,8 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 if ((event.target.nodeName === "INPUT") || (event.target.nodeName === "TEXTAREA"))
                     return;
                 if (event.target.isContentEditable)
+                    return;
+                if ((Object.keys(MochaUI.Windows.instances).length > 0) || document.getElementById("mainColumn").classList.contains("invisible"))
                     return;
                 event.preventDefault();
                 deleteSelectedTorrentsFN(event.shiftKey);
