@@ -151,6 +151,8 @@ private slots:
 
         QVERIFY(matches(u"2026 x265"_s, u"Movie.2026.1080p.x265"_s));
         QVERIFY(matches(u"2026\t1080"_s, u"Movie.2026.1080p.x265"_s));
+        QVERIFY(matches(u"foo bar"_s, u"foo\nbar"_s));
+        QVERIFY(!matches(u"foo baz"_s, u"foo\nbar"_s));
         QVERIFY(matches(u"2026 "_s, u"Movie.2026.1080p.x265"_s));
 
         QVERIFY(matches(u"1080 AND 2026"_s, u"Movie.2026.1080p.H265"_s));

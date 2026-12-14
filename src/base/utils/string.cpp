@@ -188,8 +188,8 @@ QString Utils::String::searchTermsToRegexPattern(const QString &pattern, const b
         // escape the lookahead. An excluded term needs an anchor as well: an
         // unanchored negative lookahead would succeed at a later position.
         lookaheads.append(term.excluded
-            ? u"\\A(?!.*(?:%1))"_s.arg(termPattern)
-            : u"(?=.*(?:%1))"_s.arg(termPattern));
+            ? u"\\A(?!(?s:.*)(?:%1))"_s.arg(termPattern)
+            : u"(?=(?s:.*)(?:%1))"_s.arg(termPattern));
     }
 
     return lookaheads.join(u"");
