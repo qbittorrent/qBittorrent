@@ -418,36 +418,38 @@ std::size_t qHash(const Path &key, const std::size_t seed)
     return ::qHash(key.data(), seed);
 }
 
+Path::Iterator::Iterator() = default;
+
 Path::Iterator::Iterator(const Path &path)
-    : m_path {path}
+    : m_path {&path}
 {
-    if (!m_path.m_pathStr.isEmpty())
+    if (!m_path->m_pathStr.isEmpty())
     {
-        m_itemsCount = m_path.m_pathStr.count(u'/');
-        if (!m_path.m_pathStr.startsWith(u'/'))
+        m_itemsCount = m_path->m_pathStr.count(u'/');
+        if (!m_path->m_pathStr.startsWith(u'/'))
             ++m_itemsCount;
 
         qsizetype sepPos = 0;
         for (qsizetype i = 0; i <= m_depth; ++i)
-            sepPos = m_path.m_pathStr.indexOf(u'/', (sepPos + 1));
+            sepPos = m_path->m_pathStr.indexOf(u'/', (sepPos + 1));
 #ifdef Q_OS_WIN
-        if (hasDriveLetter(m_path.m_pathStr))
-            m_currentPath = Path::createUnchecked(m_path.m_pathStr.first(3));
+        if (hasDriveLetter(m_path->m_pathStr))
+            m_currentPath = Path::createUnchecked(m_path->m_pathStr.first(3));
         else
-            m_currentPath = Path::createUnchecked((sepPos > 0) ? m_path.m_pathStr.first(sepPos) : m_path.m_pathStr);
+            m_currentPath = Path::createUnchecked((sepPos > 0) ? m_path->m_pathStr.first(sepPos) : m_path->m_pathStr);
 #else
-        m_currentPath = Path::createUnchecked((sepPos > 0) ? m_path.m_pathStr.first(sepPos) : m_path.m_pathStr);
+        m_currentPath = Path::createUnchecked((sepPos > 0) ? m_path->m_pathStr.first(sepPos) : m_path->m_pathStr);
 #endif
     }
 }
 
 Path::Iterator::Iterator(const Path &path, EndIteratorTag)
-    : m_path {path}
+    : m_path {&path}
 {
-    if (!m_path.m_pathStr.isEmpty())
+    if (!m_path->m_pathStr.isEmpty())
     {
-        m_itemsCount = m_path.m_pathStr.count(u'/');
-        if (!m_path.m_pathStr.startsWith(u'/'))
+        m_itemsCount = m_path->m_pathStr.count(u'/');
+        if (!m_path->m_pathStr.startsWith(u'/'))
             ++m_itemsCount;
         m_depth = m_itemsCount;
     }
@@ -472,8 +474,8 @@ Path::Iterator &Path::Iterator::operator++()
     ++m_depth;
     if (m_depth < m_itemsCount)
     {
-        const qsizetype sepPos = m_path.m_pathStr.indexOf(u'/', (m_currentPath.m_pathStr.size() + 1));
-        m_currentPath = Path::createUnchecked((sepPos > 0) ? m_path.m_pathStr.first(sepPos) : m_path.m_pathStr);
+        const qsizetype sepPos = m_path->m_pathStr.indexOf(u'/', (m_currentPath.m_pathStr.size() + 1));
+        m_currentPath = Path::createUnchecked((sepPos > 0) ? m_path->m_pathStr.first(sepPos) : m_path->m_pathStr);
     }
     else
     {
@@ -492,7 +494,7 @@ Path::Iterator Path::Iterator::operator++(int)
 
 bool operator==(const Path::Iterator &a, const Path::Iterator &b)
 {
-    return (&a.m_path == &b.m_path) && (a.m_depth == b.m_depth);
+    return (a.m_path == b.m_path) && (a.m_depth == b.m_depth);
 }
 
 bool operator!=(const Path::Iterator &a, const Path::Iterator &b)
