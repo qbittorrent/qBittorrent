@@ -1127,13 +1127,7 @@ void AdvancedSettings::addRow(const int row, const QString &text, T *widget)
     if constexpr (std::is_same_v<T, FileSystemPathLineEdit>)
         connect(widget, &FileSystemPathEdit::selectedPathChanged, this, &AdvancedSettings::settingsChanged);
     else if constexpr (std::is_same_v<T, QCheckBox>)
-    {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
         connect(widget, &QCheckBox::checkStateChanged, this, &AdvancedSettings::settingsChanged);
-#else
-        connect(widget, &QCheckBox::stateChanged, this, &AdvancedSettings::settingsChanged);
-#endif
-    }
     else if constexpr (std::is_same_v<T, QComboBox>)
         connect(widget, &QComboBox::currentIndexChanged, this, &AdvancedSettings::settingsChanged);
     else if constexpr (std::is_same_v<T, QLineEdit>)
