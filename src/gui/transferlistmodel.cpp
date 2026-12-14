@@ -139,6 +139,7 @@ TransferListModel::TransferListModel(QObject *parent)
     connect(Session::instance(), &Session::torrentStarted, this, &TransferListModel::handleTorrentStatusUpdated);
     connect(Session::instance(), &Session::torrentStopped, this, &TransferListModel::handleTorrentStatusUpdated);
     connect(Session::instance(), &Session::torrentFinishedChecking, this, &TransferListModel::handleTorrentStatusUpdated);
+    connect(Session::instance(), &Session::torrentSavingModeChanged, this, &TransferListModel::handleTorrentStatusUpdated);
 
     connect(Session::instance(), &Session::trackerEntryStatusesUpdated, this, &TransferListModel::handleTorrentStatusUpdated);
 }
@@ -200,6 +201,7 @@ QVariant TransferListModel::headerData(const int section, const Qt::Orientation 
             case TR_REANNOUNCE: return tr("Reannounce In", "Indicates the time until next trackers reannounce");
             case TR_PRIVATE: return tr("Private", "Flags private torrents");
             case TR_SUPER_SEEDING: return tr("Super Seeding", "Indicates whether the torrent is super seeding");
+            case TR_MANAGEMENT_MODE: return tr("Management Mode", "Torrent management mode (Automatic or Manual)");
             default: return {};
             }
         }
@@ -453,6 +455,10 @@ QString TransferListModel::displayValue(const BitTorrent::Torrent *torrent, cons
         return boolToString(torrent->hasMetadata() ? std::optional<bool>(torrent->isPrivate()) : std::nullopt);
     case TR_SUPER_SEEDING:
         return boolToString(torrent->hasMetadata() ? std::optional<bool>(torrent->superSeeding()) : std::nullopt);
+    case TR_MANAGEMENT_MODE:
+        return torrent->isAutoTMMEnabled()
+            ? tr("Automatic", "Torrent management mode")
+            : tr("Manual", "Torrent management mode");
     }
 
     return {};
@@ -540,6 +546,8 @@ QVariant TransferListModel::internalValue(const BitTorrent::Torrent *torrent, co
         return (torrent->hasMetadata() ? torrent->isPrivate() : QVariant());
     case TR_SUPER_SEEDING:
         return (torrent->hasMetadata() ? torrent->superSeeding() : QVariant());
+    case TR_MANAGEMENT_MODE:
+        return torrent->isAutoTMMEnabled();
     }
 
     return {};
