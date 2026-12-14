@@ -1,0 +1,240 @@
+<div id="pathBrowserDialog">
+    <div class="pathBrowserLocation">
+        <button type="button" id="pathBrowserUpButton" title="QBT_TR_HTML(Parent folder)QBT_TR[CONTEXT=PathBrowser]" aria-label="QBT_TR_HTML(Parent folder)QBT_TR[CONTEXT=PathBrowser]" disabled>
+            <img src="images/go-up.svg" alt="" width="16" height="16">
+        </button>
+        <nav id="pathBrowserBreadcrumb" aria-label="QBT_TR_HTML(Current folder)QBT_TR[CONTEXT=PathBrowser]"></nav>
+    </div>
+    <ul id="pathBrowserList"></ul>
+    <div id="pathBrowserStatus" role="status"></div>
+</div>
+<div>
+    <input type="button" value="QBT_TR_HTML(Select this folder)QBT_TR[CONTEXT=PathBrowser]" id="pathBrowserSelectButton" disabled>
+    <input type="button" value="QBT_TR_HTML(Cancel)QBT_TR[CONTEXT=MainWindow]" id="pathBrowserCancelButton">
+</div>
+
+<script>
+    "use strict";
+
+    (() => {
+        const { windowEl, options } = window.MUI.Windows.instances["pathBrowserPage"];
+        const { path, mode } = options.data;
+        const { parsePath, buildPath, fetchDirectoryContent, choose } = window.qBittorrent.PathBrowser;
+
+        const upButton = document.getElementById("pathBrowserUpButton");
+        const breadcrumb = document.getElementById("pathBrowserBreadcrumb");
+        const list = document.getElementById("pathBrowserList");
+        const status = document.getElementById("pathBrowserStatus");
+        const selectButton = document.getElementById("pathBrowserSelectButton");
+        const cancelButton = document.getElementById("pathBrowserCancelButton");
+
+        // the folder being shown, as returned by `parsePath()`
+        let currentPath = null;
+        let lastRequestId = 0;
+
+        const close = () => {
+            window.qBittorrent.Client.closeWindow(windowEl);
+        };
+
+        // `detail` is 0 when a button is activated with the keyboard
+        const isKeyboardClick = (event) => {
+            return event.detail === 0;
+        };
+
+        const childPath = (parsedPath, name) => {
+            return { ...parsedPath, names: [...parsedPath.names, name] };
+        };
+
+        const parentPath = (parsedPath) => {
+            return { ...parsedPath, names: parsedPath.names.slice(0, -1) };
+        };
+
+        const setStatus = (message) => {
+            status.textContent = message;
+            status.classList.toggle("invisible", (message === ""));
+        };
+
+        const createEntry = (name, type, onClick) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "pathBrowserEntry";
+            button.addEventListener("click", (event) => { onClick(event); });
+
+            if (type === "dir") {
+                const icon = document.createElement("img");
+                icon.src = "images/directory.svg";
+                icon.alt = "";
+                icon.width = 16;
+                icon.height = 16;
+                button.append(icon);
+            }
+            else {
+                const spacer = document.createElement("span");
+                spacer.className = "pathBrowserEntryIcon";
+                button.append(spacer);
+            }
+
+            const label = document.createElement("span");
+            label.textContent = name;
+            button.append(label);
+
+            const item = document.createElement("li");
+            item.append(button);
+            return item;
+        };
+
+        const renderBreadcrumb = () => {
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i <= currentPath.names.length; ++i) {
+                if (i > 1) {
+                    const separator = document.createElement("span");
+                    separator.className = "pathBrowserSeparator";
+                    separator.textContent = currentPath.separator;
+                    fragment.append(separator);
+                }
+
+                const segment = document.createElement("button");
+                segment.type = "button";
+                segment.className = "pathBrowserSegment";
+                segment.textContent = (i === 0) ? currentPath.root : currentPath.names[i - 1];
+                if (i === currentPath.names.length)
+                    segment.setAttribute("aria-current", "location");
+                const target = { ...currentPath, names: currentPath.names.slice(0, i) };
+                segment.addEventListener("click", (event) => { navigate(target, { byKeyboard: isKeyboardClick(event) }); });
+                fragment.append(segment);
+            }
+            breadcrumb.replaceChildren(fragment);
+            breadcrumb.scrollLeft = breadcrumb.scrollWidth;
+        };
+
+        const renderEntries = (entries, focusFirstEntry) => {
+            const collator = window.qBittorrent.Misc.naturalSortCollator;
+            entries.sort((left, right) => {
+                if (left.type !== right.type)
+                    return (left.type === "dir") ? -1 : 1;
+                return collator.compare(left.name, right.name);
+            });
+
+            const fragment = document.createDocumentFragment();
+            if (currentPath.names.length > 0)
+                fragment.append(createEntry("..", "dir", (event) => { navigate(parentPath(currentPath), { byKeyboard: isKeyboardClick(event) }); }));
+
+            for (const { name, type } of entries) {
+                const target = childPath(currentPath, name);
+                if (type === "dir") {
+                    fragment.append(createEntry(name, type, (event) => { navigate(target, { byKeyboard: isKeyboardClick(event) }); }));
+                }
+                else {
+                    fragment.append(createEntry(name, type, (event) => {
+                        choose(buildPath(target));
+                        close();
+                    }));
+                }
+            }
+            list.replaceChildren(fragment);
+            list.scrollTop = 0;
+
+            if (entries.length === 0) {
+                setStatus((mode === "dirs")
+                    ? "QBT_TR_JS(This folder has no subfolders.)QBT_TR[CONTEXT=PathBrowser]"
+                    : "QBT_TR_JS(This folder is empty.)QBT_TR[CONTEXT=PathBrowser]");
+            }
+            else {
+                setStatus("");
+            }
+
+            // Keyboard users continue in the new list.
+            // If the focused entry was removed, the dialog gets the focus so that Escape still works.
+            const firstEntry = list.querySelector("button");
+            if (focusFirstEntry && (firstEntry !== null))
+                firstEntry.focus();
+            else if (!windowEl.contains(document.activeElement))
+                windowEl.focus();
+        };
+
+        const errorMessage = (statusCode) => {
+            switch (statusCode) {
+                case 400:
+                    return "QBT_TR_JS(Invalid folder path.)QBT_TR[CONTEXT=PathBrowser]";
+                case 404:
+                    return "QBT_TR_JS(The folder does not exist.)QBT_TR[CONTEXT=PathBrowser]";
+                default:
+                    return "QBT_TR_JS(Unable to list the folder content.)QBT_TR[CONTEXT=PathBrowser]";
+            }
+        };
+
+        // If `findExisting` is set and `target` does not exist, its closest existing parent is shown.
+        // Resolves to `false` if nothing could be shown.
+        const navigate = async (target, { findExisting = false, byKeyboard = false } = {}) => {
+            const requestId = ++lastRequestId;
+            setStatus("QBT_TR_JS(Loading...)QBT_TR[CONTEXT=PathBrowser]");
+
+            let candidate = target;
+            while (true) {
+                let result;
+                try {
+                    result = await fetchDirectoryContent(buildPath(candidate), mode);
+                }
+                catch {
+                    result = { status: 0, entries: null };
+                }
+
+                // a newer navigation has started
+                if (requestId !== lastRequestId)
+                    return true;
+
+                if (result.entries !== null) {
+                    currentPath = candidate;
+                    upButton.disabled = (currentPath.names.length === 0);
+                    selectButton.disabled = false;
+                    renderBreadcrumb();
+                    renderEntries(result.entries, byKeyboard);
+                    return true;
+                }
+
+                if (findExisting && (result.status === 404) && (candidate.names.length > 0)) {
+                    candidate = parentPath(candidate);
+                    continue;
+                }
+
+                setStatus(errorMessage(result.status));
+                return false;
+            }
+        };
+
+        upButton.addEventListener("click", (event) => {
+            if (currentPath !== null)
+                navigate(parentPath(currentPath), { byKeyboard: isKeyboardClick(event) });
+        });
+        selectButton.addEventListener("click", (event) => {
+            if (currentPath === null)
+                return;
+            choose(buildPath(currentPath));
+            close();
+        });
+        cancelButton.addEventListener("click", (event) => {
+            close();
+        });
+
+        // set tabindex so window element receives keydown events
+        windowEl.setAttribute("tabindex", "-1");
+        windowEl.focus();
+        windowEl.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.stopPropagation();
+                close();
+            }
+        });
+
+        // The field's drive or share may be unavailable, so the default save path and `/` are tried next.
+        const openStartPath = async () => {
+            const defaultSavePath = window.qBittorrent.Cache.preferences.get().save_path ?? "";
+            for (const startPath of [path, defaultSavePath, "/"]) {
+                const parsedPath = parsePath(startPath);
+                if ((parsedPath !== null) && await navigate(parsedPath, { findExisting: true }))
+                    return;
+            }
+        };
+        openStartPath();
+    })();
+</script>
