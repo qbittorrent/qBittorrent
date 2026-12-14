@@ -142,8 +142,8 @@ namespace
 MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, const QString &titleSuffix)
     : GUIApplicationComponent(app)
     , m_ui {new Ui::MainWindow}
-    , m_downloadRate {Utils::Misc::friendlyUnit(0, true)}
-    , m_uploadRate {Utils::Misc::friendlyUnit(0, true)}
+    , m_downloadRate {Utils::Misc::friendlyTransferSpeed(0)}
+    , m_uploadRate {Utils::Misc::friendlyTransferSpeed(0)}
     , m_pwr {new PowerManagement}
     , m_preventTimer {new QTimer(this)}
     , m_storeExecutionLogEnabled {EXECUTIONLOG_SETTINGS_KEY(u"Enabled"_s)}
@@ -1514,8 +1514,8 @@ void MainWindow::loadSessionStats()
 {
     const auto *btSession = BitTorrent::Session::instance();
     const BitTorrent::SessionStatus &status = btSession->status();
-    m_downloadRate = Utils::Misc::friendlyUnit(status.payloadDownloadRate, true);
-    m_uploadRate = Utils::Misc::friendlyUnit(status.payloadUploadRate, true);
+    m_downloadRate = Utils::Misc::friendlyTransferSpeed(status.payloadDownloadRate);
+    m_uploadRate = Utils::Misc::friendlyTransferSpeed(status.payloadUploadRate);
 
     // update global information
 #ifdef Q_OS_MACOS

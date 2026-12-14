@@ -54,3 +54,5 @@ foreach(testFile ${testFiles})
 
     add_dependencies(check "${testFilename}")
 endforeach()
+
+target_sources(testutilsmisc PRIVATE "../src/gui/speedlimitvalue.cpp")
