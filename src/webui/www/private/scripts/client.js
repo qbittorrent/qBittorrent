@@ -2110,16 +2110,13 @@ window.addEventListener("load", async (event) => {
     const previouslyUsedTab = localPreferences.get("selected_window_tab", "transfers");
     switch (previouslyUsedTab) {
         case "search":
-            if (window.qBittorrent.Client.isShowSearchEngine())
-                document.getElementById("searchTabLink").click();
+            document.getElementById(window.qBittorrent.Client.isShowSearchEngine() ? "searchTabLink" : "transfersTabLink").click();
             break;
         case "rss":
-            if (window.qBittorrent.Client.isShowRssReader())
-                document.getElementById("rssTabLink").click();
+            document.getElementById(window.qBittorrent.Client.isShowRssReader() ? "rssTabLink" : "transfersTabLink").click();
             break;
         case "log":
-            if (window.qBittorrent.Client.isShowLogViewer())
-                document.getElementById("logTabLink").click();
+            document.getElementById(window.qBittorrent.Client.isShowLogViewer() ? "logTabLink" : "transfersTabLink").click();
             break;
         case "transfers":
             document.getElementById("transfersTabLink").click();
