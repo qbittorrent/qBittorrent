@@ -3288,7 +3288,7 @@ void SessionImpl::setNATPMPGateway(const QString &gateway)
 
         // Closing UPnP and NAT-PMP drops the extra mappings, so add them again.
         // Add them in this task, so that a removeMappedPorts() queued meanwhile still finds them.
-        const auto ports = QSet<quint16>(m_mappedPorts.keyBegin(), m_mappedPorts.keyEnd());
+        const QSet<quint16> ports {m_mappedPorts.keyBegin(), m_mappedPorts.keyEnd()};
         m_mappedPorts.clear();
 
         lt::settings_pack enablePack;
