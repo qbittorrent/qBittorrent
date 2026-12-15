@@ -1547,6 +1547,21 @@ void Preferences::setUpdateCheckEnabled(const bool enabled)
 }
 #endif
 
+#ifdef Q_OS_WIN
+bool Preferences::isTaskbarProgressEnabled() const
+{
+    return value(u"Preferences/Desktop/ShowProgressInTaskbar"_s, true);
+}
+
+void Preferences::setTaskbarProgressEnabled(const bool enabled)
+{
+    if (enabled == isTaskbarProgressEnabled())
+        return;
+
+    setValue(u"Preferences/Desktop/ShowProgressInTaskbar"_s, enabled);
+}
+#endif
+
 #ifdef Q_OS_MACOS
 bool Preferences::isSpeedInDockEnabled() const
 {
