@@ -139,7 +139,7 @@ FunctionEnd
 Function check_instance
     check:
     FindProcDLL::FindProc "qbittorrent.exe"
-    StrCmp $R0 "0" notFound
+    StrCmp $R0 "0" proceed
     StrCmp $R0 "1" 0 otherError
 
     ; The running instance keeps the files we are about to overwrite locked.
@@ -152,13 +152,25 @@ Function check_instance
     nsExec::Exec '"$SYSDIR\taskkill.exe" /IM qbittorrent.exe'
     Pop $0
     FindProcDLL::WaitProcEnd "qbittorrent.exe" 15000
-    StrCmp $R0 "100" 0 notFound
+    StrCmp $R0 "1" proceed # The process exited.
+    StrCmp $R0 "0" proceed # There is no such process.
+    ; Only a timeout means the process is still running, everything else is an
+    ; error code.
+    StrCmp $R0 "100" 0 otherError
 
-    ; The application is still running, e.g. it was minimized to the tray and
-    ; ignored the close request. Terminate it.
+    ; qBittorrent hides itself in the notification area when it is asked to
+    ; close and `Preferences/General/CloseToTray` is enabled (the default), so
+    ; it is usually still running at this point. Terminating it loses the resume
+    ; data that was not saved yet (`SaveResumeDataInterval` is one hour by
+    ; default), so ask first.
+    MessageBox MB_YESNO|MB_ICONEXCLAMATION $(inst_terminate_running_instance) /SD IDYES IDNO stillRunning
+
     FindProcDLL::KillProc "qbittorrent.exe"
     FindProcDLL::WaitProcEnd "qbittorrent.exe" 5000
-    StrCmp $R0 "100" 0 notFound
+    StrCmp $R0 "1" proceed # The process exited.
+    StrCmp $R0 "0" proceed # There is no such process.
+    StrCmp $R0 "100" stillRunning # It is still running.
+    Goto otherError
 
     stillRunning:
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION $(inst_warning) /SD IDCANCEL IDRETRY check
@@ -170,7 +182,7 @@ Function check_instance
     SetErrorLevel 1603 # WinError.h: `ERROR_INSTALL_FAILURE`
     Abort
 
-    notFound:
+    proceed:
 FunctionEnd
 
 Function PageFinishRun

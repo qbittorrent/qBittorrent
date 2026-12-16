@@ -24,6 +24,8 @@ LangString inst_warning ${LANG_SWEDISH} "qBittorrent körs. Stäng programmet in
 LangString inst_close_running_instance ${LANG_SWEDISH} "qBittorrent is running and its files are in use. Close it now?"
 ;LangString inst_closing_running_instance ${LANG_ENGLISH} "Closing the running qBittorrent instance."
 LangString inst_closing_running_instance ${LANG_SWEDISH} "Closing the running qBittorrent instance."
+;LangString inst_terminate_running_instance ${LANG_ENGLISH} "qBittorrent did not exit and may be hidden in the notification area. Terminate it now? Unsaved session data will be lost."
+LangString inst_terminate_running_instance ${LANG_SWEDISH} "qBittorrent did not exit and may be hidden in the notification area. Terminate it now? Unsaved session data will be lost."
 ;LangString inst_uninstall_question ${LANG_ENGLISH} "Current version will be uninstalled. User settings and torrents will remain intact."
 LangString inst_uninstall_question ${LANG_SWEDISH} "Aktuell version avinstalleras. Användarinställningar och torrenter kommer att förbli intakta."
 ;LangString inst_unist ${LANG_ENGLISH} "Uninstalling previous version."

@@ -24,6 +24,8 @@ LangString inst_warning ${LANG_THAI} "qBittorrent กำลังทำงาน
 LangString inst_close_running_instance ${LANG_THAI} "qBittorrent is running and its files are in use. Close it now?"
 ;LangString inst_closing_running_instance ${LANG_ENGLISH} "Closing the running qBittorrent instance."
 LangString inst_closing_running_instance ${LANG_THAI} "Closing the running qBittorrent instance."
+;LangString inst_terminate_running_instance ${LANG_ENGLISH} "qBittorrent did not exit and may be hidden in the notification area. Terminate it now? Unsaved session data will be lost."
+LangString inst_terminate_running_instance ${LANG_THAI} "qBittorrent did not exit and may be hidden in the notification area. Terminate it now? Unsaved session data will be lost."
 ;LangString inst_uninstall_question ${LANG_ENGLISH} "Current version will be uninstalled. User settings and torrents will remain intact."
 LangString inst_uninstall_question ${LANG_THAI} "เวอร์ชันปัจจุบันจะถูกถอนการติดตั้ง การตั้งค่าผู้ใช้และไฟล์ torrent จะยังคงอยู่ครบถ้วน"
 ;LangString inst_unist ${LANG_ENGLISH} "Uninstalling previous version."
