@@ -228,7 +228,6 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
 
     if (m_isAltUIUsed)
     {
-        QString errorString;
         if (const auto ret = Utils::Fs::isRegularFile(localPath); !ret)
         {
 #ifdef DISABLE_GUI
