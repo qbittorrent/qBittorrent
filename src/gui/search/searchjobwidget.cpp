@@ -422,9 +422,9 @@ void SearchJobWidget::downloadTorrent(const QModelIndex &rowIndex, const AddTorr
         return;
     }
 
-    SearchDownloadHandler *handler = SearchPluginManager::instance()->downloadTorrent(result.engineName, result.fileUrl);
-    connect(handler, &SearchDownloadHandler::downloadFinished, handler, &QObject::deleteLater);
-    connect(handler, &SearchDownloadHandler::downloadFinished, this
+    SearchDownloadHandler *downloadHandler = SearchPluginManager::instance()->downloadTorrent(result.engineName, result.fileUrl);
+    connect(downloadHandler, &SearchDownloadHandler::downloadFinished, downloadHandler, &QObject::deleteLater);
+    connect(downloadHandler, &SearchDownloadHandler::downloadFinished, this
         , [this, addTorrent, result](const QString &source, const QString &errorMessage)
     {
         if (!source.isEmpty())

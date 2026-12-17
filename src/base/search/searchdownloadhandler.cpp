@@ -66,6 +66,7 @@ SearchDownloadHandler::SearchDownloadHandler(const QString &pluginName, const QS
         pluginName,
         url
     };
+    // Launch search
     m_downloadProcess->start(Utils::ForeignApps::pythonInfo().executablePath.data(), params, QIODevice::ReadOnly);
 }
 
