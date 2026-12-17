@@ -1045,6 +1045,18 @@ void MainWindow::on_actionExit_triggered()
 #ifdef Q_OS_MACOS
 void MainWindow::on_actionCloseWindow_triggered()
 {
+    // The menu shortcut is also triggered when another window (e.g. "About" dialog) is active.
+    // Close that window instead of the main window.
+    if (QWidget *activeWindow = QApplication::activeWindow(); activeWindow && (activeWindow != this))
+    {
+        activeWindow->close();
+        return;
+    }
+
+    // The menu shortcut takes precedence over the search tab shortcut, so close the search tab here
+    if (m_searchWidget && (currentTabWidget() == m_searchWidget) && m_searchWidget->closeCurrentTab())
+        return;
+
     // On macOS window close is basically equivalent to window hide.
     // If you decide to implement this functionality for other OS,
     // then you will also need ui lock checks like in actionExit.
