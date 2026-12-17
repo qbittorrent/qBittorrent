@@ -145,6 +145,7 @@ private slots:
     void downloadFromURLList(const QStringList &urlList);
     void updateAltSpeedsBtn(bool alternative);
     void updateNbTorrents();
+    void updateStartStopActions();
     void handleRSSUnreadCountUpdated(int count);
 
     void on_actionSearchWidget_triggered();

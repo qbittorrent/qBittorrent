@@ -65,6 +65,7 @@
 
 #include "base/bittorrent/session.h"
 #include "base/bittorrent/sessionstatus.h"
+#include "base/bittorrent/torrent.h"
 #include "base/global.h"
 #include "base/net/downloadmanager.h"
 #include "base/path.h"
@@ -547,6 +548,14 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     connect(m_transferListWidget->getSourceModel(), &QAbstractItemModel::rowsInserted, this, &MainWindow::updateNbTorrents);
     connect(m_transferListWidget->getSourceModel(), &QAbstractItemModel::rowsRemoved, this, &MainWindow::updateNbTorrents);
 
+    // Enable only the start/stop actions that apply to the selected torrents
+    updateStartStopActions();
+    connect(m_transferListWidget->selectionModel(), &QItemSelectionModel::selectionChanged, this, &MainWindow::updateStartStopActions);
+    connect(BitTorrent::Session::instance(), &BitTorrent::Session::torrentStarted, this, &MainWindow::updateStartStopActions);
+    connect(BitTorrent::Session::instance(), &BitTorrent::Session::torrentStopped, this, &MainWindow::updateStartStopActions);
+    // A torrent can also run into an error without being started or stopped
+    connect(BitTorrent::Session::instance(), &BitTorrent::Session::torrentsUpdated, this, &MainWindow::updateStartStopActions);
+
     connect(pref, &Preferences::changed, this, &MainWindow::optionsSaved);
 
 #ifdef ENABLE_PLUGINS
@@ -837,6 +846,24 @@ void MainWindow::toggleFocusBetweenLineEdits()
 void MainWindow::updateNbTorrents()
 {
     m_tabs->setTabText(0, tr("Transfers (%1)").arg(m_transferListWidget->getSourceModel()->rowCount()));
+}
+
+void MainWindow::updateStartStopActions()
+{
+    const QList<BitTorrent::Torrent *> torrents = m_transferListWidget->getSelectedTorrents();
+    if (torrents.size() == 1)
+    {
+        const BitTorrent::Torrent *torrent = torrents.first();
+        const bool isInactive = torrent->isStopped() || torrent->isErrored();
+        m_ui->actionStart->setEnabled(isInactive);
+        m_ui->actionStop->setEnabled(!isInactive);
+    }
+    else
+    {
+        const bool hasSelection = !torrents.isEmpty();
+        m_ui->actionStart->setEnabled(hasSelection);
+        m_ui->actionStop->setEnabled(hasSelection);
+    }
 }
 
 void MainWindow::on_actionDocumentation_triggered() const
