@@ -173,7 +173,7 @@ void AboutDialog::resizeEvent(QResizeEvent *event)
     // The minimum height enforced by the layout doesn't take word wrapping into account,
     // so the dialog could be made (or restored) too small to show all of its text
     if (layout()->hasHeightForWidth())
-        setMinimumHeight(layout()->minimumHeightForWidth(width()));
+        setMinimumHeight(layout()->totalMinimumHeightForWidth(width()));
 }
 
 void AboutDialog::copyVersionsToClipboard() const
