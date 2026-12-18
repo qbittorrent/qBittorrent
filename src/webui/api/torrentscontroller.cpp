@@ -1245,6 +1245,17 @@ void TorrentsController::addAction()
         }
     };
 
+    // check all uploaded .torrent files before adding anything
+    QList<std::pair<QString, BitTorrent::TorrentDescriptor>> uploadedTorrents;
+    uploadedTorrents.reserve(torrents.size());
+    for (const Http::UploadedFile &torrent : torrents)
+    {
+        const auto loadResult = BitTorrent::TorrentDescriptor::load(torrent.data);
+        if (!loadResult)
+            throw APIError(APIErrorType::BadData, tr("Error: '%1' is not a valid torrent file.").arg(torrent.filename));
+
+        uploadedTorrents.emplaceBack(torrent.filename, loadResult.value());
+    }
 
     int pending = 0;
     QList<std::pair<QString, BitTorrent::AddTorrentError>> failures;
@@ -1324,23 +1335,15 @@ void TorrentsController::addAction()
     }
 
     // process uploaded .torrent files
-    for (const Http::UploadedFile &torrent : torrents)
+    for (const auto &[filename, torrentDescr] : asConst(uploadedTorrents))
     {
-        if (const auto loadResult = BitTorrent::TorrentDescriptor::load(torrent.data))
+        if (const auto addResult = BitTorrent::Session::instance()->addTorrent(torrentDescr, addTorrentParams))
         {
-            const BitTorrent::TorrentDescriptor &torrentDescr = loadResult.value();
-            if (const auto addResult = BitTorrent::Session::instance()->addTorrent(torrentDescr, addTorrentParams))
-            {
-                addedTorrentIDs.append(torrentDescr.infoHash().toTorrentID());
-            }
-            else
-            {
-                failures.emplaceBack(torrent.filename, addResult.error());
-            }
+            addedTorrentIDs.append(torrentDescr.infoHash().toTorrentID());
         }
         else
         {
-            throw APIError(APIErrorType::BadData, tr("Error: '%1' is not a valid torrent file.").arg(torrent.filename));
+            failures.emplaceBack(filename, addResult.error());
         }
     }
 
