@@ -250,11 +250,14 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
 
     m_columnFilterComboBox = new QComboBox;
 
+    auto *columnFilterLabel = new QLabel(tr("Filter by:"));
+    columnFilterLabel->setBuddy(m_columnFilterComboBox);
+
     QHBoxLayout *columnFilterLayout = new QHBoxLayout;
     columnFilterLayout->setContentsMargins(0, 0, 0, 0);
     columnFilterLayout->addWidget(columnFilterSpacer);
     columnFilterLayout->addWidget(m_columnFilterEdit);
-    columnFilterLayout->addWidget(new QLabel(tr("Filter by:")), 0);
+    columnFilterLayout->addWidget(columnFilterLabel, 0);
     columnFilterLayout->addWidget(m_columnFilterComboBox, 0);
 
     m_columnFilterWidget = new QWidget(this);
@@ -267,6 +270,7 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
 
     // Transfer List tab
     m_transferListWidget = new TransferListWidget(app, this);
+    m_transferListWidget->setAccessibleName(tr("Transfers"));
     m_propertiesWidget = new PropertiesWidget(hSplitter);
     connect(m_transferListWidget, &TransferListWidget::currentTorrentChanged, m_propertiesWidget, &PropertiesWidget::loadTorrentInfos);
     connect(m_propertiesWidget, &PropertiesWidget::openAdvancedSettingsLinkActivated, this, [this]
@@ -1719,6 +1723,14 @@ void MainWindow::handleUpdateCheckFinished(ProgramUpdater *updater, const bool i
     const ProgramUpdater::Version newVersion = updater->getNewVersion();
     if (newVersion.isValid())
     {
+        if (!invokedByUser && !isVisible())
+        {
+            app()->desktopIntegration()->showNotification(tr("qBittorrent Update Available")
+                , tr("Use Check for Updates to download version %1.").arg(newVersion.toString()));
+            cleanup();
+            return;
+        }
+
         const QString msg {tr("A new version is available.") + u"<br/>"
             + tr("Do you want to download %1?").arg(newVersion.toString()) + u"<br/><br/>"
             + u"<a href=\"https://www.qbittorrent.org/news\">%1</a>"_s.arg(tr("Open changelog..."))};

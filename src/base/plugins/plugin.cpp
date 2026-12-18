@@ -70,7 +70,7 @@ nonstd::expected<std::shared_ptr<Plugin>, QString> Plugin::load(const Path &plug
 {
     lua_State *luaState = luaL_newstate();
     if (!luaState)
-        return nonstd::make_unexpected(tr("Failed to allocate Lua state."));
+        return nonstd::unexpected(tr("Failed to allocate Lua state."));
 
     LUA_DEADLINES_REGISTRY.emplace(luaState);
 
@@ -84,7 +84,7 @@ nonstd::expected<std::shared_ptr<Plugin>, QString> Plugin::load(const Path &plug
 
     const auto result = Utils::IO::readFile(pluginPath, 1024 * 1024);
     if (!result)
-        return nonstd::make_unexpected(result.error().message);
+        return nonstd::unexpected(result.error().message);
 
     using namespace luabridge;
 
@@ -93,7 +93,7 @@ nonstd::expected<std::shared_ptr<Plugin>, QString> Plugin::load(const Path &plug
     if (luaL_loadstring(luaState, result.value().constData()) != LUA_OK)
     {
         const auto message = LuaRef::fromStack(luaState, -1).cast<QString>().valueOr(u""_s);
-        return nonstd::make_unexpected(message);
+        return nonstd::unexpected(message);
     }
 
     const int libLoadMask = LUA_GLIBK | LUA_STRLIBK | LUA_TABLIBK | LUA_MATHLIBK | LUA_UTF8LIBK | LUA_COLIBK;
@@ -123,12 +123,12 @@ nonstd::expected<std::shared_ptr<Plugin>, QString> Plugin::load(const Path &plug
     if (lua_pcall(luaState, 0, 0, 0) != LUA_OK)
     {
         const auto message = LuaRef::fromStack(luaState, -1).cast<QString>().valueOr(u""_s);
-        return nonstd::make_unexpected(message);
+        return nonstd::unexpected(message);
     }
 
     const auto pluginName = getGlobal(luaState, "NAME").cast<QString>().valueOr(u""_s);
     if (pluginName.isEmpty())
-        return nonstd::make_unexpected(tr("Plugin name is missing or invalid."));
+        return nonstd::unexpected(tr("Plugin name is missing or invalid."));
 
     const PluginVersion pluginVersion = std::invoke([luaState]
     {
@@ -136,7 +136,7 @@ nonstd::expected<std::shared_ptr<Plugin>, QString> Plugin::load(const Path &plug
         return PluginVersion::fromString(pluginVersionStr);
     });
     if (!pluginVersion.isValid())
-        return nonstd::make_unexpected(tr("Plugin version is missing or invalid."));
+        return nonstd::unexpected(tr("Plugin version is missing or invalid."));
 
     scopeGuard.dismiss();
     return std::shared_ptr<Plugin>(new Plugin(luaState, pluginName, pluginVersion));

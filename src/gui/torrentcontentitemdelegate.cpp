@@ -34,6 +34,11 @@
 #include <QPainter>
 #include <QProgressBar>
 
+#if defined(Q_OS_MACOS) && (QT_VERSION < QT_VERSION_CHECK(6, 12, 1))
+#include <QApplication>
+#include <QStyle>
+#endif
+
 #include "base/bittorrent/downloadpriority.h"
 #include "base/bittorrent/torrent.h"
 #include "gui/torrentcontentmodel.h"
@@ -147,6 +152,28 @@ void TorrentContentItemDelegate::paint(QPainter *painter, const QStyleOptionView
             m_progressBarPainter.paint(painter, customOption, index.data().toString(), progress);
         }
         break;
+#if defined(Q_OS_MACOS) && (QT_VERSION < QT_VERSION_CHECK(6, 12, 1))
+    case TorrentContentModelItem::COL_NAME:
+        {
+            // Workaround for QTBUG-150017: with Liquid Glass (macOS 26+), the macOS style draws
+            // the item check indicator at a wrong position unless its rect starts at the painter
+            // origin, so the check boxes end up clipped away and become invisible.
+            // Translate the painter so that the check indicator is located at the origin.
+            QStyleOptionViewItem customOption {option};
+            initStyleOption(&customOption, index);
+
+            const QWidget *widget = customOption.widget;
+            const QStyle *style = widget ? widget->style() : QApplication::style();
+            const QPoint offset = style->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &customOption, widget).topLeft();
+            customOption.rect.translate(-offset);
+
+            painter->save();
+            painter->translate(offset);
+            style->drawControl(QStyle::CE_ItemViewItem, &customOption, painter, widget);
+            painter->restore();
+        }
+        break;
+#endif
     default:
         QStyledItemDelegate::paint(painter, option, index);
         break;

@@ -136,7 +136,7 @@ private:
     QHostAddress resolveClientAddress() const;
 
     // Persistent data
-    QHash<QString, WebSession *> m_sessions;
+    QHash<QString, WebSession *> m_sessions;  // <session ID, session>
 
     // Current data
     WebSession *m_currentSession = nullptr;

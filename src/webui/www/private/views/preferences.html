@@ -126,7 +126,7 @@
                 <tr>
                     <td><input type="checkbox" id="filelog_backup_checkbox" onclick="qBittorrent.Preferences.updateFileLogBackupEnabled();"></td>
                     <td><label id="filelogMaxSizeLabel" for="filelog_backup_checkbox">QBT_TR_HTML(Backup the log file after:)QBT_TR[CONTEXT=OptionsDialog]</label></td>
-                    <td><input id="filelog_max_size_input" type="number" min="1" max="1024000" value="65" onchange="qBittorrent.Preferences.numberInputLimiter(this);" aria-labelledby="filelogMaxSizeLabel">QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]</td>
+                    <td><input id="filelog_max_size_input" type="number" min="1" max="1024000" value="65" onchange="qBittorrent.Preferences.numberInputLimiter(this);" aria-labelledby="filelogMaxSizeLabel">&nbsp;&nbsp;QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]</td>
                 </tr>
                 <tr>
                     <td><input type="checkbox" id="filelog_delete_old_checkbox" onclick="qBittorrent.Preferences.updateFileLogDeleteEnabled();"></td>
@@ -158,10 +158,6 @@
         <div class="formRow" style="margin-bottom: 3px;">
             <input type="checkbox" id="displayFullURLTrackerColumn">
             <label for="displayFullURLTrackerColumn">QBT_TR_HTML(Display full announce URL in the Tracker column)QBT_TR[CONTEXT=OptionsDialog]</label>
-        </div>
-        <div class="formRow" style="margin-bottom: 3px;">
-            <input type="checkbox" id="useVirtualList">
-            <label for="useVirtualList">QBT_TR_HTML(Enable optimized table rendering)QBT_TR[CONTEXT=OptionsDialog]</label>
         </div>
     </fieldset>
 </div>
@@ -462,7 +458,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                             <label for="mail_password_text">QBT_TR_HTML(Password:)QBT_TR[CONTEXT=OptionsDialog]</label>
                         </td>
                         <td>
-                            <input type="password" id="mail_password_text" autocomplete="new-password">
+                            <input type="password" id="mail_password_text" placeholder="QBT_TR_HTML(Change current password)QBT_TR[CONTEXT=OptionsDialog]" autocomplete="new-password">
                         </td>
                     </tr>
                 </tbody>
@@ -656,7 +652,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                             <label for="peer_proxy_password_text">QBT_TR_HTML(Password:)QBT_TR[CONTEXT=OptionsDialog]</label>
                         </td>
                         <td>
-                            <input type="password" id="peer_proxy_password_text" autocomplete="new-password">
+                            <input type="password" id="peer_proxy_password_text" placeholder="QBT_TR_HTML(Change current password)QBT_TR[CONTEXT=OptionsDialog]" autocomplete="new-password">
                         </td>
                     </tr>
                 </tbody>
@@ -753,27 +749,33 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                 <input type="checkbox" id="limitSchedulingCheckbox" onclick="qBittorrent.Preferences.updateSchedulingEnabled();">
                 <label for="limitSchedulingCheckbox">QBT_TR_HTML(Schedule the use of alternative rate limits)QBT_TR[CONTEXT=OptionsDialog]</label>
             </legend>
-            <div class="formRow">
-                <label id="scheduleFromHourLabel">QBT_TR_HTML(From:)QBT_TR[CONTEXT=OptionsDialog]</label>
-                <input type="text" id="schedule_from_hour" aria-labelledby="scheduleFromHourLabel" style="width: 3.6em;">:<input type="text" id="schedule_from_min" aria-labelledby="scheduleFromHourLabel" style="width: 3.6em;">
-                <label id="scheduleToHourLabel">QBT_TR_HTML(To:)QBT_TR[CONTEXT=OptionsDialog]</label>
-                <input type="text" id="schedule_to_hour" aria-labelledby="scheduleToHourLabel" style="width: 3.6em;">:<input type="text" id="schedule_to_min" aria-labelledby="scheduleToHourLabel" style="width: 3.6em;">
-            </div>
-            <div class="formRow">
-                <label for="schedule_freq_select">QBT_TR_HTML(When:)QBT_TR[CONTEXT=OptionsDialog]</label>
-                <select id="schedule_freq_select">
-                    <option value="0">QBT_TR_HTML(Every day)QBT_TR[CONTEXT=OptionsDialog]</option>
-                    <option value="1">QBT_TR_HTML(Weekdays)QBT_TR[CONTEXT=OptionsDialog]</option>
-                    <option value="2">QBT_TR_HTML(Weekends)QBT_TR[CONTEXT=OptionsDialog]</option>
-                    <option value="3">QBT_TR_HTML(Monday)QBT_TR[CONTEXT=HttpServer]</option>
-                    <option value="4">QBT_TR_HTML(Tuesday)QBT_TR[CONTEXT=HttpServer]</option>
-                    <option value="5">QBT_TR_HTML(Wednesday)QBT_TR[CONTEXT=HttpServer]</option>
-                    <option value="6">QBT_TR_HTML(Thursday)QBT_TR[CONTEXT=HttpServer]</option>
-                    <option value="7">QBT_TR_HTML(Friday)QBT_TR[CONTEXT=HttpServer]</option>
-                    <option value="8">QBT_TR_HTML(Saturday)QBT_TR[CONTEXT=HttpServer]</option>
-                    <option value="9">QBT_TR_HTML(Sunday)QBT_TR[CONTEXT=HttpServer]</option>
-                </select>
-            </div>
+            <table>
+                <tbody>
+                    <tr>
+                        <td><label id="scheduleFromHourLabel">QBT_TR_HTML(From:)QBT_TR[CONTEXT=OptionsDialog]</label></td>
+                        <td><input type="text" id="schedule_from_hour" aria-labelledby="scheduleFromHourLabel" style="width: 3.6em;">&nbsp;&nbsp;:&nbsp;&nbsp;<input type="text" id="schedule_from_min" aria-labelledby="scheduleFromHourLabel" style="width: 3.6em;"></td>
+                        <td><label id="scheduleToHourLabel">QBT_TR_HTML(To:)QBT_TR[CONTEXT=OptionsDialog]</label></td>
+                        <td><input type="text" id="schedule_to_hour" aria-labelledby="scheduleToHourLabel" style="width: 3.6em;">&nbsp;&nbsp;:&nbsp;&nbsp;<input type="text" id="schedule_to_min" aria-labelledby="scheduleToHourLabel" style="width: 3.6em;"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="schedule_freq_select">QBT_TR_HTML(When:)QBT_TR[CONTEXT=OptionsDialog]</label></td>
+                        <td colspan="3">
+                            <select id="schedule_freq_select">
+                                <option value="0">QBT_TR_HTML(Every day)QBT_TR[CONTEXT=OptionsDialog]</option>
+                                <option value="1">QBT_TR_HTML(Weekdays)QBT_TR[CONTEXT=OptionsDialog]</option>
+                                <option value="2">QBT_TR_HTML(Weekends)QBT_TR[CONTEXT=OptionsDialog]</option>
+                                <option value="3">QBT_TR_HTML(Monday)QBT_TR[CONTEXT=HttpServer]</option>
+                                <option value="4">QBT_TR_HTML(Tuesday)QBT_TR[CONTEXT=HttpServer]</option>
+                                <option value="5">QBT_TR_HTML(Wednesday)QBT_TR[CONTEXT=HttpServer]</option>
+                                <option value="6">QBT_TR_HTML(Thursday)QBT_TR[CONTEXT=HttpServer]</option>
+                                <option value="7">QBT_TR_HTML(Friday)QBT_TR[CONTEXT=HttpServer]</option>
+                                <option value="8">QBT_TR_HTML(Saturday)QBT_TR[CONTEXT=HttpServer]</option>
+                                <option value="9">QBT_TR_HTML(Sunday)QBT_TR[CONTEXT=HttpServer]</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </fieldset>
     </fieldset>
 
@@ -916,7 +918,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                         <label id="maxSeedingTimeLabel" for="maxSeedingTimeCheckbox">QBT_TR_HTML(When total seeding time reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="text" id="maxSeedingTimeValue" style="width: 6em;" aria-labelledby="maxSeedingTimeLabel">QBT_TR_HTML(minutes)QBT_TR[CONTEXT=OptionsDialog]
+                        <input type="text" id="maxSeedingTimeValue" style="width: 6em;" aria-labelledby="maxSeedingTimeLabel">&nbsp;&nbsp;QBT_TR_HTML(minutes)QBT_TR[CONTEXT=OptionsDialog]
                     </td>
                 </tr>
                 <tr>
@@ -925,7 +927,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                         <label id="maxInactiveSeedingTimeLabel" for="maxInactiveSeedingTimeCheckbox">QBT_TR_HTML(When inactive seeding time reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="text" id="maxInactiveSeedingTimeValue" style="width: 6em;" aria-labelledby="maxInactiveSeedingTimeLabel">QBT_TR_HTML(minutes)QBT_TR[CONTEXT=OptionsDialog]
+                        <input type="text" id="maxInactiveSeedingTimeValue" style="width: 6em;" aria-labelledby="maxInactiveSeedingTimeLabel">&nbsp;&nbsp;QBT_TR_HTML(minutes)QBT_TR[CONTEXT=OptionsDialog]
                     </td>
                 </tr>
                 <tr>
@@ -1159,7 +1161,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                     </tr>
                     <tr>
                         <td style="text-align: right;"><label for="webUIBanDurationInput">QBT_TR_HTML(ban for:)QBT_TR[CONTEXT=OptionsDialog]</label></td>
-                        <td><input type="number" id="webUIBanDurationInput" style="width: 6em;" min="1">QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</td>
+                        <td><input type="number" id="webUIBanDurationInput" style="width: 6em;" min="1">&nbsp;&nbsp;QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</td>
                     </tr>
                 </tbody>
             </table>
@@ -1286,7 +1288,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="dyndns_password_text">QBT_TR_HTML(Password:)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="password" id="dyndns_password_text" autocomplete="new-password">
+                        <input type="password" id="dyndns_password_text" placeholder="QBT_TR_HTML(Change current password)QBT_TR[CONTEXT=OptionsDialog]" autocomplete="new-password">
                     </td>
                 </tr>
             </tbody>
@@ -2543,7 +2545,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     const colorScheme = clientData.get("color_scheme");
                     const displayDensity = clientData.get("display_density") ?? "default";
                     const fullUrlTrackerColumn = clientData.get("full_url_tracker_column");
-                    const useVirtualList = clientData.get("use_virtual_list") ?? true;
                     const hideZeroStatusFilters = clientData.get("hide_zero_status_filters");
                     const dblclickDownload = clientData.get("dblclick_download") ?? "1";
                     const dblclickComplete = clientData.get("dblclick_complete") ?? "1";
@@ -2571,7 +2572,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("statusBarExternalIP").checked = pref.status_bar_external_ip;
                     document.getElementById("performanceWarning").checked = pref.performance_warning;
                     document.getElementById("displayFullURLTrackerColumn").checked = fullUrlTrackerColumn === true;
-                    document.getElementById("useVirtualList").checked = useVirtualList === true;
                     document.getElementById("hideZeroFiltersCheckbox").checked = hideZeroStatusFilters === true;
                     document.getElementById("dblclickDownloadSelect").value = dblclickDownload;
                     document.getElementById("dblclickCompleteSelect").value = dblclickComplete;
@@ -2677,7 +2677,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("mailNotificationEncryptionCombobox").value = pref.mail_notification_encryption_type;
                     document.getElementById("mail_auth_checkbox").checked = pref.mail_notification_auth_enabled;
                     document.getElementById("mail_username_text").value = pref.mail_notification_username;
-                    document.getElementById("mail_password_text").value = pref.mail_notification_password;
                     updateMailNotification();
                     updateMailAuthSettings();
 
@@ -2754,7 +2753,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("peer_proxy_port_value").value = pref.proxy_port;
                     document.getElementById("peer_proxy_auth_checkbox").checked = pref.proxy_auth_enabled;
                     document.getElementById("peer_proxy_username_text").value = pref.proxy_username;
-                    document.getElementById("peer_proxy_password_text").value = pref.proxy_password;
                     document.getElementById("proxyHostnameLookupCheckbox").checked = pref.proxy_hostname_lookup;
                     document.getElementById("proxy_bittorrent_checkbox").checked = pref.proxy_bittorrent;
                     document.getElementById("use_peer_proxy_checkbox").checked = pref.proxy_peer_connections;
@@ -2920,7 +2918,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("dyndns_select").value = pref.dyndns_service;
                     document.getElementById("dyndns_domain_text").value = pref.dyndns_domain;
                     document.getElementById("dyndns_username_text").value = pref.dyndns_username;
-                    document.getElementById("dyndns_password_text").value = pref.dyndns_password;
                     updateDynDnsSettings();
 
                     // Advanced settings
@@ -3035,7 +3032,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["status_bar_external_ip"] = document.getElementById("statusBarExternalIP").checked;
             settings["performance_warning"] = document.getElementById("performanceWarning").checked;
             clientData.full_url_tracker_column = document.getElementById("displayFullURLTrackerColumn").checked;
-            clientData.use_virtual_list = document.getElementById("useVirtualList").checked;
             clientData.add_new_torrent_dialog_enabled = document.getElementById("addTorrentWindowEnabled").checked;
             clientData.hide_zero_status_filters = document.getElementById("hideZeroFiltersCheckbox").checked;
             clientData.dblclick_download = document.getElementById("dblclickDownloadSelect").value;
@@ -3101,7 +3097,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["mail_notification_encryption_type"] = document.getElementById("mailNotificationEncryptionCombobox").value;
             settings["mail_notification_auth_enabled"] = document.getElementById("mail_auth_checkbox").checked;
             settings["mail_notification_username"] = document.getElementById("mail_username_text").value;
-            settings["mail_notification_password"] = document.getElementById("mail_password_text").value;
+
+            const mailPassword = document.getElementById("mail_password_text").value;
+            if (mailPassword.length > 0)
+                settings["mail_notification_password"] = mailPassword;
 
             // Run an external program on torrent added
             settings["autorun_on_torrent_added_enabled"] = document.getElementById("autorunOnTorrentAddedCheckbox").checked;
@@ -3174,7 +3173,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["proxy_port"] = Number(document.getElementById("peer_proxy_port_value").value);
             settings["proxy_auth_enabled"] = document.getElementById("peer_proxy_auth_checkbox").checked;
             settings["proxy_username"] = document.getElementById("peer_proxy_username_text").value;
-            settings["proxy_password"] = document.getElementById("peer_proxy_password_text").value;
+
+            const proxyPassword = document.getElementById("peer_proxy_password_text").value;
+            if (proxyPassword.length > 0)
+                settings["proxy_password"] = proxyPassword;
+
             settings["proxy_hostname_lookup"] = document.getElementById("proxyHostnameLookupCheckbox").checked;
             settings["proxy_bittorrent"] = document.getElementById("proxy_bittorrent_checkbox").checked;
             settings["proxy_peer_connections"] = document.getElementById("use_peer_proxy_checkbox").checked;
@@ -3428,7 +3431,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["dyndns_service"] = Number(document.getElementById("dyndns_select").value);
             settings["dyndns_domain"] = document.getElementById("dyndns_domain_text").value;
             settings["dyndns_username"] = document.getElementById("dyndns_username_text").value;
-            settings["dyndns_password"] = document.getElementById("dyndns_password_text").value;
+
+            const dydnsPassword = document.getElementById("dyndns_password_text").value;
+            if (dydnsPassword.length > 0)
+                settings["dyndns_password"] = dydnsPassword;
 
             // Update advanced settings
             // qBittorrent section

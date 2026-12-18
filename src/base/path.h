@@ -119,6 +119,7 @@ public:
 
     struct EndIteratorTag {};
 
+    Iterator();
     Iterator(const Path &path);
     Iterator(const Path &path, EndIteratorTag);
 
@@ -131,7 +132,7 @@ public:
     friend bool operator!=(const Iterator &a, const Iterator &b);
 
 private:
-    const Path &m_path;
+    const Path *m_path = nullptr;
     qsizetype m_depth = 0;
     qsizetype m_itemsCount = 0;
     Path m_currentPath;

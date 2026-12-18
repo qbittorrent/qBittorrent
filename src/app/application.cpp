@@ -47,8 +47,10 @@
 #include <QDateTime>
 #include <QDebug>
 #include <QLibraryInfo>
+#include <QLocale>
 #include <QMetaObject>
 #include <QProcess>
+#include <QSysInfo>
 
 #ifndef DISABLE_GUI
 #include <QAbstractButton>
@@ -363,8 +365,8 @@ Application::Application(int &argc, char **argv)
     connect(this, &QGuiApplication::commitDataRequest, this, &Application::shutdownCleanup, Qt::DirectConnection);
 #endif
 
-    LogMsg(tr("qBittorrent %1 started. Process ID: %2", "qBittorrent v3.2.0alpha started")
-        .arg(QStringLiteral(QBT_VERSION), QString::number(QCoreApplication::applicationPid())));
+    LogMsg(tr("qBittorrent started. Version: %1. Build architecture: %2. Process ID: %3.")
+        .arg(QStringLiteral(QBT_VERSION), QSysInfo::buildCpuArchitecture(), QString::number(QCoreApplication::applicationPid())));
     if (portableModeEnabled)
     {
         LogMsg(tr("Running in portable mode. Auto detected profile folder at: %1").arg(profileDir.toString()));
@@ -714,13 +716,7 @@ void Application::runExternalProgram(const QString &programTemplate, const BitTo
     {
         // strip redundant quotes
         if (arg.startsWith(u'"') && arg.endsWith(u'"'))
-        {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
             arg.slice(1, (arg.size() - 2));
-#else
-            arg.removeLast().removeFirst();
-#endif
-        }
 
         arg = replaceVariables(arg);
     }
@@ -845,7 +841,15 @@ void Application::allTorrentsFinished()
     }
     else
     {
-        if (!ShutdownConfirmDialog::askForConfirmation(m_window, action)) return;
+        // the dialog runs its own event loop, so this can be called again while it is still showing
+        if (m_shutdownConfirmDialog)
+            return;
+
+        m_shutdownConfirmDialog = new ShutdownConfirmDialog(m_window, action);
+        m_shutdownConfirmDialog->setAttribute(Qt::WA_DeleteOnClose);
+        const bool isConfirmed = (m_shutdownConfirmDialog->exec() == QDialog::Accepted);
+        if (!isConfirmed)
+            return;
     }
 #endif // DISABLE_GUI
 
@@ -1402,8 +1406,11 @@ bool Application::loadTranslation(const QString &locale)
     }
     else
     {
-        LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
-            .arg(locale), Log::WARNING);
+        if (QLocale(locale).language() != QLocale::English)
+        {
+            LogMsg(tr("Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.")
+                .arg(locale), Log::WARNING);
+        }
     }
 
     // Load qbt translation

@@ -107,6 +107,14 @@ namespace
         return !ec;
     }
 
+    template <typename T>
+    bool readRawData(QDataStream &stream, T &value)
+    {
+        const int valueSize = sizeof(T);
+        const qint64 readSize = stream.readRawData(reinterpret_cast<char *>(&value), valueSize);
+        return (readSize == valueSize);
+    }
+
     const int BUFFER_SIZE = 2 * 1024 * 1024; // 2 MiB
     const int MAX_LOGGED_ERRORS = 5;
 }
@@ -533,9 +541,9 @@ int FilterParserThread::parseP2BFilterFile()
     // Read header
     char buf[7];
     unsigned char version;
-    if (!stream.readRawData(buf, sizeof(buf))
+    if (!readRawData(stream, buf)
         || (memcmp(buf, "\xFF\xFF\xFF\xFFP2B", 7) != 0)
-        || !stream.readRawData(reinterpret_cast<char*>(&version), sizeof(version)))
+        || !readRawData(stream, version))
     {
         LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
         return ruleCount;
@@ -549,9 +557,8 @@ int FilterParserThread::parseP2BFilterFile()
         std::string name;
         while (getlineInStream(stream, name, '\0') && !m_abort)
         {
-            if (!stream.readRawData(reinterpret_cast<char*>(&start), sizeof(start))
-                || !stream.readRawData(reinterpret_cast<char*>(&end), sizeof(end)))
-                {
+            if (!readRawData(stream, start) || !readRawData(stream, end))
+            {
                 LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
                 return ruleCount;
             }
@@ -568,13 +575,15 @@ int FilterParserThread::parseP2BFilterFile()
                 ++ruleCount;
             }
             catch (const std::exception &) {}
+
+            name.clear();
         }
     }
     else if (version == 3)
     {
         qDebug ("p2b version 3");
         unsigned int namecount;
-        if (!stream.readRawData(reinterpret_cast<char*>(&namecount), sizeof(namecount)))
+        if (!readRawData(stream, namecount))
         {
             LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
             return ruleCount;
@@ -596,7 +605,7 @@ int FilterParserThread::parseP2BFilterFile()
 
         // Reading the ranges
         unsigned int rangecount;
-        if (!stream.readRawData(reinterpret_cast<char*>(&rangecount), sizeof(rangecount)))
+        if (!readRawData(stream, rangecount))
         {
             LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
             return ruleCount;
@@ -606,10 +615,10 @@ int FilterParserThread::parseP2BFilterFile()
         unsigned int name, start, end;
         for (unsigned int i = 0; i < rangecount; ++i)
         {
-            if (!stream.readRawData(reinterpret_cast<char*>(&name), sizeof(name))
-                || !stream.readRawData(reinterpret_cast<char*>(&start), sizeof(start))
-                || !stream.readRawData(reinterpret_cast<char*>(&end), sizeof(end)))
-                {
+            if (!readRawData(stream, name)
+                || !readRawData(stream, start)
+                || !readRawData(stream, end))
+            {
                 LogMsg(tr("Parsing Error: The filter file is not a valid PeerGuardian P2B file."), Log::CRITICAL);
                 return ruleCount;
             }

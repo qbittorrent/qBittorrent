@@ -655,6 +655,7 @@ namespace BitTorrent
 
         void populateAdditionalTrackersFromURL();
 
+        void postTorrentUpdates();
         void fetchPendingAlerts(lt::time_duration time = lt::time_duration::zero());
         void endAlertSequence(int alertType, qsizetype alertCount);
 

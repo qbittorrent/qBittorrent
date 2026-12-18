@@ -165,7 +165,7 @@ void TorrentCreator::run()
                 {
                     // iterator doesn't skip subdirs of a skipped dir, so check every path component
                     const Path relDirPath = m_params.sourcePath.relativePathOf(Path(dirPath));
-                    const bool hasDot = std::any_of(relDirPath.begin(), relDirPath.end(), &isDotfile);
+                    const bool hasDot = std::ranges::any_of(relDirPath, &isDotfile);
                     if (hasDot)
                         continue;
                 }
@@ -289,7 +289,7 @@ void TorrentCreator::run()
 
             const nonstd::expected<void, QString> result = Utils::IO::saveToFile(torrentFilePath, entry);
             if (!result)
-                return nonstd::make_unexpected(result.error());
+                return nonstd::unexpected(result.error());
 
             return torrentFilePath;
         });

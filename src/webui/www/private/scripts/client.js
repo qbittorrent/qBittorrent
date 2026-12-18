@@ -85,7 +85,6 @@ window.qBittorrent.Client ??= (() => {
             "torrent_creator",
             "torrents_filter_regex",
             "use_alt_row_colors",
-            "use_virtual_list",
         ]);
 
         cacheAllSettled = Promise.allSettled([
@@ -583,6 +582,13 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         contentURL: "views/filters.html?v=${CACHEID}",
         onContentLoaded: () => {
             highlightSelectedStatus();
+            // Populate the sidebar if sync data arrived before the filters loaded.
+            if (syncMainDataLastResponseId > 0) {
+                updateFiltersList();
+                updateCategoryList();
+                updateTagList();
+                updateTrackerList();
+            }
         },
         column: "filtersColumn",
         height: 300
@@ -717,6 +723,9 @@ window.addEventListener("DOMContentLoaded", async (event) => {
     };
 
     const updateFiltersList = () => {
+        if (document.getElementById("statusFilterList") === null)
+            return;
+
         updateFilter("all", "QBT_TR_JS(All (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
         updateFilter("downloading", "QBT_TR_JS(Downloading (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
         updateFilter("seeding", "QBT_TR_JS(Seeding (%1))QBT_TR[CONTEXT=StatusFilterWidget]");
@@ -869,7 +878,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             tagFilterItem.classList.toggle("selectedFilter", (tag === selectedTag));
 
             const span = tagFilterItem.firstElementChild;
-            span.lastChild.textContent = `${text} (${count})`;
+            span.lastElementChild.textContent = `${text} (${count})`;
 
             return tagFilterItem;
         };
@@ -923,18 +932,18 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             trackerFilterItem.classList.toggle("selectedFilter", (host === selectedTracker));
 
             const span = trackerFilterItem.firstElementChild;
-            span.lastChild.textContent = `${text} (${count})`;
+            span.lastElementChild.textContent = `${text} (${count})`;
 
             switch (host) {
                 case TRACKERS_ANNOUNCE_ERROR:
                 case TRACKERS_ERROR:
-                    span.lastElementChild.src = "images/tracker-error.svg";
+                    span.firstElementChild.src = "images/tracker-error.svg";
                     break;
                 case TRACKERS_TRACKERLESS:
-                    span.lastElementChild.src = "images/trackerless.svg";
+                    span.firstElementChild.src = "images/trackerless.svg";
                     break;
                 case TRACKERS_WARNING:
-                    span.lastElementChild.src = "images/tracker-warning.svg";
+                    span.firstElementChild.src = "images/tracker-warning.svg";
                     break;
             }
 
@@ -1030,9 +1039,6 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                         document.getElementById("error_div").textContent = "";
 
                         const responseJSON = await response.json();
-
-                        clearTimeout(torrentsFilterInputTimer);
-                        torrentsFilterInputTimer = -1;
 
                         let torrentsTableSelectedRows;
                         let updateStatuses = false;
@@ -1179,8 +1185,13 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                         }
 
                         // don't update the table unnecessarily
-                        if (updateTorrents)
+                        if (updateTorrents) {
+                            // the pending filter input is applied by this update
+                            clearTimeout(torrentsFilterInputTimer);
+                            torrentsFilterInputTimer = -1;
+
                             torrentsTable.updateTable(fullUpdate);
+                        }
 
                         if (responseJSON["server_state"]) {
                             const tmp = responseJSON["server_state"];

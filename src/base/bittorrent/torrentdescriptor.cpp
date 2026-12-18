@@ -141,9 +141,9 @@ try
 catch (const lt::system_error &err)
 {
 #if LIBTORRENT_VERSION_NUM >= 20100
-    return nonstd::make_unexpected(QString::fromStdString(err.what()));
+    return nonstd::unexpected(QString::fromStdString(err.what()));
 #else
-    return nonstd::make_unexpected(QString::fromLocal8Bit(err.what()));
+    return nonstd::unexpected(QString::fromLocal8Bit(err.what()));
 #endif
 }
 
@@ -158,9 +158,9 @@ try
 catch (const lt::system_error &err)
 {
 #if LIBTORRENT_VERSION_NUM >= 20100
-    return nonstd::make_unexpected(QString::fromStdString(err.what()));
+    return nonstd::unexpected(QString::fromStdString(err.what()));
 #else
-    return nonstd::make_unexpected(QString::fromLocal8Bit(err.what()));
+    return nonstd::unexpected(QString::fromLocal8Bit(err.what()));
 #endif
 }
 
@@ -183,9 +183,9 @@ try
 catch (const lt::system_error &err)
 {
 #if LIBTORRENT_VERSION_NUM >= 20100
-    return nonstd::make_unexpected(QString::fromStdString(err.what()));
+    return nonstd::unexpected(QString::fromStdString(err.what()));
 #else
-    return nonstd::make_unexpected(QString::fromLocal8Bit(err.what()));
+    return nonstd::unexpected(QString::fromLocal8Bit(err.what()));
 #endif
 }
 
@@ -195,16 +195,16 @@ try
     const lt::entry torrentEntry = lt::write_torrent_file(m_ltAddTorrentParams);
     const nonstd::expected<void, QString> result = Utils::IO::saveToFile(path, torrentEntry);
     if (!result)
-        return nonstd::make_unexpected(result.error());
+        return nonstd::unexpected(result.error());
 
     return {};
 }
 catch (const lt::system_error &err)
 {
 #if LIBTORRENT_VERSION_NUM >= 20100
-    return nonstd::make_unexpected(QString::fromStdString(err.what()));
+    return nonstd::unexpected(QString::fromStdString(err.what()));
 #else
-    return nonstd::make_unexpected(QString::fromLocal8Bit(err.what()));
+    return nonstd::unexpected(QString::fromLocal8Bit(err.what()));
 #endif
 }
 
@@ -222,9 +222,9 @@ try
 catch (const lt::system_error &err)
 {
 #if LIBTORRENT_VERSION_NUM >= 20100
-    return nonstd::make_unexpected(QString::fromStdString(err.what()));
+    return nonstd::unexpected(QString::fromStdString(err.what()));
 #else
-    return nonstd::make_unexpected(QString::fromLocal8Bit(err.what()));
+    return nonstd::unexpected(QString::fromLocal8Bit(err.what()));
 #endif
 }
 
