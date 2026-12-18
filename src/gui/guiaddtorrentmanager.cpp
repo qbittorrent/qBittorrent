@@ -99,7 +99,7 @@ BitTorrent::AddTorrentResult GUIAddTorrentManager::addTorrent(const QString &sou
     // `source`: .torrent file path,  magnet URI or URL
 
     if (source.isEmpty())
-        return nonstd::make_unexpected<BitTorrent::AddTorrentError>({.status = BitTorrent::AddTorrentError::InvalidSource, .message = tr("Torrent source is empty")});
+        return nonstd::unexpected(BitTorrent::AddTorrentError {BitTorrent::AddTorrentError::InvalidSource, tr("Torrent source is empty")});
 
     const auto *pref = Preferences::instance();
 
@@ -130,7 +130,7 @@ BitTorrent::AddTorrentResult GUIAddTorrentManager::addTorrent(const QString &sou
     else if (source.startsWith(u"magnet:", Qt::CaseInsensitive))
     {
         handleAddTorrentFailed(source, parseResult.error());
-        return nonstd::make_unexpected<BitTorrent::AddTorrentError>({.status = BitTorrent::AddTorrentError::InvalidSource, .message = parseResult.error()});
+        return nonstd::unexpected(BitTorrent::AddTorrentError {BitTorrent::AddTorrentError::InvalidSource, parseResult.error()});
     }
 
     const Path decodedPath {source.startsWith(u"file://", Qt::CaseInsensitive)
@@ -147,7 +147,7 @@ BitTorrent::AddTorrentResult GUIAddTorrentManager::addTorrent(const QString &sou
     else
     {
         handleAddTorrentFailed(decodedPath.toString(), loadResult.error());
-        return nonstd::make_unexpected<BitTorrent::AddTorrentError>({.status = BitTorrent::AddTorrentError::InvalidSource, .message = loadResult.error()});
+        return nonstd::unexpected(BitTorrent::AddTorrentError {BitTorrent::AddTorrentError::InvalidSource, loadResult.error()});
     }
 }
 
@@ -246,7 +246,7 @@ BitTorrent::AddTorrentResult GUIAddTorrentManager::processTorrent(const QString 
             message = handleDuplicateTorrent(source, torrentDescr, torrent);
         }
 
-        return nonstd::make_unexpected<BitTorrent::AddTorrentError>({.status = BitTorrent::AddTorrentError::DuplicateTorrent, .message = message});
+        return nonstd::unexpected(BitTorrent::AddTorrentError {BitTorrent::AddTorrentError::DuplicateTorrent, message});
     }
 
     if (!hasMetadata)
