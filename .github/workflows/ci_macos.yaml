@@ -43,6 +43,10 @@ jobs:
     env:
       boost_path: "${{ github.workspace }}/../boost"
       libtorrent_path: "${{ github.workspace }}/../libtorrent"
+      openssl_path: "${{ github.workspace }}/../openssl"
+      # minimum supported macOS version; must not be lower than what the Qt in use supports (Qt 6.12: 14.4)
+      MACOSX_DEPLOYMENT_TARGET: "14.4"
+      osx_architectures: "arm64;x86_64"
 
     steps:
       - name: Checkout repository
@@ -62,9 +66,7 @@ jobs:
           command: |
             brew update > /dev/null
             # already preinstalled on the image: cmake ninja
-            brew install \
-              openssl@3 zlib
-            echo "CMAKE_PREFIX_PATH=/opt/homebrew/opt/openssl@3" >> "$GITHUB_ENV"
+            brew install zlib
 
       - name: Setup ccache
         uses: Chocobo1/setup-ccache-action@ccc034167d57f9a0f3248c21b633819fcf331757 # v1.5.11
@@ -105,6 +107,44 @@ jobs:
           # Not sure why Qt made a hard dependency on qtdeclarative, try removing it when Qt > 6.4.0
           cache: true
 
+      - name: Install OpenSSL
+        run: |
+          # Homebrew bottles are built for the runner's macOS version and architecture only,
+          # so build a universal OpenSSL ourselves that honors MACOSX_DEPLOYMENT_TARGET.
+          # Use the openssl@3 release currently packaged by Homebrew, verified with its checksum.
+          openssl_info=$(brew info --json=v2 openssl@3)
+          openssl_version=$(echo "$openssl_info" | jq -r '.formulae[0].versions.stable')
+          openssl_url=$(echo "$openssl_info" | jq -r '.formulae[0].urls.stable.url')
+          openssl_sha256=$(echo "$openssl_info" | jq -r '.formulae[0].urls.stable.checksum')
+          echo "OpenSSL $openssl_version: $openssl_url"
+          curl -L -o "${{ runner.temp }}/openssl.tar.gz" "$openssl_url"
+          echo "$openssl_sha256  ${{ runner.temp }}/openssl.tar.gz" | shasum -a 256 -c -
+          for arch in arm64 x86_64; do
+            if [ "$arch" = "arm64" ]; then
+              prefix="${{ env.openssl_path }}"
+            else
+              prefix="${{ runner.temp }}/openssl-${arch}-install"
+            fi
+            src_dir="${{ runner.temp }}/openssl-${arch}"
+            mkdir -p "$src_dir"
+            tar -xf "${{ runner.temp }}/openssl.tar.gz" -C "$src_dir" --strip-components=1
+            pushd "$src_dir"
+            ./Configure "darwin64-${arch}-cc" no-shared no-tests no-docs \
+              --prefix="$prefix" --libdir=lib
+            make -j"$(sysctl -n hw.ncpu)"
+            make install_sw
+            popd
+          done
+          # merge the x86_64 static libraries into the arm64 installation
+          for lib in libssl.a libcrypto.a; do
+            lipo -create \
+              "${{ env.openssl_path }}/lib/$lib" \
+              "${{ runner.temp }}/openssl-x86_64-install/lib/$lib" \
+              -output "${{ env.openssl_path }}/lib/$lib"
+            lipo "${{ env.openssl_path }}/lib/$lib" -verify_arch arm64 x86_64
+          done
+          echo "CMAKE_PREFIX_PATH=${{ env.openssl_path }}" >> "$GITHUB_ENV"
+
       - name: Install libtorrent
         run: |
           git clone \
@@ -121,6 +161,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DCMAKE_CXX_STANDARD=20 \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_OSX_ARCHITECTURES="${{ env.osx_architectures }}" \
             -DBOOST_ROOT="${{ env.boost_path }}/lib/cmake" \
             -Ddeprecated-functions=OFF \
             ${{ matrix.libtorrent.libt_build_flags }}
@@ -136,6 +177,7 @@ jobs:
             -G "Ninja" \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_OSX_ARCHITECTURES="${{ env.osx_architectures }}" \
             -DBOOST_ROOT="${{ env.boost_path }}/lib/cmake" \
             -DTESTING=ON \
             -DVERBOSE_CONFIGURE=ON \
@@ -144,10 +186,13 @@ jobs:
           cmake --build build
           cmake --build build --target check
           if [ "${{ matrix.qbt_gui }}" = "GUI=ON" ]; then
-            build/qbittorrent.app/Contents/MacOS/qbittorrent -v
+            appBinary="build/qbittorrent.app/Contents/MacOS/qbittorrent"
           else
-            build/qbittorrent-nox.app/Contents/MacOS/qbittorrent-nox -v
+            appBinary="build/qbittorrent-nox.app/Contents/MacOS/qbittorrent-nox"
           fi
+          "$appBinary" -v
+          lipo "$appBinary" -verify_arch arm64 x86_64
+          vtool -show-build "$appBinary"
 
       - name: Prepare build artifacts
         run: |
@@ -165,6 +210,17 @@ jobs:
             "$appName.app/Contents/Frameworks"/* \
             "$appName.app/Contents/MacOS/$appName"
           codesign --verify --deep --strict -v "$appName.app"
+          # verify that nothing in the bundle requires a newer macOS than MACOSX_DEPLOYMENT_TARGET
+          tooNew=0
+          while IFS= read -r -d '' file; do
+            for minos in $(otool -l "$file" 2>/dev/null | awk '/minos/ {print $2}' | sort -u); do
+              if [ "$(printf '%s\n%s\n' "$MACOSX_DEPLOYMENT_TARGET" "$minos" | sort -V | tail -1)" != "$MACOSX_DEPLOYMENT_TARGET" ]; then
+                echo "::error::$file requires macOS $minos, but MACOSX_DEPLOYMENT_TARGET is $MACOSX_DEPLOYMENT_TARGET"
+                tooNew=1
+              fi
+            done
+          done < <(find "$appName.app" -type f \( -perm +111 -o -name "*.dylib" \) -print0)
+          [ "$tooNew" -eq 0 ]
           # create .dmg
           PACKAGE_RETRY=0
           while [ "$PACKAGE_RETRY" -lt "3" ]; do
