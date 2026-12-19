@@ -1,5 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
+ * Copyright (C) 2026  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2014  sledgehammer999 <hammered999@gmail.com>
  *
  * This program is free software; you can redistribute it and/or
@@ -30,37 +31,39 @@
 
 #include "utils.h"
 
-RaisedMessageBox::RaisedMessageBox(QMessageBox::Icon icon, const QString &title, const QString &text,
-                                   QMessageBox::StandardButtons buttons, QWidget *parent, Qt::WindowFlags f)
-  : QMessageBox(icon, title, text, buttons, parent, f)
+namespace
 {
+    void openMessageBoxImpl(const QMessageBox::Icon &icon, QWidget *parent, const QString &title, const QString &text)
+    {
+        auto *dlg = new RaisedMessageBox(icon, title, text, QMessageBox::Ok, parent);
+        dlg->setAttribute(Qt::WA_DeleteOnClose);
+        dlg->open();
+    }
 }
 
-QMessageBox::StandardButton RaisedMessageBox::impl(const QMessageBox::Icon &icon, QWidget *parent, const QString &title, const QString &text, QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
+void RaisedMessageBox::critical(QWidget *parent, const QString &title, const QString &text)
 {
-    RaisedMessageBox dlg(icon, title, text, buttons, parent);
-    dlg.setDefaultButton(defaultButton);
-    return static_cast<QMessageBox::StandardButton>(dlg.exec());
+    openMessageBoxImpl(Critical, parent, title, text);
 }
 
-QMessageBox::StandardButton RaisedMessageBox::critical(QWidget *parent, const QString &title, const QString &text, QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
+void RaisedMessageBox::information(QWidget *parent, const QString &title, const QString &text)
 {
-    return impl(Critical, parent, title, text, buttons, defaultButton);
+    openMessageBoxImpl(Information, parent, title, text);
 }
 
-QMessageBox::StandardButton RaisedMessageBox::information(QWidget *parent, const QString &title, const QString &text, QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
+void RaisedMessageBox::warning(QWidget *parent, const QString &title, const QString &text)
 {
-    return impl(Information, parent, title, text, buttons, defaultButton);
+    openMessageBoxImpl(Warning, parent, title, text);
 }
 
-QMessageBox::StandardButton RaisedMessageBox::question(QWidget *parent, const QString &title, const QString &text, QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
+QMessageBox::StandardButton RaisedMessageBox::question(QWidget *parent, const QString &title, const QString &text
+        , QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
 {
-    return impl(Question, parent, title, text, buttons, defaultButton);
-}
+    auto *dlg = new RaisedMessageBox(Question, title, text, buttons, parent);
+    dlg->setDefaultButton(defaultButton);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
 
-QMessageBox::StandardButton RaisedMessageBox::warning(QWidget *parent, const QString &title, const QString &text, QMessageBox::StandardButtons buttons, QMessageBox::StandardButton defaultButton)
-{
-    return impl(Warning, parent, title, text, buttons, defaultButton);
+    return static_cast<QMessageBox::StandardButton>(dlg->exec());
 }
 
 void RaisedMessageBox::showEvent(QShowEvent *event)
