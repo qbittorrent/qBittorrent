@@ -42,6 +42,7 @@
 #include <QJsonObject>
 #include <QJsonParseError>
 #include <QJsonValue>
+#include <QKeyEvent>
 #include <QList>
 #include <QMenu>
 #include <QMessageBox>
@@ -465,6 +466,27 @@ SearchWidget::SearchWidget(IGUIApplication *app, QWidget *parent)
     loadHistory();
     restoreSession();
 }
+
+#ifdef Q_OS_MACOS
+bool SearchWidget::event(QEvent *event)
+{
+    if (((event->type() == QEvent::ShortcutOverride) || (event->type() == QEvent::KeyPress))
+            && (m_ui->tabWidget->currentIndex() >= 0))
+    {
+        const auto *keyEvent = static_cast<QKeyEvent *>(event);
+        if (keyEvent->matches(QKeySequence::Close))
+        {
+            event->accept();
+            if (event->type() == QEvent::KeyPress)
+                closeTab(m_ui->tabWidget->currentIndex());
+
+            return true;
+        }
+    }
+
+    return GUIApplicationComponent<QWidget>::event(event);
+}
+#endif
 
 bool SearchWidget::eventFilter(QObject *object, QEvent *event)
 {
