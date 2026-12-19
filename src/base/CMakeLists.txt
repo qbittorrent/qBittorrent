@@ -240,7 +240,6 @@ target_link_libraries(qbt_base
     PUBLIC
         LibtorrentRasterbar::torrent-rasterbar
         Qt::Core
-        Qt::CorePrivate
         Qt::Network
         Qt::Sql
         Qt::Xml
@@ -252,6 +251,20 @@ target_link_libraries(qbt_base
         # FindZLIB (from cmake) and zlib own scripts
         $<IF:$<TARGET_EXISTS:ZLIB::ZLIB>,ZLIB::ZLIB,ZLIB::ZLIBSTATIC>
 )
+
+# Determine whether Qt Core was built with ICU support without using private headers.
+if (NOT WIN32 AND NOT (CMAKE_SYSTEM_NAME STREQUAL "Darwin"))
+    get_target_property(qt_enabled_features Qt6::Core QT_ENABLED_PRIVATE_FEATURES)
+    get_target_property(qt_disabled_features Qt6::Core QT_DISABLED_PRIVATE_FEATURES)
+
+    if ("icu" IN_LIST qt_enabled_features)
+        target_compile_definitions(qbt_base PUBLIC QBT_QT_HAS_ICU=1)
+    elseif ("icu" IN_LIST qt_disabled_features)
+        target_compile_definitions(qbt_base PUBLIC QBT_QT_HAS_ICU=0)
+    else()
+        message(FATAL_ERROR "Unable to determine whether Qt Core was built with ICU support")
+    endif()
+endif()
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     find_library(AppKit_LIBRARY AppKit)
