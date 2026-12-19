@@ -2111,13 +2111,16 @@ window.addEventListener("load", async (event) => {
     let targetElementID = "transfersTabLink";
     switch (previouslyUsedTab) {
         case "search":
-            targetElementID = window.qBittorrent.Client.isShowSearchEngine() ? "searchTabLink" : "transfersTabLink";
+            if (window.qBittorrent.Client.isShowSearchEngine())
+                targetElementID = "searchTabLink";
             break;
         case "rss":
-            targetElementID = window.qBittorrent.Client.isShowRssReader() ? "rssTabLink" : "transfersTabLink";
+            if (window.qBittorrent.Client.isShowRssReader())
+                targetElementID = "rssTabLink";
             break;
         case "log":
-            targetElementID = window.qBittorrent.Client.isShowLogViewer() ? "logTabLink" : "transfersTabLink";
+            if (window.qBittorrent.Client.isShowLogViewer())
+                targetElementID = "logTabLink";
             break;
         case "transfers":
             targetElementID = "transfersTabLink";
