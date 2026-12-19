@@ -226,7 +226,7 @@ bool GUIAddTorrentManager::processTorrent(const QString &source
                 // We cannot merge trackers for private torrent but we still notify user
                 // about duplicate torrent if confirmation dialog is enabled.
                 RaisedMessageBox::warning(app()->mainWindow(), dialogCaption
-                        , tr("Trackers cannot be merged because it is a private torrent."));
+                        , tr("Torrent '%1' is already in the transfer list. Trackers cannot be merged because it is a private torrent.").arg(torrent->name()));
             }
             else
             {
