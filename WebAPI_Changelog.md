@@ -27,6 +27,9 @@
   * Changing the WebUI password via `app/setPreferences` now terminates all other cookie-based sessions \
     The session that initiates the password change remains active. \
     API-key-based sessions are unaffected.
+* [#25462](https://github.com/qbittorrent/qBittorrent/pull/25462)
+  * `app/preferences` endpoint includes `natpmp_gateway` (string) option
+  * `app/setPreferences` endpoint allows to set `natpmp_gateway` (string) option
 
 ## 2.16.2
 
