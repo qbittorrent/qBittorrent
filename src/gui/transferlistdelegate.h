@@ -29,8 +29,11 @@
 
 #pragma once
 
+#include <QColor>
+#include <QHash>
 #include <QStyledItemDelegate>
 
+#include "base/bittorrent/torrent.h"
 #include "progressbarpainter.h"
 
 class TransferListDelegate final : public QStyledItemDelegate
@@ -45,6 +48,9 @@ public:
     void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 
 private:
+    void loadUIThemeResources();
+
     ProgressBarPainter m_progressBarPainter;
+    QHash<BitTorrent::TorrentState, QColor> m_stateProgressBarColors;
     mutable int m_nameColHeight = -1;
 };
