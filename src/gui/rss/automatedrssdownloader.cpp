@@ -29,7 +29,6 @@
 
 #include "automatedrssdownloader.h"
 
-#include <QtVersionChecks>
 #include <QCursor>
 #include <QFileDialog>
 #include <QMenu>
