@@ -53,5 +53,6 @@ namespace MacUtils
     QString badgeLabelText();
     void setBadgeLabelText(const QString &text);
 
+    void setupFileMenu(QMenu *fileMenu);
     void setupWindowMenu(QMenu *windowMenu);
 }

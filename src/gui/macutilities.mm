@@ -194,6 +194,33 @@ namespace MacUtils
         NSApp.dockTile.badgeLabel = text.toNSString();
     }
 
+    void setupFileMenu(QMenu *fileMenu)
+    {
+        Q_ASSERT(fileMenu);
+        if (!fileMenu) [[unlikely]]
+            return;
+
+        @autoreleasepool
+        {
+            NSMenu *nsFileMenu = fileMenu->toNSMenu();
+            if (!nsFileMenu)
+            {
+                qWarning("Failed to get NSMenu from QMenu for File menu setup");
+                return;
+            }
+
+            NSMenuItem *closeWindowItem = [[[NSMenuItem alloc]
+                initWithTitle:NSLocalizedStringFromTableInBundle(
+                    @"Close Window",
+                    @"MenuCommands",
+                    [NSBundle bundleForClass:[NSApplication class]],
+                    @"")
+                action:@selector(performClose:)
+                keyEquivalent:@"w"] autorelease];
+            [nsFileMenu addItem:closeWindowItem];
+        }
+    }
+
     void setupWindowMenu(QMenu *windowMenu)
     {
         Q_ASSERT(windowMenu);
