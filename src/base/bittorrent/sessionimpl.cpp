@@ -3338,6 +3338,21 @@ bool SessionImpl::downloadMetadata(const TorrentDescriptor &torrentDescr)
         }
     }
 
+    if (isAddTrackersFromURLEnabled())
+    {
+        const auto maxTierIter = std::ranges::max_element(asConst(p.tracker_tiers));
+        const int baseTier = (maxTierIter != p.tracker_tiers.cend()) ? (*maxTierIter + 1) : 0;
+
+        p.trackers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
+        p.tracker_tiers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
+        p.tracker_tiers.resize(p.trackers.size(), 0);
+        for (const TrackerEntry &trackerEntry : asConst(m_additionalTrackerEntriesFromURL))
+        {
+            p.trackers.emplace_back(trackerEntry.url.toStdString());
+            p.tracker_tiers.emplace_back(Utils::Number::clampingAdd(trackerEntry.tier, baseTier));
+        }
+    }
+
     // Flags
     // Preallocation mode
     if (isPreallocationEnabled())
