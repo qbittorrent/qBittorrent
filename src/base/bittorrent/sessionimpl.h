@@ -191,6 +191,8 @@ namespace BitTorrent
         void setDHTBootstrapNodes(const QString &nodes) override;
         QString getWebTorrentSTUNServer() const override;
         void setWebTorrentSTUNServer(const QString &server) override;
+        int minSeeders() const override;
+        void setMinSeeders(int minSeeders) override;
         bool isDHTEnabled() const override;
         void setDHTEnabled(bool enabled) override;
         bool isLSDEnabled() const override;
@@ -681,6 +683,7 @@ namespace BitTorrent
 
         CachedSettingValue<QString> m_DHTBootstrapNodes;
         CachedSettingValue<QString> m_webTorrentSTUNServer;
+        CachedSettingValue<int> m_minSeeders;
         CachedSettingValue<bool> m_isDHTEnabled;
         CachedSettingValue<bool> m_isLSDEnabled;
         CachedSettingValue<bool> m_isPeXEnabled;
