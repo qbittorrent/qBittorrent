@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2018  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2018-2026  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2006-2012  Christophe Dumez <chris@qbittorrent.org>
  * Copyright (C) 2006-2012  Ishan Arora <ishan@qbittorrent.org>
  *
@@ -38,25 +38,25 @@ class AppController : public APIController
     Q_DISABLE_COPY_MOVE(AppController)
 
 public:
-    using APIController::APIController;
+    explicit AppController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
-    void webapiVersionAction();
-    void versionAction();
-    void buildInfoAction();
-    void processInfoAction();
-    void shutdownAction();
-    void preferencesAction();
-    void setPreferencesAction();
-    void defaultSavePathAction();
-    void sendTestEmailAction();
-    void getDirectoryContentAction();
-    void getFreeSpaceAtPathAction();
-    void cookiesAction();
-    void setCookiesAction();
-    void rotateAPIKeyAction();
-    void deleteAPIKeyAction();
+private:
+    APIResultVariant webapiVersionAction(const APIParams &params);
+    APIResultVariant versionAction(const APIParams &params);
+    APIResultVariant buildInfoAction(const APIParams &params);
+    APIResultVariant processInfoAction(const APIParams &params);
+    APIResultVariant shutdownAction(const APIParams &params);
+    APIResultVariant preferencesAction(const APIParams &params);
+    APIResultVariant setPreferencesAction(const APIParams &params);
+    APIResultVariant defaultSavePathAction(const APIParams &params);
+    APIResultVariant sendTestEmailAction(const APIParams &params);
+    APIResultVariant getDirectoryContentAction(const APIParams &params);
+    APIResultVariant getFreeSpaceAtPathAction(const APIParams &params);
+    APIResultVariant cookiesAction(const APIParams &params);
+    APIResultVariant setCookiesAction(const APIParams &params);
+    APIResultVariant rotateAPIKeyAction(const APIParams &params);
+    APIResultVariant deleteAPIKeyAction(const APIParams &params);
 
-    void networkInterfaceListAction();
-    void networkInterfaceAddressListAction();
+    APIResultVariant networkInterfaceListAction(const APIParams &params);
+    APIResultVariant networkInterfaceAddressListAction(const APIParams &params);
 };

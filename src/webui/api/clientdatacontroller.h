@@ -1,5 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
+ * Copyright (C) 2026  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2025  Thomas Piccirello <thomas@piccirello.com>
  *
  * This program is free software; you can redistribute it and/or
@@ -40,10 +41,9 @@ class ClientDataController final : public APIController
 public:
     ClientDataController(ClientDataStorage *clientDataStorage, IApplication *app, QObject *parent = nullptr);
 
-private slots:
-    void loadAction();
-    void storeAction();
-
 private:
+    APIResultVariant loadAction(const APIParams &params);
+    APIResultVariant storeAction(const APIParams &params);
+
     ClientDataStorage *m_clientDataStorage = nullptr;
 };

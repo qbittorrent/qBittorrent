@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2018  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2026  Vladimir Golovnev <glassez@yandex.ru>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -26,15 +26,10 @@
  * exception statement from your version.
  */
 
-#include "apierror.h"
+#include "apiparams.h"
 
-APIError::APIError(APIErrorType type, const QString &message)
-    : RuntimeError {message}
-    , m_type {type}
+APIParams::APIParams(const QHash<QString, QString> &params, const QList<Http::UploadedFile> &data)
+    : QHash<QString, QString>(params)
+    , data {data}
 {
-}
-
-APIErrorType APIError::type() const
-{
-    return m_type;
 }

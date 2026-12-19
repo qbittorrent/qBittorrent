@@ -36,24 +36,24 @@ class RSSController final : public APIController
     Q_DISABLE_COPY_MOVE(RSSController)
 
 public:
-    using APIController::APIController;
+    explicit RSSController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
-    void addFolderAction();
-    void addFeedAction();
-    void setFeedURLAction();
-    void setFeedRefreshIntervalAction();
-    void removeItemAction();
-    void moveItemAction();
-    void itemsAction();
-    void markAsReadAction();
-    void refreshItemAction();
-    void setRuleAction();
-    void exportRulesAction();
-    void importRulesAction();
-    void renameRuleAction();
-    void removeRuleAction();
-    void cloneRuleAction();
-    void rulesAction();
-    void matchingArticlesAction();
+private:
+    APIResultVariant addFolderAction(const APIParams &params);
+    APIResultVariant addFeedAction(const APIParams &params);
+    APIResultVariant setFeedURLAction(const APIParams &params);
+    APIResultVariant setFeedRefreshIntervalAction(const APIParams &params);
+    APIResultVariant removeItemAction(const APIParams &params);
+    APIResultVariant moveItemAction(const APIParams &params);
+    APIResultVariant itemsAction(const APIParams &params);
+    APIResultVariant markAsReadAction(const APIParams &params);
+    APIResultVariant refreshItemAction(const APIParams &params);
+    APIResultVariant setRuleAction(const APIParams &params);
+    APIResultVariant exportRulesAction(const APIParams &params);
+    APIResultVariant importRulesAction(const APIParams &params);
+    APIResultVariant renameRuleAction(const APIParams &params);
+    APIResultVariant removeRuleAction(const APIParams &params);
+    APIResultVariant cloneRuleAction(const APIParams &params);
+    APIResultVariant rulesAction(const APIParams &params);
+    APIResultVariant matchingArticlesAction(const APIParams &params);
 };

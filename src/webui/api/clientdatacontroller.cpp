@@ -1,5 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
+ * Copyright (C) 2026  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2025  Thomas Piccirello <thomas@piccirello.com>
  *
  * This program is free software; you can redistribute it and/or
@@ -34,55 +35,60 @@
 
 #include "base/global.h"
 #include "base/interfaces/iapplication.h"
-#include "base/logger.h"
 #include "apierror.h"
 #include "webui/clientdatastorage.h"
+
+using namespace Qt::StringLiterals;
 
 ClientDataController::ClientDataController(ClientDataStorage *clientDataStorage, IApplication *app, QObject *parent)
     : APIController(app, parent)
     , m_clientDataStorage {clientDataStorage}
 {
+    registerActions({
+        {u"load"_s, makeActionDescriptor(&ClientDataController::loadAction)},
+        {u"store"_s, makeActionDescriptor(&ClientDataController::storeAction, {u"data"_s})},
+    });
 }
 
-void ClientDataController::loadAction()
+APIResultVariant ClientDataController::loadAction(const APIParams &params)
 {
-    const QString keysParam {params()[u"keys"_s]};
+    const QString keysParam {params[u"keys"_s]};
     if (keysParam.isEmpty())
-    {
-        setResult(m_clientDataStorage->loadData());
-        return;
-    }
+        return makeAPIResult(m_clientDataStorage->loadData());
 
     QJsonParseError jsonError;
     const auto keysJsonDocument = QJsonDocument::fromJson(keysParam.toUtf8(), &jsonError);
     if (jsonError.error != QJsonParseError::NoError)
-        throw APIError(APIErrorType::BadParams, jsonError.errorString());
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, jsonError.errorString()));
+
     if (!keysJsonDocument.isArray())
-        throw APIError(APIErrorType::BadParams, tr("`keys` must be an array"));
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("`keys` must be an array")));
 
     QStringList keys;
     for (const QJsonValue &keysJsonVal : asConst(keysJsonDocument.array()))
     {
         if (!keysJsonVal.isString())
-            throw APIError(APIErrorType::BadParams, tr("Items of `keys` must be strings"));
+            return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("Items of `keys` must be strings")));
 
         keys << keysJsonVal.toString();
     }
 
-    setResult(m_clientDataStorage->loadData(keys));
+    return makeAPIResult(m_clientDataStorage->loadData(keys));
 }
 
-void ClientDataController::storeAction()
+APIResultVariant ClientDataController::storeAction(const APIParams &params)
 {
-    requireParams({u"data"_s});
     QJsonParseError jsonError;
-    const auto dataJsonDocument = QJsonDocument::fromJson(params()[u"data"_s].toUtf8(), &jsonError);
+    const auto dataJsonDocument = QJsonDocument::fromJson(params[u"data"_s].toUtf8(), &jsonError);
     if (jsonError.error != QJsonParseError::NoError)
-        throw APIError(APIErrorType::BadParams, jsonError.errorString());
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, jsonError.errorString()));
+
     if (!dataJsonDocument.isObject())
-        throw APIError(APIErrorType::BadParams, tr("`data` must be an object"));
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("`data` must be an object")));
 
     const nonstd::expected<void, QString> result = m_clientDataStorage->storeData(dataJsonDocument.object());
     if (!result)
-        throw APIError(APIErrorType::Conflict, result.error());
+        return nonstd::unexpected(APIError(APIErrorType::Conflict, result.error()));
+
+    return {};
 }

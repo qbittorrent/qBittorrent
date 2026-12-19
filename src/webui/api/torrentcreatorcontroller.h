@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2024  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2024-2926  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2024  Radu Carpa <radu.carpa@cern.ch>
  *
  * This program is free software; you can redistribute it and/or
@@ -44,12 +44,11 @@ class TorrentCreatorController final : public APIController
 public:
     TorrentCreatorController(BitTorrent::TorrentCreationManager *torrentCreationManager, IApplication *app, QObject *parent = nullptr);
 
-private slots:
-    void addTaskAction();
-    void statusAction();
-    void torrentFileAction();
-    void deleteTaskAction();
-
 private:
+    APIResultVariant addTaskAction(const APIParams &params);
+    APIResultVariant statusAction(const APIParams &params);
+    APIResultVariant torrentFileAction(const APIParams &params);
+    APIResultVariant deleteTaskAction(const APIParams &params);
+
     BitTorrent::TorrentCreationManager *m_torrentCreationManager = nullptr;
 };

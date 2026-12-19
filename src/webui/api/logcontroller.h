@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2018  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2018-2026  Vladimir Golovnev <glassez@yandex.ru>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -36,9 +36,9 @@ class LogController final : public APIController
     Q_DISABLE_COPY_MOVE(LogController)
 
 public:
-    using APIController::APIController;
+    explicit LogController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
-    void mainAction();
-    void peersAction();
+private:
+    APIResultVariant mainAction(const APIParams &params);
+    APIResultVariant peersAction(const APIParams &params);
 };
