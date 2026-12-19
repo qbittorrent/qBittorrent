@@ -1312,6 +1312,21 @@ bool SessionImpl::removeTag(const Tag &tag)
     return false;
 }
 
+bool SessionImpl::renameTag(const Tag &tag, const Tag &newTag)
+{
+    if (!hasTag(tag) || !addTag(newTag))
+        return false;
+
+    for (TorrentImpl *const torrent : asConst(m_torrents))
+    {
+        if (torrent->hasTag(tag))
+            torrent->addTag(newTag);
+    }
+
+    removeTag(tag);
+    return true;
+}
+
 bool SessionImpl::isAutoTMMDisabledByDefault() const
 {
     return m_isAutoTMMDisabledByDefault;
