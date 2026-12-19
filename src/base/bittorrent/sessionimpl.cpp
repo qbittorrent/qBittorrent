@@ -79,6 +79,7 @@
 #include <QNetworkInterface>
 #include <QPromise>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QString>
 #include <QThread>
 #include <QTimer>
@@ -6190,6 +6191,23 @@ void SessionImpl::setTorrentContentLayout(const TorrentContentLayout value)
 // Read alerts sent by libtorrent session
 void SessionImpl::readAlerts()
 {
+    if (m_isReadingAlerts) [[unlikely]]
+    {
+        m_hasDeferredAlerts = true;
+        return;
+    }
+
+    m_isReadingAlerts = true;
+    [[maybe_unused]] const auto readingAlertsGuard = qScopeGuard([this]
+    {
+        m_isReadingAlerts = false;
+        if (m_hasDeferredAlerts) [[unlikely]]
+        {
+            m_hasDeferredAlerts = false;
+            QMetaObject::invokeMethod(this, &SessionImpl::readAlerts, Qt::QueuedConnection);
+        }
+    });
+
     fetchPendingAlerts();
 
     Q_ASSERT(m_loadedTorrents.isEmpty());

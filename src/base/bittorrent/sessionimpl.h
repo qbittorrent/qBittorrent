@@ -881,6 +881,8 @@ namespace BitTorrent
         TagSet m_tags;
 
         std::vector<lt::alert *> m_alerts;  // make it a class variable so it can preserve its allocated `capacity`
+        bool m_isReadingAlerts = false;
+        bool m_hasDeferredAlerts = false;
         qsizetype m_receivedAddTorrentAlertsCount = 0;
         QList<Torrent *> m_loadedTorrents;
 
