@@ -778,6 +778,13 @@
                 </widget>
                </item>
                <item>
+                <widget class="QCheckBox" name="checkShowProgressInTaskbar">
+                 <property name="text">
+                  <string>Show download progress in taskbar</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <widget class="QCheckBox" name="checkShowSpeedInDock">
                  <property name="text">
                   <string>Show speed in Dock</string>
