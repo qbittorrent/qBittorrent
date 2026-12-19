@@ -702,6 +702,22 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
             </fieldset>
         </div>
     </fieldset>
+
+    <fieldset class="settings">
+        <legend>
+            <label>QBT_TR_HTML(Shadow Ban)QBT_TR[CONTEXT=OptionsDialog]</label>
+        </legend>
+        <div class="formRow">
+            <label for="shadowBan">QBT_TR_HTML(Enable Shadowban behavior:)QBT_TR[CONTEXT=OptionsDialog]</label>
+            <input type="checkbox" id="shadowBan">
+        </div>
+        <div class="formRow">
+            <fieldset class="settings">
+                <legend id="shadowBanLabel">QBT_TR_HTML(Manually shadow banned IP addresses...)QBT_TR[CONTEXT=OptionsDialog]</legend>
+                <textarea id="shadowBannedIPs" rows="5" cols="70" aria-labelledby="shadowBanLabel"></textarea>
+            </fieldset>
+        </div>
+    </fieldset>
 </div>
 
 <div id="SpeedTab" class="PrefTab invisible">
@@ -2947,6 +2963,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("pythonExecutablePath").value = pref.python_executable_path;
                     document.getElementById("startPaused").checked = pref.start_paused;
                     document.getElementById("sessionShutdownTimeout").value = pref.shutdown_timeout;
+                    document.getElementById("shadowBan").checked = pref.shadow_ban_enabled;
+                    document.getElementById("shadowBannedIPs").value = pref.shadow_banned_IPs;
                     // libtorrent section
                     document.getElementById("bdecodeDepthLimit").value = pref.bdecode_depth_limit;
                     document.getElementById("bdecodeTokenLimit").value = pref.bdecode_token_limit;
@@ -3486,6 +3504,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 return;
             }
             settings["shutdown_timeout"] = shutdownTimeout;
+            settings["shadow_ban"] = document.getElementById("shadowBan").checked;
+            settings["shadow_banned_IPs"] = document.getElementById("shadowBannedIPs").value;
 
             // libtorrent section
             settings["bdecode_depth_limit"] = Number(document.getElementById("bdecodeDepthLimit").value);
