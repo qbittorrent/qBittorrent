@@ -27,6 +27,8 @@
   * Changing the WebUI password via `app/setPreferences` now terminates all other cookie-based sessions \
     The session that initiates the password change remains active. \
     API-key-based sessions are unaffected.
+* [#24952](https://github.com/qbittorrent/qBittorrent/pull/24952)
+  * `torrents/add` endpoint lists each torrent that couldn't be added in the response body, with its source and the reason
 
 ## 2.16.2
 
