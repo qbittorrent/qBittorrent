@@ -60,7 +60,8 @@ QSize TriStateWidget::minimumSizeHint() const
     opt.initFrom(this);
     opt.menuHasCheckableItems = true;
     const QSize contentSize = fontMetrics().size(Qt::TextSingleLine, m_text);
-    return style()->sizeFromContents(QStyle::CT_MenuItem, &opt, contentSize, this);
+    const QWidget *menuWidget = parentWidget() ? parentWidget() : this;
+    return style()->sizeFromContents(QStyle::CT_MenuItem, &opt, contentSize, menuWidget);
 }
 
 void TriStateWidget::paintEvent(QPaintEvent *)
@@ -95,7 +96,8 @@ void TriStateWidget::paintEvent(QPaintEvent *)
     }
 
     QPainter painter {this};
-    style()->drawControl(QStyle::CE_MenuItem, &opt, &painter, this);
+    const QWidget *menuWidget = parentWidget() ? parentWidget() : this;
+    style()->drawControl(QStyle::CE_MenuItem, &opt, &painter, menuWidget);
 }
 
 void TriStateWidget::mouseReleaseEvent(QMouseEvent *event)
