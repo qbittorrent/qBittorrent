@@ -119,6 +119,8 @@ public:
     void setToolbarDisplayed(bool displayed);
     bool isTorrentContentDragEnabled() const;
     void setTorrentContentDragEnabled(bool enabled);
+    bool showTorrentDetailsTabsOnTop() const;
+    void setShowTorrentDetailsTabsOnTop(bool enabled);
     bool isSplashScreenDisabled() const;
     void setSplashScreenDisabled(bool b);
     bool preventFromSuspendWhenDownloading() const;
