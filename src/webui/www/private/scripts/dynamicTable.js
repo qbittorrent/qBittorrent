@@ -962,6 +962,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 startRow = Math.max(0, startRow - 1);
             const endRow = Math.min((startRow + visibleRowCount), rows.length);
 
+            const hadFocus = this.dynamicTableDiv.contains(document.activeElement);
             const elements = [];
             for (let i = startRow; i < endRow; ++i) {
                 const row = rows[i];
@@ -971,14 +972,27 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const position = i - startRow;
                 // reuse existing elements
                 let element = this.cachedElements[position];
-                if (element !== undefined)
+                if (element !== undefined) {
+                    // Keep recycled rows detached while their identity changes.
+                    if (element.rowId !== row.rowId)
+                        element.remove();
                     this.updateRowElement(element, row.rowId, offset);
-                else
+                }
+                else {
                     element = this.cachedElements[position] = this.createRowElement(row, offset);
+                }
                 elements.push(element);
             }
-            const hadFocus = this.dynamicTableDiv.contains(document.activeElement);
-            this.tableBody.replaceChildren(...elements);
+
+            // Keep unchanged row nodes attached so a refresh does not interrupt a click.
+            const tableRows = this.tableBody.children;
+            for (const [index, element] of elements.entries()) {
+                const current = tableRows[index];
+                if (element !== current)
+                    this.tableBody.insertBefore(element, (current ?? null));
+            }
+            while (tableRows.length > elements.length)
+                this.tableBody.lastElementChild.remove();
 
             // update row classes
             this.setRowClass();
