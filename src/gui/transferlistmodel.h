@@ -95,6 +95,7 @@ public:
         TR_CREATE_DATE,
         TR_SUPER_SEEDING,
         TR_MANAGEMENT_MODE,
+        TR_TIME_SEEDED,
 
         NB_COLUMNS
     };
