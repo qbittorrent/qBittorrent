@@ -81,7 +81,6 @@ public:
         TR_AMOUNT_UPLOADED_SESSION,
         TR_AMOUNT_LEFT,
         TR_TIME_ELAPSED,
-        TR_TIME_SEEDED,
         TR_SAVE_PATH,
         TR_COMPLETED,
         TR_RATIO_LIMIT,
@@ -96,6 +95,7 @@ public:
         TR_CREATE_DATE,
         TR_SUPER_SEEDING,
         TR_MANAGEMENT_MODE,
+        TR_TIME_SEEDED,
 
         NB_COLUMNS
     };
