@@ -1507,17 +1507,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.columns["amount_left"].updateTd = displaySize;
 
             // time active
-            this.columns["time_active"].updateTd = function(td, row) {
-                const activeTime = this.getRowValue(row, 0);
-                const seedingTime = this.getRowValue(row, 1);
-                const time = (seedingTime > 0)
-                    ? ("QBT_TR_JS(%1 (seeded for %2))QBT_TR[CONTEXT=TransferListDelegate]"
-                        .replace("%1", window.qBittorrent.Misc.friendlyDuration(activeTime))
-                        .replace("%2", window.qBittorrent.Misc.friendlyDuration(seedingTime)))
-                    : window.qBittorrent.Misc.friendlyDuration(activeTime);
-                td.textContent = time;
-                td.title = time;
-            };
+            this.columns["time_active"].updateTd = displayFriendlyDuration;
 
             // time seeded
             this.columns["seeding_time"].updateTd = displayFriendlyDuration;
