@@ -2504,6 +2504,22 @@ void SessionImpl::populateAdditionalTrackersFromURL()
     m_additionalTrackerEntriesFromURL = parseTrackerEntries(additionalTrackersFromURL());
 }
 
+void SessionImpl::addTrackersFromURL(lt::add_torrent_params &ltAddTorrentParams) const
+{
+    const auto maxTierIter = std::ranges::max_element(asConst(ltAddTorrentParams.tracker_tiers));
+    const int baseTier = (maxTierIter != ltAddTorrentParams.tracker_tiers.cend()) ? (*maxTierIter + 1) : 0;
+
+    const auto trackersFromURLCount = static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size());
+    ltAddTorrentParams.trackers.reserve(ltAddTorrentParams.trackers.size() + trackersFromURLCount);
+    ltAddTorrentParams.tracker_tiers.reserve(ltAddTorrentParams.trackers.size() + trackersFromURLCount);
+    ltAddTorrentParams.tracker_tiers.resize(ltAddTorrentParams.trackers.size(), 0);
+    for (const TrackerEntry &trackerEntry : asConst(m_additionalTrackerEntriesFromURL))
+    {
+        ltAddTorrentParams.trackers.emplace_back(trackerEntry.url.toStdString());
+        ltAddTorrentParams.tracker_tiers.emplace_back(Utils::Number::clampingAdd(trackerEntry.tier, baseTier));
+    }
+}
+
 void SessionImpl::postTorrentUpdates()
 {
     // Query torrent progress with piece granularity
@@ -3087,19 +3103,7 @@ bool SessionImpl::addTorrent_impl(const TorrentDescriptor &torrentDescr, const A
     }
 
     if (isAddTrackersFromURLEnabled() && !(hasMetadata && p.ti->priv()))
-    {
-        const auto maxTierIter = std::ranges::max_element(asConst(p.tracker_tiers));
-        const int baseTier = (maxTierIter != p.tracker_tiers.cend()) ? (*maxTierIter + 1) : 0;
-
-        p.trackers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
-        p.tracker_tiers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
-        p.tracker_tiers.resize(p.trackers.size(), 0);
-        for (const TrackerEntry &trackerEntry : asConst(m_additionalTrackerEntriesFromURL))
-        {
-            p.trackers.emplace_back(trackerEntry.url.toStdString());
-            p.tracker_tiers.emplace_back(Utils::Number::clampingAdd(trackerEntry.tier, baseTier));
-        }
-    }
+        addTrackersFromURL(p);
 
     p.upload_limit = addTorrentParams.uploadLimit;
     p.download_limit = addTorrentParams.downloadLimit;
@@ -3339,19 +3343,7 @@ bool SessionImpl::downloadMetadata(const TorrentDescriptor &torrentDescr)
     }
 
     if (isAddTrackersFromURLEnabled())
-    {
-        const auto maxTierIter = std::ranges::max_element(asConst(p.tracker_tiers));
-        const int baseTier = (maxTierIter != p.tracker_tiers.cend()) ? (*maxTierIter + 1) : 0;
-
-        p.trackers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
-        p.tracker_tiers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
-        p.tracker_tiers.resize(p.trackers.size(), 0);
-        for (const TrackerEntry &trackerEntry : asConst(m_additionalTrackerEntriesFromURL))
-        {
-            p.trackers.emplace_back(trackerEntry.url.toStdString());
-            p.tracker_tiers.emplace_back(Utils::Number::clampingAdd(trackerEntry.tier, baseTier));
-        }
-    }
+        addTrackersFromURL(p);
 
     // Flags
     // Preallocation mode
