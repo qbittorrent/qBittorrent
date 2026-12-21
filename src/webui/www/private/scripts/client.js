@@ -2108,25 +2108,26 @@ window.addEventListener("load", async (event) => {
 
     // switch to previously used tab
     const previouslyUsedTab = localPreferences.get("selected_window_tab", "transfers");
+    let targetElementID = "transfersTabLink";
     switch (previouslyUsedTab) {
         case "search":
             if (window.qBittorrent.Client.isShowSearchEngine())
-                document.getElementById("searchTabLink").click();
+                targetElementID = "searchTabLink";
             break;
         case "rss":
             if (window.qBittorrent.Client.isShowRssReader())
-                document.getElementById("rssTabLink").click();
+                targetElementID = "rssTabLink";
             break;
         case "log":
             if (window.qBittorrent.Client.isShowLogViewer())
-                document.getElementById("logTabLink").click();
+                targetElementID = "logTabLink";
             break;
         case "transfers":
-            document.getElementById("transfersTabLink").click();
+            targetElementID = "transfersTabLink";
             break;
         default:
             console.error(`Unexpected 'selected_window_tab' value: ${previouslyUsedTab}`);
-            document.getElementById("transfersTabLink").click();
             break;
     }
+    document.getElementById(targetElementID).click();
 });
