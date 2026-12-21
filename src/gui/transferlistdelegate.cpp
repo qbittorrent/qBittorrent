@@ -30,6 +30,7 @@
 #include "transferlistdelegate.h"
 
 #include <QModelIndex>
+#include <QStyleOptionViewItem>
 
 #include "base/preferences.h"
 #include "transferlistmodel.h"
@@ -37,6 +38,20 @@
 TransferListDelegate::TransferListDelegate(QObject *parent)
     : QStyledItemDelegate(parent)
 {
+}
+
+void TransferListDelegate::initStyleOption(QStyleOptionViewItem *option, const QModelIndex &index) const
+{
+    QStyledItemDelegate::initStyleOption(option, index);
+
+    if (option->displayAlignment.testFlag(Qt::AlignRight) && !option->text.isEmpty()
+            && !option->features.testFlag(QStyleOptionViewItem::HasDecoration))
+    {
+        // Leave space after right-aligned text without shrinking the cell's painted background.
+        option->features.setFlag(QStyleOptionViewItem::HasDecoration);
+        option->decorationPosition = QStyleOptionViewItem::Right;
+        option->decorationSize = {3, 1};
+    }
 }
 
 QSize TransferListDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
