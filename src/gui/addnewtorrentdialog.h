@@ -64,6 +64,10 @@ public:
     bool isDoNotDeleteTorrentChecked() const;
     void updateMetadata(const BitTorrent::TorrentInfo &metadata);
 
+    // Returns true when a previously saved window position and size were restored,
+    // so the caller does not reposition the dialog.
+    bool hasRestoredGeometry() const;
+
 signals:
     void torrentAccepted(const BitTorrent::TorrentDescriptor &torrentDescriptor, const BitTorrent::AddTorrentParams &addTorrentParams);
     void torrentRejected(const BitTorrent::TorrentDescriptor &torrentDescriptor);
@@ -108,7 +112,7 @@ private:
 
     std::shared_ptr<Context> m_currentContext;
 
-    SettingValue<QSize> m_storeDialogSize;
+    bool m_geometryRestored = false;
     SettingValue<QString> m_storeDefaultCategory;
     SettingValue<bool> m_storeRememberLastSavePath;
     SettingValue<QByteArray> m_storeTreeHeaderState;

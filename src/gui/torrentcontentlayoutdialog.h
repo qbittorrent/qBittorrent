@@ -69,7 +69,6 @@ private:
 
     TorrentContentLayoutModel *m_model = nullptr;
 
-    SettingValue<QSize> m_storeDialogSize;
     SettingValue<QByteArray> m_storeViewState;
 
     Path m_commonPath;

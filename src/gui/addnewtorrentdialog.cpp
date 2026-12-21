@@ -66,6 +66,7 @@
 #include "base/utils/fs.h"
 #include "base/utils/misc.h"
 #include "base/utils/string.h"
+#include "dialoggeometry.h"
 #include "filterpatternformatmenu.h"
 #include "lineedit.h"
 #include "torrenttagsdialog.h"
@@ -173,7 +174,6 @@ AddNewTorrentDialog::AddNewTorrentDialog(const BitTorrent::TorrentDescriptor &to
     : QDialog(parent)
     , m_ui {new Ui::AddNewTorrentDialog}
     , m_filterLine {new LineEdit(this)}
-    , m_storeDialogSize {SETTINGS_KEY(u"DialogSize"_s)}
     , m_storeDefaultCategory {SETTINGS_KEY(u"DefaultCategory"_s)}
     , m_storeRememberLastSavePath {SETTINGS_KEY(u"RememberLastSavePath"_s)}
     , m_storeTreeHeaderState {u"GUI/Qt6/" SETTINGS_KEY(u"TreeHeaderState"_s)}
@@ -218,6 +218,11 @@ AddNewTorrentDialog::AddNewTorrentDialog(const BitTorrent::TorrentDescriptor &to
         m_filterLine->setFocus();
         m_filterLine->selectAll();
     });
+
+    // Promote to Qt::Window before restoring geometry when shown without a parent so
+    // the native window frame does not offset the restored position on each open.
+    if (!parent())
+        setWindowFlags(Qt::Window);
 
     loadState();
 
@@ -279,8 +284,8 @@ bool AddNewTorrentDialog::isDoNotDeleteTorrentChecked() const
 
 void AddNewTorrentDialog::loadState()
 {
-    if (const QSize dialogSize = m_storeDialogSize; dialogSize.isValid())
-        resize(dialogSize);
+    m_geometryRestored = (DialogGeometry::restore(this, SETTINGS_KEY(u"Geometry"_s), SETTINGS_KEY(u"DialogSize"_s))
+        == DialogGeometry::RestoreResult::Geometry);
 
     m_ui->splitter->restoreState(m_storeSplitterState);
 }
@@ -294,10 +299,15 @@ void AddNewTorrentDialog::saveState()
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
     const bool hasMetadata = torrentDescr.info().has_value();
 
-    m_storeDialogSize = size();
+    DialogGeometry::save(this, SETTINGS_KEY(u"Geometry"_s));
     m_storeSplitterState = m_ui->splitter->saveState();
     if (hasMetadata)
         m_storeTreeHeaderState = m_ui->contentTreeView->header()->saveState();
+}
+
+bool AddNewTorrentDialog::hasRestoredGeometry() const
+{
+    return m_geometryRestored;
 }
 
 void AddNewTorrentDialog::showEvent(QShowEvent *event)

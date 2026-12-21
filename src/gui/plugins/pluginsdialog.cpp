@@ -40,6 +40,7 @@
 
 #include "base/path.h"
 #include "gui/autoexpandabledialog.h"
+#include "gui/dialoggeometry.h"
 #include "gui/uithememanager.h"
 #include "gui/utils.h"
 #include "ui_pluginsdialog.h"
@@ -59,7 +60,6 @@ PluginsDialog::PluginsDialog(PluginsEngine *pluginsEngine, QWidget *parent)
     : QDialog(parent)
     , m_ui {new Ui::PluginsDialog}
     , m_pluginsEngine {pluginsEngine}
-    , m_storeDialogSize {SETTINGS_KEY(u"Size"_s)}
     , m_storeHeaderState {SETTINGS_KEY(u"HeaderState"_s)}
     , m_storeLastPath {SETTINGS_KEY(u"LastUsedPath"_s)}
 {
@@ -89,8 +89,7 @@ PluginsDialog::PluginsDialog(PluginsEngine *pluginsEngine, QWidget *parent)
     connect(m_pluginsEngine, &PluginsEngine::pluginUninstallationFailed, this, &PluginsDialog::pluginUninstallationFailed);
     connect(m_pluginsEngine, &PluginsEngine::pluginEnabledChanged, this, &PluginsDialog::pluginEnabledChanged);
 
-    if (const QSize dialogSize = m_storeDialogSize; dialogSize.isValid())
-        resize(dialogSize);
+    DialogGeometry::restore(this, SETTINGS_KEY(u"Geometry"_s), SETTINGS_KEY(u"Size"_s));
 
     if (const QByteArray state = m_storeHeaderState; !state.isEmpty())
         m_ui->pluginsTree->header()->restoreState(state);
@@ -98,7 +97,7 @@ PluginsDialog::PluginsDialog(PluginsEngine *pluginsEngine, QWidget *parent)
 
 PluginsDialog::~PluginsDialog()
 {
-    m_storeDialogSize = size();
+    DialogGeometry::save(this, SETTINGS_KEY(u"Geometry"_s));
     m_storeHeaderState = m_ui->pluginsTree->header()->saveState();
     delete m_ui;
 }
