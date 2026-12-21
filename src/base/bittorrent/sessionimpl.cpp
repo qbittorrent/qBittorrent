@@ -2556,6 +2556,8 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
         // using a lambda but consider making this a function on demand if more usages emerge
         const auto scrapeIfDue = [torrent]()
         {
+            if (torrent->trackers().isEmpty())
+                return;
             const qint64 now = QDateTime::currentSecsSinceEpoch();
             if ((now - torrent->lastScrapeRequested()) >= 900) // 15 minutes
             {
