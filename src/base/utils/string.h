@@ -67,7 +67,7 @@ namespace Utils::String
 
     QStringList splitCommand(const QString &command);
 
-    //! \brief Removes redundant boolean AND keywords from a search pattern
+    //! \brief Collapses whitespace runs in a search pattern
     QString normalizeSearchPattern(const QString &pattern);
 
     //! \brief A search term, optionally excluded from the results

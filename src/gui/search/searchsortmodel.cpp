@@ -61,8 +61,7 @@ void SearchSortModel::setNameFilter(const QString &searchTerm)
 
     QStringList includedWords;
     QStringList excludedWords;
-    // Normalize here as well: a session restored from an older version may
-    // still contain the redundant AND keyword.
+    // Normalize here as well: restored sessions may contain extra whitespace.
     for (const Utils::String::SearchTerm &term : Utils::String::parseSearchTerms(Utils::String::normalizeSearchPattern(searchTerm)))
     {
         if (term.excluded)

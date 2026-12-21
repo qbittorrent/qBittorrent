@@ -97,15 +97,11 @@ private slots:
         QCOMPARE(Utils::String::normalizeSearchPattern({}), u""_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(u"   "_s), u""_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(u"2026 h265 1080"_s), u"2026 h265 1080"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026 AND h265"_s), u"2026 h265"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026 AND h265 AND 1080"_s), u"2026 h265 1080"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026   AND   h265"_s), u"2026 h265"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026\tAND\nh265"_s), u"2026 h265"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026 and h265"_s), u"2026 h265"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(u"AND 2026 h265 AND"_s), u"2026 h265"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(u"AND"_s), u""_s);
+        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026   h265"_s), u"2026 h265"_s);
+        QCOMPARE(Utils::String::normalizeSearchPattern(u"2026\tAND\nh265"_s), u"2026 AND h265"_s);
+        QCOMPARE(Utils::String::normalizeSearchPattern(u"AND 2026 h265 AND"_s), u"AND 2026 h265 AND"_s);
         QCOMPARE(Utils::String::normalizeSearchPattern(uR"("2026 AND h265")"_s), uR"("2026 AND h265")"_s);
-        QCOMPARE(Utils::String::normalizeSearchPattern(uR"(2026 AND "h265 1080")"_s), uR"(2026 "h265 1080")"_s);
+        QCOMPARE(Utils::String::normalizeSearchPattern(uR"(2026 AND "h265 1080")"_s), uR"(2026 AND "h265 1080")"_s);
     }
 
     void testParseSearchTerms() const
@@ -155,8 +151,9 @@ private slots:
         QVERIFY(!matches(u"foo baz"_s, u"foo\nbar"_s));
         QVERIFY(matches(u"2026 "_s, u"Movie.2026.1080p.x265"_s));
 
-        QVERIFY(matches(u"1080 AND 2026"_s, u"Movie.2026.1080p.H265"_s));
-        QVERIFY(!matches(u"1080 AND 2026"_s, u"Movie.2025.1080p.H265"_s));
+        // AND is an ordinary term, not an operator
+        QVERIFY(!matches(u"1080 AND 2026"_s, u"Movie.2026.1080p.H265"_s));
+        QVERIFY(matches(u"1080 AND 2026"_s, u"Movie.2026.1080p.AND.H265"_s));
 
         QVERIFY(matches(uR"("1080 2026")"_s, u"Movie.1080 2026.H265"_s));
         QVERIFY(!matches(uR"("1080 2026")"_s, u"Movie.2026.1080p.H265"_s));

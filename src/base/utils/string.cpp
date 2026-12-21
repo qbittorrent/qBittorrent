@@ -141,18 +141,7 @@ namespace
 
 QString Utils::String::normalizeSearchPattern(const QString &pattern)
 {
-    QStringList normalized;
-    for (const QString &token : tokenizeSearchPattern(pattern, false))
-    {
-        // Space separated terms are already combined with AND, so the explicit
-        // keyword is redundant. Quoted phrases are kept as a single token.
-        if (token.compare(u"AND", Qt::CaseInsensitive) == 0)
-            continue;
-
-        normalized.append(token);
-    }
-
-    return normalized.join(u' ');
+    return tokenizeSearchPattern(pattern, false).join(u' ');
 }
 
 QList<Utils::String::SearchTerm> Utils::String::parseSearchTerms(const QString &pattern)
