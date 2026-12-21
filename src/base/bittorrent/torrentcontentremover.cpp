@@ -45,6 +45,14 @@ void BitTorrent::TorrentContentRemover::performJob(const QString &torrentName, c
                     ? Utils::Fs::moveFileToTrash : Utils::Fs::removeFile)(filePath);
         };
 
+        if (option == TorrentContentRemoveOption::MoveToTrash)
+        {
+            // Every item moved to Trash is restored separately, so move whole folders if possible to
+            // preserve their structure. Files that couldn't be moved this way are handled below.
+            for (const Path &folder : asConst(Utils::Fs::findExclusiveFolders(basePath, fileNames)))
+                std::ignore = Utils::Fs::moveFileToTrash(basePath / folder);
+        }
+
         QSet<Path> topLevelFolders;
         for (const Path &fileName : fileNames)
         {
