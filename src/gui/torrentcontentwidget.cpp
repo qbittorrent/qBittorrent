@@ -89,7 +89,7 @@ TorrentContentWidget::TorrentContentWidget(QWidget *parent)
     m_model = new TorrentContentModel(this);
     connect(m_model, &TorrentContentModel::renameFailed, this, [this](const QString &errorMessage)
     {
-        RaisedMessageBox::warning(this, tr("Rename error"), errorMessage, QMessageBox::Ok);
+        RaisedMessageBox::warning(this, tr("Rename error"), errorMessage);
     });
 
     m_filterModel = new TorrentContentFilterModel(this);
