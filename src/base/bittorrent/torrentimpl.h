@@ -306,6 +306,8 @@ namespace BitTorrent
 
         bool isMoveInProgress() const;
 
+        void scrapeTracker(const std::string &trackerURL);
+
         void setAutoManaged(bool enable);
 
         void doRenameFile(int index, const Path &path, int folderRenameJobID = -1);

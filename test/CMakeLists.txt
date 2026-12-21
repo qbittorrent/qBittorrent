@@ -37,6 +37,7 @@ set(guiTestFiles
 )
 
 set(webUITestFiles
+    testwebuirequestorigin.cpp
     testwebuitranslationutils.cpp
 )
 

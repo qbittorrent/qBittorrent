@@ -121,7 +121,9 @@ private:
     bool isPublicAPI(const QString &scope, const QString &action) const;
 
     bool isOriginTrustworthy() const;
+    QString requestTargetOrigin(const Http::Request &request) const;
     bool isCrossSiteRequest(const Http::Request &request) const;
+    bool canRestartSessionViaBasicAuth() const;
     bool validateHostHeader() const;
 
     bool validateCredentials(QStringView username, QStringView password) const override;
@@ -134,7 +136,7 @@ private:
     QHostAddress resolveClientAddress() const;
 
     // Persistent data
-    QHash<QString, WebSession *> m_sessions;
+    QHash<QString, WebSession *> m_sessions;  // <session ID, session>
 
     // Current data
     WebSession *m_currentSession = nullptr;

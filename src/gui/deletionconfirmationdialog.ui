@@ -72,16 +72,13 @@
          <height>24</height>
         </size>
        </property>
+       <property name="accessibleName">
+        <string>Remember choice</string>
+       </property>
       </widget>
      </item>
      <item>
       <widget class="QCheckBox" name="checkRemoveContent">
-       <property name="sizePolicy">
-        <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
-         <horstretch>0</horstretch>
-         <verstretch>0</verstretch>
-        </sizepolicy>
-       </property>
        <property name="font">
         <font>
          <italic>true</italic>

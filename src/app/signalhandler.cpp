@@ -43,10 +43,12 @@
 
 #include <QCoreApplication>
 #include <QMetaObject>
+#include <QSysInfo>
 
 #include "base/version.h"
 
 #ifdef STACKTRACE
+#include "base/utils/misc.h"
 #include "stacktrace.h"
 
 #ifndef DISABLE_GUI
@@ -54,8 +56,14 @@
 #endif
 #endif //STACKTRACE
 
+using namespace Qt::Literals::StringLiterals;
+
 namespace
 {
+#ifdef STACKTRACE
+    QByteArray abnormalExitMessage;
+#endif
+
     // sys_signame[] is only defined in BSD
     const char *const sysSigName[] =
     {
@@ -95,14 +103,10 @@ namespace
 #ifdef STACKTRACE
     void abnormalExitHandler(const int signum)
     {
-        const char msg[] = "\n\n*************************************************************\n"
-            "Please file a bug report at https://bug.qbittorrent.org and provide the following information:\n\n"
-            "qBittorrent version: " QBT_VERSION "\n\n"
-            "Caught signal: ";
         const char *sigName = sysSigName[signum];
         const std::string stacktrace = getStacktrace();
 
-        const char *msgs[] = {msg, sigName, "\n```\n", stacktrace.c_str(), "```\n\n"};
+        const char *msgs[] = {abnormalExitMessage.constData(), sigName, "\n```\n", stacktrace.c_str(), "```\n\n"};
         std::ranges::for_each(msgs, safePrint);
 
 #ifndef DISABLE_GUI
@@ -123,6 +127,33 @@ void registerSignalHandlers()
     signal(SIGTERM, normalExitHandler);
 
 #ifdef STACKTRACE
+    // initialize resources beforehand
+    const QString crashMessage = QCoreApplication::translate("signalHandler", "qBittorrent has crashed");
+    const QString fileReportMessage = QCoreApplication::translate("signalHandler", "Please file a bug report at %1 and provide the following information:")
+        .arg(u"https://bug.qbittorrent.org"_s);
+    abnormalExitMessage = QStringLiteral(
+        "\n\n*************************************************************\n"
+        "%1\n"
+        "%2\n\n"
+        "qBittorrent version: " QBT_VERSION " %3\n"
+        "Libtorrent version: %4\n"
+        "Qt version: %5\n"
+        "Boost version: %6\n"
+        "OpenSSL version: %7\n"
+        "zlib version: %8\n"
+        "OS version: %9\n\n"
+        "Caught signal: ").arg(
+                crashMessage
+                , fileReportMessage
+                , QSysInfo::buildCpuArchitecture()
+                , Utils::Misc::libtorrentVersionString()
+                , Utils::Misc::qtVersionString()
+                , Utils::Misc::boostVersionString()
+                , Utils::Misc::opensslVersionString()
+                , Utils::Misc::zlibVersionString()
+                , Utils::Misc::osName())
+            .toUtf8();
+
     signal(SIGABRT, abnormalExitHandler);
     signal(SIGSEGV, abnormalExitHandler);
 #endif

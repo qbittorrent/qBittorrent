@@ -141,7 +141,7 @@ SearchJobManager::SearchJobManager(QObject *parent)
 nonstd::expected<int, QString> SearchJobManager::startSearch(const QString &pattern, const QString &category, const QStringList &plugins)
 {
     if (m_searchHandlers.size() >= MAX_CONCURRENT_SEARCHES)
-        return nonstd::make_unexpected(tr("Unable to create more than %1 concurrent searches.").arg(MAX_CONCURRENT_SEARCHES));
+        return nonstd::unexpected(tr("Unable to create more than %1 concurrent searches.").arg(MAX_CONCURRENT_SEARCHES));
 
     const int id = generateSearchId();
     const std::shared_ptr<SearchHandler> searchHandler = std::shared_ptr<SearchHandler>(SearchPluginManager::instance()->startSearch(pattern, category, plugins));
