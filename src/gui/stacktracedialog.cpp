@@ -53,15 +53,15 @@ void StacktraceDialog::setText(const QString &signalName, const QString &stacktr
     // try not to call signal-unsafe functions
 
     const QString htmlStr = QStringLiteral(
-        "<p align=center><b><font size=7 color=red>"
+        "<p align=center><font size=7 color=red><b>"
         "qBittorrent has crashed"
-        "</font></b></p>"
-        "<font size=4><p>"
+        "</b></font></p>"
+        "<p><font size=4>"
         "Please file a bug report at "
         "<a href=\"https://bugs.qbittorrent.org\">https://bugs.qbittorrent.org</a> "
         "and provide the following information:"
-        "</p></font>"
-        "<br/><hr><br/>"
+        "</font></p><br/>"
+        "<hr>"
         "<p align=center><font size=4>"
         "qBittorrent version: " QBT_VERSION " %1<br/>"
         "Libtorrent version: %2<br/>"
@@ -73,7 +73,7 @@ void StacktraceDialog::setText(const QString &signalName, const QString &stacktr
         "Caught signal: %8"
         "</font></p>"
         "<pre><code>```\n%9\n```</code></pre>"
-        "<br/><hr><br/><br/>")
+        "<hr><br/>")
             .arg(QSysInfo::buildCpuArchitecture()
                  , Utils::Misc::libtorrentVersionString()
                  , Utils::Misc::qtVersionString()

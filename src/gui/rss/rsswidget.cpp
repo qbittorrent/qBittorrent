@@ -87,13 +87,7 @@ namespace
 
             QStringView relativePath = match.capturedView(6);
             if (relativePath.startsWith(u'/'))
-            {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
                 relativePath.slice(1);
-#else
-                relativePath = relativePath.sliced(1);
-#endif
-            }
 
             const QString absoluteUrl = !host.isEmpty()
                     ? QString(defaultScheme + u':' + host) : (normalizedBaseUrl + relativePath);

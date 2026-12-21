@@ -56,6 +56,8 @@
 #endif
 #endif //STACKTRACE
 
+using namespace Qt::Literals::StringLiterals;
+
 namespace
 {
 #ifdef STACKTRACE
@@ -126,18 +128,24 @@ void registerSignalHandlers()
 
 #ifdef STACKTRACE
     // initialize resources beforehand
+    const QString crashMessage = QCoreApplication::translate("signalHandler", "qBittorrent has crashed");
+    const QString fileReportMessage = QCoreApplication::translate("signalHandler", "Please file a bug report at %1 and provide the following information:")
+        .arg(u"https://bug.qbittorrent.org"_s);
     abnormalExitMessage = QStringLiteral(
         "\n\n*************************************************************\n"
-        "Please file a bug report at https://bug.qbittorrent.org and provide the following information:\n\n"
-        "qBittorrent version: " QBT_VERSION " %1\n"
-        "Libtorrent version: %2\n"
-        "Qt version: %3\n"
-        "Boost version: %4\n"
-        "OpenSSL version: %5\n"
-        "zlib version: %6\n"
-        "OS version: %7\n\n"
+        "%1\n"
+        "%2\n\n"
+        "qBittorrent version: " QBT_VERSION " %3\n"
+        "Libtorrent version: %4\n"
+        "Qt version: %5\n"
+        "Boost version: %6\n"
+        "OpenSSL version: %7\n"
+        "zlib version: %8\n"
+        "OS version: %9\n\n"
         "Caught signal: ").arg(
-                QSysInfo::buildCpuArchitecture()
+                crashMessage
+                , fileReportMessage
+                , QSysInfo::buildCpuArchitecture()
                 , Utils::Misc::libtorrentVersionString()
                 , Utils::Misc::qtVersionString()
                 , Utils::Misc::boostVersionString()

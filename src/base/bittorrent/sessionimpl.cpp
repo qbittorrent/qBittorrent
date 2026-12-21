@@ -773,7 +773,7 @@ SessionImpl::~SessionImpl()
 
     if (m_torrentsQueueChanged)
     {
-        m_nativeSession->post_torrent_updates();
+        postTorrentUpdates();
         m_torrentsQueueChanged = false;
         m_needSaveTorrentsQueue = true;
     }
@@ -1530,7 +1530,7 @@ void SessionImpl::prepareStartup()
 
         if (!m_refreshEnqueued)
         {
-            m_nativeSession->post_torrent_updates();
+            postTorrentUpdates();
             m_refreshEnqueued = true;
         }
 
@@ -2504,6 +2504,28 @@ void SessionImpl::populateAdditionalTrackersFromURL()
     m_additionalTrackerEntriesFromURL = parseTrackerEntries(additionalTrackersFromURL());
 }
 
+void SessionImpl::addTrackersFromURL(lt::add_torrent_params &ltAddTorrentParams) const
+{
+    const auto maxTierIter = std::ranges::max_element(asConst(ltAddTorrentParams.tracker_tiers));
+    const int baseTier = (maxTierIter != ltAddTorrentParams.tracker_tiers.cend()) ? (*maxTierIter + 1) : 0;
+
+    const auto trackersFromURLCount = static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size());
+    ltAddTorrentParams.trackers.reserve(ltAddTorrentParams.trackers.size() + trackersFromURLCount);
+    ltAddTorrentParams.tracker_tiers.reserve(ltAddTorrentParams.trackers.size() + trackersFromURLCount);
+    ltAddTorrentParams.tracker_tiers.resize(ltAddTorrentParams.trackers.size(), 0);
+    for (const TrackerEntry &trackerEntry : asConst(m_additionalTrackerEntriesFromURL))
+    {
+        ltAddTorrentParams.trackers.emplace_back(trackerEntry.url.toStdString());
+        ltAddTorrentParams.tracker_tiers.emplace_back(Utils::Number::clampingAdd(trackerEntry.tier, baseTier));
+    }
+}
+
+void SessionImpl::postTorrentUpdates()
+{
+    // Query torrent progress with piece granularity
+    m_nativeSession->post_torrent_updates(lt::status_flags_t::all() & ~lt::torrent_handle::query_accurate_download_counters);
+}
+
 void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
 {
     if (!torrent->isFinished() || torrent->isForced())
@@ -3090,19 +3112,7 @@ bool SessionImpl::addTorrent_impl(const TorrentDescriptor &torrentDescr, const A
     }
 
     if (isAddTrackersFromURLEnabled() && !(hasMetadata && p.ti->priv()))
-    {
-        const auto maxTierIter = std::ranges::max_element(asConst(p.tracker_tiers));
-        const int baseTier = (maxTierIter != p.tracker_tiers.cend()) ? (*maxTierIter + 1) : 0;
-
-        p.trackers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
-        p.tracker_tiers.reserve(p.trackers.size() + static_cast<std::size_t>(m_additionalTrackerEntriesFromURL.size()));
-        p.tracker_tiers.resize(p.trackers.size(), 0);
-        for (const TrackerEntry &trackerEntry : asConst(m_additionalTrackerEntriesFromURL))
-        {
-            p.trackers.emplace_back(trackerEntry.url.toStdString());
-            p.tracker_tiers.emplace_back(Utils::Number::clampingAdd(trackerEntry.tier, baseTier));
-        }
-    }
+        addTrackersFromURL(p);
 
     p.upload_limit = addTorrentParams.uploadLimit;
     p.download_limit = addTorrentParams.downloadLimit;
@@ -3340,6 +3350,9 @@ bool SessionImpl::downloadMetadata(const TorrentDescriptor &torrentDescr)
             p.tracker_tiers.emplace_back(Utils::Number::clampingAdd(trackerEntry.tier, baseTier));
         }
     }
+
+    if (isAddTrackersFromURLEnabled())
+        addTrackersFromURL(p);
 
     // Flags
     // Preallocation mode
@@ -6119,7 +6132,7 @@ void SessionImpl::enqueueRefresh()
 
     QTimer::singleShot(refreshInterval(), Qt::CoarseTimer, this, [this]
     {
-        m_nativeSession->post_torrent_updates();
+        postTorrentUpdates();
         m_nativeSession->post_session_stats();
 
         if (m_torrentsQueueChanged)
@@ -6284,6 +6297,8 @@ void SessionImpl::handleAlert(lt::alert *alert)
         case lt::session_stats_alert::alert_type:
             handleSessionStatsAlert(static_cast<const lt::session_stats_alert *>(alert));
             break;
+        case lt::scrape_failed_alert::alert_type:
+        case lt::scrape_reply_alert::alert_type:
         case lt::tracker_announce_alert::alert_type:
         case lt::tracker_error_alert::alert_type:
         case lt::tracker_reply_alert::alert_type:
