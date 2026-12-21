@@ -5,45 +5,66 @@
 
 **************************************************************/
 .altRowColors tbody tr:nth-child(odd of :not(.invisible)) {
-    background-color: var(--color-background-default);
+    background-color: var(--color-background-subsurface);
 }
 
 #transferList .dynamicTable td {
-    padding: 2px;
+    height: 47px;
+    padding: 0 10px;
 }
 
 :root.compact .dynamicTable td {
-    padding-bottom: 4px;
-    padding-top: 4px;
+    height: 27px;
+    padding: 0 8px;
+}
+
+:root.compact #transferList .dynamicTable td {
+    height: 29px;
+    padding: 0 8px;
 }
 
 :root.compact #torrentFilesTableDiv .dynamicTable td,
 :root.compact #bulkRenameFilesTableDiv .dynamicTable td {
-    padding-bottom: 2px;
-    padding-top: 2px;
+    height: 27px;
+    padding: 0 8px;
+}
+
+.dynamicTableDiv table.dynamicTable tbody tr {
+    border-bottom: 1px solid var(--color-border-divider);
+    min-width: 100%;
+    transition: background-color 140ms ease;
+}
+
+.dynamicTableDiv table.dynamicTable tbody tr:last-child {
+    border-bottom: 0;
 }
 
 .dynamicTableDiv table.dynamicTable tbody tr.selected {
-    background-color: var(--color-background-blue);
-    color: var(--color-text-white);
+    background-color: var(--color-background-selected);
+    color: var(--color-text-selected);
 }
 
 .dynamicTableDiv table.dynamicTable tbody tr:hover {
     background-color: var(--color-background-hover);
-    color: var(--color-text-white);
+    color: var(--color-text-strong);
+}
+
+.dynamicTableDiv table.dynamicTable tbody tr.selected:hover {
+    background-color: var(--color-background-selected);
+    color: var(--color-text-selected);
 }
 
 #transferList .stateIcon,
 #torrentCreatorContentView .stateIcon {
     background: left center / contain no-repeat;
-    margin-left: 3px;
-    padding-left: 1.65em;
+    margin-left: 2px;
+    padding-left: 1.75em;
 
     &.stateIconColumn {
-        height: 14px;
+        height: 15px;
         margin: auto;
         padding-left: 0;
-        width: 14px;
+        width: 15px;
     }
 
     &.stateDownloading {
@@ -98,9 +119,11 @@
 #transferList #transferList_pad {
     /* override for default mocha inline style */
     display: flex !important;
+    padding: 4px 12px 0 0;
 }
 
 .dynamicTable {
+    border-collapse: separate;
     border-spacing: 0;
     padding: 0;
     table-layout: fixed;
@@ -108,21 +131,39 @@
 }
 
 .dynamicTable th {
-    border-right: 1px solid var(--color-border-default);
-    padding: 4px 2px;
+    border-right: 0;
+    color: var(--color-text-default);
+    font-size: 13px;
+    font-weight: 400;
+    height: 36px;
+    padding: 0 10px;
+    vertical-align: middle;
     white-space: nowrap;
+}
+
+:root.compact .dynamicTable th {
+    height: 30px;
+    padding: 0 8px;
+}
+
+#torrentTrackersTableFixedHeaderDiv th.column_url {
+    padding-left: calc(10px + var(--icon-size, 15px) + 5px);
+}
+
+:root.compact #torrentTrackersTableFixedHeaderDiv th.column_url {
+    padding-left: calc(8px + var(--icon-size, 13px) + 5px);
 }
 
 .dynamicTable tr:hover {
     cursor: pointer;
 }
 
-.dynamicTable tr:is(:hover, .selected) img:not(.flags) {
-    filter: var(--color-icon-hover);
-}
-
 .dynamicTable td {
-    padding: 4px 2px;
+    color: var(--color-text-strong);
+    font-variant-numeric: tabular-nums;
+    height: 39px;
+    padding: 0 10px;
+    vertical-align: middle;
     white-space: nowrap;
 }
 
@@ -135,9 +176,11 @@
 
 .dynamicTable th.sorted {
     background-image: url("../images/go-up.svg");
-    background-position: right 3px center;
+    background-position: right 6px center;
     background-repeat: no-repeat;
-    background-size: 12px;
+    background-size: 11px;
+    color: var(--color-text-strong);
+    padding-right: 22px;
 }
 
 .dynamicTable th.sorted.reverse {
@@ -157,6 +200,7 @@ div:has(> div.dynamicTableDiv):not(.invisible) {
 }
 
 .dynamicTableFixedHeaderDiv {
+    background-color: var(--color-background-default);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -164,17 +208,37 @@ div:has(> div.dynamicTableDiv):not(.invisible) {
 
 /* opaque background on the header table so body rows don't show through when scrolling under it */
 .dynamicTableFixedHeaderDiv table {
-    background-color: var(--color-background-primary);
+    background-color: var(--color-background-default);
+    border-left: 1px solid transparent;
+    border-right: 1px solid transparent;
 }
 
 #propertiesPanel .dynamicTableFixedHeaderDiv,
-#torrentsTableFixedHeaderDiv {
-    border-bottom: 1px solid var(--color-border-default);
+#torrentsTableFixedHeaderDiv,
+.dynamicTableFixedHeaderDiv {
+    border-bottom: 0;
 }
 
 .dynamicTableDiv {
+    background-color: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xl);
     flex-grow: 1;
     overflow: auto;
+    padding: 4px;
+}
+
+.dynamicTableDiv > table.dynamicTable {
+    background-color: var(--color-background-surface);
+    border: 1px solid var(--color-border-surface);
+    border-radius: var(--radius-lg);
+    min-height: calc(100% - 36px);
+    min-width: 100%;
+    overflow: hidden;
+}
+
+:root.compact .dynamicTableDiv > table.dynamicTable {
+    min-height: calc(100% - 30px);
 }
 
 /* Trackers table */

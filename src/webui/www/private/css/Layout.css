@@ -19,6 +19,7 @@ Required by:
 ---------------------------------------------------------------- */
 
 #desktop {
+    background-color: var(--color-background-shell);
     cursor: default; /* Fix for issue in IE7. IE7 wants to use the I-bar text cursor */
     height: 100%;
     min-height: 100%;
@@ -27,22 +28,34 @@ Required by:
     position: relative;
 }
 
+#desktopHeader {
+    background-color: var(--color-background-shell);
+}
+
 /* Navbar */
 
 #desktopNavbar {
-    background-color: var(--color-background-default);
-    overflow: hidden; /* Remove this line if you want the menu to be backward compatible with Firefox 2 */
+    background-color: var(--color-background-shell);
+    height: 40px;
+    padding: 4px 8px;
+}
+
+#desktopNavbar > ul {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    height: 100%;
 }
 
 #desktopNavbar ul {
-    font-size: 12px;
+    font-size: 13px;
     margin: 0;
     padding: 0;
     user-select: none;
 }
 
 #desktopNavbar > ul > li {
-    float: left;
+    float: none;
 }
 
 #desktopNavbar a {
@@ -50,37 +63,40 @@ Required by:
 }
 
 #desktopNavbar ul li a {
+    border-radius: var(--radius-sm);
     color: var(--color-text-default);
-    font-weight: normal;
-    padding: 4px 10px;
+    font-weight: 400;
+    padding: 5px 10px;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
 }
 
 #desktopNavbar ul li a:hover {
-    background-color: var(--color-background-hover);
-    color: var(--color-text-white);
-}
-
-#desktopNavbar a:hover img {
-    filter: var(--color-icon-hover);
+    background-color: var(--color-background-shell-hover);
+    color: var(--color-text-strong);
 }
 
 #desktopNavbar ul li a.arrow-right::after,
 #desktopNavbar ul li a:hover.arrow-right::after {
-    border: solid currentcolor;
-    border-width: 0 2px 2px 0;
+    border: solid var(--color-text-muted);
+    border-width: 0 1.5px 1.5px 0;
     content: "";
     display: inline-block;
-    padding: 2px;
+    padding: 2.5px;
     position: absolute;
-    right: 6px;
+    right: 8px;
     top: 50%;
     transform: rotate(-45deg) translateY(-50%);
 }
 
 #desktopNavbar li ul {
-    background-color: var(--color-background-default);
+    background-color: var(--color-background-surface);
     border: 1px solid var(--color-border-default);
+    border-radius: 10px;
+    box-shadow: var(--shadow-popover);
     left: -999em;
+    padding: 4px;
     position: absolute;
     z-index: 8000;
 }
@@ -94,7 +110,7 @@ Required by:
 
 #desktopNavbar li ul ul {
     /* third-and-above-level lists */
-    margin: -22px 0 0 163px;
+    margin: -30px 0 0 164px;
 }
 
 #desktopNavbar li ul li .check {
@@ -110,17 +126,19 @@ Required by:
 
 #desktopNavbar li ul li a,
 #desktopNavbar li ul li div.anchor {
-    color: var(--color-text-default);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-strong);
     font-weight: normal;
-    min-width: 155px;
-    padding: 4px 10px 4px 23px;
+    min-width: 172px;
+    padding: 6px 12px 6px 26px;
     position: relative;
+    transition: background-color var(--transition-fast);
 }
 
 #desktopNavbar li ul li a:hover,
 #desktopNavbar li ul li div.anchor:hover {
     background-color: var(--color-background-hover);
-    color: var(--color-text-white);
+    color: var(--color-text-strong);
 }
 
 /* lists nested under hovered list items */
@@ -139,38 +157,63 @@ Required by:
 }
 
 li.divider {
-    border-top: 1px solid var(--color-border-default);
-    margin-top: 2px;
-    padding-top: 3px;
+    border-top: 1px solid var(--color-border-divider);
+    margin-top: 4px;
+    padding-top: 4px;
 }
 
 #pageWrapper {
-    border-bottom: 1px solid var(--color-border-default);
-    border-top: 1px solid var(--color-border-default);
-    overflow: hidden; /* This can be set to hidden or auto */
+    background-color: var(--color-background-primary);
+    border-bottom: 0;
+    border-top: 0;
+    overflow: visible;
     position: relative;
 }
 
+body:has(#desktopFooterWrapper:not(.invisible)) #filtersColumn,
+body:has(#desktopFooterWrapper:not(.invisible)) #filtersColumn_handle {
+    height: calc(100% + 36px) !important;
+    z-index: 3;
+}
+
+body:has(#desktopFooterWrapper:not(.invisible)) #filtersColumn .panelWrapper,
+body:has(#desktopFooterWrapper:not(.invisible)) #filtersColumn #Filters {
+    height: 100% !important;
+}
+
 #propertiesPanel_header {
-    height: 28px;
+    background-color: var(--color-background-primary);
+    border-bottom: 0;
+    height: 44px;
 }
 
 /* Footer */
 
 #desktopFooterWrapper {
+    background-color: var(--color-background-primary);
     bottom: 0;
-    height: 28px;
+    height: 36px;
     left: 0;
     overflow: hidden;
     position: absolute;
     width: 100%;
+    z-index: 2;
 }
 
 #desktopFooter {
-    font-family: Verdana, Arial, Helvetica, sans-serif;
-    font-size: 11px;
-    height: 28px;
-    padding: 2px;
+    align-items: center;
+    color: var(--color-text-default);
+    display: flex;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    height: 36px;
+    justify-content: flex-end;
+    padding: 0 12px;
+}
+
+#desktopFooter > table {
+    margin-left: auto;
 }
 
 /* Panel Layout
@@ -179,6 +222,7 @@ li.divider {
 /* Columns */
 
 .column {
+    background-color: var(--color-background-primary);
     float: left;
     overflow: hidden; /* Required by IE6 */
     position: relative;
@@ -187,7 +231,8 @@ li.divider {
 /* Panels */
 
 .panel {
-    border-bottom: 1px solid var(--color-border-default);
+    background-color: var(--color-background-primary);
+    border-bottom: 0;
     overflow: auto;
     position: relative;
 }
@@ -206,44 +251,70 @@ li.divider {
 }
 
 .panel-header {
-    border-bottom: 1px solid var(--color-border-default);
+    background-color: var(--color-background-primary);
+    border-bottom: 1px solid var(--color-border-divider);
     overflow: hidden;
     position: relative;
 }
 
 .panel-headerContent {
-    padding-top: 2px;
+    padding: 4px 8px;
 }
 
 .panel-header h2 {
+    color: var(--color-text-strong);
     display: inline-block;
     font-size: 12px;
+    font-weight: 600;
     height: 22px;
     overflow: hidden;
     padding: 3px 8px 0;
 }
 
 .panel-collapse {
-    background: url("../images/collapse.svg") center/16px no-repeat;
+    background: url("../images/collapse.svg") center / 14px no-repeat;
+    border-radius: var(--radius-sm);
+    opacity: 0.72;
+    transition:
+        opacity var(--transition-fast),
+        background-color var(--transition-fast);
 }
 
 .panel-expand {
-    background: url("../images/collapse.svg") center/16px no-repeat;
+    background: url("../images/collapse.svg") center / 14px no-repeat;
+    border-radius: var(--radius-sm);
+    opacity: 0.72;
     transform: rotate(180deg);
+    transition:
+        opacity var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.panel-collapse:hover,
+.panel-expand:hover {
+    background-color: var(--color-background-hover);
+    opacity: 1;
 }
 
 .icon16 {
     cursor: pointer;
-    margin: 4px 0 0 2px;
+    margin: 2px 0 0 2px;
 }
 
 /* Column and Panel Handles */
 
 .horizontalHandle {
+    background-color: var(--color-background-primary);
     font-size: 1px;
-    height: 4px;
+    height: 12px;
     line-height: 1px;
     overflow: hidden;
+    position: relative;
+    transition: background-color var(--transition-fast);
+}
+
+.horizontalHandle:hover {
+    background-color: var(--color-background-hover);
 }
 
 .horizontalHandle.detached .handleIcon {
@@ -251,43 +322,54 @@ li.divider {
 }
 
 .horizontalHandle .handleIcon {
-    background: url("../images/handle-icon-horizontal.svg") center center
-        no-repeat;
-    height: 6px;
-    margin: 0 auto;
+    background: var(--color-border-default);
+    border-radius: 9999px;
+    height: 4px;
+    margin: 4px auto 0;
     overflow: hidden;
+    width: 128px;
 }
 
 .columnHandle {
-    background: url("../images/handle-icon.svg") center center no-repeat;
-    border: 1px solid var(--color-border-default);
-    border-bottom: 0;
-    border-top: 0;
+    background-color: var(--color-background-primary);
+    background-image: none;
+    border-left: 0;
+    border-right: 0;
     float: left;
     min-height: 10px;
     overflow: hidden;
+    position: relative;
+    transition: background-color var(--transition-fast);
     width: 8px;
+}
+
+.columnHandle:hover {
+    background-color: var(--color-background-hover);
 }
 
 /* Toolboxes */
 
 .toolbox {
+    align-items: center;
+    display: inline-flex;
     float: right;
-    height: 24px;
-    margin-top: 1px;
+    height: 30px;
+    margin-top: 0;
     overflow: hidden;
-    padding: 0 5px;
+    padding: 0 4px;
     text-align: right;
 }
 
 /* Have to specify div here for IE6's sake */
 div.toolbox.divider {
-    background: url("../images/toolbox-divider.svg") repeat-y;
+    background: none;
+    border-left: 1px solid var(--color-border-divider);
     padding-left: 8px;
 }
 
 .toolbox img.disabled {
     cursor: default;
+    opacity: 0.4;
 }
 
 #spinner {
@@ -299,12 +381,14 @@ div.toolbox.divider {
 
 #desktopFooter td {
     text-align: left;
-    vertical-align: top;
+    vertical-align: middle;
 }
 
 td.speedLabel {
+    color: var(--color-text-strong);
     cursor: pointer;
-    min-width: 18em;
+    min-width: auto;
+    white-space: nowrap;
 }
 
 #freeSpaceOnDisk {
