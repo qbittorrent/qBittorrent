@@ -2634,10 +2634,12 @@ void SessionImpl::banIP(const QString &ip)
     const std::optional<Utils::Net::IPRange> ipRange = Utils::Net::parseIPRange(ip);
     if (!ipRange)
         return;
+
     const lt::address firstAddr = lt::make_address(ipRange.value().first.toString().toLatin1().constData(), ec);
     Q_ASSERT(!ec);
     if (ec) [[unlikely]]
         return;
+
     const lt::address lastAddr = lt::make_address(ipRange.value().second.toString().toLatin1().constData(), ec);
     Q_ASSERT(!ec);
     if (ec) [[unlikely]]
