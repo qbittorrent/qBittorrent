@@ -88,7 +88,7 @@ QVariant HtmlBrowser::loadResource(const int type, const QUrl &name)
         return QTextBrowser::loadResource(type, name);
 
     const QUrl url = document()->baseUrl().resolved(name);
-    if ((url.scheme() != u"http") && (url.scheme() != u"https"))
+    if (const QString scheme = url.scheme(); (scheme != u"http") && (scheme != u"https"))
         return QTextBrowser::loadResource(type, name);
 
     if (m_failedResources.contains(url))

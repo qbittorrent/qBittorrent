@@ -744,10 +744,10 @@ void RSSWidget::renderArticle(const RSS::Article *article) const
     if (!baseUrl.isEmpty() && baseUrl.isRelative())
         baseUrl = QUrl(article->feed()->url()).resolved(baseUrl);
 
-    if (!baseUrl.isValid() || baseUrl.host().isEmpty()
-        || ((baseUrl.scheme() != u"http") && (baseUrl.scheme() != u"https")))
+    if (const QString scheme = baseUrl.scheme(); !baseUrl.isValid() || baseUrl.host().isEmpty()
+        || ((scheme != u"http") && (scheme != u"https")))
     {
-        baseUrl = QUrl(article->feed()->url());
+        baseUrl.setUrl(article->feed()->url());
     }
 
     baseUrl = baseUrl.adjusted(QUrl::RemoveUserInfo | QUrl::RemoveQuery | QUrl::RemoveFragment);

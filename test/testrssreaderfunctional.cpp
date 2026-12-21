@@ -66,7 +66,7 @@ private slots:
         QCOMPARE(replies.size(), expected.size());
         for (const QUrl &url : expected)
         {
-            QVERIFY(std::any_of(replies.cbegin(), replies.cend(), [&url](const QNetworkReply *reply)
+            QVERIFY(std::ranges::any_of(replies, [&url](const QNetworkReply *reply)
             {
                 return reply->request().url() == url;
             }));
