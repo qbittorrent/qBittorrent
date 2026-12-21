@@ -34,6 +34,13 @@
 #include <QPushButton>
 #include <QSpacerItem>
 
+#ifdef Q_OS_MACOS
+#include <QOperatingSystemVersion>
+#include <QStyle>
+#include <QStyleOptionButton>
+#include <QStylePainter>
+#endif
+
 #include "base/global.h"
 #include "gui/uithememanager.h"
 
@@ -60,6 +67,41 @@ namespace
             if (m_persistentDown)
                 setDown(true);
         }
+
+#ifdef Q_OS_MACOS
+        void paintEvent(QPaintEvent *event) override
+        {
+            // The native style only slightly shades a pressed button, so the selected one is filled
+            // with the accent color instead. Other styles and custom themes are left untouched.
+            if (!m_persistentDown || (style()->name() != u"macos"))
+            {
+                QPushButton::paintEvent(event);
+                return;
+            }
+
+            QStyleOptionButton option;
+            initStyleOption(&option);
+
+            QRect buttonRect = style()->subElementRect(QStyle::SE_PushButtonLayoutItem, &option, this);
+            // Since macOS 26 buttons are vertically centered and there is no space reserved for a shadow
+            if (QOperatingSystemVersion::current() >= QOperatingSystemVersion(QOperatingSystemVersion::MacOS, 26))
+                buttonRect.setBottom(option.rect.bottom() - buttonRect.top());
+
+            const QColor accentColor = option.palette.color(QPalette::Accent);
+            const QColor textColor = (qGray(accentColor.rgb()) > 160) ? Qt::black : Qt::white;
+
+            QStylePainter painter {this};
+            painter.setRenderHint(QPainter::Antialiasing);
+            painter.setPen(Qt::NoPen);
+            painter.setBrush(accentColor);
+            painter.drawRoundedRect(buttonRect, 6, 6);
+
+            // The native style doesn't respect a custom text color
+            const QRect textRect = style()->subElementRect(QStyle::SE_PushButtonContents, &option, this);
+            painter.setPen(textColor);
+            painter.drawText(textRect, (Qt::AlignCenter | Qt::TextHideMnemonic), text());
+        }
+#endif
 
         bool m_persistentDown = false;
     };
