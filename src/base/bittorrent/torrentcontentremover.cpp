@@ -28,9 +28,36 @@
 
 #include "torrentcontentremover.h"
 
+#ifdef Q_OS_MACOS
+#include <unistd.h>
+#endif
+
 #include <QSet>
 
+#ifdef Q_OS_MACOS
+#include <QStorageInfo>
+#endif
+
 #include "base/utils/fs.h"
+
+#ifdef Q_OS_MACOS
+#include "base/logger.h"
+#endif
+
+#ifdef Q_OS_MACOS
+namespace
+{
+    // Returns empty path if the items are moved to the Trash folder located in the user's home folder
+    Path volumeTrashPath(const Path &path)
+    {
+        const QStorageInfo storage {path.data()};
+        if (!storage.isValid() || (storage == QStorageInfo(Utils::Fs::homePath().data())))
+            return {};
+
+        return Path(storage.rootPath()) / Path(u".Trashes"_s) / Path(QString::number(::getuid()));
+    }
+}
+#endif
 
 void BitTorrent::TorrentContentRemover::performJob(const QString &torrentName, const Path &basePath
         , const PathList &fileNames, const TorrentContentRemoveOption option)
@@ -44,6 +71,11 @@ void BitTorrent::TorrentContentRemover::performJob(const QString &torrentName, c
             return ((option == TorrentContentRemoveOption::MoveToTrash)
                     ? Utils::Fs::moveFileToTrash : Utils::Fs::removeFile)(filePath);
         };
+
+#ifdef Q_OS_MACOS
+        const Path trashPath = (option == TorrentContentRemoveOption::MoveToTrash) ? volumeTrashPath(basePath) : Path();
+        const bool isTrashMissing = !trashPath.isEmpty() && !trashPath.exists();
+#endif
 
         if (option == TorrentContentRemoveOption::MoveToTrash)
         {
@@ -69,6 +101,17 @@ void BitTorrent::TorrentContentRemover::performJob(const QString &torrentName, c
 
         for (const Path &topLevelFolder : asConst(topLevelFolders))
             Utils::Fs::smartRemoveEmptyFolderTree(basePath / topLevelFolder);
+
+#ifdef Q_OS_MACOS
+        // Finder looks for the Trash folder of a volume only when the volume is being mounted,
+        // so it isn't aware of the folder that has just been created
+        if (isTrashMissing && trashPath.exists())
+        {
+            LogMsg(tr("Torrent content was moved to Trash, but Finder may not show it until the volume is reconnected"
+                    " or another item on it is moved to Trash using Finder. Torrent: \"%1\". Trash location: \"%2\"")
+                .arg(torrentName, trashPath.toString()), Log::WARNING);
+        }
+#endif
     }
 
     emit jobFinished(torrentName, errorMessage);
