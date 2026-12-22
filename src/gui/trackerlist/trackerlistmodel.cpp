@@ -531,7 +531,7 @@ QVariant TrackerListModel::headerData(const int section, const Qt::Orientation o
         case COL_TIMES_DOWNLOADED:
         case COL_NEXT_ANNOUNCE:
         case COL_MIN_ANNOUNCE:
-            return QVariant {Qt::AlignRight | Qt::AlignVCenter};
+            return QVariant {Qt::AlignAbsolute | Qt::AlignRight | Qt::AlignVCenter};
         default:
             return {};
         }
@@ -577,7 +577,7 @@ QVariant TrackerListModel::data(const QModelIndex &index, const int role) const
         case COL_TIMES_DOWNLOADED:
         case COL_NEXT_ANNOUNCE:
         case COL_MIN_ANNOUNCE:
-            return QVariant {Qt::AlignRight | Qt::AlignVCenter};
+            return QVariant {Qt::AlignAbsolute | Qt::AlignRight | Qt::AlignVCenter};
         default:
             return {};
         }

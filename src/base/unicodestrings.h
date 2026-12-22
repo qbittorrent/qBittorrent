@@ -42,7 +42,7 @@ inline const QString C_INFINITY = u"∞"_s;
 inline const QString C_UTP = u"μTP"_s;
 
 inline const QString C_LOCALE_ALBANIAN = u"Shqip"_s;
-inline const QString C_LOCALE_ARABIC = u"عربي"_s;
+inline const QString C_LOCALE_ARABIC = u"العربية"_s;
 inline const QString C_LOCALE_ARMENIAN = u"Հայերեն"_s;
 inline const QString C_LOCALE_AZERBAIJANI = u"Azərbaycan dili"_s;
 inline const QString C_LOCALE_BASQUE = u"Euskara"_s;

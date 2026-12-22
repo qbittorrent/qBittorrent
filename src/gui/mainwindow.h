@@ -150,6 +150,7 @@ private slots:
     void on_actionSearchWidget_triggered();
     void on_actionRSSReader_triggered();
     void on_actionSpeedInTitleBar_triggered();
+    void on_actionAlwaysOnTop_triggered(bool checked);
     void on_actionTopToolBar_triggered();
     void on_actionShowStatusbar_triggered();
     void on_actionShowFiltersSidebar_triggered(bool checked);

@@ -120,10 +120,10 @@ private:
 
     // Methods
     bool applySettings();
-    void saveOptions() const;
+    void saveOptions();
 
     void loadBehaviorTabOptions();
-    void saveBehaviorTabOptions() const;
+    void saveBehaviorTabOptions();
 
     void loadDownloadsTabOptions();
     void saveDownloadsTabOptions() const;
@@ -211,6 +211,7 @@ private:
     AdvancedSettings *m_advancedSettings = nullptr;
 
     bool m_refreshingIpFilter = false;
+    bool m_localeChanged = false;
 
 #ifndef DISABLE_WEBUI
     QString m_currentAPIKey;

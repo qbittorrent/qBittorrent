@@ -1222,7 +1222,7 @@ void Application::initializeTranslation()
 
     loadTranslation(localeStr);
 #ifndef DISABLE_GUI
-    if (localeStr.startsWith(u"ar") || localeStr.startsWith(u"he"))
+    if (QLocale(localeStr).textDirection() == Qt::RightToLeft)
     {
         qDebug("Right to Left mode");
         setLayoutDirection(Qt::RightToLeft);
@@ -1426,6 +1426,28 @@ bool Application::loadTranslation(const QString &locale)
     }
 
     return success;
+}
+
+void Application::reloadUI()
+{
+#ifndef DISABLE_GUI
+    const QString locale = Preferences::instance()->getLocale();
+    loadTranslation(locale);
+    setLayoutDirection((QLocale(locale).textDirection() == Qt::RightToLeft)
+        ? Qt::RightToLeft : Qt::LeftToRight);
+
+    if (!m_window)
+        return;
+
+    const bool wasVisible = m_window->isVisible();
+    const bool wasMinimized = m_window->isMinimized();
+    const WindowState state = wasMinimized ? WindowState::Minimized
+        : (wasVisible ? WindowState::Normal : WindowState::Hidden);
+
+    m_window->cleanup();
+    delete m_window;
+    m_window = new MainWindow(this, state, instanceName());
+#endif
 }
 
 qint64 Application::launchTimeSecsSinceEpoch() const

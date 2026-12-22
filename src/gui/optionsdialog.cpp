@@ -34,8 +34,20 @@
 #include <chrono>
 #include <limits>
 
+#include <QAbstractItemView>
 #include <QApplication>
 #include <QClipboard>
+#include <QColor>
+#include <QFrame>
+#include <QLayout>
+#include <QListView>
+#include <QPainter>
+#include <QPalette>
+#include <QScreen>
+#include <QStyle>
+#include <QStyledItemDelegate>
+#include <QTimer>
+#include <QVBoxLayout>
 #include <QDebug>
 #include <QDesktopServices>
 #include <QDialogButtonBox>
@@ -115,6 +127,137 @@ namespace
         return ret;
     }
 
+    class LanguageItemDelegate final : public QStyledItemDelegate
+    {
+    public:
+        using QStyledItemDelegate::QStyledItemDelegate;
+
+        QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override
+        {
+            QSize size = QStyledItemDelegate::sizeHint(option, index);
+            size.setHeight(38);
+            return size;
+        }
+
+        void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override
+        {
+            QStyleOptionViewItem opt = option;
+            initStyleOption(&opt, index);
+
+            const QColor base = opt.palette.color(QPalette::Base);
+            const QColor text = opt.palette.color(QPalette::Text);
+            const bool dark = base.lightness() < 128;
+            const bool selected = opt.state.testFlag(QStyle::State_Selected);
+            const bool hovered = opt.state.testFlag(QStyle::State_MouseOver);
+
+            painter->save();
+            painter->setRenderHint(QPainter::Antialiasing, true);
+
+            if (selected || hovered)
+            {
+                const QColor bg = selected
+                    ? (dark ? base.lighter(140) : base.darker(120))
+                    : (dark ? base.lighter(125) : base.darker(112));
+                painter->fillRect(opt.rect, bg);
+            }
+
+            painter->setPen(text);
+            painter->setFont(opt.font);
+            const Qt::Alignment alignment = QStyle::visualAlignment(opt.direction, Qt::AlignLeft | Qt::AlignVCenter);
+            painter->drawText(opt.rect.adjusted(16, 0, -12, 0), alignment, opt.text);
+            painter->restore();
+        }
+    };
+
+    class LanguageComboBox final : public QComboBox
+    {
+    public:
+        explicit LanguageComboBox(QWidget *parent = nullptr)
+            : QComboBox(parent)
+        {
+        }
+
+        void showPopup() override
+        {
+            if (!m_popup)
+                createPopup();
+
+            const QModelIndex current = model()->index(currentIndex(), 0);
+            m_view->setCurrentIndex(current);
+            m_view->scrollTo(current, QAbstractItemView::PositionAtCenter);
+
+            const QSize popupSize(260, (8 * 38) + 20);
+            const QPoint below = mapToGlobal(QPoint(0, height()));
+            const QRect screenRect = screen()->availableGeometry();
+            int y = below.y();
+            if ((y + popupSize.height()) > screenRect.bottom())
+                y = mapToGlobal(QPoint(0, 0)).y() - popupSize.height();
+
+            m_popup->setGeometry(below.x(), y, popupSize.width(), popupSize.height());
+            m_popup->show();
+            m_view->setFocus();
+        }
+
+        void hidePopup() override
+        {
+            if (m_popup)
+                m_popup->hide();
+            QComboBox::hidePopup();
+        }
+
+    private:
+        void createPopup()
+        {
+            m_popup = new QFrame(this, Qt::Popup);
+            m_popup->setFrameShape(QFrame::NoFrame);
+
+            auto *layout = new QVBoxLayout(m_popup);
+            layout->setContentsMargins(0, 0, 0, 0);
+
+            m_view = new QListView(m_popup);
+            m_view->setModel(model());
+            m_view->setItemDelegate(new LanguageItemDelegate(m_view));
+            m_view->setFrameShape(QFrame::NoFrame);
+            m_view->setMouseTracking(true);
+            m_view->setUniformItemSizes(true);
+            m_view->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+            m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+            m_view->setFixedSize(260, (8 * 38) + 20);
+
+            const QPalette pal = palette();
+            const QColor base = pal.color(QPalette::Base);
+            const QColor text = pal.color(QPalette::Text);
+            const bool dark = base.lightness() < 128;
+            const QColor border = dark ? base.lighter(150) : base.darker(130);
+            const QString viewStyle = QStringLiteral(
+                "QListView {"
+                " background-color: %1;"
+                " color: %2;"
+                " border: 1px solid %3;"
+                " padding: 8px;"
+                " outline: 0;"
+                "}"
+            ).arg(base.name(), text.name(), border.name());
+            m_view->setStyleSheet(viewStyle);
+
+            layout->addWidget(m_view);
+
+            connect(m_view, &QListView::clicked, this, [this](const QModelIndex &index)
+            {
+                setCurrentIndex(index.row());
+                hidePopup();
+            });
+            connect(m_view, &QListView::activated, this, [this](const QModelIndex &index)
+            {
+                setCurrentIndex(index.row());
+                hidePopup();
+            });
+        }
+
+        QFrame *m_popup = nullptr;
+        QListView *m_view = nullptr;
+    };
+
     class WheelEventEater final : public QObject
     {
     public:
@@ -168,6 +311,20 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     m_ui->setupUi(this);
     Utils::Gui::nameNestedGroupBoxes(this);
     m_applyButton = m_ui->buttonBox->button(QDialogButtonBox::Apply);
+
+    // Replace the language combo box with one that has a compact scrollable popup
+    if (QComboBox *oldCombo = m_ui->comboLanguage)
+    {
+        auto *newCombo = new LanguageComboBox(oldCombo->parentWidget());
+        newCombo->setObjectName(oldCombo->objectName());
+        newCombo->setSizePolicy(oldCombo->sizePolicy());
+        newCombo->setMinimumSize(oldCombo->minimumSize());
+        newCombo->setMaximumSize(oldCombo->maximumSize());
+        if (QLayout *layout = oldCombo->parentWidget()->layout())
+            layout->replaceWidget(oldCombo, newCombo);
+        oldCombo->deleteLater();
+        m_ui->comboLanguage = newCombo;
+    }
 
 #ifdef Q_OS_UNIX
     setWindowTitle(tr("Preferences"));
@@ -225,7 +382,17 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     connect(m_applyButton, &QPushButton::clicked, this, [this]
     {
         if (applySettings())
+        {
             m_applyButton->setEnabled(false);
+            if (m_localeChanged)
+            {
+                accept();
+                QTimer::singleShot(0, qApp, [application = this->app()]()
+                {
+                    application->reloadUI();
+                });
+            }
+        }
     });
 
     // disable mouse wheel event on widgets to avoid misselection
@@ -478,16 +645,17 @@ void OptionsDialog::loadBehaviorTabOptions()
     connect(m_ui->checkBoxPerformanceWarning, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
 }
 
-void OptionsDialog::saveBehaviorTabOptions() const
+void OptionsDialog::saveBehaviorTabOptions()
 {
     auto *pref = Preferences::instance();
     auto *session = BitTorrent::Session::instance();
 
-    // Load the translation
+    // A language change requires recreating the UI with the new translator,
+    // so request an application restart instead of partially retranslating.
     if (const QString locale = getLocale(); locale != pref->getLocale())
     {
         pref->setLocale(locale);
-        app()->loadTranslation(locale);
+        m_localeChanged = true;
     }
 
     pref->setStyle(m_ui->comboStyle->currentData().toString());
@@ -1679,7 +1847,7 @@ void OptionsDialog::showEvent(QShowEvent *e)
     loadSplitterState();
 }
 
-void OptionsDialog::saveOptions() const
+void OptionsDialog::saveOptions()
 {
     auto *pref = Preferences::instance();
 
@@ -1829,6 +1997,14 @@ void OptionsDialog::on_buttonBox_accepted()
     }
 
     accept();
+
+    if (m_localeChanged)
+    {
+        QTimer::singleShot(0, qApp, [application = app()]()
+        {
+            application->reloadUI();
+        });
+    }
 }
 
 bool OptionsDialog::applySettings()

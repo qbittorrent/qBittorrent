@@ -99,6 +99,8 @@ public:
     void setConfirmOnExit(bool confirm);
     bool speedInTitleBar() const;
     void showSpeedInTitleBar(bool show);
+    bool isAlwaysOnTop() const;
+    void setAlwaysOnTop(bool enabled);
     bool useAlternatingRowColors() const;
     void setAlternatingRowColors(bool b);
     bool useTorrentStatesColors() const;

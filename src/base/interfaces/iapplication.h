@@ -66,6 +66,7 @@ public:
     virtual void setInstanceName(const QString &name) = 0;
 
     virtual bool loadTranslation(const QString &locale) = 0;
+    virtual void reloadUI() = 0;
 
     virtual qint64 launchTimeSecsSinceEpoch() const = 0;
 
