@@ -173,6 +173,19 @@ void Preferences::showSpeedInTitleBar(const bool show)
     setValue(u"Preferences/General/SpeedInTitleBar"_s, show);
 }
 
+bool Preferences::isAlwaysOnTop() const
+{
+    return value(u"Preferences/General/AlwaysOnTop"_s, false);
+}
+
+void Preferences::setAlwaysOnTop(const bool enabled)
+{
+    if (enabled == isAlwaysOnTop())
+        return;
+
+    setValue(u"Preferences/General/AlwaysOnTop"_s, enabled);
+}
+
 bool Preferences::useAlternatingRowColors() const
 {
     return value(u"Preferences/General/AlternatingRowColors"_s, true);

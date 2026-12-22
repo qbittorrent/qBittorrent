@@ -115,6 +115,7 @@
     <addaction name="actionShowStatusbar"/>
     <addaction name="actionShowFiltersSidebar"/>
     <addaction name="actionSpeedInTitleBar"/>
+    <addaction name="actionAlwaysOnTop"/>
     <addaction name="separator"/>
     <addaction name="actionSearchWidget"/>
     <addaction name="actionRSSReader"/>
@@ -337,6 +338,17 @@
    </property>
    <property name="toolTip">
     <string>Show Transfer Speed in Title Bar</string>
+   </property>
+  </action>
+  <action name="actionAlwaysOnTop">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Always on &amp;Top</string>
+   </property>
+   <property name="toolTip">
+    <string>Keep qBittorrent Above Other Windows</string>
    </property>
   </action>
   <action name="actionRSSReader">
