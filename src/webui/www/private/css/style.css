@@ -174,10 +174,6 @@ body:not(:has(#desktop)) {
     background-color: var(--color-background-popup);
 }
 
-.aside {
-    width: 300px;
-}
-
 .invisible {
     display: none;
 }
@@ -302,17 +298,6 @@ hr {
 
 #properties {
     background-color: var(--color-background-default);
-}
-
-a.propButton {
-    border: 1px solid rgb(85 81 91);
-    margin-left: 3px;
-    margin-right: 3px;
-    padding: 2px;
-}
-
-a.propButton img {
-    margin-bottom: -4px;
 }
 
 .scrollableMenu {
@@ -502,8 +487,11 @@ a.propButton img {
     background-size: 1.5em;
     border: 1px solid var(--color-border-default);
     border-radius: 3px;
+    box-sizing: border-box;
+    height: 26px;
     min-width: 170px;
     padding: 2px 2px 2px 25px;
+    vertical-align: middle;
 }
 
 #torrentsFilterRegexBox {
@@ -520,7 +508,7 @@ a.propButton img {
     cursor: pointer;
     display: inline-block;
     height: 26px;
-    margin-bottom: -9px;
+    vertical-align: middle;
     width: 26px;
 }
 
@@ -534,12 +522,16 @@ a.propButton img {
     border-radius: 4px;
     display: inline-block;
     height: 26px;
-    margin-bottom: -9px;
+    vertical-align: middle;
     width: 26px;
 }
 
+/* vertical padding would make Safari clip the text at this height */
 #torrentsFilterSelect {
-    padding: 2px 4px;
+    box-sizing: border-box;
+    height: 26px;
+    padding: 0 4px;
+    vertical-align: middle;
 }
 
 #torrentFilesFilterToolbar {

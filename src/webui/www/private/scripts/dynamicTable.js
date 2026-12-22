@@ -962,6 +962,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 startRow = Math.max(0, startRow - 1);
             const endRow = Math.min((startRow + visibleRowCount), rows.length);
 
+            const hadFocus = this.dynamicTableDiv.contains(document.activeElement);
             const elements = [];
             for (let i = startRow; i < endRow; ++i) {
                 const row = rows[i];
@@ -971,14 +972,27 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const position = i - startRow;
                 // reuse existing elements
                 let element = this.cachedElements[position];
-                if (element !== undefined)
+                if (element !== undefined) {
+                    // Keep recycled rows detached while their identity changes.
+                    if (element.rowId !== row.rowId)
+                        element.remove();
                     this.updateRowElement(element, row.rowId, offset);
-                else
+                }
+                else {
                     element = this.cachedElements[position] = this.createRowElement(row, offset);
+                }
                 elements.push(element);
             }
-            const hadFocus = this.dynamicTableDiv.contains(document.activeElement);
-            this.tableBody.replaceChildren(...elements);
+
+            // Keep unchanged row nodes attached so a refresh does not interrupt a click.
+            const tableRows = this.tableBody.children;
+            for (const [index, element] of elements.entries()) {
+                const current = tableRows[index];
+                if (element !== current)
+                    this.tableBody.insertBefore(element, (current ?? null));
+            }
+            while (tableRows.length > elements.length)
+                this.tableBody.lastElementChild.remove();
 
             // update row classes
             this.setRowClass();
@@ -1152,6 +1166,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("reannounce", "", "QBT_TR_JS(Reannounce In)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("private", "", "QBT_TR_JS(Private)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("super_seeding", "", "QBT_TR_JS(Super Seeding)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("auto_tmm", "", "QBT_TR_JS(Management Mode)QBT_TR[CONTEXT=TransferListModel]", 100, false);
 
             this.columns["state_icon"].dataProperties[0] = "state";
             this.columns["name"].dataProperties.push("state");
@@ -1554,6 +1569,15 @@ window.qBittorrent.DynamicTable ??= (() => {
             // private, super_seeding
             this.columns["private"].updateTd = displayYesNo;
             this.columns["super_seeding"].updateTd = displayYesNo;
+
+            // auto_tmm
+            this.columns["auto_tmm"].updateTd = function(td, row) {
+                const string = (this.getRowValue(row) === true)
+                    ? "QBT_TR_JS(Automatic)QBT_TR[CONTEXT=TransferListModel]"
+                    : "QBT_TR_JS(Manual)QBT_TR[CONTEXT=TransferListModel]";
+                td.textContent = string;
+                td.title = string;
+            };
         }
 
         applyFilter(row, filterName, category, tag, trackerHost, filterTerms) {

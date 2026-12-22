@@ -716,13 +716,7 @@ void Application::runExternalProgram(const QString &programTemplate, const BitTo
     {
         // strip redundant quotes
         if (arg.startsWith(u'"') && arg.endsWith(u'"'))
-        {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
             arg.slice(1, (arg.size() - 2));
-#else
-            arg.removeLast().removeFirst();
-#endif
-        }
 
         arg = replaceVariables(arg);
     }
@@ -847,7 +841,15 @@ void Application::allTorrentsFinished()
     }
     else
     {
-        if (!ShutdownConfirmDialog::askForConfirmation(m_window, action)) return;
+        // the dialog runs its own event loop, so this can be called again while it is still showing
+        if (m_shutdownConfirmDialog)
+            return;
+
+        m_shutdownConfirmDialog = new ShutdownConfirmDialog(m_window, action);
+        m_shutdownConfirmDialog->setAttribute(Qt::WA_DeleteOnClose);
+        const bool isConfirmed = (m_shutdownConfirmDialog->exec() == QDialog::Accepted);
+        if (!isConfirmed)
+            return;
     }
 #endif // DISABLE_GUI
 

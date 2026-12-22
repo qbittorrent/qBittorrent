@@ -32,7 +32,6 @@
 #include <algorithm>
 #include <functional>
 
-#include <QtVersionChecks>
 #include <QAction>
 #include <QByteArray>
 #include <QDateTime>
@@ -940,13 +939,9 @@ QList<qreal> AddNewTorrentDialog::TorrentContentAdaptor::filesProgress() const
     return QList<qreal>(filesCount(), 0);
 }
 
-QFuture<QList<qreal> > AddNewTorrentDialog::TorrentContentAdaptor::fetchAvailableFileFractions() const
+QFuture<QList<qreal>> AddNewTorrentDialog::TorrentContentAdaptor::fetchAvailableFileFractions() const
 {
-#if (QT_VERSION >= QT_VERSION_CHECK(6, 6, 0))
     return QtFuture::makeReadyValueFuture(QList<qreal>(filesCount(), 0));
-#else
-    return QtFuture::makeReadyFuture(QList<qreal>(filesCount(), 0));
-#endif
 }
 
 Path AddNewTorrentDialog::TorrentContentAdaptor::actualStorageLocation() const
