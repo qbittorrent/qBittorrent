@@ -2561,7 +2561,10 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
             const qint64 now = QDateTime::currentSecsSinceEpoch();
             if ((now - torrent->lastScrapeRequested()) >= 900) // 15 minutes
             {
-                torrent->nativeHandle().scrape_tracker();
+                const auto nativeHandle = torrent->nativeHandle();
+                const int trackerCount = static_cast<int>(nativeHandle.trackers().size());
+                for (int i = 0; i < trackerCount; ++i)
+                    nativeHandle.scrape_tracker(i);
                 torrent->setLastScrapeRequested(now);
             }
         };
