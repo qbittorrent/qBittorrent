@@ -44,6 +44,7 @@
 #include <QMessageBox>
 #include <QStyleFactory>
 #include <QSystemTrayIcon>
+#include <QTimer>
 
 #ifdef Q_OS_WIN
 #include <QProcess>
@@ -225,7 +226,17 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     connect(m_applyButton, &QPushButton::clicked, this, [this]
     {
         if (applySettings())
+        {
             m_applyButton->setEnabled(false);
+            if (m_localeChanged)
+            {
+                accept();
+                QTimer::singleShot(0, qApp, [application = this->app()]()
+                {
+                    application->reloadUI();
+                });
+            }
+        }
     });
 
     // disable mouse wheel event on widgets to avoid misselection
@@ -478,16 +489,17 @@ void OptionsDialog::loadBehaviorTabOptions()
     connect(m_ui->checkBoxPerformanceWarning, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
 }
 
-void OptionsDialog::saveBehaviorTabOptions() const
+void OptionsDialog::saveBehaviorTabOptions()
 {
     auto *pref = Preferences::instance();
     auto *session = BitTorrent::Session::instance();
 
-    // Load the translation
+    // A language change requires recreating the UI with the new translator,
+    // so reload the main window instead of partially retranslating.
     if (const QString locale = getLocale(); locale != pref->getLocale())
     {
         pref->setLocale(locale);
-        app()->loadTranslation(locale);
+        m_localeChanged = true;
     }
 
     pref->setStyle(m_ui->comboStyle->currentData().toString());
@@ -1679,7 +1691,7 @@ void OptionsDialog::showEvent(QShowEvent *e)
     loadSplitterState();
 }
 
-void OptionsDialog::saveOptions() const
+void OptionsDialog::saveOptions()
 {
     auto *pref = Preferences::instance();
 
@@ -1829,6 +1841,14 @@ void OptionsDialog::on_buttonBox_accepted()
     }
 
     accept();
+
+    if (m_localeChanged)
+    {
+        QTimer::singleShot(0, qApp, [application = app()]()
+        {
+            application->reloadUI();
+        });
+    }
 }
 
 bool OptionsDialog::applySettings()
