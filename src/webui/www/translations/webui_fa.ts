@@ -92,7 +92,7 @@
     </message>
     <message>
         <source>Add torrent</source>
-        <translation type="unfinished" />
+        <translation>افزودن تورنت</translation>
     </message>
     <message>
         <source>Not available</source>
@@ -140,7 +140,7 @@
     </message>
     <message>
         <source>Save as .torrent file</source>
-        <translation type="unfinished" />
+        <translation>ذخیره به‌عنوان فایل .torrent</translation>
     </message>
     <message>
         <source>All</source>
@@ -168,7 +168,7 @@
     </message>
     <message>
         <source>Unable to download torrent file</source>
-        <translation type="unfinished" />
+        <translation>امکان دانلود فایل تورنت وجود ندارد</translation>
     </message>
     <message>
         <source>Info hash v2:</source>
@@ -193,11 +193,12 @@
     <message>
         <source>If set, qBittorrent will assume that all files are present for this torrent and that they all match the hashes in the torrent file. The use case for this mode is if a torrent is created and seeded, or if the user already knows that all the files are complete, this is a way to perform only basic file checks and skip initial hash checks.
 The piece hash will be checked when it is requested for the first time by a peer. If a hash check fails, all files in this torrent will be rechecked.</source>
-        <translation type="unfinished" />
+        <translation>اگر فعال باشد، qBittorrent فرض می‌کند که همه فایل‌های این تورنت موجود هستند و همگی با هش‌های موجود در فایل تورنت مطابقت دارند. کاربرد این حالت زمانی است که یک تورنت ایجاد و سید شده باشد، یا کاربر از قبل بداند که همه فایل‌ها کامل هستند؛ این روشی برای انجام فقط بررسی‌های پایه فایل و صرف‌نظر کردن از بررسی‌های هش اولیه است.
+هش قطعه هنگام اولین درخواست یک همتا بررسی می‌شود. اگر بررسی هش ناموفق باشد، همه فایل‌های این تورنت دوباره بررسی می‌شوند.</translation>
     </message>
     <message>
         <source>Seed mode</source>
-        <translation type="unfinished" />
+        <translation>حالت سید</translation>
     </message>
     <message>
         <source>Download</source>
@@ -205,11 +206,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>%1 free</source>
-        <translation type="unfinished" />
+        <translation>%1 آزاد</translation>
     </message>
     <message>
         <source>%1 needed · %2 free</source>
-        <translation type="unfinished" />
+        <translation>%1 مورد نیاز · %2 آزاد</translation>
     </message>
 </context>
 <context>
@@ -263,7 +264,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>شروع اجباری تورنت‌ها</translation>
     </message>
 </context>
 <context>
@@ -381,19 +382,19 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>qBittorrent client is not reachable</source>
-        <translation type="unfinished" />
+        <translation>کلاینت qBittorrent در دسترس نیست</translation>
     </message>
     <message>
         <source>Global number of upload slots limit must be greater than 0 or disabled.</source>
-        <translation type="unfinished" />
+        <translation>محدودیت تعداد کل جایگاه‌های آپلود باید بزرگ‌تر از 0 باشد یا غیرفعال شود.</translation>
     </message>
     <message>
         <source>Invalid category name:\nPlease do not use any special characters in the category name.</source>
-        <translation type="unfinished" />
+        <translation>نام دسته‌بندی نامعتبر:\nلطفاً از هیچ کاراکتر خاصی در نام دسته‌بندی استفاده نکنید.</translation>
     </message>
     <message>
         <source>Upload rate threshold must be greater than 0.</source>
-        <translation type="unfinished" />
+        <translation>آستانه نرخ آپلود باید بزرگ‌تر از 0 باشد.</translation>
     </message>
     <message>
         <source>Edit</source>
@@ -405,7 +406,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Torrent inactivity timer must be greater than 0.</source>
-        <translation type="unfinished" />
+        <translation>زمان‌سنج عدم فعالیت تورنت باید بزرگ‌تر از 0 باشد.</translation>
     </message>
     <message>
         <source>Saving Management</source>
@@ -413,7 +414,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Download rate threshold must be greater than 0.</source>
-        <translation type="unfinished" />
+        <translation>آستانه نرخ دانلود باید بزرگ‌تر از 0 باشد.</translation>
     </message>
     <message>
         <source>Open documentation</source>
@@ -421,11 +422,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Register to handle magnet links...</source>
-        <translation type="unfinished" />
+        <translation>ثبت برای مدیریت لینک‌های Magnet...</translation>
     </message>
     <message>
         <source>Unable to add peers. Please ensure you are adhering to the IP:port format.</source>
-        <translation type="unfinished" />
+        <translation>امکان افزودن همتاها وجود ندارد. لطفاً اطمینان حاصل کنید که قالب IP:port را رعایت می‌کنید.</translation>
     </message>
     <message>
         <source>Name cannot be empty</source>
@@ -445,7 +446,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>The port used for incoming connections must be between 0 and 65535.</source>
-        <translation type="unfinished" />
+        <translation>پورت مورد استفاده برای اتصالات ورودی باید بین 0 و 65535 باشد.</translation>
     </message>
     <message>
         <source>Original author</source>
@@ -453,35 +454,35 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>The port used for the WebUI must be between 1 and 65535.</source>
-        <translation type="unfinished" />
+        <translation>پورت مورد استفاده برای WebUI باید بین 1 و 65535 باشد.</translation>
     </message>
     <message>
         <source>%1 has been shutdown</source>
-        <translation type="unfinished" />
+        <translation>%1 خاموش شد</translation>
     </message>
     <message>
         <source>JavaScript Required! You must enable JavaScript for the WebUI to work properly</source>
-        <translation type="unfinished" />
+        <translation>JavaScript لازم است! برای اینکه WebUI به‌درستی کار کند باید JavaScript را فعال کنید</translation>
     </message>
     <message>
         <source>External IP: N/A</source>
-        <translation type="unfinished" />
+        <translation>IP خارجی: نامشخص</translation>
     </message>
     <message>
         <source>Reverse proxy setup examples</source>
-        <translation type="unfinished" />
+        <translation>نمونه‌های راه‌اندازی پروکسی معکوس</translation>
     </message>
     <message>
         <source>Remember choice</source>
-        <translation type="unfinished" />
+        <translation>به خاطر سپردن انتخاب</translation>
     </message>
     <message>
         <source>Are you sure you want to remove these %1 torrents from the transfer list?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید این %1 تورنت را از فهرست انتقال حذف کنید؟</translation>
     </message>
     <message>
         <source>Unable to delete torrents.</source>
-        <translation type="unfinished" />
+        <translation>امکان حذف تورنت‌ها وجود ندارد.</translation>
     </message>
     <message>
         <source>URL</source>
@@ -489,123 +490,123 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>External IP: %1%2</source>
-        <translation type="unfinished" />
+        <translation>IP خارجی: %1%2</translation>
     </message>
     <message>
         <source>Edit web seed</source>
-        <translation type="unfinished" />
+        <translation>ویرایش سید وب</translation>
     </message>
     <message>
         <source>Are you sure you want to remove %1 from the transfer list?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید %1 را از فهرست انتقال حذف کنید؟</translation>
     </message>
     <message>
         <source>Unable to set Auto Torrent Management for the selected torrents.</source>
-        <translation type="unfinished" />
+        <translation>امکان تنظیم مدیریت خودکار تورنت برای تورنت‌های انتخاب‌شده وجود ندارد.</translation>
     </message>
     <message>
         <source>Unable to stop torrents.</source>
-        <translation type="unfinished" />
+        <translation>امکان توقف تورنت‌ها وجود ندارد.</translation>
     </message>
     <message>
         <source>Unable to download file</source>
-        <translation type="unfinished" />
+        <translation>امکان دانلود فایل وجود ندارد</translation>
     </message>
     <message>
         <source>External IPs: %1, %2</source>
-        <translation type="unfinished" />
+        <translation>IPهای خارجی: %1، %2</translation>
     </message>
     <message>
         <source>Unable to recheck torrents.</source>
-        <translation type="unfinished" />
+        <translation>امکان بررسی مجدد تورنت‌ها وجود ندارد.</translation>
     </message>
     <message>
         <source>List of web seeds to add (one per line):</source>
-        <translation type="unfinished" />
+        <translation>فهرست سیدهای وب برای افزودن (هر خط یک مورد):</translation>
     </message>
     <message>
         <source>Unable to start torrents.</source>
-        <translation type="unfinished" />
+        <translation>امکان شروع تورنت‌ها وجود ندارد.</translation>
     </message>
     <message>
         <source>Add web seeds</source>
-        <translation type="unfinished" />
+        <translation>افزودن سیدهای وب</translation>
     </message>
     <message>
         <source>Unable to delete API key.</source>
-        <translation type="unfinished" />
+        <translation>امکان حذف کلید API وجود ندارد.</translation>
     </message>
     <message>
         <source>Seeding time limit must not have a negative value.</source>
-        <translation type="unfinished" />
+        <translation>محدودیت زمان سید کردن نباید مقدار منفی داشته باشد.</translation>
     </message>
     <message>
         <source>Share ratio limit must not have a negative value.</source>
-        <translation type="unfinished" />
+        <translation>محدودیت نسبت اشتراک نباید مقدار منفی داشته باشد.</translation>
     </message>
     <message>
         <source>Peer turnover interval must be greater than or equal to 0.</source>
-        <translation type="unfinished" />
+        <translation>فاصله چرخش همتاها باید بزرگ‌تر یا مساوی 0 باشد.</translation>
     </message>
     <message>
         <source>Unable to parse response.</source>
-        <translation type="unfinished" />
+        <translation>امکان تجزیه پاسخ وجود ندارد.</translation>
     </message>
     <message>
         <source>Unable to rotate API key.</source>
-        <translation type="unfinished" />
+        <translation>امکان چرخش کلید API وجود ندارد.</translation>
     </message>
     <message>
         <source>Peer turnover must be between 0 and 100.</source>
-        <translation type="unfinished" />
+        <translation>چرخش همتاها باید بین 0 و 100 باشد.</translation>
     </message>
     <message>
         <source>Outstanding memory when checking torrents must be greater than 0 and less than 1024.</source>
-        <translation type="unfinished" />
+        <translation>حافظه در انتظار هنگام بررسی تورنت‌ها باید بزرگ‌تر از 0 و کمتر از 1024 باشد.</translation>
     </message>
     <message>
         <source>Unable to load program preferences, qBittorrent is probably unreachable.</source>
-        <translation type="unfinished" />
+        <translation>امکان بارگیری تنظیمات برنامه وجود ندارد؛ احتمالاً qBittorrent در دسترس نیست.</translation>
     </message>
     <message>
         <source>Peer turnover cutoff must be between 0 and 100.</source>
-        <translation type="unfinished" />
+        <translation>حد قطع چرخش همتاها باید بین 0 و 100 باشد.</translation>
     </message>
     <message>
         <source>Peer DSCP must be between 0 and 255.</source>
-        <translation type="unfinished" />
+        <translation>DSCP همتا باید بین 0 و 255 باشد.</translation>
     </message>
     <message>
         <source>Unable to add torrents.</source>
-        <translation type="unfinished" />
+        <translation>امکان افزودن تورنت‌ها وجود ندارد.</translation>
     </message>
     <message>
         <source>Unable to save preferences, qBittorrent is probably unreachable.</source>
-        <translation type="unfinished" />
+        <translation>امکان ذخیره تنظیمات وجود ندارد؛ احتمالاً qBittorrent در دسترس نیست.</translation>
     </message>
     <message>
         <source>Error:</source>
-        <translation type="unfinished" />
+        <translation>خطا:</translation>
     </message>
     <message>
         <source>BitTorrent session shutdown timeout must be between -1 and 2147483647.</source>
-        <translation type="unfinished" />
+        <translation>مهلت خاموشی نشست BitTorrent باید بین -1 و 2147483647 باشد.</translation>
     </message>
     <message>
         <source>Unable to resume the session.</source>
-        <translation type="unfinished" />
+        <translation>امکان ازسرگیری نشست وجود ندارد.</translation>
     </message>
     <message>
         <source>Unable to force start torrents.</source>
-        <translation type="unfinished" />
+        <translation>امکان شروع اجباری تورنت‌ها وجود ندارد.</translation>
     </message>
     <message>
         <source>Invalid path to Python executable. Path contains unnecessary leading and trailing quotes.</source>
-        <translation type="unfinished" />
+        <translation>مسیر فایل اجرایی Python نامعتبر است. مسیر شامل گیومه‌های اضافی در ابتدا و انتها است.</translation>
     </message>
     <message>
         <source>Unable to pause the session.</source>
-        <translation type="unfinished" />
+        <translation>امکان متوقف کردن موقت نشست وجود ندارد.</translation>
     </message>
 </context>
 <context>
@@ -680,11 +681,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Are you sure you want to quit qBittorrent?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید از qBittorrent خارج شوید؟</translation>
     </message>
     <message>
         <source>Alternative speed limits</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سرعت جایگزین</translation>
     </message>
     <message>
         <source>Search Engine</source>
@@ -692,7 +693,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Filter torrent list...</source>
-        <translation type="unfinished" />
+        <translation>فیلتر فهرست تورنت‌ها...</translation>
     </message>
     <message>
         <source>Search</source>
@@ -740,31 +741,31 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>To use this feature, the WebUI needs to be accessed over HTTPS</source>
-        <translation type="unfinished" />
+        <translation>برای استفاده از این قابلیت، باید به WebUI از طریق HTTPS دسترسی داشته باشید</translation>
     </message>
     <message>
         <source>Connection status: Firewalled</source>
-        <translation type="unfinished" />
+        <translation>وضعیت اتصال: پشت فایروال</translation>
     </message>
     <message>
         <source>Connection status: Connected</source>
-        <translation type="unfinished" />
+        <translation>وضعیت اتصال: متصل</translation>
     </message>
     <message>
         <source>Alternative speed limits: Off</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سرعت جایگزین: خاموش</translation>
     </message>
     <message>
         <source>Download speed icon</source>
-        <translation type="unfinished" />
+        <translation>آیکون سرعت دانلود</translation>
     </message>
     <message>
         <source>Alternative speed limits: On</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سرعت جایگزین: روشن</translation>
     </message>
     <message>
         <source>Upload speed icon</source>
-        <translation type="unfinished" />
+        <translation>آیکون سرعت آپلود</translation>
     </message>
     <message>
         <source>Connection status: Disconnected</source>
@@ -780,7 +781,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Filters Sidebar</source>
-        <translation type="unfinished" />
+        <translation>نوار کناری فیلترها</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -792,7 +793,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Execution Log</source>
-        <translation type="unfinished" />
+        <translation>گزارش اجرا</translation>
     </message>
     <message>
         <source>Log</source>
@@ -800,11 +801,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>[D: %1, U: %2]</source>
-        <translation type="unfinished" />
+        <translation>[دانلود: %1، آپلود: %2]</translation>
     </message>
     <message>
         <source>Filter by:</source>
-        <translation type="unfinished" />
+        <translation>فیلتر بر اساس:</translation>
     </message>
     <message>
         <source>Save Path</source>
@@ -816,11 +817,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Use regular expression</source>
-        <translation type="unfinished" />
+        <translation>استفاده از عبارت باقاعده</translation>
     </message>
     <message>
         <source>Would you like to start all torrents?</source>
-        <translation type="unfinished" />
+        <translation>آیا می‌خواهید همه تورنت‌ها را شروع کنید؟</translation>
     </message>
     <message>
         <source>Start</source>
@@ -832,7 +833,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Unable to export torrent file</source>
-        <translation type="unfinished" />
+        <translation>امکان خروجی گرفتن فایل تورنت وجود ندارد</translation>
     </message>
     <message>
         <source>Name</source>
@@ -840,7 +841,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Would you like to stop all torrents?</source>
-        <translation type="unfinished" />
+        <translation>آیا می‌خواهید همه تورنت‌ها را متوقف کنید؟</translation>
     </message>
     <message>
         <source>Start All</source>
@@ -856,15 +857,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Filter feed items...</source>
-        <translation type="unfinished" />
+        <translation>فیلتر کردن آیتم‌های فید...</translation>
     </message>
     <message>
         <source>Info Hash v1</source>
-        <translation type="unfinished" />
+        <translation>Info Hash نسخه 1</translation>
     </message>
     <message>
         <source>Invert Selection</source>
-        <translation type="unfinished" />
+        <translation>معکوس کردن انتخاب</translation>
     </message>
     <message>
         <source>Select All</source>
@@ -872,7 +873,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Remove torrent and content</source>
-        <translation type="unfinished" />
+        <translation>حذف تورنت و محتوا</translation>
     </message>
     <message>
         <source>Remove torrent</source>
@@ -880,31 +881,31 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Info Hash v2</source>
-        <translation type="unfinished" />
+        <translation>Info Hash نسخه 2</translation>
     </message>
     <message>
         <source>Resume session</source>
-        <translation type="unfinished" />
+        <translation>ازسرگیری نشست</translation>
     </message>
     <message>
         <source>[PAUSED]</source>
-        <translation type="unfinished" />
+        <translation>[متوقف موقت]</translation>
     </message>
     <message>
         <source>Global Speed Limits</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سرعت سراسری</translation>
     </message>
     <message>
         <source>Pause session</source>
-        <translation type="unfinished" />
+        <translation>توقف موقت نشست</translation>
     </message>
     <message>
         <source>Pause Session</source>
-        <translation type="unfinished" />
+        <translation>توقف موقت نشست</translation>
     </message>
     <message>
         <source>Resume Session</source>
-        <translation type="unfinished" />
+        <translation>ازسرگیری نشست</translation>
     </message>
 </context>
 <context>
@@ -931,7 +932,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Email notification upon download completion</source>
-        <translation type="unfinished" />
+        <translation>اطلاع‌رسانی ایمیلی پس از تکمیل دانلود</translation>
     </message>
     <message>
         <source>IP Filtering</source>
@@ -939,7 +940,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Schedule the use of alternative rate limits</source>
-        <translation type="unfinished" />
+        <translation>زمان‌بندی استفاده از محدودیت‌های سرعت جایگزین</translation>
     </message>
     <message>
         <source>Torrent Queueing</source>
@@ -947,7 +948,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Web User Interface (Remote control)</source>
-        <translation type="unfinished" />
+        <translation>رابط کاربری وب (کنترل از راه دور)</translation>
     </message>
     <message>
         <source>IP address:</source>
@@ -955,7 +956,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Server domains:</source>
-        <translation type="unfinished" />
+        <translation>دامنه‌های سرور:</translation>
     </message>
     <message>
         <source>Use HTTPS instead of HTTP</source>
@@ -963,15 +964,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Bypass authentication for clients on localhost</source>
-        <translation type="unfinished" />
+        <translation>دور زدن احراز هویت برای کلاینت‌های روی localhost</translation>
     </message>
     <message>
         <source>Bypass authentication for clients in whitelisted IP subnets</source>
-        <translation type="unfinished" />
+        <translation>دور زدن احراز هویت برای کلاینت‌های در زیرشبکه‌های IP مجاز</translation>
     </message>
     <message>
         <source>Update my dynamic domain name</source>
-        <translation type="unfinished" />
+        <translation>به‌روزرسانی نام دامنه پویای من</translation>
     </message>
     <message>
         <source>Keep incomplete torrents in:</source>
@@ -979,15 +980,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Pre-allocate disk space for all files</source>
-        <translation type="unfinished" />
+        <translation>تخصیص پیش از موعد فضای دیسک برای همه فایل‌ها</translation>
     </message>
     <message>
         <source>Append .!qB extension to incomplete files</source>
-        <translation type="unfinished" />
+        <translation>افزودن پسوند .!qB به فایل‌های ناتمام</translation>
     </message>
     <message>
         <source>Automatically add torrents from:</source>
-        <translation type="unfinished" />
+        <translation>افزودن خودکار تورنت‌ها از:</translation>
     </message>
     <message>
         <source>SMTP server:</source>
@@ -1015,11 +1016,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Port used for incoming connections:</source>
-        <translation type="unfinished" />
+        <translation>پورت استفاده‌شده برای اتصالات ورودی:</translation>
     </message>
     <message>
         <source>Use UPnP / NAT-PMP port forwarding from my router</source>
-        <translation type="unfinished" />
+        <translation>استفاده از پورت فورواردینگ UPnP / NAT-PMP از روتر من</translation>
     </message>
     <message>
         <source>Connections Limits</source>
@@ -1031,15 +1032,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Global maximum number of connections:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر تعداد کلی اتصالات:</translation>
     </message>
     <message>
         <source>Maximum number of upload slots per torrent:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر تعداد اسلات‌های آپلود برای هر تورنت:</translation>
     </message>
     <message>
         <source>Global maximum number of upload slots:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر تعداد کلی اسلات‌های آپلود:</translation>
     </message>
     <message>
         <source>Proxy Server</source>
@@ -1071,23 +1072,23 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Use proxy for peer connections</source>
-        <translation type="unfinished" />
+        <translation>استفاده از پروکسی برای اتصالات همتاها</translation>
     </message>
     <message>
         <source>Filter path (.dat, .p2p, .p2b):</source>
-        <translation type="unfinished" />
+        <translation>مسیر فیلتر (.dat، .p2p، .p2b):</translation>
     </message>
     <message>
         <source>Manually banned IP addresses...</source>
-        <translation type="unfinished" />
+        <translation>آدرس‌های IP مسدودشده به‌صورت دستی...</translation>
     </message>
     <message>
         <source>Apply to trackers</source>
-        <translation type="unfinished" />
+        <translation>اعمال روی ترکرها</translation>
     </message>
     <message>
         <source>Global Rate Limits</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سرعت کلی</translation>
     </message>
     <message>
         <source>Upload:</source>
@@ -1099,7 +1100,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Alternative Rate Limits</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سرعت جایگزین</translation>
     </message>
     <message>
         <source>From:</source>
@@ -1129,15 +1130,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Rate Limits Settings</source>
-        <translation type="unfinished" />
+        <translation>تنظیمات محدودیت سرعت</translation>
     </message>
     <message>
         <source>Apply rate limit to transport overhead</source>
-        <translation type="unfinished" />
+        <translation>اعمال محدودیت سرعت روی سربار انتقال</translation>
     </message>
     <message>
         <source>Apply rate limit to µTP protocol</source>
-        <translation type="unfinished" />
+        <translation>اعمال محدودیت سرعت روی پروتکل µTP</translation>
     </message>
     <message>
         <source>Privacy</source>
@@ -1145,15 +1146,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable DHT (decentralized network) to find more peers</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن DHT (شبکه غیرمتمرکز) برای یافتن همتاهای بیشتر</translation>
     </message>
     <message>
         <source>Enable Peer Exchange (PeX) to find more peers</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن تبادل همتا (PeX) برای یافتن همتاهای بیشتر</translation>
     </message>
     <message>
         <source>Enable Local Peer Discovery to find more peers</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن کشف همتای محلی برای یافتن همتاهای بیشتر</translation>
     </message>
     <message>
         <source>Encryption mode:</source>
@@ -1173,19 +1174,19 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Maximum active downloads:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر دانلودهای فعال:</translation>
     </message>
     <message>
         <source>Maximum active uploads:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر آپلودهای فعال:</translation>
     </message>
     <message>
         <source>Maximum active torrents:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر تورنت‌های فعال:</translation>
     </message>
     <message>
         <source>Do not count slow torrents in these limits</source>
-        <translation type="unfinished" />
+        <translation>تورنت‌های کند در این محدودیت‌ها محاسبه نشوند</translation>
     </message>
     <message>
         <source>then</source>
@@ -1193,7 +1194,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Use UPnP / NAT-PMP to forward the port from my router</source>
-        <translation type="unfinished" />
+        <translation>استفاده از UPnP / NAT-PMP برای فوروارد کردن پورت از روتر من</translation>
     </message>
     <message>
         <source>Certificate:</source>
@@ -1213,11 +1214,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Supported parameters (case sensitive):</source>
-        <translation type="unfinished" />
+        <translation>پارامترهای پشتیبانی‌شده (حساس به حروف بزرگ و کوچک):</translation>
     </message>
     <message>
         <source>%N: Torrent name</source>
-        <translation type="unfinished" />
+        <translation>%N: نام تورنت</translation>
     </message>
     <message>
         <source>%L: Category</source>
@@ -1225,11 +1226,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>%F: Content path (same as root path for multifile torrent)</source>
-        <translation type="unfinished" />
+        <translation>%F: مسیر محتوا (برای تورنت چندفایلی همانند مسیر ریشه)</translation>
     </message>
     <message>
         <source>%R: Root path (first torrent subdirectory path)</source>
-        <translation type="unfinished" />
+        <translation>%R: مسیر ریشه (مسیر اولین زیرپوشه تورنت)</translation>
     </message>
     <message>
         <source>%D: Save path</source>
@@ -1249,7 +1250,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Tip: Encapsulate parameter with quotation marks to avoid text being cut off at whitespace (e.g., "%N")</source>
-        <translation type="unfinished" />
+        <translation>نکته: پارامتر را داخل علامت نقل‌قول قرار دهید تا متن در فاصله‌ها بریده نشود (مثلاً "%N")</translation>
     </message>
     <message>
         <source>minutes</source>
@@ -1261,15 +1262,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable clickjacking protection</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن محافظت در برابر کلیک‌ربایی (clickjacking)</translation>
     </message>
     <message>
         <source>Enable Cross-Site Request Forgery (CSRF) protection</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن محافظت در برابر جعل درخواست بین‌سایتی (CSRF)</translation>
     </message>
     <message>
         <source>Delete .torrent files afterwards</source>
-        <translation type="unfinished" />
+        <translation>حذف فایل‌های .torrent پس از آن</translation>
     </message>
     <message>
         <source>Download rate threshold:</source>
@@ -1293,23 +1294,23 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Do not start the download automatically</source>
-        <translation type="unfinished" />
+        <translation>شروع نکردن خودکار دانلود</translation>
     </message>
     <message>
         <source>Switch torrent to Manual Mode</source>
-        <translation type="unfinished" />
+        <translation>تغییر تورنت به حالت دستی</translation>
     </message>
     <message>
         <source>When Torrent Category changed:</source>
-        <translation type="unfinished" />
+        <translation>هنگام تغییر دسته‌بندی تورنت:</translation>
     </message>
     <message>
         <source>Relocate affected torrents</source>
-        <translation type="unfinished" />
+        <translation>جابه‌جایی تورنت‌های متأثر</translation>
     </message>
     <message>
         <source>Apply rate limit to peers on LAN</source>
-        <translation type="unfinished" />
+        <translation>اعمال محدودیت سرعت روی همتاهای در LAN</translation>
     </message>
     <message>
         <source>0 means unlimited</source>
@@ -1321,11 +1322,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>When Default Save Path changed:</source>
-        <translation type="unfinished" />
+        <translation>هنگامی که مسیر ذخیره پیش‌فرض تغییر کرد:</translation>
     </message>
     <message>
         <source>Enable Host header validation</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن اعتبارسنجی سرآیند Host</translation>
     </message>
     <message>
         <source>Security</source>
@@ -1333,7 +1334,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>When Category Save Path changed:</source>
-        <translation type="unfinished" />
+        <translation>هنگام تغییر مسیر ذخیره دسته‌بندی:</translation>
     </message>
     <message>
         <source>seconds</source>
@@ -1341,7 +1342,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Switch affected torrents to Manual Mode</source>
-        <translation type="unfinished" />
+        <translation>تغییر تورنت‌های متأثر به حالت دستی</translation>
     </message>
     <message>
         <source>Files location:</source>
@@ -1357,7 +1358,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Default Torrent Management Mode:</source>
-        <translation type="unfinished" />
+        <translation>حالت پیش‌فرض مدیریت تورنت:</translation>
     </message>
     <message>
         <source>When adding a torrent</source>
@@ -1365,23 +1366,23 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>μTP-TCP mixed mode algorithm:</source>
-        <translation type="unfinished" />
+        <translation>الگوریتم حالت ترکیبی μTP-TCP:</translation>
     </message>
     <message>
         <source>Upload rate based</source>
-        <translation type="unfinished" />
+        <translation>بر اساس سرعت آپلود</translation>
     </message>
     <message>
         <source>%G: Tags (separated by comma)</source>
-        <translation type="unfinished" />
+        <translation>%G: برچسب‌ها (جدا شده با ویرگول)</translation>
     </message>
     <message>
         <source>Socket backlog size:</source>
-        <translation type="unfinished" />
+        <translation>اندازه صف انتظار سوکت:</translation>
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی سوپر سیدینگ برای تورنت</translation>
     </message>
     <message>
         <source>Prefer TCP</source>
@@ -1389,7 +1390,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Outstanding memory when checking torrents:</source>
-        <translation type="unfinished" />
+        <translation>حافظه در انتظار هنگام بررسی تورنت‌ها:</translation>
     </message>
     <message>
         <source>Anti-leech</source>
@@ -1397,11 +1398,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>When ratio reaches</source>
-        <translation type="unfinished" />
+        <translation>وقتی نسبت اشتراک به این مقدار برسد</translation>
     </message>
     <message>
         <source>Allow multiple connections from the same IP address:</source>
-        <translation type="unfinished" />
+        <translation>اجازه اتصالات متعدد از یک آدرس IP:</translation>
     </message>
     <message>
         <source>File pool size:</source>
@@ -1413,11 +1414,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Always announce to all tiers:</source>
-        <translation type="unfinished" />
+        <translation>همیشه به همه سطوح اعلام شود:</translation>
     </message>
     <message>
         <source>Embedded tracker port:</source>
-        <translation type="unfinished" />
+        <translation>پورت ترکر داخلی:</translation>
     </message>
     <message>
         <source>Fastest upload</source>
@@ -1433,7 +1434,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Send buffer watermark factor:</source>
-        <translation type="unfinished" />
+        <translation>ضریب واترمارک بافر ارسال:</translation>
     </message>
     <message>
         <source>libtorrent Section</source>
@@ -1441,7 +1442,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Recheck torrents on completion:</source>
-        <translation type="unfinished" />
+        <translation>بررسی مجدد تورنت‌ها پس از تکمیل:</translation>
     </message>
     <message>
         <source>Allow encryption</source>
@@ -1449,11 +1450,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Send upload piece suggestions:</source>
-        <translation type="unfinished" />
+        <translation>ارسال پیشنهادهای قطعه آپلود:</translation>
     </message>
     <message>
         <source>Enable embedded tracker:</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی ترکر داخلی:</translation>
     </message>
     <message>
         <source>Remove torrent</source>
@@ -1461,15 +1462,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Asynchronous I/O threads:</source>
-        <translation type="unfinished" />
+        <translation>رشته‌های I/O ناهمگام:</translation>
     </message>
     <message>
         <source>Send buffer watermark:</source>
-        <translation type="unfinished" />
+        <translation>واترمارک بافر ارسال:</translation>
     </message>
     <message>
         <source>Peer proportional (throttles TCP)</source>
-        <translation type="unfinished" />
+        <translation>متناسب با همتا (TCP را محدود می‌کند)</translation>
     </message>
     <message>
         <source>Fixed slots</source>
@@ -1481,15 +1482,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>min</source>
-        <translation type="unfinished" />
+        <translation>دقیقه</translation>
     </message>
     <message>
         <source>Upload choking algorithm:</source>
-        <translation type="unfinished" />
+        <translation>الگوریتم خفه‌کردن آپلود:</translation>
     </message>
     <message>
         <source>Seeding Limits</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سید کردن</translation>
     </message>
     <message>
         <source>KiB</source>
@@ -1501,7 +1502,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Upload slots behavior:</source>
-        <translation type="unfinished" />
+        <translation>رفتار جایگاه‌های آپلود:</translation>
     </message>
     <message>
         <source>MiB</source>
@@ -1509,15 +1510,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Send buffer low watermark:</source>
-        <translation type="unfinished" />
+        <translation>واترمارک پایین بافر ارسال:</translation>
     </message>
     <message>
         <source>Save resume data interval:</source>
-        <translation type="unfinished" />
+        <translation>فاصله ذخیره داده‌های ازسرگیری:</translation>
     </message>
     <message>
         <source>Always announce to all trackers in a tier:</source>
-        <translation type="unfinished" />
+        <translation>همیشه به همه ترکرها در یک سطح اعلام شود:</translation>
     </message>
     <message>
         <source>Session timeout:</source>
@@ -1525,7 +1526,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Resolve peer countries:</source>
-        <translation type="unfinished" />
+        <translation>تشخیص کشور همتاها:</translation>
     </message>
     <message>
         <source>ban for:</source>
@@ -1533,11 +1534,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Ban client after consecutive failures:</source>
-        <translation type="unfinished" />
+        <translation>مسدود کردن کلاینت پس از شکست‌های متوالی:</translation>
     </message>
     <message>
         <source>Header: value pairs, one per line</source>
-        <translation type="unfinished" />
+        <translation>جفت‌های سرآیند: مقدار، هر خط یک جفت</translation>
     </message>
     <message>
         <source>Add custom HTTP headers</source>
@@ -1549,15 +1550,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable fetching RSS feeds</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی واکشی فیدهای RSS</translation>
     </message>
     <message>
         <source>Peer turnover threshold percentage:</source>
-        <translation type="unfinished" />
+        <translation>درصد آستانه چرخش همتاها:</translation>
     </message>
     <message>
         <source>RSS Torrent Auto Downloader</source>
-        <translation type="unfinished" />
+        <translation>دانلود خودکار تورنت از RSS</translation>
     </message>
     <message>
         <source>RSS</source>
@@ -1573,23 +1574,23 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Edit auto downloading rules...</source>
-        <translation type="unfinished" />
+        <translation>ویرایش قوانین دانلود خودکار...</translation>
     </message>
     <message>
         <source>Download REPACK/PROPER episodes</source>
-        <translation type="unfinished" />
+        <translation>دانلود قسمت‌های REPACK/PROPER</translation>
     </message>
     <message>
         <source>Feeds refresh interval:</source>
-        <translation type="unfinished" />
+        <translation>فاصله به‌روزرسانی فیدها:</translation>
     </message>
     <message>
         <source>Peer turnover disconnect percentage:</source>
-        <translation type="unfinished" />
+        <translation>درصد قطع اتصال چرخش همتاها:</translation>
     </message>
     <message>
         <source>Maximum number of articles per feed:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر تعداد مقاله در هر فید:</translation>
     </message>
     <message>
         <source> min</source>
@@ -1597,15 +1598,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Peer turnover disconnect interval:</source>
-        <translation type="unfinished" />
+        <translation>فاصله قطع اتصال چرخش همتاها:</translation>
     </message>
     <message>
         <source>Optional IP address to bind to:</source>
-        <translation type="unfinished" />
+        <translation>آدرس IP اختیاری برای اتصال:</translation>
     </message>
     <message>
         <source>Disallow connection to peers on privileged ports:</source>
-        <translation type="unfinished" />
+        <translation>منع اتصال به همتاهای روی پورت‌های ممتاز:</translation>
     </message>
     <message>
         <source>Enable auto downloading of RSS torrents</source>
@@ -1613,15 +1614,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>RSS Smart Episode Filter</source>
-        <translation type="unfinished" />
+        <translation>فیلتر هوشمند قسمت‌های RSS</translation>
     </message>
     <message>
         <source>Validate HTTPS tracker certificate:</source>
-        <translation type="unfinished" />
+        <translation>اعتبارسنجی گواهی ترکر HTTPS:</translation>
     </message>
     <message>
         <source>Peer connection protocol:</source>
-        <translation type="unfinished" />
+        <translation>پروتکل اتصال همتاها:</translation>
     </message>
     <message>
         <source>Torrent content layout:</source>
@@ -1641,7 +1642,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Outgoing connections per second:</source>
-        <translation type="unfinished" />
+        <translation>اتصالات خروجی در ثانیه:</translation>
     </message>
     <message>
         <source>Random</source>
@@ -1653,15 +1654,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Reannounce to all trackers when IP or port changed:</source>
-        <translation type="unfinished" />
+        <translation>اعلام مجدد به همه ترکرها هنگام تغییر IP یا پورت:</translation>
     </message>
     <message>
         <source>Trusted proxies list:</source>
-        <translation type="unfinished" />
+        <translation>فهرست پروکسی‌های مورد اعتماد:</translation>
     </message>
     <message>
         <source>Enable reverse proxy support</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن پشتیبانی از پروکسی معکوس</translation>
     </message>
     <message>
         <source>%J: Info hash v2</source>
@@ -1673,15 +1674,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>IP address reported to trackers (requires restart):</source>
-        <translation type="unfinished" />
+        <translation>آدرس IP گزارش‌شده به ترکرها (نیازمند راه‌اندازی مجدد):</translation>
     </message>
     <message>
         <source>Set to 0 to let your system pick an unused port</source>
-        <translation type="unfinished" />
+        <translation>روی 0 تنظیم کنید تا سیستم شما یک پورت استفاده‌نشده انتخاب کند</translation>
     </message>
     <message>
         <source>Server-side request forgery (SSRF) mitigation:</source>
-        <translation type="unfinished" />
+        <translation>کاهش جعل درخواست سمت سرور (SSRF):</translation>
     </message>
     <message>
         <source>Disk queue size:</source>
@@ -1689,19 +1690,19 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Log performance warnings</source>
-        <translation type="unfinished" />
+        <translation>ثبت هشدارهای عملکرد در گزارش</translation>
     </message>
     <message>
         <source>Maximum outstanding requests to a single peer:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر درخواست‌های در انتظار به یک همتا:</translation>
     </message>
     <message>
         <source>Max active checking torrents:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر تورنت‌های در حال بررسی فعال:</translation>
     </message>
     <message>
         <source>Memory mapped files</source>
-        <translation type="unfinished" />
+        <translation>فایل‌های نقشه‌برداری‌شده در حافظه</translation>
     </message>
     <message>
         <source>Default</source>
@@ -1709,31 +1710,31 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>POSIX-compliant</source>
-        <translation type="unfinished" />
+        <translation>سازگار با POSIX</translation>
     </message>
     <message>
         <source>It controls the internal state update interval which in turn will affect UI updates</source>
-        <translation type="unfinished" />
+        <translation>فاصله به‌روزرسانی وضعیت داخلی را کنترل می‌کند که به نوبه خود بر به‌روزرسانی رابط کاربری تأثیر می‌گذارد</translation>
     </message>
     <message>
         <source>Disk IO read mode:</source>
-        <translation type="unfinished" />
+        <translation>حالت خواندن I/O دیسک:</translation>
     </message>
     <message>
         <source>Disable OS cache</source>
-        <translation type="unfinished" />
+        <translation>غیرفعال کردن حافظه نهان سیستم‌عامل</translation>
     </message>
     <message>
         <source>Disk IO write mode:</source>
-        <translation type="unfinished" />
+        <translation>حالت نوشتن I/O دیسک:</translation>
     </message>
     <message>
         <source>Use piece extent affinity:</source>
-        <translation type="unfinished" />
+        <translation>استفاده از تمایل به گستره قطعه:</translation>
     </message>
     <message>
         <source>Max concurrent HTTP announces:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر اعلام‌های هم‌زمان HTTP:</translation>
     </message>
     <message>
         <source>Enable OS cache</source>
@@ -1749,11 +1750,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Excluded file names</source>
-        <translation type="unfinished" />
+        <translation>نام فایل‌های مستثنا</translation>
     </message>
     <message>
         <source>Support internationalized domain name (IDN):</source>
-        <translation type="unfinished" />
+        <translation>پشتیبانی از نام دامنه بین‌المللی (IDN):</translation>
     </message>
     <message>
         <source>Whitelist for filtering HTTP Host header values.
@@ -1761,23 +1762,27 @@ In order to defend against DNS rebinding attack,
 you should put in domain names used by WebUI server.
 
 Use ';' to split multiple entries. Can use wildcard '*'.</source>
-        <translation type="unfinished" />
+        <translation>فهرست سفید برای فیلتر کردن مقادیر هدر Host در HTTP.
+برای دفاع در برابر حمله DNS rebinding،
+باید نام دامنه‌های استفاده‌شده توسط سرور WebUI را وارد کنید.
+
+برای جدا کردن چندین ورودی از ';' استفاده کنید. می‌توان از نویسه عام '*' استفاده کرد.</translation>
     </message>
     <message>
         <source>HTTPS certificate should not be empty</source>
-        <translation type="unfinished" />
+        <translation>گواهی HTTPS نباید خالی باشد</translation>
     </message>
     <message>
         <source>Specify reverse proxy IPs (or subnets, e.g. 0.0.0.0/24) in order to use forwarded client address (X-Forwarded-For header). Use ';' to split multiple entries.</source>
-        <translation type="unfinished" />
+        <translation>IPهای پروکسی معکوس (یا زیرشبکه‌ها، مثلاً 0.0.0.0/24) را مشخص کنید تا از آدرس ارسال‌شده مشتری (سرآیند X-Forwarded-For) استفاده شود. برای جداسازی چند ورودی از ';' استفاده کنید.</translation>
     </message>
     <message>
         <source>HTTPS key should not be empty</source>
-        <translation type="unfinished" />
+        <translation>کلید HTTPS نباید خالی باشد</translation>
     </message>
     <message>
         <source>Run external program</source>
-        <translation type="unfinished" />
+        <translation>اجرای برنامه خارجی</translation>
     </message>
     <message>
         <source>Files checked</source>
@@ -1785,11 +1790,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Enable port forwarding for embedded tracker:</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی هدایت پورت برای ترکر داخلی:</translation>
     </message>
     <message>
         <source>If checked, hostname lookups are done via the proxy.</source>
-        <translation type="unfinished" />
+        <translation>اگر علامت‌خورده باشد، جستجوی نام میزبان از طریق پروکسی انجام می‌شود.</translation>
     </message>
     <message>
         <source>Metadata received</source>
@@ -1797,7 +1802,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Torrent stop condition:</source>
-        <translation type="unfinished" />
+        <translation>شرط توقف تورنت:</translation>
     </message>
     <message>
         <source>None</source>
@@ -1805,7 +1810,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Example: 172.17.32.0/24, fdff:ffff:c8::/40</source>
-        <translation type="unfinished" />
+        <translation>مثال: 172.17.32.0/24، fdff:ffff:c8::/40</translation>
     </message>
     <message>
         <source>SQLite database (experimental)</source>
@@ -1813,7 +1818,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Resume data storage type (requires restart):</source>
-        <translation type="unfinished" />
+        <translation>نوع ذخیره‌سازی داده‌های ازسرگیری (نیازمند راه‌اندازی مجدد):</translation>
     </message>
     <message>
         <source>Fastresume files</source>
@@ -1821,7 +1826,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Backup the log file after:</source>
-        <translation type="unfinished" />
+        <translation>پشتیبان‌گیری از فایل گزارش پس از:</translation>
     </message>
     <message>
         <source>days</source>
@@ -1833,11 +1838,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Delete backup logs older than:</source>
-        <translation type="unfinished" />
+        <translation>حذف گزارش‌های پشتیبان قدیمی‌تر از:</translation>
     </message>
     <message>
         <source>Use proxy for BitTorrent purposes</source>
-        <translation type="unfinished" />
+        <translation>استفاده از پروکسی برای اهداف BitTorrent</translation>
     </message>
     <message>
         <source>years</source>
@@ -1853,27 +1858,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Remember Multi-Rename settings</source>
-        <translation type="unfinished" />
+        <translation>به خاطر سپردن تنظیمات تغییر نام چندگانه</translation>
     </message>
     <message>
         <source>Use proxy for general purposes</source>
-        <translation type="unfinished" />
+        <translation>استفاده از پروکسی برای اهداف عمومی</translation>
     </message>
     <message>
         <source>Use proxy for RSS purposes</source>
-        <translation type="unfinished" />
+        <translation>استفاده از پروکسی برای اهداف RSS</translation>
     </message>
     <message>
         <source>Socket send buffer size [0: system default]:</source>
-        <translation type="unfinished" />
+        <translation>اندازه بافر ارسال سوکت [0: پیش‌فرض سیستم]:</translation>
     </message>
     <message>
         <source>Outgoing ports (Max) [0: disabled]:</source>
-        <translation type="unfinished" />
+        <translation>پورت‌های خروجی (حداکثر) [0: غیرفعال]:</translation>
     </message>
     <message>
         <source>Socket receive buffer size [0: system default]:</source>
-        <translation type="unfinished" />
+        <translation>اندازه بافر دریافت سوکت [0: پیش‌فرض سیستم]:</translation>
     </message>
     <message>
         <source>Add to top of queue</source>
@@ -1881,27 +1886,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Stop tracker timeout [0: disabled]:</source>
-        <translation type="unfinished" />
+        <translation>مهلت توقف ترکر [0: غیرفعال]:</translation>
     </message>
     <message>
         <source>Outgoing ports (Min) [0: disabled]:</source>
-        <translation type="unfinished" />
+        <translation>پورت‌های خروجی (حداقل) [0: غیرفعال]:</translation>
     </message>
     <message>
         <source>UPnP lease duration [0: permanent lease]:</source>
-        <translation type="unfinished" />
+        <translation>مدت اجاره UPnP [0: اجاره دائمی]:</translation>
     </message>
     <message>
         <source>Bdecode depth limit:</source>
-        <translation type="unfinished" />
+        <translation>محدودیت عمق Bdecode:</translation>
     </message>
     <message>
         <source>Bdecode token limit:</source>
-        <translation type="unfinished" />
+        <translation>محدودیت توکن Bdecode:</translation>
     </message>
     <message>
         <source>When total seeding time reaches</source>
-        <translation type="unfinished" />
+        <translation>وقتی کل زمان سید کردن به این مقدار برسد</translation>
     </message>
     <message>
         <source>(None)</source>
@@ -1909,27 +1914,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Python executable path (may require restart):</source>
-        <translation type="unfinished" />
+        <translation>مسیر فایل اجرایی Python (ممکن است نیازمند راه‌اندازی مجدد باشد):</translation>
     </message>
     <message>
         <source>Resets to default if empty</source>
-        <translation type="unfinished" />
+        <translation>در صورت خالی بودن به پیش‌فرض بازنشانی می‌شود</translation>
     </message>
     <message>
         <source>Perform hostname lookup via proxy</source>
-        <translation type="unfinished" />
+        <translation>انجام جستجوی نام میزبان از طریق پروکسی</translation>
     </message>
     <message>
         <source>If &amp;quot;mixed mode&amp;quot; is enabled, I2P torrents are allowed to also get peers from other sources than the tracker, and connect to regular IPs, not providing any anonymization. This may be useful if the user is not interested in the anonymization of I2P, but still wants to be able to connect to I2P peers.</source>
-        <translation type="unfinished" />
+        <translation>اگر &amp;quot;حالت ترکیبی&amp;quot; فعال باشد، تورنت‌های I2P مجاز هستند همتاهایی از منابعی غیر از ترکر نیز دریافت کنند و به IPهای معمولی متصل شوند، بدون اینکه ناشناس‌سازی ارائه شود. این ممکن است برای کاربری مفید باشد که به ناشناس‌سازی I2P علاقه‌ای ندارد، اما همچنان می‌خواهد بتواند به همتاهای I2P متصل شود.</translation>
     </message>
     <message>
         <source>DHT bootstrap nodes:</source>
-        <translation type="unfinished" />
+        <translation>گره‌های بوت‌استرپ DHT:</translation>
     </message>
     <message>
         <source>When inactive seeding time reaches</source>
-        <translation type="unfinished" />
+        <translation>وقتی زمان سید کردن غیرفعال به این مقدار برسد</translation>
     </message>
     <message>
         <source>Mixed mode</source>
@@ -1937,7 +1942,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>.torrent file size limit:</source>
-        <translation type="unfinished" />
+        <translation>محدودیت اندازه فایل .torrent:</translation>
     </message>
     <message>
         <source>(Auto detect if empty)</source>
@@ -1945,11 +1950,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Keep unselected files in ".unwanted" folder</source>
-        <translation type="unfinished" />
+        <translation>نگهداری فایل‌های انتخاب‌نشده در پوشه ".unwanted"</translation>
     </message>
     <message>
         <source>Enable Mark-of-the-Web (MOTW) for downloaded files (require macOS or Windows):</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی Mark-of-the-Web (MOTW) برای فایل‌های دانلودشده (نیازمند macOS یا Windows):</translation>
     </message>
     <message>
         <source> sec</source>
@@ -1957,99 +1962,99 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>I2P outbound quantity:</source>
-        <translation type="unfinished" />
+        <translation>تعداد خروجی I2P:</translation>
     </message>
     <message>
         <source>I2P inbound quantity:</source>
-        <translation type="unfinished" />
+        <translation>تعداد ورودی I2P:</translation>
     </message>
     <message>
         <source>Hashing threads:</source>
-        <translation type="unfinished" />
+        <translation>رشته‌های هش:</translation>
     </message>
     <message>
         <source>Physical memory (RAM) usage limit:</source>
-        <translation type="unfinished" />
+        <translation>محدودیت استفاده از حافظه فیزیکی (RAM):</translation>
     </message>
     <message>
         <source>Use alternative WebUI</source>
-        <translation type="unfinished" />
+        <translation>استفاده از WebUI جایگزین</translation>
     </message>
     <message>
         <source>Disk cache expiry interval:</source>
-        <translation type="unfinished" />
+        <translation>فاصله انقضای کش دیسک:</translation>
     </message>
     <message>
         <source>I2P outbound length:</source>
-        <translation type="unfinished" />
+        <translation>طول خروجی I2P:</translation>
     </message>
     <message>
         <source>I2P (Experimental)</source>
-        <translation type="unfinished" />
+        <translation>I2P (آزمایشی)</translation>
     </message>
     <message>
         <source>Disk IO type (requires restart):</source>
-        <translation type="unfinished" />
+        <translation>نوع I/O دیسک (نیازمند راه‌اندازی مجدد):</translation>
     </message>
     <message>
         <source>The alternative WebUI files location cannot be blank.</source>
-        <translation type="unfinished" />
+        <translation>مکان فایل‌های WebUI جایگزین نمی‌تواند خالی باشد.</translation>
     </message>
     <message>
         <source>Disk cache:</source>
-        <translation type="unfinished" />
+        <translation>کش دیسک:</translation>
     </message>
     <message>
         <source>Write-through</source>
-        <translation type="unfinished" />
+        <translation>نوشتن مستقیم (Write-through)</translation>
     </message>
     <message>
         <source>WebUI</source>
-        <translation type="unfinished" />
+        <translation>WebUI</translation>
     </message>
     <message>
         <source>The WebUI password must be at least 6 characters long.</source>
-        <translation type="unfinished" />
+        <translation>رمز عبور WebUI باید حداقل ۶ کاراکتر باشد.</translation>
     </message>
     <message>
         <source>Coalesce reads &amp;amp; writes:</source>
-        <translation type="unfinished" />
+        <translation>ادغام خواندن‌ها &amp;amp; نوشتن‌ها</translation>
     </message>
     <message>
         <source>I2P inbound length:</source>
-        <translation type="unfinished" />
+        <translation>طول ورودی I2P:</translation>
     </message>
     <message>
         <source>The WebUI username must be at least 3 characters long.</source>
-        <translation type="unfinished" />
+        <translation>نام کاربری WebUI باید حداقل ۳ کاراکتر باشد.</translation>
     </message>
     <message>
         <source>Same host request delay:</source>
-        <translation type="unfinished" />
+        <translation>تأخیر درخواست به همان میزبان:</translation>
     </message>
     <message>
         <source>Customize application instance name:</source>
-        <translation type="unfinished" />
+        <translation>سفارشی‌سازی نام نمونه برنامه:</translation>
     </message>
     <message>
         <source>Color scheme:</source>
-        <translation type="unfinished" />
+        <translation>طرح رنگ:</translation>
     </message>
     <message>
         <source>Fetched trackers</source>
-        <translation type="unfinished" />
+        <translation>ترکرهای واکشی‌شده</translation>
     </message>
     <message>
         <source>Confirm when deleting torrents</source>
-        <translation type="unfinished" />
+        <translation>تأیید هنگام حذف تورنت‌ها</translation>
     </message>
     <message>
         <source>Ignore SSL errors:</source>
-        <translation type="unfinished" />
+        <translation>نادیده گرفتن خطاهای SSL:</translation>
     </message>
     <message>
         <source>Dark</source>
-        <translation type="unfinished" />
+        <translation>تاریک</translation>
     </message>
     <message>
         <source>Delete files permanently</source>
@@ -2061,11 +2066,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Use alternating row colors</source>
-        <translation type="unfinished" />
+        <translation>استفاده از رنگ‌های متناوب ردیف‌ها</translation>
     </message>
     <message>
         <source>Display full announce URL in the Tracker column</source>
-        <translation type="unfinished" />
+        <translation>نمایش URL کامل اعلام در ستون ترکر</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -2073,27 +2078,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>The announce port must be between 0 and 65535.</source>
-        <translation type="unfinished" />
+        <translation>پورت اعلام باید بین 0 و 65535 باشد.</translation>
     </message>
     <message>
         <source>Light</source>
-        <translation type="unfinished" />
+        <translation>روشن</translation>
     </message>
     <message>
         <source>Automatically append these trackers to new downloads:</source>
-        <translation type="unfinished" />
+        <translation>افزودن خودکار این ترکرها به دانلودهای جدید:</translation>
     </message>
     <message>
         <source>Downloading torrents:</source>
-        <translation type="unfinished" />
+        <translation>تورنت‌های در حال دانلود:</translation>
     </message>
     <message>
         <source>Start / stop torrent</source>
-        <translation type="unfinished" />
+        <translation>شروع / توقف تورنت</translation>
     </message>
     <message>
         <source>Send test email</source>
-        <translation type="unfinished" />
+        <translation>ارسال ایمیل آزمایشی</translation>
     </message>
     <message>
         <source>Completed torrents:</source>
@@ -2101,31 +2106,31 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Enable cookie Secure flag (requires HTTPS or localhost connection)</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن پرچم Secure کوکی‌ها (نیازمند اتصال HTTPS یا localhost)</translation>
     </message>
     <message>
         <source>Action on double-click</source>
-        <translation type="unfinished" />
+        <translation>عملیات با دوبار کلیک</translation>
     </message>
     <message>
         <source>Save statistics interval:</source>
-        <translation type="unfinished" />
+        <translation>فاصله ذخیره آمار:</translation>
     </message>
     <message>
         <source>Shows a confirmation dialog upon torrent deletion</source>
-        <translation type="unfinished" />
+        <translation>نمایش پنجره تأیید هنگام حذف تورنت</translation>
     </message>
     <message>
         <source>Run on torrent finished:</source>
-        <translation type="unfinished" />
+        <translation>اجرا هنگام پایان تورنت:</translation>
     </message>
     <message>
         <source>Automatically append trackers from URL to new downloads:</source>
-        <translation type="unfinished" />
+        <translation>افزودن خودکار ترکرها از URL به دانلودهای جدید:</translation>
     </message>
     <message>
         <source>Torrent content removing mode:</source>
-        <translation type="unfinished" />
+        <translation>حالت حذف محتوای تورنت:</translation>
     </message>
     <message>
         <source>Move files to trash (if possible)</source>
@@ -2137,243 +2142,243 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Use Category paths in Manual Mode</source>
-        <translation type="unfinished" />
+        <translation>استفاده از مسیرهای دسته‌بندی در حالت دستی</translation>
     </message>
     <message>
         <source>List of alternative WebUI</source>
-        <translation type="unfinished" />
+        <translation>فهرست WebUI جایگزین</translation>
     </message>
     <message>
         <source>Run on torrent added:</source>
-        <translation type="unfinished" />
+        <translation>اجرا هنگام افزودن تورنت:</translation>
     </message>
     <message>
         <source>Port reported to trackers (requires restart) [0: listening port]:</source>
-        <translation type="unfinished" />
+        <translation>پورت گزارش‌شده به ترکرها (نیازمند راه‌اندازی مجدد) [0: پورت شنود]:</translation>
     </message>
     <message>
         <source>User interface language:</source>
-        <translation type="unfinished" />
+        <translation>زبان رابط کاربری:</translation>
     </message>
     <message>
         <source>Merge trackers to existing torrent</source>
-        <translation type="unfinished" />
+        <translation>ادغام ترکرها با تورنت موجود</translation>
     </message>
     <message>
         <source>Confirm torrent recheck:</source>
-        <translation type="unfinished" />
+        <translation>تأیید بررسی مجدد تورنت:</translation>
     </message>
     <message>
         <source>Custom WebUI settings</source>
-        <translation type="unfinished" />
+        <translation>تنظیمات WebUI سفارشی</translation>
     </message>
     <message>
         <source>Following settings are WebUI only</source>
-        <translation type="unfinished" />
+        <translation>تنظیمات زیر فقط برای WebUI هستند</translation>
     </message>
     <message>
         <source>Simple pread/pwrite</source>
-        <translation type="unfinished" />
+        <translation>pread/pwrite ساده</translation>
     </message>
     <message>
         <source>Resolve relative Save Path against appropriate Category path instead of Default one</source>
-        <translation type="unfinished" />
+        <translation>حل مسیر ذخیره نسبی بر اساس مسیر دسته‌بندی مناسب به جای مسیر پیش‌فرض</translation>
     </message>
     <message>
         <source>No action</source>
-        <translation type="unfinished" />
+        <translation>بدون عملیات</translation>
     </message>
     <message>
         <source>Auto hide zero status filters</source>
-        <translation type="unfinished" />
+        <translation>پنهان کردن خودکار فیلترهای وضعیت صفر</translation>
     </message>
     <message>
         <source>Interface</source>
-        <translation type="unfinished" />
+        <translation>رابط کاربری</translation>
     </message>
     <message>
         <source>Log Files</source>
-        <translation type="unfinished" />
+        <translation>فایل‌های گزارش</translation>
     </message>
     <message>
         <source>Note: The password is saved unencrypted</source>
-        <translation type="unfinished" />
+        <translation>توجه: رمز عبور به‌صورت رمزنگاری‌نشده ذخیره می‌شود</translation>
     </message>
     <message>
         <source>Internal hostname resolver cache expiry interval</source>
-        <translation type="unfinished" />
+        <translation>فاصله انقضای حافظه نهان حل‌کننده نام میزبان داخلی</translation>
     </message>
     <message>
         <source>sec</source>
-        <translation type="unfinished" />
+        <translation>ثانیه</translation>
     </message>
     <message>
         <source>Rotate API key</source>
-        <translation type="unfinished" />
+        <translation>چرخش کلید API</translation>
     </message>
     <message>
         <source>Generate a key</source>
-        <translation type="unfinished" />
+        <translation>تولید یک کلید</translation>
     </message>
     <message>
         <source>When adding a duplicate torrent</source>
-        <translation type="unfinished" />
+        <translation>هنگام افزودن تورنت تکراری</translation>
     </message>
     <message>
         <source>Delete API key</source>
-        <translation type="unfinished" />
+        <translation>حذف کلید API</translation>
     </message>
     <message>
         <source>%M: Comment</source>
-        <translation type="unfinished" />
+        <translation>%M: توضیح</translation>
     </message>
     <message>
         <source>Generate API key</source>
-        <translation type="unfinished" />
+        <translation>تولید کلید API</translation>
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished" />
+        <translation>کپی شد</translation>
     </message>
     <message>
         <source>User</source>
-        <translation type="unfinished" />
+        <translation>کاربر</translation>
     </message>
     <message>
         <source>Reset filter selection</source>
-        <translation type="unfinished" />
+        <translation>بازنشانی انتخاب فیلتر</translation>
     </message>
     <message>
         <source>API Key</source>
-        <translation type="unfinished" />
+        <translation>کلید API</translation>
     </message>
     <message>
         <source>Copy API key</source>
-        <translation type="unfinished" />
+        <translation>کپی کلید API</translation>
     </message>
     <message>
         <source>Differentiated Services Code Point (DSCP) for connections to peers</source>
-        <translation type="unfinished" />
+        <translation>نقطه کد خدمات متمایز (DSCP) برای اتصالات به همتاها</translation>
     </message>
     <message>
         <source>no encryption used when sending emails</source>
-        <translation type="unfinished" />
+        <translation>هنگام ارسال ایمیل‌ها از هیچ رمزنگاری استفاده نشود</translation>
     </message>
     <message>
         <source>SMTPS</source>
-        <translation type="unfinished" />
+        <translation>SMTPS</translation>
     </message>
     <message>
         <source>(alternative choice if supported)</source>
-        <translation type="unfinished" />
+        <translation>(انتخاب جایگزین در صورت پشتیبانی)</translation>
     </message>
     <message>
         <source>use SMTPS encryption when sending emails</source>
-        <translation type="unfinished" />
+        <translation>هنگام ارسال ایمیل‌ها از رمزنگاری SMTPS استفاده شود</translation>
     </message>
     <message>
         <source>Compact</source>
-        <translation type="unfinished" />
+        <translation>فشرده</translation>
     </message>
     <message>
         <source>Display density:</source>
-        <translation type="unfinished" />
+        <translation>تراکم نمایش:</translation>
     </message>
     <message>
         <source>SMTP encryption:</source>
-        <translation type="unfinished" />
+        <translation>رمزنگاری SMTP:</translation>
     </message>
     <message>
         <source>Default port</source>
-        <translation type="unfinished" />
+        <translation>پورت پیش‌فرض</translation>
     </message>
     <message>
         <source>STARTTLS</source>
-        <translation type="unfinished" />
+        <translation>STARTTLS</translation>
     </message>
     <message>
         <source>Enable optimized table rendering</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی رندر بهینه جدول</translation>
     </message>
     <message>
         <source>Select the encryption type used when sending SMTP emails</source>
-        <translation type="unfinished" />
+        <translation>نوع رمزنگاری مورد استفاده هنگام ارسال ایمیل‌های SMTP را انتخاب کنید</translation>
     </message>
     <message>
         <source>It appends the text to the window title to help distinguish qBittorrent instances</source>
-        <translation type="unfinished" />
+        <translation>این متن به عنوان پنجره افزوده می‌شود تا به تشخیص نمونه‌های qBittorrent کمک کند</translation>
     </message>
     <message>
         <source>(last choice if no other option)</source>
-        <translation type="unfinished" />
+        <translation>(آخرین انتخاب در صورت نبود گزینه دیگر)</translation>
     </message>
     <message>
         <source>Date format:</source>
-        <translation type="unfinished" />
+        <translation>قالب تاریخ:</translation>
     </message>
     <message>
         <source>Browser default</source>
-        <translation type="unfinished" />
+        <translation>پیش‌فرض مرورگر</translation>
     </message>
     <message>
         <source>Resolve peer host names:</source>
-        <translation type="unfinished" />
+        <translation>تشخیص نام میزبان همتاها:</translation>
     </message>
     <message>
         <source>Pread/pwrite</source>
-        <translation type="unfinished" />
+        <translation>pread/pwrite</translation>
     </message>
     <message>
         <source>use STARTTLS encryption when sending emails</source>
-        <translation type="unfinished" />
+        <translation>هنگام ارسال ایمیل‌ها از رمزنگاری STARTTLS استفاده شود</translation>
     </message>
     <message>
         <source>The WebUI username must not contain a colon.</source>
-        <translation type="unfinished" />
+        <translation>نام کاربری WebUI نباید شامل دو نقطه باشد.</translation>
     </message>
     <message>
         <source>Localization</source>
-        <translation type="unfinished" />
+        <translation>بومی‌سازی</translation>
     </message>
     <message>
         <source>(best choice if supported)</source>
-        <translation type="unfinished" />
+        <translation>(بهترین انتخاب در صورت پشتیبانی)</translation>
     </message>
     <message>
         <source>Provide the sending email address.</source>
-        <translation type="unfinished" />
+        <translation>آدرس ایمیل فرستنده را وارد کنید.</translation>
     </message>
     <message>
         <source>Enable I2P Peer Exchange (I2P PeX) to find more peers (requires restart)</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی تبادل همتاهای I2P (I2P PeX) برای یافتن همتاهای بیشتر (نیازمند راه‌اندازی مجدد)</translation>
     </message>
     <message>
         <source>Status bar</source>
-        <translation type="unfinished" />
+        <translation>نوار وضعیت</translation>
     </message>
     <message>
         <source>Notification</source>
-        <translation type="unfinished" />
+        <translation>اعلان</translation>
     </message>
     <message>
         <source>Could not contact qBittorrent.</source>
-        <translation type="unfinished" />
+        <translation>امکان برقراری تماس با qBittorrent وجود ندارد.</translation>
     </message>
     <message>
         <source>Separate multiple emails with a semicolon.</source>
-        <translation type="unfinished" />
+        <translation>چند ایمیل را با نقطه‌ویرگول جدا کنید.</translation>
     </message>
     <message>
         <source>Allow multiple connections from the same Peer ID:</source>
-        <translation type="unfinished" />
+        <translation>اجازه اتصالات متعدد از یک Peer ID یکسان:</translation>
     </message>
     <message>
         <source>Sessions count limit:</source>
-        <translation type="unfinished" />
+        <translation>محدودیت تعداد نشست‌ها:</translation>
     </message>
     <message>
         <source>I2P outbound length variance:</source>
-        <translation type="unfinished" />
+        <translation>واریانس طول خروجی I2P:</translation>
     </message>
     <message>
         <source>Transfer List</source>
@@ -2381,39 +2386,39 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Start BitTorrent session in paused state:</source>
-        <translation type="unfinished" />
+        <translation>شروع نشست BitTorrent در حالت متوقف موقت:</translation>
     </message>
     <message>
         <source>Store backup in:</source>
-        <translation type="unfinished" />
+        <translation>ذخیره پشتیبان در:</translation>
     </message>
     <message>
         <source>Save search tabs</source>
-        <translation type="unfinished" />
+        <translation>ذخیره زبانه‌های جستجو</translation>
     </message>
     <message>
         <source>Store backup .torrent file</source>
-        <translation type="unfinished" />
+        <translation>ذخیره فایل پشتیبان .torrent</translation>
     </message>
     <message>
         <source>Note: b@y.com &amp; c@z.com will both see each other's email addresses, whereas a@x.com will not see them nor be seen.</source>
-        <translation type="unfinished" />
+        <translation>توجه: b@y.com &amp; c@z.com آدرس ایمیل یکدیگر را خواهند دید، در حالی که a@x.com آن‌ها را نمی‌بیند و دیده نیز نمی‌شود.</translation>
     </message>
     <message>
         <source>Display torrent content and some options</source>
-        <translation type="unfinished" />
+        <translation>نمایش محتوای تورنت و برخی گزینه‌ها</translation>
     </message>
     <message>
         <source>Separate multiple email addresses within each email with a comma.</source>
-        <translation type="unfinished" />
+        <translation>آدرس‌های ایمیل متعدد درون هر ایمیل را با ویرگول جدا کنید.</translation>
     </message>
     <message>
         <source>Provide the recipient email address or addresses.</source>
-        <translation type="unfinished" />
+        <translation>آدرس ایمیل گیرنده یا گیرندگان را وارد کنید.</translation>
     </message>
     <message>
         <source>Show external IP</source>
-        <translation type="unfinished" />
+        <translation>نمایش IP خارجی</translation>
     </message>
     <message>
         <source>Search</source>
@@ -2421,7 +2426,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>BitTorrent session shutdown timeout [-1: unlimited]:</source>
-        <translation type="unfinished" />
+        <translation>مهلت خاموشی نشست BitTorrent [-1: نامحدود]:</translation>
     </message>
     <message>
         <source>Example:</source>
@@ -2429,83 +2434,83 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Provide the SMTP server address for sending email notifications.</source>
-        <translation type="unfinished" />
+        <translation>آدرس سرور SMTP را برای ارسال اعلان‌های ایمیلی وارد کنید.</translation>
     </message>
     <message>
         <source>smtp.example.com:465 - connect to server smtp.example.com on port 465</source>
-        <translation type="unfinished" />
+        <translation>smtp.example.com:465 - اتصال به سرور smtp.example.com روی پورت 465</translation>
     </message>
     <message>
         <source>Maximum outstanding block requests from a peer:</source>
-        <translation type="unfinished" />
+        <translation>حداکثر درخواست‌های بلوک در انتظار از یک همتا:</translation>
     </message>
     <message>
         <source>Also save search results</source>
-        <translation type="unfinished" />
+        <translation>ذخیره نتایج جستجو نیز</translation>
     </message>
     <message>
         <source>I2P inbound length variance:</source>
-        <translation type="unfinished" />
+        <translation>واریانس طول ورودی I2P:</translation>
     </message>
     <message>
         <source>To manually specify the server port, add a colon and then the port number to the end.</source>
-        <translation type="unfinished" />
+        <translation>برای تعیین دستی پورت سرور، یک دو نقطه و سپس شماره پورت را به انتهای آن اضافه کنید.</translation>
     </message>
     <message>
         <source>Remove backup when removing torrent</source>
-        <translation type="unfinished" />
+        <translation>حذف پشتیبان هنگام حذف تورنت</translation>
     </message>
     <message>
         <source>When torrent finished move backup to:</source>
-        <translation type="unfinished" />
+        <translation>پس از پایان تورنت، پشتیبان را منتقل کن به:</translation>
     </message>
     <message>
         <source>STUN server for WebTorrent NAT traversal:</source>
-        <translation type="unfinished" />
+        <translation>سرور STUN برای عبور NAT در WebTorrent:</translation>
     </message>
     <message>
         <source>The server address can be entered either as a DNS name or an IP address (DNS name recommended).</source>
-        <translation type="unfinished" />
+        <translation>آدرس سرور را می‌توان به صورت نام DNS یا آدرس IP وارد کرد (نام DNS توصیه می‌شود).</translation>
     </message>
     <message>
         <source>Allow outgoing connections when seeding:</source>
-        <translation type="unfinished" />
+        <translation>اجازه اتصالات خروجی هنگام سید کردن:</translation>
     </message>
     <message>
         <source>a@x.com;b@y.com,c@z.com - send two emails: the first to just a@x.com, the second to both b@y.com and c@z.com</source>
-        <translation type="unfinished" />
+        <translation>a@x.com;b@y.com,c@z.com - ارسال دو ایمیل: اولی فقط به a@x.com، دومی به هر دو b@y.com و c@z.com</translation>
     </message>
     <message>
         <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation type="unfinished" />
+        <translation>تلاش برای ارسال ایمیل آزمایشی انجام شد.\nبرای تأیید موفقیت، صندوق ورودی خود را بررسی کنید.\nبرای مشاهده خطاها، گزارش اجرا را بررسی کنید.</translation>
     </message>
     <message>
         <source>All the above</source>
-        <translation type="unfinished" />
+        <translation>همه موارد بالا</translation>
     </message>
     <message>
         <source>Confirm removal of all tags:</source>
-        <translation type="unfinished" />
+        <translation>تأیید حذف همه برچسب‌ها:</translation>
     </message>
     <message>
         <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation type="unfinished" />
+        <translation>همچنین حذف فایل‌های .torrent که افزودنشان لغو شده است</translation>
     </message>
     <message>
         <source>Also when addition is cancelled</source>
-        <translation type="unfinished" />
+        <translation>همچنین وقتی افزودن لغو می‌شود</translation>
     </message>
     <message>
         <source>Use another path for incomplete torrents:</source>
-        <translation type="unfinished" />
+        <translation>استفاده از مسیر دیگر برای تورنت‌های ناتمام:</translation>
     </message>
     <message>
         <source>Confirm removal of tracker from all torrents:</source>
-        <translation type="unfinished" />
+        <translation>تأیید حذف ترکر از همه تورنت‌ها:</translation>
     </message>
     <message>
         <source>Any of the above</source>
-        <translation type="unfinished" />
+        <translation>هر یک از موارد بالا</translation>
     </message>
     <message>
         <source>Blacklist filtered file names from being downloaded from torrent(s).
@@ -2521,7 +2526,19 @@ Examples
 readme.txt: filter exact file name.
 ?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
 readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
-        <translation type="unfinished" />
+        <translation>نام فایل‌های فیلترشده را برای دانلود از تورنت‌ها در فهرست سیاه قرار می‌دهد.
+فایل‌هایی که با هر یک از فیلترهای این فهرست مطابقت داشته باشند، اولویت آن‌ها به‌طور خودکار روی &amp;quot;دانلود نشود&amp;quot; تنظیم می‌شود.
+
+برای جدا کردن چندین ورودی از خطوط جدید استفاده کنید. می‌توانید از الگوهای عام (wildcard) به شرح زیر استفاده کنید.
+*: با صفر یا چند مورد از هر کاراکتری مطابقت دارد.
+?: با هر یک کاراکتر مطابقت دارد.
+[...]: مجموعه‌های کاراکترها را می‌توان در کروشه نشان داد.
+
+مثال‌ها
+*.exe: پسوند فایل '.exe' را فیلتر می‌کند.
+readme.txt: نام فایل دقیق را فیلتر می‌کند.
+?.txt: 'a.txt'، 'b.txt' را فیلتر می‌کند اما نه 'aa.txt'.
+readme[0-9].txt: 'readme1.txt'، 'readme2.txt' را فیلتر می‌کند اما نه 'readme10.txt'.</translation>
     </message>
 </context>
 <context>
@@ -2580,11 +2597,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Ban peer permanently</source>
-        <translation type="unfinished" />
+        <translation>مسدود کردن دائمی همتا</translation>
     </message>
     <message>
         <source>Are you sure you want to permanently ban the selected peers?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید همتاهای انتخاب‌شده را به‌طور دائمی مسدود کنید؟</translation>
     </message>
     <message>
         <source>Copy IP:port</source>
@@ -2604,11 +2621,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>IP/Address</source>
-        <translation type="unfinished" />
+        <translation>IP/آدرس</translation>
     </message>
     <message>
         <source>Contribution</source>
-        <translation type="unfinished" />
+        <translation>سهم</translation>
     </message>
 </context>
 <context>
@@ -2829,27 +2846,27 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Filename</source>
-        <translation type="unfinished" />
+        <translation>نام فایل</translation>
     </message>
     <message>
         <source>Filename + Extension</source>
-        <translation type="unfinished" />
+        <translation>نام فایل + پسوند</translation>
     </message>
     <message>
         <source>Enumerate Files</source>
-        <translation type="unfinished" />
+        <translation>شماره‌گذاری فایل‌ها</translation>
     </message>
     <message>
         <source>Rename failed: file or folder already exists</source>
-        <translation type="unfinished" />
+        <translation>تغییر نام ناموفق بود: فایل یا پوشه از قبل وجود دارد</translation>
     </message>
     <message>
         <source>Toggle Selection</source>
-        <translation type="unfinished" />
+        <translation>تغییر وضعیت انتخاب</translation>
     </message>
     <message>
         <source>Replacement Input</source>
-        <translation type="unfinished" />
+        <translation>ورودی جایگزین</translation>
     </message>
     <message>
         <source>Replace</source>
@@ -2865,11 +2882,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Include files</source>
-        <translation type="unfinished" />
+        <translation>شامل فایل‌ها</translation>
     </message>
     <message>
         <source>Include folders</source>
-        <translation type="unfinished" />
+        <translation>شامل پوشه‌ها</translation>
     </message>
     <message>
         <source>Search Files</source>
@@ -2877,27 +2894,27 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Case sensitive</source>
-        <translation type="unfinished" />
+        <translation>حساس به حروف کوچک و بزرگ</translation>
     </message>
     <message>
         <source>Match all occurrences</source>
-        <translation type="unfinished" />
+        <translation>تطبیق همه موارد</translation>
     </message>
     <message>
         <source>Copy web seed URL</source>
-        <translation type="unfinished" />
+        <translation>کپی URL سید وب</translation>
     </message>
     <message>
         <source>Replace option</source>
-        <translation type="unfinished" />
+        <translation>گزینه جایگزینی</translation>
     </message>
     <message>
         <source>Edit web seed URL...</source>
-        <translation type="unfinished" />
+        <translation>ویرایش URL سید وب...</translation>
     </message>
     <message>
         <source>Web seed URL:</source>
-        <translation type="unfinished" />
+        <translation>URL سید وب:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -2905,15 +2922,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Ratio / Time Active (in months), indicates how popular the torrent is</source>
-        <translation type="unfinished" />
+        <translation>نسبت اشتراک / زمان فعال (به ماه)، میزان محبوبیت تورنت را نشان می‌دهد</translation>
     </message>
     <message>
         <source>Popularity:</source>
-        <translation type="unfinished" />
+        <translation>محبوبیت:</translation>
     </message>
     <message>
         <source>Apply to which filename part</source>
-        <translation type="unfinished" />
+        <translation>اعمال بر کدام بخش نام فایل</translation>
     </message>
     <message>
         <source>No</source>
@@ -2921,19 +2938,19 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove web seed</source>
-        <translation type="unfinished" />
+        <translation>حذف سید وب</translation>
     </message>
     <message>
         <source>Web seed editing</source>
-        <translation type="unfinished" />
+        <translation>ویرایش سید وب</translation>
     </message>
     <message>
         <source>Add web seeds...</source>
-        <translation type="unfinished" />
+        <translation>افزودن سیدهای وب...</translation>
     </message>
     <message>
         <source>Private:</source>
-        <translation type="unfinished" />
+        <translation>خصوصی:</translation>
     </message>
     <message>
         <source>Availability:</source>
@@ -2941,7 +2958,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Copy path</source>
-        <translation type="unfinished" />
+        <translation>کپی مسیر</translation>
     </message>
     <message>
         <source>Download</source>
@@ -2949,7 +2966,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Copy download URL</source>
-        <translation type="unfinished" />
+        <translation>کپی URL دانلود</translation>
     </message>
 </context>
 <context>
@@ -2976,7 +2993,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Type folder here</source>
-        <translation type="unfinished" />
+        <translation>پوشه را اینجا تایپ کنید</translation>
     </message>
 </context>
 <context>
@@ -2998,27 +3015,27 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Read cache hits:</source>
-        <translation type="unfinished" />
+        <translation>خواندن موفق از کش:</translation>
     </message>
     <message>
         <source>Average time in queue:</source>
-        <translation type="unfinished" />
+        <translation>میانگین زمان در صف:</translation>
     </message>
     <message>
         <source>Connected peers:</source>
-        <translation type="unfinished" />
+        <translation>همتاهای متصل:</translation>
     </message>
     <message>
         <source>All-time share ratio:</source>
-        <translation type="unfinished" />
+        <translation>نسبت اشتراک کل دوره:</translation>
     </message>
     <message>
         <source>All-time download:</source>
-        <translation type="unfinished" />
+        <translation>دانلود کل دوره:</translation>
     </message>
     <message>
         <source>Session waste:</source>
-        <translation type="unfinished" />
+        <translation>هدررفت نشست:</translation>
     </message>
     <message>
         <source>All-time upload:</source>
@@ -3034,42 +3051,42 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Queued I/O jobs:</source>
-        <translation type="unfinished" />
+        <translation>کارهای I/O در صف:</translation>
     </message>
     <message>
         <source>Write cache overload:</source>
-        <translation type="unfinished" />
+        <translation>اضافه‌بار کش نوشتن:</translation>
     </message>
     <message>
         <source>Read cache overload:</source>
-        <translation type="unfinished" />
+        <translation>اضافه‌بار کش خواندن:</translation>
     </message>
     <message>
         <source>Total queued size:</source>
-        <translation type="unfinished" />
+        <translation>مجموع اندازه در صف:</translation>
     </message>
     <message>
         <source>Tracker statistics</source>
-        <translation type="unfinished" />
+        <translation>آمار ترکر</translation>
     </message>
     <message>
         <source>Queued tracker announces:</source>
-        <translation type="unfinished" />
+        <translation>اعلام‌های ترکر در صف:</translation>
     </message>
     <message>
         <source>Request latency:</source>
-        <translation type="unfinished" />
+        <translation>تأخیر درخواست:</translation>
     </message>
     <message>
         <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-        <translation type="unfinished" />
+        <translation>زمان لازم از دریافت درخواست از یک همتا تا ارسال پاسخ به سوکت</translation>
     </message>
 </context>
 <context>
     <name>StatusBar</name>
     <message>
         <source>DHT: %1 nodes</source>
-        <translation type="unfinished" />
+        <translation>DHT: %1 گره</translation>
     </message>
 </context>
 <context>
@@ -3201,7 +3218,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>شروع اجباری تورنت‌ها</translation>
     </message>
 </context>
 <context>
@@ -3319,12 +3336,12 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>Ratio Limit</source>
         <comment>Upload share ratio limit</comment>
-        <translation type="unfinished" />
+        <translation>محدودیت نسبت اشتراک</translation>
     </message>
     <message>
         <source>Last Seen Complete</source>
         <comment>Indicates the time when the torrent was last seen complete/whole</comment>
-        <translation type="unfinished" />
+        <translation>آخرین بار کامل دیده شده</translation>
     </message>
     <message>
         <source>Last Activity</source>
@@ -3342,7 +3359,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Reannounce In</source>
-        <translation type="unfinished" />
+        <translation>اعلام مجدد در</translation>
     </message>
     <message>
         <source>Private</source>
@@ -3354,15 +3371,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Info Hash v2</source>
-        <translation type="unfinished" />
+        <translation>Info Hash نسخه 2</translation>
     </message>
     <message>
         <source>Info Hash v1</source>
-        <translation type="unfinished" />
+        <translation>Info Hash نسخه 1</translation>
     </message>
     <message>
         <source>Incomplete Save Path</source>
-        <translation type="unfinished" />
+        <translation>مسیر ذخیره ناقص</translation>
     </message>
     <message>
         <source>Popularity</source>
@@ -3370,19 +3387,19 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Status Icon</source>
-        <translation type="unfinished" />
+        <translation>آیکون وضعیت</translation>
     </message>
     <message>
         <source>Session Uploaded</source>
-        <translation type="unfinished" />
+        <translation>آپلود نشست</translation>
     </message>
     <message>
         <source>Session Downloaded</source>
-        <translation type="unfinished" />
+        <translation>دانلود نشست</translation>
     </message>
     <message>
         <source>Created On</source>
-        <translation type="unfinished" />
+        <translation>تاریخ ایجاد</translation>
     </message>
 </context>
 <context>
@@ -3433,11 +3450,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Copy tracker URL</source>
-        <translation type="unfinished" />
+        <translation>کپی URL ترکر</translation>
     </message>
     <message>
         <source>Edit tracker URL...</source>
-        <translation type="unfinished" />
+        <translation>ویرایش URL ترکر...</translation>
     </message>
     <message>
         <source>Tracker editing</source>
@@ -3497,7 +3514,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>URL/Announce Endpoint</source>
-        <translation type="unfinished" />
+        <translation>URL/نقطه پایانی اعلام</translation>
     </message>
     <message>
         <source>BT Protocol</source>
@@ -3505,11 +3522,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Next Announce</source>
-        <translation type="unfinished" />
+        <translation>اعلام بعدی</translation>
     </message>
     <message>
         <source>Tier:</source>
-        <translation type="unfinished" />
+        <translation>سطح:</translation>
     </message>
     <message>
         <source>Tracker error</source>
@@ -3521,22 +3538,22 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Force reannounce to selected tracker(s)</source>
-        <translation type="unfinished" />
+        <translation>اعلام مجدد اجباری به ترکر(های) انتخاب‌شده</translation>
     </message>
     <message>
         <source>Min Announce</source>
-        <translation type="unfinished" />
+        <translation>حداقل اعلام</translation>
     </message>
     <message>
         <source>Force reannounce to all trackers</source>
-        <translation type="unfinished" />
+        <translation>اعلام مجدد اجباری به همه ترکرها</translation>
     </message>
 </context>
 <context>
     <name>TrackersAdditionDialog</name>
     <message>
         <source>List of trackers to add (one per line):</source>
-        <translation type="unfinished" />
+        <translation>فهرست ترکرها برای افزودن (در هر خط یکی):</translation>
     </message>
     <message>
         <source>Add trackers</source>
@@ -3647,7 +3664,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Collapse/expand category</source>
-        <translation type="unfinished" />
+        <translation>جمع/باز کردن دسته‌بندی</translation>
     </message>
 </context>
 <context>
@@ -3816,15 +3833,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished" />
+        <translation>توضیح</translation>
     </message>
     <message>
         <source>Force Start</source>
-        <translation type="unfinished" />
+        <translation>شروع اجباری</translation>
     </message>
     <message>
         <source>Location:</source>
-        <translation type="unfinished" />
+        <translation>مکان:</translation>
     </message>
     <message>
         <source>Stop</source>
@@ -3848,11 +3865,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Content Path</source>
-        <translation type="unfinished" />
+        <translation>مسیر محتوا</translation>
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation type="unfinished" />
+        <translation>همه برچسب‌ها از تورنت‌های انتخاب‌شده حذف شوند؟</translation>
     </message>
 </context>
 <context>
@@ -3895,7 +3912,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove torrent and its content</source>
-        <translation type="unfinished" />
+        <translation>حذف تورنت و محتوای آن</translation>
     </message>
     <message>
         <source>Stop torrent</source>
@@ -3903,27 +3920,27 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی سوپر سیدینگ برای تورنت</translation>
     </message>
     <message>
         <source>Action when the limit is reached</source>
-        <translation type="unfinished" />
+        <translation>اقدام هنگام رسیدن به محدودیت</translation>
     </message>
     <message>
         <source>Mode</source>
-        <translation type="unfinished" />
+        <translation>حالت</translation>
     </message>
     <message>
         <source>Match any limit</source>
-        <translation type="unfinished" />
+        <translation>رسیدن به هر یک از محدودیت‌ها</translation>
     </message>
     <message>
         <source>Default (Match any limit)</source>
-        <translation type="unfinished" />
+        <translation>پیش‌فرض (مطابقت با هر محدودیتی)</translation>
     </message>
     <message>
         <source>Match all the limits</source>
-        <translation type="unfinished" />
+        <translation>رسیدن به همه محدودیت‌ها</translation>
     </message>
 </context>
 <context>
@@ -3937,7 +3954,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Also remove the content files</source>
-        <translation type="unfinished" />
+        <translation>فایل‌های محتوا نیز حذف شوند</translation>
     </message>
     <message>
         <source>Remove tracker</source>
@@ -4024,7 +4041,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>%1s</source>
-        <translation type="unfinished" />
+        <translation>%1 ثانیه</translation>
     </message>
 </context>
 <context>
@@ -4117,7 +4134,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Increase window width to display additional filters</source>
-        <translation type="unfinished" />
+        <translation>عرض پنجره را افزایش دهید تا فیلترهای بیشتری نمایش داده شود</translation>
     </message>
     <message>
         <source>to</source>
@@ -4133,31 +4150,31 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Click the "Search plugins..." button at the bottom right of the window to install some.</source>
-        <translation type="unfinished" />
+        <translation>برای نصب برخی افزونه‌ها، دکمه «جستجوی افزونه‌ها...» را در پایین سمت راست پنجره کلیک کنید.</translation>
     </message>
     <message>
         <source>There aren't any search plugins installed.</source>
-        <translation type="unfinished" />
+        <translation>هیچ افزونه جستجویی نصب نشده است.</translation>
     </message>
     <message>
         <source>Select category</source>
-        <translation type="unfinished" />
+        <translation>انتخاب دسته‌بندی</translation>
     </message>
     <message>
         <source>Min size prefix</source>
-        <translation type="unfinished" />
+        <translation>پیشوند حداقل اندازه</translation>
     </message>
     <message>
         <source>Start a search above.</source>
-        <translation type="unfinished" />
+        <translation>جستجویی را در بالا شروع کنید.</translation>
     </message>
     <message>
         <source>Max size prefix</source>
-        <translation type="unfinished" />
+        <translation>پیشوند حداکثر اندازه</translation>
     </message>
     <message>
         <source>Select plugins</source>
-        <translation type="unfinished" />
+        <translation>انتخاب افزونه‌ها</translation>
     </message>
 </context>
 <context>
@@ -4172,7 +4189,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>You can get new search engine plugins here:</source>
-        <translation type="unfinished" />
+        <translation>می‌توانید افزونه‌های جدید موتور جستجو را از اینجا دریافت کنید:</translation>
     </message>
     <message>
         <source>Close</source>
@@ -4219,15 +4236,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Published On</source>
-        <translation type="unfinished" />
+        <translation>تاریخ انتشار</translation>
     </message>
     <message>
         <source>Engine URL</source>
-        <translation type="unfinished" />
+        <translation>URL موتور</translation>
     </message>
     <message>
         <source>Engine</source>
-        <translation type="unfinished" />
+        <translation>موتور</translation>
     </message>
 </context>
 <context>
@@ -4258,7 +4275,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>URL</source>
-        <translation type="unfinished" />
+        <translation>URL</translation>
     </message>
 </context>
 <context>
@@ -4273,7 +4290,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>List of peers to add (one IP per line):</source>
-        <translation type="unfinished" />
+        <translation>فهرست همتاها برای افزودن (هر خط یک IP):</translation>
     </message>
     <message>
         <source>Ok</source>
@@ -4281,7 +4298,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Format: IPv4:port / [IPv6]:port</source>
-        <translation type="unfinished" />
+        <translation>قالب: IPv4:port / [IPv6]:port</translation>
     </message>
 </context>
 <context>
@@ -4324,7 +4341,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>شروع اجباری تورنت‌ها</translation>
     </message>
 </context>
 <context>
@@ -4418,11 +4435,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>qBittorrent Mascot</source>
-        <translation type="unfinished" />
+        <translation>شخصیت نمادین qBittorrent</translation>
     </message>
     <message>
         <source>qBittorrent icon</source>
-        <translation type="unfinished" />
+        <translation>آیکون qBittorrent</translation>
     </message>
 </context>
 <context>
@@ -4492,39 +4509,39 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Refresh tab</source>
-        <translation type="unfinished" />
+        <translation>بازخوانی زبانه</translation>
     </message>
     <message>
         <source>Stop search</source>
-        <translation type="unfinished" />
+        <translation>توقف جستجو</translation>
     </message>
     <message>
         <source>Use as search text</source>
-        <translation type="unfinished" />
+        <translation>استفاده به‌عنوان متن جستجو</translation>
     </message>
     <message>
         <source>Open download window</source>
-        <translation type="unfinished" />
+        <translation>باز کردن پنجره دانلود</translation>
     </message>
     <message>
         <source>Blocked opening search result description page URL. Only http:// and https:// links can be opened.</source>
-        <translation type="unfinished" />
+        <translation>باز کردن URL صفحه توضیحات نتیجه جستجو مسدود شد. فقط پیوندهای http:// و https:// قابل باز کردن هستند.</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
+        <translation>افزودن %1 تورنت</translation>
     </message>
     <message>
         <source>Search results are no longer available</source>
-        <translation type="unfinished" />
+        <translation>نتایج جستجو دیگر در دسترس نیستند</translation>
     </message>
     <message>
         <source>Open separate download windows</source>
-        <translation type="unfinished" />
+        <translation>باز کردن پنجره‌های دانلود جداگانه</translation>
     </message>
     <message>
         <source>Open shared download window</source>
-        <translation type="unfinished" />
+        <translation>باز کردن پنجره دانلود مشترک</translation>
     </message>
 </context>
 <context>
@@ -4582,7 +4599,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Torrents: (double-click to download)</source>
-        <translation type="unfinished" />
+        <translation>تورنت‌ها: (برای دانلود دوبار کلیک کنید)</translation>
     </message>
     <message>
         <source>Open news URL</source>
@@ -4618,7 +4635,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Fetching of RSS feeds is disabled now! You can enable it in application settings.</source>
-        <translation type="unfinished" />
+        <translation>دریافت خوراک‌های RSS اکنون غیرفعال است! می‌توانید آن را در تنظیمات برنامه فعال کنید.</translation>
     </message>
     <message>
         <source>Deletion confirmation</source>
@@ -4638,23 +4655,23 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Edit feed URL...</source>
-        <translation type="unfinished" />
+        <translation>ویرایش URL خوراک...</translation>
     </message>
     <message>
         <source>Unable to update URL</source>
-        <translation type="unfinished" />
+        <translation>امکان به‌روزرسانی URL وجود ندارد</translation>
     </message>
     <message>
         <source>URL is unchanged</source>
-        <translation type="unfinished" />
+        <translation>URL تغییری نکرده است</translation>
     </message>
     <message>
         <source>URL cannot be empty</source>
-        <translation type="unfinished" />
+        <translation>URL نمی‌تواند خالی باشد</translation>
     </message>
     <message>
         <source>Open link</source>
-        <translation type="unfinished" />
+        <translation>باز کردن پیوند</translation>
     </message>
     <message>
         <source>Author: </source>
@@ -4662,19 +4679,19 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Blocked opening RSS article URL. Only http:// and https:// links can be opened.</source>
-        <translation type="unfinished" />
+        <translation>باز کردن URL مقاله RSS مسدود شد. فقط پیوندهای http:// و https:// قابل باز کردن هستند.</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
+        <translation>افزودن %1 تورنت</translation>
     </message>
     <message>
         <source>Open separate download windows</source>
-        <translation type="unfinished" />
+        <translation>باز کردن پنجره‌های دانلود جداگانه</translation>
     </message>
     <message>
         <source>Open shared download window</source>
-        <translation type="unfinished" />
+        <translation>باز کردن پنجره دانلود مشترک</translation>
     </message>
 </context>
 <context>
@@ -4689,11 +4706,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>* to match zero or more of any characters</source>
-        <translation type="unfinished" />
+        <translation>«*» برای تطبیق با صفر یا چند نویسه دلخواه</translation>
     </message>
     <message>
         <source> will match all articles.</source>
-        <translation type="unfinished" />
+        <translation> با همه مقالات تطبیق می‌یابد.</translation>
     </message>
     <message>
         <source>Episode filter rules: </source>
@@ -4725,11 +4742,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>? to match any single character</source>
-        <translation type="unfinished" />
+        <translation>«?» برای تطبیق با هر نویسه تکی</translation>
     </message>
     <message>
         <source>Matches articles based on episode filter.</source>
-        <translation type="unfinished" />
+        <translation>مقالات را بر اساس فیلتر قسمت تطبیق می‌دهد.</translation>
     </message>
     <message>
         <source>Assign Category:</source>
@@ -4737,11 +4754,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Regex mode: use Perl-compatible regular expressions</source>
-        <translation type="unfinished" />
+        <translation>حالت Regex: استفاده از عبارات منظم سازگار با Perl</translation>
     </message>
     <message>
         <source>| is used as OR operator</source>
-        <translation type="unfinished" />
+        <translation>«|» به‌عنوان عملگر OR استفاده می‌شود</translation>
     </message>
     <message>
         <source>Clear downloaded episodes</source>
@@ -4749,11 +4766,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Whitespaces count as AND operators (all words, any order)</source>
-        <translation type="unfinished" />
+        <translation>فاصله‌ها به‌عنوان عملگر AND عمل می‌کنند (همه کلمات، به هر ترتیب)</translation>
     </message>
     <message>
         <source>An expression with an empty %1 clause (e.g. %2)</source>
-        <translation type="unfinished" />
+        <translation>یک عبارت با بند خالی %1 (مثلاً %2)</translation>
     </message>
     <message>
         <source>Example: </source>
@@ -4765,7 +4782,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Are you sure you want to clear the list of downloaded episodes for the selected rule?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید فهرست قسمت‌های دانلودشده را برای قانون انتخاب‌شده پاک کنید؟</translation>
     </message>
     <message>
         <source>Must Contain:</source>
@@ -4773,7 +4790,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Infinite range: &lt;b&gt;1x25-;&lt;/b&gt; matches episodes 25 and upward of season one, and all episodes of later seasons</source>
-        <translation type="unfinished" />
+        <translation>بازه بی‌نهایت: &lt;b&gt;1x25-;&lt;/b&gt; با قسمت‌های 25 به بعد فصل اول و همه قسمت‌های فصل‌های بعدی تطبیق می‌یابد</translation>
     </message>
     <message>
         <source>Save to a Different Directory</source>
@@ -4801,7 +4818,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Normal range: &lt;b&gt;1x25-40;&lt;/b&gt; matches episodes 25 through 40 of season one</source>
-        <translation type="unfinished" />
+        <translation>بازه عادی: &lt;b&gt;1x25-40;&lt;/b&gt; با قسمت‌های 25 تا 40 فصل اول تطبیق می‌یابد</translation>
     </message>
     <message>
         <source>Please type the new rule name</source>
@@ -4809,7 +4826,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Rule renaming</source>
-        <translation type="unfinished" />
+        <translation>تغییر نام قانون</translation>
     </message>
     <message>
         <source>Always</source>
@@ -4821,7 +4838,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source> will match 2, 5, 8 through 15, 30 and onward episodes of season one</source>
-        <translation type="unfinished" />
+        <translation> با قسمت‌های 2، 5، 8 تا 15 و 30 به بعد فصل اول تطبیق می‌یابد</translation>
     </message>
     <message>
         <source>Rule deletion confirmation</source>
@@ -4861,7 +4878,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>If word order is important use * instead of whitespace.</source>
-        <translation type="unfinished" />
+        <translation>اگر ترتیب کلمات مهم است، به جای فاصله از * استفاده کنید.</translation>
     </message>
     <message>
         <source>Please type the name of the new download rule.</source>
@@ -4869,11 +4886,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Wildcard mode: you can use</source>
-        <translation type="unfinished" />
+        <translation>حالت نویسه‌های جایگزین: می‌توانید از این‌ها استفاده کنید</translation>
     </message>
     <message>
         <source> will exclude all articles.</source>
-        <translation type="unfinished" />
+        <translation> همه مقالات را حذف می‌کند.</translation>
     </message>
     <message>
         <source>Delete rule</source>
@@ -4881,7 +4898,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Ignore Subsequent Matches for (0 to Disable)</source>
-        <translation type="unfinished" />
+        <translation>نادیده گرفتن تطابق‌های بعدی برای (0 برای غیرفعال کردن)</translation>
     </message>
     <message>
         <source>Rename rule...</source>
@@ -4918,39 +4935,39 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Add Tags:</source>
-        <translation type="unfinished" />
+        <translation>افزودن برچسب‌ها:</translation>
     </message>
     <message>
         <source>Remove rule</source>
-        <translation type="unfinished" />
+        <translation>حذف قانون</translation>
     </message>
     <message>
         <source>Add rule</source>
-        <translation type="unfinished" />
+        <translation>افزودن قانون</translation>
     </message>
     <message>
         <source>Add Stopped:</source>
-        <translation type="unfinished" />
+        <translation>افزودن متوقف‌شده:</translation>
     </message>
     <message>
         <source>Rule cloning</source>
-        <translation type="unfinished" />
+        <translation>کلون کردن قانون</translation>
     </message>
     <message>
         <source>Clear downloaded episodes confirmation</source>
-        <translation type="unfinished" />
+        <translation>تأیید پاک‌کردن قسمت‌های دانلودشده</translation>
     </message>
     <message>
         <source>Clone rule...</source>
-        <translation type="unfinished" />
+        <translation>کلون کردن قانون...</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished" />
+        <translation>صادر کردن</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation type="unfinished" />
+        <translation>وارد کردن</translation>
     </message>
 </context>
 <context>
@@ -4965,7 +4982,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Trackerless</source>
-        <translation type="unfinished" />
+        <translation>بدون ترکر</translation>
     </message>
     <message>
         <source>Start torrents</source>
@@ -4989,11 +5006,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Other error</source>
-        <translation type="unfinished" />
+        <translation>خطای دیگر</translation>
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>شروع اجباری تورنت‌ها</translation>
     </message>
 </context>
 <context>
@@ -5146,7 +5163,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>TrackersFilterWidget</name>
     <message>
         <source>Are you sure you want to remove tracker %1 from all torrents?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید ترکر %1 را از همه تورنت‌ها حذف کنید؟</translation>
     </message>
 </context>
 <context>
@@ -5165,7 +5182,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Unable to set category</source>
-        <translation type="unfinished" />
+        <translation>نمی‌توان دسته‌بندی را تنظیم کرد</translation>
     </message>
     <message>
         <source>Save path for incomplete torrents:</source>
@@ -5205,7 +5222,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Category does not exist</source>
-        <translation type="unfinished" />
+        <translation>دسته‌بندی وجود ندارد</translation>
     </message>
     <message>
         <source>Torrent share limits</source>
@@ -5224,7 +5241,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Add Cookie</source>
-        <translation type="unfinished" />
+        <translation>افزودن کوکی</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -5251,22 +5268,22 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>confirmAutoTMMDialog</name>
     <message>
         <source>Enable automatic torrent management</source>
-        <translation type="unfinished" />
+        <translation>فعال کردن مدیریت خودکار تورنت</translation>
     </message>
     <message>
         <source>Are you sure you want to enable Automatic Torrent Management for the selected torrent(s)? They may be relocated.</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید مدیریت خودکار تورنت را برای تورنت(های) انتخاب‌شده فعال کنید؟ ممکن است جابه‌جا شوند.</translation>
     </message>
 </context>
 <context>
     <name>confirmRecheckDialog</name>
     <message>
         <source>Are you sure you want to recheck the selected torrent(s)?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید تورنت(های) انتخاب‌شده را دوباره بررسی کنید؟</translation>
     </message>
     <message>
         <source>Recheck confirmation</source>
-        <translation type="unfinished" />
+        <translation>تأیید بررسی مجدد</translation>
     </message>
 </context>
 <context>
@@ -5280,7 +5297,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>Login</name>
     <message>
         <source>qBittorrent WebUI</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent WebUI</translation>
     </message>
     <message>
         <source>Password</source>
@@ -5288,7 +5305,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>JavaScript Required! You must enable JavaScript for the WebUI to work properly</source>
-        <translation type="unfinished" />
+        <translation>JavaScript لازم است! برای اینکه WebUI به‌درستی کار کند باید JavaScript را فعال کنید</translation>
     </message>
     <message>
         <source>Login</source>
@@ -5296,11 +5313,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Server response:</source>
-        <translation type="unfinished" />
+        <translation>پاسخ سرور:</translation>
     </message>
     <message>
         <source>Unable to log in, server is probably unreachable.</source>
-        <translation type="unfinished" />
+        <translation>ورود ناموفق بود؛ احتمالاً سرور در دسترس نیست.</translation>
     </message>
     <message>
         <source>Username</source>
@@ -5319,7 +5336,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished" />
+        <translation>منبع</translation>
     </message>
     <message>
         <source>Queued</source>
@@ -5327,15 +5344,15 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Unable to create torrent.</source>
-        <translation type="unfinished" />
+        <translation>نمی‌توان تورنت ساخت.</translation>
     </message>
     <message>
         <source>Unable to export torrent file</source>
-        <translation type="unfinished" />
+        <translation>امکان خروجی گرفتن فایل تورنت وجود ندارد</translation>
     </message>
     <message>
         <source>Create New Torrent</source>
-        <translation type="unfinished" />
+        <translation>ایجاد تورنت جدید</translation>
     </message>
     <message>
         <source>Comments:</source>
@@ -5343,11 +5360,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Download Torrent</source>
-        <translation type="unfinished" />
+        <translation>دانلود تورنت</translation>
     </message>
     <message>
         <source>Status Icon</source>
-        <translation type="unfinished" />
+        <translation>آیکون وضعیت</translation>
     </message>
     <message>
         <source>Web seed URLs:</source>
@@ -5355,15 +5372,15 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Failed</source>
-        <translation type="unfinished" />
+        <translation>ناموفق</translation>
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished" />
+        <translation>توضیح</translation>
     </message>
     <message>
         <source>Finished</source>
-        <translation type="unfinished" />
+        <translation>تمام‌شده</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -5371,7 +5388,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Error Message</source>
-        <translation type="unfinished" />
+        <translation>پیام خطا</translation>
     </message>
     <message>
         <source>Status</source>
@@ -5379,11 +5396,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Select file/folder to share:</source>
-        <translation type="unfinished" />
+        <translation>فایل/پوشه را برای اشتراک‌گذاری انتخاب کنید:</translation>
     </message>
     <message>
         <source>Piece Size</source>
-        <translation type="unfinished" />
+        <translation>اندازه قطعه</translation>
     </message>
     <message>
         <source>Progress</source>
@@ -5399,7 +5416,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Unable to load torrent creation tasks</source>
-        <translation type="unfinished" />
+        <translation>نمی‌توان وظایف ایجاد تورنت را بارگذاری کرد</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -5411,7 +5428,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Are you sure you want to delete selected tasks?</source>
-        <translation type="unfinished" />
+        <translation>آیا مطمئن هستید که می‌خواهید وظایف انتخاب‌شده را حذف کنید؟</translation>
     </message>
     <message>
         <source>Path:</source>
@@ -5427,15 +5444,15 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Started On</source>
-        <translation type="unfinished" />
+        <translation>شروع در</translation>
     </message>
     <message>
         <source>Web Seeds</source>
-        <translation type="unfinished" />
+        <translation>سیدهای وب</translation>
     </message>
     <message>
         <source>Format</source>
-        <translation type="unfinished" />
+        <translation>قالب</translation>
     </message>
     <message>
         <source>Torrent format:</source>
@@ -5443,7 +5460,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Source Path</source>
-        <translation type="unfinished" />
+        <translation>مسیر منبع</translation>
     </message>
     <message>
         <source>Added On</source>
@@ -5451,7 +5468,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Running</source>
-        <translation type="unfinished" />
+        <translation>در حال اجرا</translation>
     </message>
     <message>
         <source>Torrent Creator</source>
@@ -5475,11 +5492,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Remove Task</source>
-        <translation type="unfinished" />
+        <translation>حذف وظیفه</translation>
     </message>
     <message>
         <source>Export Torrent</source>
-        <translation type="unfinished" />
+        <translation>صادر کردن تورنت</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -5487,7 +5504,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Ignore dotfiles</source>
-        <translation type="unfinished" />
+        <translation>نادیده گرفتن فایل‌های نقطه‌ای</translation>
     </message>
     <message>
         <source>Align to piece boundary for files larger than:</source>
@@ -5499,7 +5516,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Ignore Dotfiles</source>
-        <translation type="unfinished" />
+        <translation>نادیده گرفتن فایل‌های نقطه‌ای</translation>
     </message>
     <message>
         <source>Start seeding immediately</source>
@@ -5515,7 +5532,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-        <translation type="unfinished" />
+        <translation>در صورت انتخاب، نام فایل‌هایی که با علامت نقطه `.` شروع می‌شوند به تورنت ساخته‌شده اضافه نمی‌شوند.</translation>
     </message>
 </context>
 <context>
@@ -5530,11 +5547,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>One link per line (HTTP links, Magnet links and info-hashes are supported)</source>
-        <translation type="unfinished" />
+        <translation>در هر خط یک پیوند (پیوندهای HTTP، پیوندهای Magnet و info-hashها پشتیبانی می‌شوند)</translation>
     </message>
     <message>
         <source>URLs</source>
-        <translation type="unfinished" />
+        <translation>URLها</translation>
     </message>
     <message>
         <source>Add Torrent Links</source>
@@ -5542,34 +5559,34 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
+        <translation>افزودن %1 تورنت</translation>
     </message>
     <message>
         <source>Open separate dialog for each torrent</source>
-        <translation type="unfinished" />
+        <translation>باز کردن پنجره مجزا برای هر تورنت</translation>
     </message>
     <message>
         <source>Add Torrents</source>
-        <translation type="unfinished" />
+        <translation>افزودن تورنت‌ها</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished" />
+        <translation>ادامه</translation>
     </message>
     <message>
         <source>All torrents will use a single options dialog. Check below to configure each one separately.</source>
-        <translation type="unfinished" />
+        <translation>همه تورنت‌ها از یک پنجره گزینه‌ها استفاده می‌کنند. برای پیکربندی جداگانه هر کدام، کادر زیر را علامت بزنید.</translation>
     </message>
 </context>
 <context>
     <name>SpeedLimit</name>
     <message>
         <source>Limit:</source>
-        <translation type="unfinished" />
+        <translation>محدودیت:</translation>
     </message>
     <message>
         <source>Speed limit</source>
-        <translation type="unfinished" />
+        <translation>محدودیت سرعت</translation>
     </message>
     <message>
         <source>Upload limit:</source>
@@ -5585,11 +5602,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Upload speed</source>
-        <translation type="unfinished" />
+        <translation>سرعت آپلود</translation>
     </message>
     <message>
         <source>Download speed</source>
-        <translation type="unfinished" />
+        <translation>سرعت دانلود</translation>
     </message>
     <message>
         <source>Speed limits</source>
@@ -5597,11 +5614,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Alternative download speed</source>
-        <translation type="unfinished" />
+        <translation>سرعت دانلود جایگزین</translation>
     </message>
     <message>
         <source>Alternative upload speed</source>
-        <translation type="unfinished" />
+        <translation>سرعت آپلود جایگزین</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -5613,7 +5630,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Alternative speed limits</source>
-        <translation type="unfinished" />
+        <translation>محدودیت‌های سرعت جایگزین</translation>
     </message>
     <message>
         <source>Download:</source>
@@ -5621,64 +5638,64 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Failed to set speed limits</source>
-        <translation type="unfinished" />
+        <translation>تنظیم محدودیت‌های سرعت ناموفق بود</translation>
     </message>
 </context>
 <context>
     <name>ListWidget</name>
     <message>
         <source>Resize All</source>
-        <translation type="unfinished" />
+        <translation>تغییر اندازه همه</translation>
     </message>
     <message>
         <source>Resize</source>
-        <translation type="unfinished" />
+        <translation>تغییر اندازه</translation>
     </message>
 </context>
 <context>
     <name>confirmRotateAPIKeyDialog</name>
     <message>
         <source>Generate an API key? This key can be used to interact with qBittorrent's API.</source>
-        <translation type="unfinished" />
+        <translation>کلید API تولید شود؟ این کلید می‌تواند برای تعامل با API qBittorrent استفاده شود.</translation>
     </message>
     <message>
         <source>Delete this API key? The current key will immediately stop working.</source>
-        <translation type="unfinished" />
+        <translation>این کلید API حذف شود؟ کلید فعلی بلافاصله از کار می‌افتد.</translation>
     </message>
     <message>
         <source>Rotate this API key? The current key will immediately stop working and a new key will be generated.</source>
-        <translation type="unfinished" />
+        <translation>این کلید API چرخانده شود؟ کلید فعلی بلافاصله از کار می‌افتد و کلید جدیدی تولید می‌شود.</translation>
     </message>
 </context>
 <context>
     <name>RSSCloneRule</name>
     <message>
         <source>Clone</source>
-        <translation type="unfinished" />
+        <translation>تکثیر</translation>
     </message>
     <message>
         <source>Alert</source>
-        <translation type="unfinished" />
+        <translation>هشدار</translation>
     </message>
     <message>
         <source>The cloned rule will be set as disabled and the downloaded episodes history will be cleared.</source>
-        <translation type="unfinished" />
+        <translation>قانون کلون‌شده غیرفعال می‌شود و تاریخچه قسمت‌های دانلودشده پاک خواهد شد.</translation>
     </message>
     <message>
         <source>The rule name is unchanged. You must type a new rule name for the clone.</source>
-        <translation type="unfinished" />
+        <translation>نام قانون تغییر نکرده است. باید برای نسخه تکثیرشده نام جدیدی وارد کنید.</translation>
     </message>
     <message>
         <source>Please type the name for the clone of the download rule.</source>
-        <translation type="unfinished" />
+        <translation>لطفاً نام کلون قانون دانلود را وارد کنید.</translation>
     </message>
     <message>
         <source>The rule name cannot be empty.</source>
-        <translation type="unfinished" />
+        <translation>نام قانون نمی‌تواند خالی باشد.</translation>
     </message>
     <message>
         <source>Unable to clone the selected rule.</source>
-        <translation type="unfinished" />
+        <translation>نمی‌توان قانون انتخاب‌شده را تکثیر کرد.</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -5689,7 +5706,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>TorrentShareLimitsWidget</name>
     <message>
         <source>min</source>
-        <translation type="unfinished" />
+        <translation>دقیقه</translation>
     </message>
     <message>
         <source>Default</source>
@@ -5697,39 +5714,39 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation type="unfinished" />
+        <translation>فعال‌سازی سوپر سیدینگ برای تورنت</translation>
     </message>
     <message>
         <source>Inactive seeding time:</source>
-        <translation type="unfinished" />
+        <translation>زمان سید کردن غیرفعال:</translation>
     </message>
     <message>
         <source>Match all the limits</source>
-        <translation type="unfinished" />
+        <translation>رسیدن به همه محدودیت‌ها</translation>
     </message>
     <message>
         <source>Ratio:</source>
-        <translation type="unfinished" />
+        <translation>نسبت اشتراک:</translation>
     </message>
     <message>
         <source>Match any limit</source>
-        <translation type="unfinished" />
+        <translation>رسیدن به هر یک از محدودیت‌ها</translation>
     </message>
     <message>
         <source>Remove torrent and its content</source>
-        <translation type="unfinished" />
+        <translation>حذف تورنت و محتوای آن</translation>
     </message>
     <message>
         <source>Share limit values cannot be empty or invalid.</source>
-        <translation type="unfinished" />
+        <translation>مقادیر محدودیت اشتراک نمی‌توانند خالی یا نامعتبر باشند.</translation>
     </message>
     <message>
         <source>Action when the limit is reached:</source>
-        <translation type="unfinished" />
+        <translation>اقدام هنگام رسیدن به محدودیت:</translation>
     </message>
     <message>
         <source>From category (%1)</source>
-        <translation type="unfinished" />
+        <translation>از دسته‌بندی (%1)</translation>
     </message>
     <message>
         <source>Set to</source>
@@ -5737,15 +5754,15 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>From category</source>
-        <translation type="unfinished" />
+        <translation>از دسته‌بندی</translation>
     </message>
     <message>
         <source>Default (%1)</source>
-        <translation type="unfinished" />
+        <translation>پیش‌فرض (%1)</translation>
     </message>
     <message>
         <source>Seeding time:</source>
-        <translation type="unfinished" />
+        <translation>زمان سید کردن:</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -5757,7 +5774,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Mode:</source>
-        <translation type="unfinished" />
+        <translation>حالت:</translation>
     </message>
     <message>
         <source>Remove torrent</source>
@@ -5768,11 +5785,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>TorrentContent</name>
     <message>
         <source>Unavailable until all selected files are downloaded</source>
-        <translation type="unfinished" />
+        <translation>تا زمانی که همه فایل‌های انتخاب‌شده دانلود نشوند، در دسترس نیست</translation>
     </message>
     <message>
         <source>Not available for folders</source>
-        <translation type="unfinished" />
+        <translation>برای پوشه‌ها در دسترس نیست</translation>
     </message>
 </context>
 </TS>

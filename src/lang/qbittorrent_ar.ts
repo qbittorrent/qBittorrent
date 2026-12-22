@@ -6,12 +6,12 @@
     <message>
         <location filename="../webui/api/apicontroller.cpp" line="60"/>
         <source>Endpoint does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>نقطة النهاية غير موجودة</translation>
     </message>
     <message>
         <location filename="../webui/api/apicontroller.cpp" line="87"/>
         <source>Missing required parameters: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>معلمات مطلوبة مفقودة: %1</translation>
     </message>
 </context>
 <context>
@@ -19,7 +19,7 @@
     <message>
         <location filename="../gui/aboutdialog.ui" line="15"/>
         <source>About qBittorrent</source>
-        <translation>حَول qBittorrent</translation>
+        <translation>حول qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/aboutdialog.ui" line="55"/>
@@ -92,7 +92,7 @@
     <message>
         <location filename="../gui/aboutdialog.ui" line="336"/>
         <source>qBittorrent was built with the following libraries:</source>
-        <translation>كيوبت‎تورنت مبني على المكتبات البرمجية التالية:</translation>
+        <translation>تم بناء qBittorrent باستخدام المكتبات التالية:</translation>
     </message>
     <message>
         <location filename="../gui/aboutdialog.ui" line="356"/>
@@ -107,7 +107,7 @@
     <message>
         <location filename="../gui/aboutdialog.cpp" line="76"/>
         <source>Copyright %1 2006-2026 The qBittorrent project</source>
-        <translation type="unfinished"></translation>
+        <translation>حقوق النشر %1 2006-2026 مشروع qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/aboutdialog.cpp" line="77"/>
@@ -128,13 +128,13 @@
         <location filename="../gui/aboutdialog.cpp" line="117"/>
         <location filename="../gui/aboutdialog.cpp" line="172"/>
         <source>Lua:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lua:</translation>
     </message>
     <message>
         <location filename="../gui/aboutdialog.cpp" line="129"/>
         <location filename="../gui/aboutdialog.cpp" line="173"/>
         <source>LuaBridge:</source>
-        <translation type="unfinished"></translation>
+        <translation>LuaBridge:</translation>
     </message>
     <message>
         <location filename="../gui/aboutdialog.cpp" line="143"/>
@@ -145,32 +145,32 @@
 <context>
     <name>AbstractFileStorage</name>
     <message>
-        <source>The old path is invalid: &apos;%1&apos;.</source>
-        <translation type="vanished">المسار القديم غير صالح: &apos;%1&apos;.</translation>
+        <source>The old path is invalid: '%1'.</source>
+        <translation type="vanished">المسار القديم غير صالح: '%1'.</translation>
     </message>
     <message>
-        <source>The new path is invalid: &apos;%1&apos;.</source>
-        <translation type="vanished">المسار الجديد غير صالح: &apos;%1&apos;.</translation>
+        <source>The new path is invalid: '%1'.</source>
+        <translation type="vanished">المسار الجديد غير صالح: '%1'.</translation>
     </message>
     <message>
-        <source>Absolute path isn&apos;t allowed: &apos;%1&apos;.</source>
-        <translation type="vanished">المسار كامل غير مسموح به: &apos;%1&apos;.</translation>
+        <source>Absolute path isn't allowed: '%1'.</source>
+        <translation type="vanished">المسار كامل غير مسموح به: '%1'.</translation>
     </message>
     <message>
-        <source>The file already exists: &apos;%1&apos;.</source>
-        <translation type="vanished">الملف موجود بالفعل: &apos;%1&apos;.</translation>
+        <source>The file already exists: '%1'.</source>
+        <translation type="vanished">الملف موجود بالفعل: '%1'.</translation>
     </message>
     <message>
-        <source>No such file: &apos;%1&apos;.</source>
-        <translation type="vanished">لا يوجد مثل هذا الملف: &apos;%1&apos;.</translation>
+        <source>No such file: '%1'.</source>
+        <translation type="vanished">لا يوجد مثل هذا الملف: '%1'.</translation>
     </message>
     <message>
-        <source>The folder already exists: &apos;%1&apos;.</source>
-        <translation type="vanished">المجلد موجود بالفعل: &apos;%1&apos;.</translation>
+        <source>The folder already exists: '%1'.</source>
+        <translation type="vanished">المجلد موجود بالفعل: '%1'.</translation>
     </message>
     <message>
-        <source>No such folder: &apos;%1&apos;.</source>
-        <translation type="vanished">لا يوجد مثل هذا المجلد: &apos;%1&apos;.</translation>
+        <source>No such folder: '%1'.</source>
+        <translation type="vanished">لا يوجد مثل هذا المجلد: '%1'.</translation>
     </message>
 </context>
 <context>
@@ -254,12 +254,12 @@
         <location filename="../gui/addnewtorrentdialog.cpp" line="198"/>
         <location filename="../gui/addnewtorrentdialog.cpp" line="375"/>
         <source>Metadata received</source>
-        <translation>استلمت البيانات الوصفية</translation>
+        <translation>تم استلام البيانات الوصفية</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="199"/>
         <source>Torrents that have metadata initially will be added as stopped.</source>
-        <translation>ستتم إضافة التورينت التي تحتوي على بيانات وصفية في البداية على أنها متوقفة.</translation>
+        <translation>ستتم إضافة التورنتات التي تحتوي على بيانات وصفية في البداية بحالة متوقفة.</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="200"/>
@@ -270,22 +270,22 @@
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="283"/>
         <source>Add to top of queue</source>
-        <translation>أضفه إلى قمة الصف</translation>
+        <translation>أضفه إلى أعلى قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="290"/>
         <source>Seed mode</source>
-        <translation type="unfinished"></translation>
+        <translation>وضع البذر</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="293"/>
         <source>&lt;p&gt;If set, qBittorrent will assume that all files are present for this torrent and that they all match the hashes in the torrent file. The use case for this mode is if a torrent is created and seeded, or if the user already knows that all the files are complete, this is a way to perform only basic file checks and skip initial hash checks.&lt;/p&gt;&lt;p&gt;The piece hash will be checked when it is requested for the first time by a peer. If a hash check fails, all files in this torrent will be rechecked.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;إذا تم التحديد، سيفترض qBittorrent أن جميع الملفات موجودة لهذا التورنت وأنها جميعًا تطابق التجزئات الموجودة في ملف التورنت. يُستخدم هذا الوضع عندما يتم إنشاء تورنت وبذره، أو إذا كان المستخدم يعلم مسبقًا أن جميع الملفات مكتملة؛ فهو يسمح بإجراء فحوصات ملفات أساسية فقط وتخطي فحوصات التجزئة الأولية.&lt;/p&gt;&lt;p&gt;سيتم فحص تجزئة القطعة عند طلبها لأول مرة من قِبل قرين. إذا فشل فحص التجزئة، ستتم إعادة فحص جميع الملفات في هذا التورنت.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="314"/>
-        <source>When checked, the .torrent file will not be deleted regardless of the settings at the &quot;Download&quot; page of the Options dialog</source>
-        <translation>في حالة الاختيار, ملف torrent. لن يتم حذفه بغض النظر عن إعدادات التنزيل.</translation>
+        <source>When checked, the .torrent file will not be deleted regardless of the settings at the "Download" page of the Options dialog</source>
+        <translation>عند التحديد، لن يتم حذف ملف ‎.torrent بغض النظر عن الإعدادات الموجودة في صفحة "التنزيل" بمربع حوار الخيارات</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="328"/>
@@ -304,7 +304,7 @@
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="349"/>
-        <source>Don&apos;t create subfolder</source>
+        <source>Don't create subfolder</source>
         <translation>لا تقم بإنشاء مجلد فرعي</translation>
     </message>
     <message>
@@ -355,17 +355,17 @@
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="317"/>
         <source>Do not delete .torrent file</source>
-        <translation>لا تقم بحذف ملف بامتداد torrent.</translation>
+        <translation>عدم حذف ملف ‎.torrent</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="300"/>
         <source>Download in sequential order</source>
-        <translation>تنزيل بترتيب تسلسلي</translation>
+        <translation>التنزيل بالترتيب التسلسلي</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="307"/>
         <source>Download first and last pieces first</source>
-        <translation>تنزيل أول وأخر قطعة أولًا</translation>
+        <translation>تنزيل أول وآخر قطعة أولًا</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="421"/>
@@ -380,7 +380,7 @@
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="517"/>
         <source>Select None</source>
-        <translation>لا تحدد شيء</translation>
+        <translation>إلغاء تحديد الكل</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.ui" line="620"/>
@@ -417,7 +417,7 @@
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="406"/>
         <source>Retrieving metadata...</source>
-        <translation>يجلب البيانات الوصفية...</translation>
+        <translation>جارٍ جلب البيانات الوصفية...</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="189"/>
@@ -433,7 +433,7 @@
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="198"/>
         <source>Torrent will stop after metadata is received.</source>
-        <translation>سيتوقف التورنت بعد استقبال البيانات الوصفية</translation>
+        <translation>سيتوقف التورنت بعد استلام البيانات الوصفية.</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="200"/>
@@ -442,14 +442,14 @@
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="201"/>
-        <source>This will also download metadata if it wasn&apos;t there initially.</source>
+        <source>This will also download metadata if it wasn't there initially.</source>
         <translation>سيؤدي هذا أيضًا إلى تنزيل البيانات الوصفية إذا لم تكن موجودة في البداية.</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="388"/>
         <location filename="../gui/addnewtorrentdialog.cpp" line="389"/>
         <source>N/A</source>
-        <translation>لا يوجد</translation>
+        <translation>غير متاح</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="491"/>
@@ -474,18 +474,18 @@
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="582"/>
-        <source>Couldn&apos;t export torrent metadata file &apos;%1&apos;. Reason: %2.</source>
-        <translation>تعذر تصدير ملف بيانات التعريف للتورنت &apos;%1&apos;. السبب: %2.</translation>
+        <source>Couldn't export torrent metadata file '%1'. Reason: %2.</source>
+        <translation>تعذر تصدير ملف بيانات التعريف للتورنت '%1'. السبب: %2.</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="692"/>
         <source>Invalid save path</source>
-        <translation type="unfinished"></translation>
+        <translation>مسار الحفظ غير صالح</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="693"/>
-        <source>The &quot;Save at&quot; path contains invalid characters.</source>
-        <translation type="unfinished"></translation>
+        <source>The "Save at" path contains invalid characters.</source>
+        <translation>يحتوي مسار "الحفظ في" على أحرف غير صالحة.</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="774"/>
@@ -500,7 +500,7 @@
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="753"/>
         <source>Parsing metadata...</source>
-        <translation>يحلّل البيانات الوصفية...</translation>
+        <translation>جارٍ تحليل البيانات الوصفية...</translation>
     </message>
     <message>
         <location filename="../gui/addnewtorrentdialog.cpp" line="757"/>
@@ -512,33 +512,33 @@
     <name>AddTorrentManager</name>
     <message>
         <location filename="../base/addtorrentmanager.cpp" line="66"/>
-        <source>Downloading torrent... Source: &quot;%1&quot;</source>
-        <translation>تحميل التورنت... المصدر: &quot;%1&quot;</translation>
+        <source>Downloading torrent... Source: "%1"</source>
+        <translation>تحميل التورنت... المصدر: "%1"</translation>
     </message>
     <message>
         <location filename="../base/addtorrentmanager.cpp" line="173"/>
-        <source>Failed to add torrent. Source: &quot;%1&quot;. Reason: &quot;%2&quot;</source>
-        <translation>فشل أضافة التورنت. المصدر: &quot;%1&quot;. السبب: &quot;%2&quot;</translation>
+        <source>Failed to add torrent. Source: "%1". Reason: "%2"</source>
+        <translation>فشل أضافة التورنت. المصدر: "%1". السبب: "%2"</translation>
     </message>
     <message>
         <location filename="../base/addtorrentmanager.cpp" line="191"/>
         <source>Merging of trackers is disabled</source>
-        <translation>تم تعطيل دمج التتبع</translation>
+        <translation>تم تعطيل دمج المتتبعات</translation>
     </message>
     <message>
         <location filename="../base/addtorrentmanager.cpp" line="195"/>
         <source>Trackers cannot be merged because it is a private torrent</source>
-        <translation>لا يمكن دمج التتبع بسبب ان التورينت خاص</translation>
+        <translation>لا يمكن دمج المتتبعات لأن هذا التورنت خاص</translation>
     </message>
     <message>
         <location filename="../base/addtorrentmanager.cpp" line="202"/>
         <source>Trackers are merged from new source</source>
-        <translation>تم دمج التتبع من مصدر جديد</translation>
+        <translation>تم دمج المتتبعات من مصدر جديد</translation>
     </message>
     <message>
         <location filename="../base/addtorrentmanager.cpp" line="205"/>
-        <source>Detected an attempt to add a duplicate torrent. Source: %1. Existing torrent: &quot;%2&quot;. Torrent infohash: %3. Result: %4</source>
-        <translation type="unfinished"></translation>
+        <source>Detected an attempt to add a duplicate torrent. Source: %1. Existing torrent: "%2". Torrent infohash: %3. Result: %4</source>
+        <translation>تم اكتشاف محاولة إضافة تورنت مكرر. المصدر: %1. التورنت الموجود: "%2". تجزئة معلومات التورنت: %3. النتيجة: %4</translation>
     </message>
 </context>
 <context>
@@ -616,17 +616,17 @@
     <message>
         <location filename="../gui/addtorrentparamswidget.ui" line="323"/>
         <source>Add to top of queue:</source>
-        <translation>أضفه إلى قمة الصف</translation>
+        <translation>أضفه إلى أعلى قائمة الانتظار:</translation>
     </message>
     <message>
         <location filename="../gui/addtorrentparamswidget.ui" line="346"/>
         <source>Seed mode</source>
-        <translation type="unfinished"></translation>
+        <translation>وضع البذر</translation>
     </message>
     <message>
         <location filename="../gui/addtorrentparamswidget.ui" line="349"/>
         <source>&lt;p&gt;If set, qBittorrent will assume that all files are present for this torrent and that they all match the hashes in the torrent file. The use case for this mode is if a torrent is created and seeded, or if the user already knows that all the files are complete, this is a way to perform only basic file checks and skip initial hash checks.&lt;/p&gt;&lt;p&gt;The piece hash will be checked when it is requested for the first time by a peer. If a hash check fails, all files in this torrent will be rechecked.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;إذا تم التحديد، سيفترض qBittorrent أن جميع الملفات موجودة لهذا التورنت وأنها جميعًا تطابق التجزئات الموجودة في ملف التورنت. يُستخدم هذا الوضع عندما يتم إنشاء تورنت وبذره، أو إذا كان المستخدم يعلم مسبقًا أن جميع الملفات مكتملة؛ فهو يسمح بإجراء فحوصات ملفات أساسية فقط وتخطي فحوصات التجزئة الأولية.&lt;/p&gt;&lt;p&gt;سيتم فحص تجزئة القطعة عند طلبها لأول مرة من قِبل قرين. إذا فشل فحص التجزئة، ستتم إعادة فحص جميع الملفات في هذا التورنت.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Skip hash check</source>
@@ -651,7 +651,7 @@
         <location filename="../gui/addtorrentparamswidget.cpp" line="101"/>
         <location filename="../gui/addtorrentparamswidget.cpp" line="105"/>
         <source>Default</source>
-        <translation>الوضع الإفتراضي</translation>
+        <translation>افتراضي</translation>
     </message>
     <message>
         <location filename="../gui/addtorrentparamswidget.cpp" line="84"/>
@@ -689,7 +689,7 @@
     </message>
     <message>
         <location filename="../gui/addtorrentparamswidget.cpp" line="94"/>
-        <source>Don&apos;t create subfolder</source>
+        <source>Don't create subfolder</source>
         <translation>لا تقم بإنشاء مجلد فرعي</translation>
     </message>
     <message>
@@ -744,7 +744,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="428"/>
         <source> (disabled)</source>
-        <translation>(مُعطّل)</translation>
+        <translation>(معطّل)</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="430"/>
@@ -766,7 +766,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="514"/>
         <source>qBittorrent Section</source>
-        <translation>قسم كيوبت‎تورنت</translation>
+        <translation>قسم qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="511"/>
@@ -792,7 +792,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="525"/>
         <source>Fastresume files</source>
-        <translation>ملفات Fastresume</translation>
+        <translation>ملفات الاستئناف السريع (Fastresume)</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="526"/>
@@ -877,7 +877,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="631"/>
         <source>Disk queue size</source>
-        <translation>حجم صف القرص</translation>
+        <translation>حجم قائمة انتظار القرص</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="648"/>
@@ -913,17 +913,17 @@
         <location filename="../gui/advancedsettings.cpp" line="731"/>
         <source>Save resume data interval [0: disabled]</source>
         <comment>How often the fastresume file is saved.</comment>
-        <translation>حفظ الفاصل الزمني للاستئناف  [0: معطل]</translation>
+        <translation>حفظ الفاصل الزمني للاستئناف  [0: معطّل]</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="750"/>
         <source>Outgoing ports (Min) [0: disabled]</source>
-        <translation>المنافذ الصادرة (الحد الأدنى) [0: معطلة]</translation>
+        <translation>المنافذ الصادرة (الحد الأدنى) [0: معطّلة]</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="758"/>
         <source>Outgoing ports (Max) [0: disabled]</source>
-        <translation>المنافذ الصادرة (الحد الأقصى) [0: معطلة]</translation>
+        <translation>المنافذ الصادرة (الحد الأقصى) [0: معطّلة]</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="766"/>
@@ -938,17 +938,17 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="773"/>
         <source>Differentiated Services Code Point (DSCP) for connections to peers</source>
-        <translation type="unfinished"></translation>
+        <translation>نقطة رمز الخدمات المتمايزة (DSCP) للاتصالات مع القرناء</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="825"/>
         <source>It appends the text to the window title to help distinguish qBittorrent instances</source>
-        <translation type="unfinished"></translation>
+        <translation>يضيف النص إلى عنوان النافذة للمساعدة في تمييز نسخ qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="885"/>
         <source>Stop tracker timeout [0: disabled]</source>
-        <translation>إيقاف مهلة التتبع [0: معطل]</translation>
+        <translation>مهلة إيقاف المتتبع [0: معطّلة]</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="900"/>
@@ -1007,12 +1007,12 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="565"/>
         <source>Bdecode token limit</source>
-        <translation>حد رمز Bdecode</translation>
+        <translation>حد رموز Bdecode</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="635"/>
         <source>Default</source>
-        <translation>الوضع الإفتراضي</translation>
+        <translation>افتراضي</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="636"/>
@@ -1027,17 +1027,17 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="638"/>
         <source>Simple pread/pwrite</source>
-        <translation> pread/pwrite بسيطة</translation>
+        <translation>pread/pwrite بسيطة</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="640"/>
         <source>Pread/pwrite</source>
-        <translation type="unfinished"></translation>
+        <translation>pread/pwrite</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="643"/>
         <source>Disk IO type (requires restart)</source>
-        <translation>نوع إدخال القرص Disk IO (يتطلب إعادة التشغيل)</translation>
+        <translation>نوع إدخال/إخراج القرص (يتطلب إعادة التشغيل)</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="647"/>
@@ -1048,7 +1048,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="650"/>
         <source>Disk IO read mode</source>
-        <translation>وضع قراءة إدخال القرص Disk IO </translation>
+        <translation>وضع قراءة القرص</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="656"/>
@@ -1058,7 +1058,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="659"/>
         <source>Disk IO write mode</source>
-        <translation>وضع الكتابة إدخال القرص Disk IO</translation>
+        <translation>وضع كتابة القرص</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="679"/>
@@ -1083,7 +1083,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="701"/>
         <source>Allow outgoing connections when seeding</source>
-        <translation type="unfinished"></translation>
+        <translation>السماح بالاتصالات الصادرة أثناء البذر</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="708"/>
@@ -1110,12 +1110,12 @@
         <location filename="../gui/advancedsettings.cpp" line="738"/>
         <source>Save statistics interval [0: disabled]</source>
         <comment>How often the statistics file is saved.</comment>
-        <translation>الفاصل الزمني لحفظ الإحصائيات [0: معطل]</translation>
+        <translation>الفاصل الزمني لحفظ الإحصائيات [0: معطّل]</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="744"/>
         <source>.torrent file size limit</source>
-        <translation>الحد الأقصى لحجم ملف torrent.</translation>
+        <translation>حد حجم ملف ‎.torrent</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="776"/>
@@ -1125,12 +1125,12 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="777"/>
         <source>Peer proportional (throttles TCP)</source>
-        <translation>القرين المتناسب (سرّع TCP)</translation>
+        <translation>القرين المتناسب (تقييد TCP)</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="787"/>
         <source>Internal hostname resolver cache expiry interval</source>
-        <translation type="unfinished"></translation>
+        <translation>الفترة الزمنية لانتهاء صلاحية ذاكرة التخزين المؤقت لمُحلل أسماء المضيفين الداخلي</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="792"/>
@@ -1145,12 +1145,12 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="803"/>
         <source>Allow multiple connections from the same Peer ID</source>
-        <translation type="unfinished"></translation>
+        <translation>السماح باتصالات متعددة من نفس معرّف القرين (Peer ID)</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="809"/>
         <source>Validate HTTPS tracker certificates</source>
-        <translation>تحقق من صحة شهادات متتبع HTTPS</translation>
+        <translation>التحقق من صحة شهادات متتبعات HTTPS</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="814"/>
@@ -1180,22 +1180,22 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="839"/>
         <source>Resolve peer host names</source>
-        <translation>اظهار اسم الجهاز للقرين</translation>
+        <translation>حل أسماء مضيفي القرناء</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="865"/>
         <source>IP address reported to trackers (requires restart)</source>
-        <translation>تم الإبلاغ عن عنوان IP للمتتبعين (يتطلب إعادة التشغيل)</translation>
+        <translation>عنوان IP المُبلّغ عنه للمتتبعات (يتطلب إعادة التشغيل)</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="872"/>
         <source>Port reported to trackers (requires restart) [0: listening port]</source>
-        <translation>تم الإبلاغ عن المنفذ إلى المتتبعين (يتطلب إعادة التشغيل) [0: منفذ الاستماع]</translation>
+        <translation>المنفذ المُبلّغ عنه للمتتبعات (يتطلب إعادة التشغيل) [0: منفذ الاستماع]</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="904"/>
         <source>Reannounce to all trackers when IP or port changed</source>
-        <translation>إعادة الاتصال بجميع المتتبعات عند تغيير IP أو المنفذ</translation>
+        <translation>إعادة الإعلان لجميع المتتبعات عند تغيير IP أو المنفذ</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="918"/>
@@ -1204,13 +1204,13 @@
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="921"/>
-        <source>Attach &quot;Add new torrent&quot; dialog to main window</source>
-        <translation type="unfinished"></translation>
+        <source>Attach "Add new torrent" dialog to main window</source>
+        <translation>إرفاق مربع حوار "إضافة تورنت جديد" بالنافذة الرئيسية</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="933"/>
         <source>Enable port forwarding for embedded tracker</source>
-        <translation>تفعيل إعادة توجيه المنفذ لتتبع المضمن</translation>
+        <translation>تفعيل إعادة توجيه المنفذ للمتتبع المدمج</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="937"/>
@@ -1220,7 +1220,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="939"/>
         <source>Enable Mark-of-the-Web (MOTW) for downloaded files</source>
-        <translation>تمكين Mark-of-the-Web (MOTW) للملفات التي تم تنزيلها</translation>
+        <translation>تفعيل علامة الويب (MOTW) للملفات المنزّلة</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="946"/>
@@ -1235,7 +1235,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="950"/>
         <source>Select Python Executable</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر ملف Python التنفيذي</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="951"/>
@@ -1271,27 +1271,27 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="989"/>
         <source>Confirm removal of tracker from all torrents</source>
-        <translation>تأكيد إزالة المتتبع (التراكر) من جميع التورينتات</translation>
+        <translation>تأكيد إزالة المتتبع من جميع التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1007"/>
         <source>Peer turnover disconnect percentage</source>
-        <translation>النسبة المئوية لفصل دوران الأقران</translation>
+        <translation>نسبة فصل دوران القرناء</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1013"/>
         <source>Peer turnover threshold percentage</source>
-        <translation>النسبة المئوية لبداية دوران الأقران</translation>
+        <translation>نسبة عتبة دوران القرناء</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1019"/>
         <source>Peer turnover disconnect interval</source>
-        <translation>الفترة الزمنية لفصل دوران الأقران</translation>
+        <translation>الفترة الزمنية لفصل دوران القرناء</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1031"/>
         <source>Maximum outstanding block requests from a peer</source>
-        <translation type="unfinished"></translation>
+        <translation>الحد الأقصى لطلبات الكتل المعلقة من القرين</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1034"/>
@@ -1306,7 +1306,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1041"/>
         <source>STUN server for WebTorrent NAT traversal</source>
-        <translation type="unfinished"></translation>
+        <translation>خادم STUN لعبور NAT في WebTorrent</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1049"/>
@@ -1331,12 +1331,12 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1070"/>
         <source>I2P inbound length variance</source>
-        <translation type="unfinished"></translation>
+        <translation>تباين طول الإدخال في I2P</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="1075"/>
         <source>I2P outbound length variance</source>
-        <translation type="unfinished"></translation>
+        <translation>تباين طول الإخراج في I2P</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="889"/>
@@ -1350,8 +1350,8 @@
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="907"/>
-        <source>Download tracker&apos;s favicon</source>
-        <translation>تنزيل ايقونة التراكر</translation>
+        <source>Download tracker's favicon</source>
+        <translation>تنزيل أيقونة المتتبع</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="911"/>
@@ -1391,7 +1391,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="974"/>
         <source>Anti-leech</source>
-        <translation>مكافحة المُستهلكين</translation>
+        <translation>مكافحة المُحمِّلين</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="976"/>
@@ -1411,12 +1411,12 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="993"/>
         <source>Always announce to all trackers in a tier</source>
-        <translation>أعلن دائمًا لجميع المتتبعات في المستوى</translation>
+        <translation>الإعلان دائمًا لجميع المتتبعات في المستوى</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="999"/>
         <source>Always announce to all tiers</source>
-        <translation>أعلن دائما لجميع المستويات</translation>
+        <translation>الإعلان دائمًا لجميع المستويات</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="841"/>
@@ -1433,7 +1433,7 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="836"/>
         <source>Resolve peer countries</source>
-        <translation>اظهار أعلام الدول للقرناء</translation>
+        <translation>عرض دول القرناء</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="859"/>
@@ -1448,17 +1448,17 @@
     <message>
         <location filename="../gui/advancedsettings.cpp" line="878"/>
         <source>Max concurrent HTTP announces</source>
-        <translation>يعلن أقصى HTTP متزامن</translation>
+        <translation>أقصى عدد إعلانات HTTP متزامنة</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="925"/>
         <source>Enable embedded tracker</source>
-        <translation>تمكين المتتبع الداخلي</translation>
+        <translation>تفعيل المتتبع المدمج</translation>
     </message>
     <message>
         <location filename="../gui/advancedsettings.cpp" line="930"/>
         <source>Embedded tracker port</source>
-        <translation>منفذ المتتبع الداخلي</translation>
+        <translation>منفذ المتتبع المدمج</translation>
     </message>
 </context>
 <context>
@@ -1466,17 +1466,17 @@
     <message>
         <location filename="../webui/api/appcontroller.cpp" line="954"/>
         <source>WebUI username must be at least 3 characters long</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يتكون اسم مستخدم WebUI من 3 أحرف على الأقل</translation>
     </message>
     <message>
         <location filename="../webui/api/appcontroller.cpp" line="956"/>
         <source>WebUI username cannot contain a colon</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن أن يحتوي اسم مستخدم WebUI على نقطتين رأسيتين</translation>
     </message>
     <message>
         <location filename="../webui/api/appcontroller.cpp" line="963"/>
         <source>WebUI password must be at least 6 characters long</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن تتكون كلمة مرور WebUI من 6 أحرف على الأقل</translation>
     </message>
     <message>
         <location filename="../webui/api/appcontroller.cpp" line="1299"/>
@@ -1509,8 +1509,8 @@
     </message>
     <message>
         <location filename="../app/application.cpp" line="371"/>
-        <source>Redundant command line flag detected: &quot;%1&quot;. Portable mode implies relative fastresume.</source>
-        <translation>اكتشاف علامة سطر أوامر متكررة: &quot;%1&quot;. يشير الوضع المحمول إلى استئناف سريع نسبي.</translation>
+        <source>Redundant command line flag detected: "%1". Portable mode implies relative fastresume.</source>
+        <translation>اكتشاف علامة سطر أوامر متكررة: "%1". يشير الوضع المحمول إلى استئناف سريع نسبي.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="375"/>
@@ -1542,7 +1542,7 @@
         <location filename="../app/application.cpp" line="754"/>
         <location filename="../app/application.cpp" line="769"/>
         <source>Thank you for using qBittorrent.</source>
-        <translation>شكرا لاستخدامك كيوبت‎تورنت.</translation>
+        <translation>شكرًا لاستخدامك qBittorrent.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="797"/>
@@ -1556,8 +1556,8 @@
     </message>
     <message>
         <location filename="../app/application.cpp" line="995"/>
-        <source>Couldn&apos;t add torrent &apos;%1&apos;, reason: %2.</source>
-        <translation>تعذّر إضافة التورنت &apos;%1&apos;، السبب: %2.</translation>
+        <source>Couldn't add torrent '%1', reason: %2.</source>
+        <translation>تعذّر إضافة التورنت '%1'، السبب: %2.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1044"/>
@@ -1577,22 +1577,22 @@
     <message>
         <location filename="../app/application.cpp" line="1052"/>
         <source>The WebUI is disabled! To enable the WebUI, edit the config file manually.</source>
-        <translation>واجهة الويب للمستخدم معطلة! لتفعيل واجهة الويب للمستخدم، قم بتحرير ملف الإعدادات يدويًا.</translation>
+        <translation>واجهة الويب للمستخدم معطّلة! لتفعيل واجهة الويب للمستخدم، قم بتحرير ملف الإعدادات يدويًا.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="656"/>
-        <source>Running external program. Torrent: &quot;%1&quot;. Command: `%2`</source>
-        <translation>تشغيل برنامج خارجي تورنت: &quot;%1&quot;. الأمر: `%2`</translation>
+        <source>Running external program. Torrent: "%1". Command: `%2`</source>
+        <translation>تشغيل برنامج خارجي تورنت: "%1". الأمر: `%2`</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="657"/>
-        <source>Failed to run external program. Torrent: &quot;%1&quot;. Command: `%2`</source>
-        <translation>فشل في تشغيل برنامج خارجي. تورنت: &quot;%1&quot;. الأمر: `%2`</translation>
+        <source>Failed to run external program. Torrent: "%1". Command: `%2`</source>
+        <translation>فشل في تشغيل برنامج خارجي. تورنت: "%1". الأمر: `%2`</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="759"/>
-        <source>Torrent &quot;%1&quot; has finished downloading</source>
-        <translation>انتهى تنزيل التورنت &quot;%1&quot;.</translation>
+        <source>Torrent "%1" has finished downloading</source>
+        <translation>انتهى تنزيل التورنت "%1".</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="895"/>
@@ -1618,11 +1618,11 @@
     </message>
     <message>
         <location filename="../app/application.cpp" line="977"/>
-        <source>An I/O error occurred for torrent &apos;%1&apos;.
+        <source>An I/O error occurred for torrent '%1'.
  Reason: %2</source>
-        <comment>e.g: An error occurred for torrent &apos;xxx.avi&apos;.
+        <comment>e.g: An error occurred for torrent 'xxx.avi'.
  Reason: disk is full.</comment>
-        <translation>حدث خطأ في إدخال/إخراج التورنت &apos;%1&apos;.
+        <translation>حدث خطأ في إدخال/إخراج التورنت '%1'.
 السبب: %2</translation>
     </message>
     <message>
@@ -1632,20 +1632,20 @@
     </message>
     <message>
         <location filename="../app/application.cpp" line="989"/>
-        <source>&apos;%1&apos; was added.</source>
+        <source>'%1' was added.</source>
         <comment>e.g: xxx.avi was added.</comment>
-        <translation>تم إضافة &apos;%1&apos;</translation>
+        <translation>تم إضافة '%1'</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="983"/>
         <source>Download completed</source>
-        <translation>انتهى التحميل</translation>
+        <translation>اكتمل التنزيل</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="365"/>
         <source>qBittorrent %1 started. Process ID: %2</source>
         <comment>qBittorrent v3.2.0alpha started</comment>
-        <translation>تم بدء %1 من qbittorrent. معرف العملية: %2</translation>
+        <translation>تم بدء qBittorrent %1. معرّف العملية: %2</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="768"/>
@@ -1659,9 +1659,9 @@
     </message>
     <message>
         <location filename="../app/application.cpp" line="983"/>
-        <source>&apos;%1&apos; has finished downloading.</source>
+        <source>'%1' has finished downloading.</source>
         <comment>e.g: xxx.avi has finished downloading.</comment>
-        <translation>انتهى تنزيل &apos;%1&apos;.</translation>
+        <translation>انتهى تنزيل '%1'.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1026"/>
@@ -1676,7 +1676,7 @@
     <message>
         <location filename="../app/application.cpp" line="1040"/>
         <source>To control qBittorrent, access the WebUI at: %1</source>
-        <translation>للتحكم في كيوبت‎تورنت، افتح واجهة الوِب الرسومية على: %1</translation>
+        <translation>للتحكم في qBittorrent، افتح واجهة WebUI على: %1</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1083"/>
@@ -1690,8 +1690,8 @@
     </message>
     <message>
         <location filename="../app/application.cpp" line="1130"/>
-        <source>The torrent &apos;%1&apos; contains .torrent files, do you want to proceed with their downloads?</source>
-        <translation>يحتوي ملف التورنت &apos;%1&apos; على ملفات .torrent، هل تريد متابعة تنزيلاتها؟</translation>
+        <source>The torrent '%1' contains .torrent files, do you want to proceed with their downloads?</source>
+        <translation>يحتوي التورنت '%1' على ملفات ‎.torrent، هل تريد متابعة تنزيلها؟</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1136"/>
@@ -1700,38 +1700,38 @@
     </message>
     <message>
         <location filename="../app/application.cpp" line="1165"/>
-        <source>Recursive download .torrent file within torrent. Source torrent: &quot;%1&quot;. File: &quot;%2&quot;</source>
-        <translation>تنزيل متكرر لملف .torren. داخل التورنت. تورنت المصدر: &quot;%1&quot;. الملف: &quot;%2&quot;</translation>
+        <source>Recursive download .torrent file within torrent. Source torrent: "%1". File: "%2"</source>
+        <translation>تنزيل متكرر لملف ‎.torrent داخل التورنت. تورنت المصدر: "%1". الملف: "%2"</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1256"/>
-        <source>Failed to set physical memory (RAM) usage limit. Error code: %1. Error message: &quot;%2&quot;</source>
-        <translation>فشل في تعيين حد استخدام الذاكرة الفعلية (RAM). رمز الخطأ: %1. رسالة الخطأ: &quot;%2&quot;</translation>
+        <source>Failed to set physical memory (RAM) usage limit. Error code: %1. Error message: "%2"</source>
+        <translation>فشل في تعيين حد استخدام الذاكرة الفعلية (RAM). رمز الخطأ: %1. رسالة الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1291"/>
-        <source>Failed to set physical memory (RAM) usage hard limit. Requested size: %1. System hard limit: %2. Error code: %3. Error message: &quot;%4&quot;</source>
-        <translation>فشل في تعيين الحد الأقصى لاستخدام الذاكرة الفعلية (RAM). الحجم المطلوب: %1. الحد الأقصى للنظام: %2. رمز الخطأ: %3. رسالة الخطأ: &quot;%4&quot;</translation>
+        <source>Failed to set physical memory (RAM) usage hard limit. Requested size: %1. System hard limit: %2. Error code: %3. Error message: "%4"</source>
+        <translation>فشل في تعيين الحد الأقصى لاستخدام الذاكرة الفعلية (RAM). الحجم المطلوب: %1. الحد الأقصى للنظام: %2. رمز الخطأ: %3. رسالة الخطأ: "%4"</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1394"/>
         <source>Load Qt translation successful. Locale: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تحميل ترجمة Qt بنجاح. اللغة: %1.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1398"/>
         <source>Load Qt translation failed. Temporarily falling back to English. Locale not found: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تحميل ترجمة Qt. سيتم الرجوع مؤقتًا إلى الإنجليزية. اللغة غير موجودة: %1.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1406"/>
         <source>Load qBittorrent translation successful. Locale: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تحميل ترجمة qBittorrent بنجاح. اللغة: %1.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1410"/>
         <source>Load qBittorrent translation failed. Temporarily falling back to English. Locale not found: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تحميل ترجمة qBittorrent. سيتم الرجوع مؤقتًا إلى الإنجليزية. اللغة غير موجودة: %1.</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1428"/>
@@ -1741,7 +1741,7 @@
     <message>
         <location filename="../app/application.cpp" line="1434"/>
         <source>qBittorrent is shutting down...</source>
-        <translation>كيوبت‎تورنت قيد الإغلاق ...</translation>
+        <translation>جارٍ إغلاق qBittorrent...</translation>
     </message>
     <message>
         <location filename="../app/application.cpp" line="1462"/>
@@ -1758,8 +1758,8 @@
     <name>AsyncFileStorage</name>
     <message>
         <location filename="../base/asyncfilestorage.cpp" line="46"/>
-        <source>Could not create directory &apos;%1&apos;.</source>
-        <translation>تعذر إنشاء الوِجهة &apos;%1&apos;.</translation>
+        <source>Could not create directory '%1'.</source>
+        <translation>تعذر إنشاء الوِجهة '%1'.</translation>
     </message>
 </context>
 <context>
@@ -1767,7 +1767,7 @@
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="14"/>
         <source>RSS Downloader</source>
-        <translation>منزّل تغذية RSS...</translation>
+        <translation>منزّل RSS</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="58"/>
@@ -1782,7 +1782,7 @@
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="267"/>
         <source>Use Smart Episode Filter</source>
-        <translation>استخدام مُصفّي الحلقات الذكي</translation>
+        <translation>استخدام مرشح الحلقات الذكي</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="191"/>
@@ -1792,7 +1792,7 @@
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="28"/>
         <source>Auto downloading of RSS torrents is currently disabled. You can enable it in application settings.</source>
-        <translation>التنزيل التلقائي لتورنت RSS معطل حاليًا. يمكنك تفعيله في إعدادات التطبيق.</translation>
+        <translation>التنزيل التلقائي لتورنت RSS معطّل حاليًا. يمكنك تفعيله في إعدادات التطبيق.</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="78"/>
@@ -1835,7 +1835,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="286"/>
         <source>Disabled</source>
-        <translation>مُعطّل</translation>
+        <translation>معطّل</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.ui" line="289"/>
@@ -1926,12 +1926,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="97"/>
         <source>Clone selected rule to a new rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>استنساخ القاعدة المحددة إلى قاعدة جديدة.</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="98"/>
         <source>The cloned rule will be set as disabled and the downloaded episodes history will be cleared.</source>
-        <translation type="unfinished"></translation>
+        <translation>سيتم تعيين القاعدة المستنسخة كمعطّلة وسيتم مسح سجل الحلقات التي تم تنزيلها.</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="122"/>
@@ -1974,8 +1974,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="417"/>
-        <source>Are you sure you want to remove the download rule named &apos;%1&apos;?</source>
-        <translation>هل أنت متأكد من رغبتك في إزالة قاعدة التنزيل المسمّاة &quot;%1&quot;؟</translation>
+        <source>Are you sure you want to remove the download rule named '%1'?</source>
+        <translation>هل أنت متأكد من رغبتك في إزالة قاعدة التنزيل المسمّاة "%1"؟</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="419"/>
@@ -2040,7 +2040,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="532"/>
         <source>Clone rule...</source>
-        <translation type="unfinished"></translation>
+        <translation>استنساخ القاعدة...</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="537"/>
@@ -2055,12 +2055,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="560"/>
         <source>Rule cloning</source>
-        <translation type="unfinished"></translation>
+        <translation>استنساخ القاعدة</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="560"/>
         <source>Please type the name for the clone of the download rule.</source>
-        <translation type="unfinished"></translation>
+        <translation>يرجى كتابة اسم لنسخة قاعدة التنزيل.</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="589"/>
@@ -2085,7 +2085,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="732"/>
         <source>Regex mode: use Perl-compatible regular expressions</source>
-        <translation>وضع Regex: استخدم التعبيرات العادية المتوافقة مع Perl</translation>
+        <translation>وضع التعبيرات النمطية: استخدم تعبيرات نمطية متوافقة مع Perl</translation>
     </message>
     <message>
         <location filename="../gui/rss/automatedrssdownloader.cpp" line="782"/>
@@ -2177,7 +2177,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/banlistoptionsdialog.cpp" line="97"/>
         <source>The entered IP address or range is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>عنوان IP أو النطاق المُدخل غير صالح.</translation>
     </message>
     <message>
         <location filename="../gui/banlistoptionsdialog.cpp" line="110"/>
@@ -2189,8 +2189,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>BitTorrent::BencodeResumeDataStorage</name>
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="119"/>
-        <source>Cannot create torrent resume folder: &quot;%1&quot;</source>
-        <translation>لا يمكن إنشاء مجلد استئناف التورنت: &quot;%1&quot;</translation>
+        <source>Cannot create torrent resume folder: "%1"</source>
+        <translation>لا يمكن إنشاء مجلد استئناف التورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="240"/>
@@ -2217,26 +2217,26 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="358"/>
         <source>Corrupted resume data: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>بيانات الاستئناف تالفة: %1</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="358"/>
         <source>save_path is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>مسار الحفظ (save_path) غير صالح</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="449"/>
-        <source>Couldn&apos;t save torrent metadata to &apos;%1&apos;. Error: %2.</source>
-        <translation>تعذر حفظ بيانات التعريف للتورنت في &apos;%1&apos;. خطأ: %2.</translation>
+        <source>Couldn't save torrent metadata to '%1'. Error: %2.</source>
+        <translation>تعذر حفظ بيانات التعريف للتورنت في '%1'. خطأ: %2.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="487"/>
-        <source>Couldn&apos;t save torrent resume data to &apos;%1&apos;. Error: %2.</source>
-        <translation>تعذر حفظ بيانات الاستئناف للتورنت في &apos;%1&apos;. خطأ: %2.</translation>
+        <source>Couldn't save torrent resume data to '%1'. Error: %2.</source>
+        <translation>تعذر حفظ بيانات الاستئناف للتورنت في '%1'. خطأ: %2.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="194"/>
-        <source>Couldn&apos;t load torrents queue: %1</source>
+        <source>Couldn't load torrents queue: %1</source>
         <translation>تعذر تحميل صف التورنت: %1</translation>
     </message>
     <message>
@@ -2252,8 +2252,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/bencoderesumedatastorage.cpp" line="512"/>
-        <source>Couldn&apos;t save data to &apos;%1&apos;. Error: %2</source>
-        <translation>تعذر حفظ البيانات في &apos;%1&apos;. خطأ: %2</translation>
+        <source>Couldn't save data to '%1'. Error: %2</source>
+        <translation>تعذر حفظ البيانات في '%1'. خطأ: %2</translation>
     </message>
 </context>
 <context>
@@ -2265,8 +2265,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="330"/>
-        <source>Couldn&apos;t load resume data of torrent &apos;%1&apos;. Error: %2</source>
-        <translation>تعذر تحميل بيانات الاستئناف للتورنت &apos;%1&apos;. خطأ: %2</translation>
+        <source>Couldn't load resume data of torrent '%1'. Error: %2</source>
+        <translation>تعذر تحميل بيانات الاستئناف للتورنت '%1'. خطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="414"/>
@@ -2276,12 +2276,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="432"/>
-        <source>Couldn&apos;t enable Write-Ahead Logging (WAL) journaling mode. Error: %1.</source>
+        <source>Couldn't enable Write-Ahead Logging (WAL) journaling mode. Error: %1.</source>
         <translation>تعذر تمكين وضع تسجيل دفتر اليومية (WAL) لتسجيل الدخول. الخطأ: %1.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="625"/>
-        <source>Couldn&apos;t obtain query result.</source>
+        <source>Couldn't obtain query result.</source>
         <translation>تعذر الحصول على نتيجة الاستعلام.</translation>
     </message>
     <message>
@@ -2305,20 +2305,20 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="722"/>
         <source>Corrupted resume data: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>بيانات الاستئناف تالفة: %1</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="722"/>
         <source>save_path is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>مسار الحفظ (save_path) غير صالح</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="774"/>
         <source>Save resume data transaction failed. Error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>فشلت عملية حفظ بيانات الاستئناف. الخطأ: %1</translation>
     </message>
     <message>
-        <source>Couldn&apos;t begin transaction. Error: %1</source>
+        <source>Couldn't begin transaction. Error: %1</source>
         <translation type="vanished">تعذر بدء المعاملة. الخطأ: %1</translation>
     </message>
 </context>
@@ -2326,22 +2326,22 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>BitTorrent::ResumeDataStorage</name>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="906"/>
-        <source>Couldn&apos;t save torrent metadata. Error: %1.</source>
+        <source>Couldn't save torrent metadata. Error: %1.</source>
         <translation>تعذر حفظ بيانات التعريف للتورنت. خطأ: %1.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="967"/>
-        <source>Couldn&apos;t store resume data for torrent &apos;%1&apos;. Error: %2</source>
-        <translation>تعذر تخزين بيانات الاستئناف للتورنت &apos;%1&apos;. خطأ: %2</translation>
+        <source>Couldn't store resume data for torrent '%1'. Error: %2</source>
+        <translation>تعذر تخزين بيانات الاستئناف للتورنت '%1'. خطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="995"/>
-        <source>Couldn&apos;t delete resume data of torrent &apos;%1&apos;. Error: %2</source>
-        <translation>تعذر حذف بيانات الاستئناف للتورنت &apos;%1&apos;. خطأ: %2</translation>
+        <source>Couldn't delete resume data of torrent '%1'. Error: %2</source>
+        <translation>تعذر حذف بيانات الاستئناف للتورنت '%1'. خطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/dbresumedatastorage.cpp" line="1029"/>
-        <source>Couldn&apos;t store torrents queue positions. Error: %1</source>
+        <source>Couldn't store torrents queue positions. Error: %1</source>
         <translation>تعذر تخزين موضع صف التورنتات. خطأ: %1</translation>
     </message>
 </context>
@@ -2383,48 +2383,48 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         <location filename="../base/bittorrent/sessionimpl.cpp" line="882"/>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1877"/>
         <source>Local Peer Discovery support: %1</source>
-        <translation>دعم اكتشاف الأقران المحليين: %1</translation>
+        <translation>دعم اكتشاف القرناء المحليين: %1</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="896"/>
         <source>Restart is required to toggle Peer Exchange (PeX) support</source>
-        <translation>يلزم إعادة التشغيل لتبديل دعم Peer Exchange (PeX).</translation>
+        <translation>يلزم إعادة التشغيل لتبديل دعم تبادل القرناء (PeX)</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1588"/>
-        <source>Failed to resume torrent. Torrent: &quot;%1&quot;. Reason: &quot;%2&quot;</source>
-        <translation>فشل في استئناف التورنت. تورنت: &quot;%1&quot;. السبب: &quot;%2&quot;</translation>
+        <source>Failed to resume torrent. Torrent: "%1". Reason: "%2"</source>
+        <translation>فشل في استئناف التورنت. تورنت: "%1". السبب: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1639"/>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1646"/>
-        <source>Failed to resume torrent: inconsistent torrent ID is detected. Torrent: &quot;%1&quot;</source>
-        <translation>فشل استئناف التورنت: تم اكتشاف معرف تورنت غير متناسق. تورنت: &quot;%1&quot;</translation>
+        <source>Failed to resume torrent: inconsistent torrent ID is detected. Torrent: "%1"</source>
+        <translation>فشل استئناف التورنت: تم اكتشاف معرف تورنت غير متناسق. تورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1680"/>
-        <source>Detected inconsistent data: category is missing from the configuration file. Category will be recovered but its settings will be reset to default. Torrent: &quot;%1&quot;. Category: &quot;%2&quot;</source>
-        <translation>تم اكتشاف بيانات غير متناسقة: الفئة مفقودة من ملف التضبيط. سيتم استرداد الفئة ولكن سيتم إعادة ضبط إعداداتها على الوضع الافتراضي. تورنت: &quot;%1&quot;. الفئة: &quot;%2&quot;</translation>
+        <source>Detected inconsistent data: category is missing from the configuration file. Category will be recovered but its settings will be reset to default. Torrent: "%1". Category: "%2"</source>
+        <translation>تم اكتشاف بيانات غير متناسقة: الفئة مفقودة من ملف الإعدادات. سيتم استرداد الفئة ولكن ستتم إعادة ضبط إعداداتها على الوضع الافتراضي. التورنت: "%1". الفئة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1687"/>
-        <source>Detected inconsistent data: invalid category. Torrent: &quot;%1&quot;. Category: &quot;%2&quot;</source>
-        <translation>تم اكتشاف بيانات غير متناسقة: فئة غير صالحة. تورنت: &quot;%1&quot;. الفئة: &quot;%2&quot;</translation>
+        <source>Detected inconsistent data: invalid category. Torrent: "%1". Category: "%2"</source>
+        <translation>تم اكتشاف بيانات غير متناسقة: فئة غير صالحة. تورنت: "%1". الفئة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1702"/>
-        <source>Detected mismatch between the save paths of the recovered category and the current save path of the torrent. Torrent is now switched to Manual mode. Torrent: &quot;%1&quot;. Category: &quot;%2&quot;</source>
-        <translation>تم اكتشاف عدم تطابق بين مسارات الحفظ للفئة المستردة ومسار الحفظ الحالي للتورنت. تم الآن تحويل التورنت إلى الوضع اليدوي. تورنت: &quot;%1&quot;. الفئة: &quot;%2&quot;</translation>
+        <source>Detected mismatch between the save paths of the recovered category and the current save path of the torrent. Torrent is now switched to Manual mode. Torrent: "%1". Category: "%2"</source>
+        <translation>تم اكتشاف عدم تطابق بين مسارات الحفظ للفئة المستردة ومسار الحفظ الحالي للتورنت. تم الآن تحويل التورنت إلى الوضع اليدوي. تورنت: "%1". الفئة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1716"/>
-        <source>Detected inconsistent data: tag is missing from the configuration file. Tag will be recovered. Torrent: &quot;%1&quot;. Tag: &quot;%2&quot;</source>
-        <translation>تم اكتشاف بيانات غير متناسقة: العلامة مفقودة من ملف التضبيط. سيتم استرداد العلامة. تورنت: &quot;%1&quot;. العلامة: &quot;%2&quot;</translation>
+        <source>Detected inconsistent data: tag is missing from the configuration file. Tag will be recovered. Torrent: "%1". Tag: "%2"</source>
+        <translation>تم اكتشاف بيانات غير متناسقة: الوسم مفقود من ملف الإعدادات. سيتم استرداد الوسم. التورنت: "%1". الوسم: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1722"/>
-        <source>Detected inconsistent data: invalid tag. Torrent: &quot;%1&quot;. Tag: &quot;%2&quot;</source>
-        <translation>تم اكتشاف بيانات غير متناسقة: وسم غير صالح. تورنت: &quot;%1&quot;. العلامة: &quot;%2&quot;</translation>
+        <source>Detected inconsistent data: invalid tag. Torrent: "%1". Tag: "%2"</source>
+        <translation>تم اكتشاف بيانات غير متناسقة: وسم غير صالح. تورنت: "%1". العلامة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1800"/>
@@ -2433,18 +2433,18 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1874"/>
-        <source>Peer ID: &quot;%1&quot;</source>
-        <translation>معرّف النظير: &quot;%1&quot;</translation>
+        <source>Peer ID: "%1"</source>
+        <translation>معرّف القرين: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1875"/>
-        <source>HTTP User-Agent: &quot;%1&quot;</source>
-        <translation>HTTP User-Agent: &quot;%1&quot;</translation>
+        <source>HTTP User-Agent: "%1"</source>
+        <translation>وكيل المستخدم لـ HTTP: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1878"/>
         <source>Peer Exchange (PeX) support: %1</source>
-        <translation>دعم تبادل الأقران (PeX): %1</translation>
+        <translation>دعم تبادل القرناء (PeX): %1</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1879"/>
@@ -2466,28 +2466,28 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2358"/>
-        <source>Could not find GUID of network interface. Interface: &quot;%1&quot;</source>
-        <translation>تعذر العثور على GUID لواجهة الشبكة. الواجهة: &quot;%1&quot;</translation>
+        <source>Could not find GUID of network interface. Interface: "%1"</source>
+        <translation>تعذر العثور على GUID لواجهة الشبكة. الواجهة: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2375"/>
-        <source>Trying to listen on the following list of IP addresses: &quot;%1&quot;</source>
-        <translation>محاولة الاستماع إلى قائمة عناوين IP التالية: &quot;%1&quot;</translation>
+        <source>Trying to listen on the following list of IP addresses: "%1"</source>
+        <translation>محاولة الاستماع إلى قائمة عناوين IP التالية: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2530"/>
         <source>Torrent reached the share ratio limit.</source>
-        <translation>وصل تورنت إلى الحد الأقصى لنسبة المشاركة.</translation>
+        <translation>وصل التورنت إلى حد نسبة المشاركة.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2548"/>
         <source>Torrent reached the share limit(s).</source>
-        <translation type="unfinished"></translation>
+        <translation>وصل التورنت إلى حد (حدود) المشاركة.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2569"/>
-        <source>Torrent: &quot;%1&quot;.</source>
-        <translation>تورنت: &quot;%1&quot;.</translation>
+        <source>Torrent: "%1".</source>
+        <translation>تورنت: "%1".</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2589"/>
@@ -2496,74 +2496,74 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2722"/>
-        <source>Could not remove .torrent file backup. Torrent: &quot;%1&quot;. File: &quot;%2&quot;. Reason: %3</source>
-        <translation type="unfinished"></translation>
+        <source>Could not remove .torrent file backup. Torrent: "%1". File: "%2". Reason: %3</source>
+        <translation>تعذرت إزالة النسخة الاحتياطية لملف ‎.torrent. التورنت: "%1". الملف: "%2". السبب: %3</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5527"/>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5550"/>
-        <source>Failed to backup .torrent file. Torrent: &quot;%1&quot;. Destination: &quot;%2&quot;. Reason: &quot;%3&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to backup .torrent file. Torrent: "%1". Destination: "%2". Reason: "%3"</source>
+        <translation>فشل نسخ ملف ‎.torrent احتياطيًا. التورنت: "%1". الوجهة: "%2". السبب: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5556"/>
-        <source>Could not parse backup Magnet URI. Torrent: &quot;%1&quot;. URI: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Could not parse backup Magnet URI. Torrent: "%1". URI: "%2".</source>
+        <translation>تعذر تحليل رابط Magnet الاحتياطي. التورنت: "%1". URI: "%2".</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5699"/>
-        <source>Could not move .torrent file backup. Torrent: &quot;%1&quot;. File: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Could not move .torrent file backup. Torrent: "%1". File: "%2".</source>
+        <translation>تعذر نقل النسخة الاحتياطية لملف ‎.torrent. التورنت: "%1". الملف: "%2".</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6427"/>
-        <source>Port forwarding failed. Protocol: %1. Local address: &quot;%2&quot;. Message: &quot;%3&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Port forwarding failed. Protocol: %1. Local address: "%2". Message: "%3"</source>
+        <translation>فشلت إعادة توجيه المنفذ. البروتوكول: %1. العنوان المحلي: "%2". الرسالة: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6431"/>
-        <source>Port forwarding failed. Protocol: %1. Message: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Port forwarding failed. Protocol: %1. Message: "%2"</source>
+        <translation>فشلت إعادة توجيه المنفذ. البروتوكول: %1. الرسالة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6440"/>
-        <source>Port forwarding succeeded. Protocol: %1. Local address: &quot;%2&quot;. External port: %3. Message: &quot;%4&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Port forwarding succeeded. Protocol: %1. Local address: "%2". External port: %3. Message: "%4"</source>
+        <translation>نجحت إعادة توجيه المنفذ. البروتوكول: %1. العنوان المحلي: "%2". المنفذ الخارجي: %3. الرسالة: "%4"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6444"/>
-        <source>Port forwarding succeeded. Protocol: %1. External port: %2. Message: &quot;%3&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Port forwarding succeeded. Protocol: %1. External port: %2. Message: "%3"</source>
+        <translation>نجحت إعادة توجيه المنفذ. البروتوكول: %1. المنفذ الخارجي: %2. الرسالة: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6881"/>
         <source>IP banned by libtorrent. IP: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم حظر عنوان IP بواسطة libtorrent. IP: %1.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="7077"/>
         <source>Failed to load additional trackers from file. Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تحميل متتبعات إضافية من الملف. السبب: %1</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2536"/>
         <source>Torrent reached the seeding time limit.</source>
-        <translation>وصل التورنت إلى حد زمني البذر.</translation>
+        <translation>وصل التورنت إلى حد وقت البذر.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2542"/>
         <source>Torrent reached the inactive seeding time limit.</source>
-        <translation>وصل التورنت إلى حد زمني للنشر الغير نشط.</translation>
+        <translation>وصل التورنت إلى حد وقت البذر غير النشط.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1739"/>
-        <source>Failed to load torrent. Reason: &quot;%1&quot;</source>
-        <translation>فشل تحميل التورنت. السبب: &quot;%1&quot;</translation>
+        <source>Failed to load torrent. Reason: "%1"</source>
+        <translation>فشل تحميل التورنت. السبب: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6780"/>
-        <source>I2P error. Message: &quot;%1&quot;.</source>
-        <translation>خطأ I2P. الرسالة: &quot;%1&quot;.</translation>
+        <source>I2P error. Message: "%1".</source>
+        <translation>خطأ I2P. الرسالة: "%1".</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3219"/>
@@ -2574,17 +2574,17 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         <location filename="../base/bittorrent/sessionimpl.cpp" line="804"/>
         <source>Saving resume data completed.</source>
         <translation>حفظ فترة استئناف البيانات
-&#xa0;</translation>
+ </translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="816"/>
         <source>BitTorrent session successfully finished.</source>
-        <translation type="unfinished"></translation>
+        <translation>انتهت جلسة BitTorrent بنجاح.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="820"/>
         <source>Session shutdown timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>انتهت مهلة إيقاف الجلسة.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2573"/>
@@ -2599,42 +2599,42 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2584"/>
         <source>Torrent stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم إيقاف التورنت.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2598"/>
-        <source>Torrent content removed. Torrent: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Torrent content removed. Torrent: "%1"</source>
+        <translation>تمت إزالة محتوى التورنت. التورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2602"/>
-        <source>Failed to remove torrent content. Torrent: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to remove torrent content. Torrent: "%1". Error: "%2"</source>
+        <translation>فشلت إزالة محتوى التورنت. التورنت: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2730"/>
-        <source>Torrent removed. Torrent: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Torrent removed. Torrent: "%1"</source>
+        <translation>تمت إزالة التورنت. التورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2922"/>
         <source>Merging of trackers is disabled</source>
-        <translation>تم تعطيل دمج التتبع</translation>
+        <translation>تم تعطيل دمج المتتبعات</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2932"/>
         <source>Trackers cannot be merged because it is a private torrent</source>
-        <translation>لا يمكن دمج التتبع بسبب ان التورينت خاص</translation>
+        <translation>لا يمكن دمج المتتبعات لأن هذا التورنت خاص</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2943"/>
         <source>Trackers are merged from new source</source>
-        <translation>تم دمج التتبع من مصدر جديد</translation>
+        <translation>تم دمج المتتبعات من مصدر جديد</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3165"/>
-        <source>Failed to add torrent. Reason: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to add torrent. Reason: "%1"</source>
+        <translation>فشلت إضافة التورنت. السبب: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3238"/>
@@ -2643,12 +2643,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3345"/>
-        <source>Failed to download torrent metadata. Reason: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to download torrent metadata. Reason: "%1"</source>
+        <translation>فشل تنزيل البيانات الوصفية للتورنت. السبب: "%1"</translation>
     </message>
     <message>
-        <source>Failed to export torrent. Torrent: &quot;%1&quot;. Destination: &quot;%2&quot;. Reason: &quot;%3&quot;</source>
-        <translation type="vanished">فشل تصدير تورنت. تورنت: &quot;%1&quot;. الوجهة: &quot;%2&quot;. السبب: &quot;%3&quot;</translation>
+        <source>Failed to export torrent. Torrent: "%1". Destination: "%2". Reason: "%3"</source>
+        <translation type="vanished">فشل تصدير تورنت. تورنت: "%1". الوجهة: "%2". السبب: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3409"/>
@@ -2657,64 +2657,64 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3545"/>
-        <source>The configured network address is invalid. Address: &quot;%1&quot;</source>
-        <translation>عنوان الشبكة الذي تم تضبيطه غير صالح. العنوان %1&quot;</translation>
+        <source>The configured network address is invalid. Address: "%1"</source>
+        <translation>عنوان الشبكة المُعدّ غير صالح. العنوان: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3586"/>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3620"/>
-        <source>Failed to find the configured network address to listen on. Address: &quot;%1&quot;</source>
-        <translation>فشل العثور على عنوان الشبكة الذي تم تضبيطه للاستماع إليه. العنوان &quot;%1&quot;</translation>
+        <source>Failed to find the configured network address to listen on. Address: "%1"</source>
+        <translation>فشل العثور على عنوان الشبكة المُعدّ للاستماع إليه. العنوان: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3599"/>
-        <source>The configured network interface is invalid. Interface: &quot;%1&quot;</source>
-        <translation>واجهة الشبكة التي تم تضبيطها غير صالحة. الواجهة: &quot;%1&quot;</translation>
+        <source>The configured network interface is invalid. Interface: "%1"</source>
+        <translation>واجهة الشبكة المُعدّة غير صالحة. الواجهة: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="4264"/>
         <source>Tracker list updated</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تحديث قائمة المتتبعات</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="4268"/>
-        <source>Failed to update tracker list. Reason: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to update tracker list. Reason: "%1"</source>
+        <translation>فشل تحديث قائمة المتتبعات. السبب: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5599"/>
-        <source>Added tracker to torrent. Torrent: &quot;%1&quot;. Tracker: &quot;%2&quot;</source>
-        <translation>تمت إضافة تتبع إلى تورنت. تورنت: &quot;%1&quot;. المتعقب: &quot;%2&quot;</translation>
+        <source>Added tracker to torrent. Torrent: "%1". Tracker: "%2"</source>
+        <translation>تمت إضافة تتبع إلى تورنت. تورنت: "%1". المتعقب: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5606"/>
-        <source>Removed tracker from torrent. Torrent: &quot;%1&quot;. Tracker: &quot;%2&quot;</source>
-        <translation>تمت إزالة المتتبع من التورنت. تورنت: &quot;%1&quot;. المتعقب: &quot;%2&quot;</translation>
+        <source>Removed tracker from torrent. Torrent: "%1". Tracker: "%2"</source>
+        <translation>تمت إزالة المتتبع من التورنت. تورنت: "%1". المتعقب: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5618"/>
-        <source>Added URL seed to torrent. Torrent: &quot;%1&quot;. URL: &quot;%2&quot;</source>
-        <translation>تمت إضافة بذور URL إلى التورنت. تورنت: &quot;%1&quot;. عنوان URL: &quot;%2&quot;</translation>
+        <source>Added URL seed to torrent. Torrent: "%1". URL: "%2"</source>
+        <translation>تمت إضافة بذرة URL إلى التورنت. التورنت: "%1". الرابط: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5624"/>
-        <source>Removed URL seed from torrent. Torrent: &quot;%1&quot;. URL: &quot;%2&quot;</source>
-        <translation>تمت إزالة بذور URL من التورنت. تورنت: &quot;%1&quot;. عنوان URL: &quot;%2&quot;</translation>
+        <source>Removed URL seed from torrent. Torrent: "%1". URL: "%2"</source>
+        <translation>تمت إزالة بذرة URL من التورنت. التورنت: "%1". الرابط: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6909"/>
-        <source>Generate resume data failed. Torrent: &quot;%1&quot;. Reason: &quot;%2&quot;</source>
-        <translation>فشل إنشاء بيانات الاستئناف. تورنت: &quot;%1&quot;. السبب: &quot;%2&quot;</translation>
+        <source>Generate resume data failed. Torrent: "%1". Reason: "%2"</source>
+        <translation>فشل إنشاء بيانات الاستئناف. تورنت: "%1". السبب: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6925"/>
-        <source>Failed to restore torrent. Files were probably moved or storage isn&apos;t accessible. Torrent: &quot;%1&quot;. Reason: &quot;%2&quot;</source>
-        <translation>فشل في استعادة التورنت. ربما تم نقل الملفات أو لا يمكن الوصول إلى مساحة التخزين. تورنت: &quot;%1&quot;. السبب: &quot;%2&quot;</translation>
+        <source>Failed to restore torrent. Files were probably moved or storage isn't accessible. Torrent: "%1". Reason: "%2"</source>
+        <translation>فشل في استعادة التورنت. ربما تم نقل الملفات أو لا يمكن الوصول إلى مساحة التخزين. تورنت: "%1". السبب: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6952"/>
-        <source>File rename failed. Torrent: &quot;%1&quot;, file: &quot;%2&quot;, reason: &quot;%3&quot;</source>
-        <translation>فشل إعادة تسمية الملف. التورنت: &quot;%1&quot;، الملف: &quot;%2&quot;، السبب: &quot;%3&quot;</translation>
+        <source>File rename failed. Torrent: "%1", file: "%2", reason: "%3"</source>
+        <translation>فشل إعادة تسمية الملف. التورنت: "%1"، الملف: "%2"، السبب: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6969"/>
@@ -2723,66 +2723,66 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="7046"/>
-        <source>Failed to remove partfile. Torrent: &quot;%1&quot;. Reason: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to remove partfile. Torrent: "%1". Reason: "%2".</source>
+        <translation>فشلت إزالة الملف الجزئي. التورنت: "%1". السبب: "%2".</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5657"/>
-        <source>Torrent resumed. Torrent: &quot;%1&quot;</source>
-        <translation>استئنف التورنت. تورنت: &quot;%1&quot;</translation>
+        <source>Torrent resumed. Torrent: "%1"</source>
+        <translation>استئنف التورنت. تورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5873"/>
-        <source>Torrent download finished. Torrent: &quot;%1&quot;</source>
-        <translation>انتهى تحميل التورنت. تورنت: &quot;%1&quot;</translation>
+        <source>Torrent download finished. Torrent: "%1"</source>
+        <translation>انتهى تحميل التورنت. تورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5776"/>
-        <source>Torrent move canceled. Torrent: &quot;%1&quot;. Source: &quot;%2&quot;. Destination: &quot;%3&quot;</source>
-        <translation>تم إلغاء حركة التورنت. تورنت: &quot;%1&quot;. المصدر: &quot;%2&quot;. الوجهة: &quot;%3&quot;</translation>
+        <source>Torrent move canceled. Torrent: "%1". Source: "%2". Destination: "%3"</source>
+        <translation>تم إلغاء حركة التورنت. تورنت: "%1". المصدر: "%2". الوجهة: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2923"/>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2933"/>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="2944"/>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3159"/>
-        <source>Detected an attempt to add a duplicate torrent. Existing torrent: &quot;%1&quot;. Torrent infohash: %2. Result: %3</source>
-        <translation type="unfinished"></translation>
+        <source>Detected an attempt to add a duplicate torrent. Existing torrent: "%1". Torrent infohash: %2. Result: %3</source>
+        <translation>تم اكتشاف محاولة إضافة تورنت مكرر. التورنت الموجود: "%1". تجزئة معلومات التورنت: %2. النتيجة: %3</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5651"/>
-        <source>Torrent stopped. Torrent: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Torrent stopped. Torrent: "%1"</source>
+        <translation>تم إيقاف التورنت. التورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5787"/>
-        <source>Failed to enqueue torrent move. Torrent: &quot;%1&quot;. Source: &quot;%2&quot;. Destination: &quot;%3&quot;. Reason: torrent is currently moving to the destination</source>
-        <translation>فشل في إدراج نقل التورنت. تورنت: &quot;%1&quot;. المصدر: &quot;%2&quot;. الوجهة: &quot;%3&quot;. السبب: ينتقل التورنت حاليًا إلى الوجهة</translation>
+        <source>Failed to enqueue torrent move. Torrent: "%1". Source: "%2". Destination: "%3". Reason: torrent is currently moving to the destination</source>
+        <translation>فشل في إدراج نقل التورنت. تورنت: "%1". المصدر: "%2". الوجهة: "%3". السبب: ينتقل التورنت حاليًا إلى الوجهة</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5796"/>
-        <source>Failed to enqueue torrent move. Torrent: &quot;%1&quot;. Source: &quot;%2&quot; Destination: &quot;%3&quot;. Reason: both paths point to the same location</source>
-        <translation>فشل في إدراج نقل التورنت. تورنت: &quot;%1&quot;. المصدر: &quot;%2&quot; الوجهة: &quot;%3&quot;. السبب: كلا المسارين يشيران إلى نفس الموقع</translation>
+        <source>Failed to enqueue torrent move. Torrent: "%1". Source: "%2" Destination: "%3". Reason: both paths point to the same location</source>
+        <translation>فشل في إدراج نقل التورنت. تورنت: "%1". المصدر: "%2" الوجهة: "%3". السبب: كلا المسارين يشيران إلى نفس الموقع</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5804"/>
-        <source>Enqueued torrent move. Torrent: &quot;%1&quot;. Source: &quot;%2&quot;. Destination: &quot;%3&quot;</source>
-        <translation>تحرك سيل في الصف. تورنت: &quot;%1&quot;. المصدر: &quot;%2&quot;. الوجهة: &quot;%3&quot;</translation>
+        <source>Enqueued torrent move. Torrent: "%1". Source: "%2". Destination: "%3"</source>
+        <translation>تمت جدولة نقل تورنت في قائمة الانتظار. التورنت: "%1". المصدر: "%2". الوجهة: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5831"/>
-        <source>Start moving torrent. Torrent: &quot;%1&quot;. Destination: &quot;%2&quot;</source>
-        <translation>ابدأ في تحريك التورنت. تورنت: &quot;%1&quot;. الوجهة: &quot;%2&quot;</translation>
+        <source>Start moving torrent. Torrent: "%1". Destination: "%2"</source>
+        <translation>ابدأ في تحريك التورنت. تورنت: "%1". الوجهة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5904"/>
-        <source>Failed to save Categories configuration. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>فشل حفظ تضبيط الفئات. الملف: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>Failed to save Categories configuration. File: "%1". Error: "%2"</source>
+        <translation>فشل حفظ إعدادات الفئات. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5951"/>
-        <source>Failed to parse Categories configuration. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>فشل في تحليل تضبيط الفئات. الملف: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>Failed to parse Categories configuration. File: "%1". Error: "%2"</source>
+        <translation>فشل تحليل إعدادات الفئات. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6056"/>
@@ -2796,41 +2796,41 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="1746"/>
-        <source>Restored torrent. Torrent: &quot;%1&quot;</source>
-        <translation>استُعيدت التورنت. تورنت: &quot;%1&quot;</translation>
+        <source>Restored torrent. Torrent: "%1"</source>
+        <translation>استُعيدت التورنت. تورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="3179"/>
-        <source>Added new torrent. Torrent: &quot;%1&quot;</source>
-        <translation>تمت إضافة تورنت جديد. تورنت: &quot;%1&quot;</translation>
+        <source>Added new torrent. Torrent: "%1"</source>
+        <translation>تمت إضافة تورنت جديد. تورنت: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="4399"/>
-        <source>Rejected invalid IP address range while applying the list of banned IP addresses. IP range: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Rejected invalid IP address range while applying the list of banned IP addresses. IP range: "%1"</source>
+        <translation>تم رفض نطاق عنوان IP غير صالح أثناء تطبيق قائمة عناوين IP المحظورة. نطاق IP: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6296"/>
-        <source>Torrent errored. Torrent: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>خطأ في التورنت. تورنت: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>Torrent errored. Torrent: "%1". Error: "%2"</source>
+        <translation>خطأ في التورنت. تورنت: "%1". خطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6352"/>
-        <source>Torrent is missing SSL parameters. Torrent: &quot;%1&quot;. Message: &quot;%2&quot;</source>
-        <translation>يفتقر التورنت إلى إعدادات SSL. التورنت: &quot;%1&quot;. الرسالة: &quot;%2&quot;</translation>
+        <source>Torrent is missing SSL parameters. Torrent: "%1". Message: "%2"</source>
+        <translation>يفتقر التورنت إلى إعدادات SSL. التورنت: "%1". الرسالة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6415"/>
-        <source>File error alert. Torrent: &quot;%1&quot;. File: &quot;%2&quot;. Reason: &quot;%3&quot;</source>
-        <translation>تنبيه خطأ في الملف. تورنت: &quot;%1&quot;. الملف: &quot;%2&quot;. السبب: &quot;%3&quot;</translation>
+        <source>File error alert. Torrent: "%1". File: "%2". Reason: "%3"</source>
+        <translation>تنبيه خطأ في الملف. تورنت: "%1". الملف: "%2". السبب: "%3"</translation>
     </message>
     <message>
-        <source>UPnP/NAT-PMP port mapping failed. Message: &quot;%1&quot;</source>
-        <translation type="vanished">فشل تعيين منفذ UPnP/NAT-PMP. الرسالة: &quot;%1&quot;</translation>
+        <source>UPnP/NAT-PMP port mapping failed. Message: "%1"</source>
+        <translation type="vanished">فشل تعيين منفذ UPnP/NAT-PMP. الرسالة: "%1"</translation>
     </message>
     <message>
-        <source>UPnP/NAT-PMP port mapping succeeded. Message: &quot;%1&quot;</source>
-        <translation type="vanished">نجح تعيين منفذ UPnP/NAT-PMP. الرسالة: &quot;%1&quot;</translation>
+        <source>UPnP/NAT-PMP port mapping succeeded. Message: "%1"</source>
+        <translation type="vanished">نجح تعيين منفذ UPnP/NAT-PMP. الرسالة: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6465"/>
@@ -2852,18 +2852,18 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6513"/>
-        <source>URL seed connection failed. Torrent: &quot;%1&quot;. URL: &quot;%2&quot;. Error: &quot;%3&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>URL seed connection failed. Torrent: "%1". URL: "%2". Error: "%3"</source>
+        <translation>فشل الاتصال ببذرة URL. التورنت: "%1". الرابط: "%2". الخطأ: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6568"/>
-        <source>BitTorrent session encountered a serious error. Reason: &quot;%1&quot;</source>
-        <translation>واجهت جلسة BitTorrent خطأ خطيرًا. السبب: &quot;%1&quot;</translation>
+        <source>BitTorrent session encountered a serious error. Reason: "%1"</source>
+        <translation>واجهت جلسة BitTorrent خطأ خطيرًا. السبب: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6766"/>
-        <source>SOCKS5 proxy error. Address: %1. Message: &quot;%2&quot;.</source>
-        <translation>خطأ وكيل SOCKS5. العنوان: %1. الرسالة: &quot;%2&quot;.</translation>
+        <source>SOCKS5 proxy error. Address: %1. Message: "%2".</source>
+        <translation>خطأ وكيل SOCKS5. العنوان: %1. الرسالة: "%2".</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6471"/>
@@ -2878,55 +2878,55 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="5958"/>
-        <source>Failed to load Categories configuration. File: &quot;%1&quot;. Error: &quot;Invalid data format&quot;</source>
-        <translation>فشل تحميل تضبيط الفئات. الملف: &quot;%1&quot;. خطأ: &quot;تنسيق البيانات غير صالح&quot;</translation>
+        <source>Failed to load Categories configuration. File: "%1". Error: "Invalid data format"</source>
+        <translation>فشل تحميل إعدادات الفئات. الملف: "%1". الخطأ: "تنسيق بيانات غير صالح"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6477"/>
         <source>%1 is disabled</source>
         <comment>this peer was blocked. Reason: uTP is disabled.</comment>
-        <translation>%1 مُعطّل</translation>
+        <translation>%1 معطّل</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6480"/>
         <source>%1 is disabled</source>
         <comment>this peer was blocked. Reason: TCP is disabled.</comment>
-        <translation>%1 مُعطّل</translation>
+        <translation>%1 معطّل</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6519"/>
-        <source>Received error message from URL seed. Torrent: &quot;%1&quot;. URL: &quot;%2&quot;. Message: &quot;%3&quot;</source>
-        <translation>تم تلقي رسالة خطأ من بذرة URL. تورنت: &quot;%1&quot;. URL: &quot;%2&quot;. الرسالة: &quot;%3&quot;</translation>
+        <source>Received error message from URL seed. Torrent: "%1". URL: "%2". Message: "%3"</source>
+        <translation>تم تلقي رسالة خطأ من بذرة URL. تورنت: "%1". URL: "%2". الرسالة: "%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6528"/>
-        <source>Successfully listening on IP. IP: &quot;%1&quot;. Port: &quot;%2/%3&quot;</source>
-        <translation>تم الاستماع بنجاح على IP. عنوان IP: &quot;%1&quot;. المنفذ: &quot;%2/%3&quot;</translation>
+        <source>Successfully listening on IP. IP: "%1". Port: "%2/%3"</source>
+        <translation>تم الاستماع بنجاح على IP. عنوان IP: "%1". المنفذ: "%2/%3"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6535"/>
-        <source>Failed to listen on IP. IP: &quot;%1&quot;. Port: &quot;%2/%3&quot;. Reason: &quot;%4&quot;</source>
-        <translation>فشل الاستماع على IP. عنوان IP: &quot;%1&quot;. المنفذ: &quot;%2/%3&quot;. السبب: &quot;%4&quot;</translation>
+        <source>Failed to listen on IP. IP: "%1". Port: "%2/%3". Reason: "%4"</source>
+        <translation>فشل الاستماع على IP. عنوان IP: "%1". المنفذ: "%2/%3". السبب: "%4"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6547"/>
-        <source>Detected external IP. IP: &quot;%1&quot;</source>
-        <translation>تم اكتشاف IP خارجي. IP: &quot;%1&quot;</translation>
+        <source>Detected external IP. IP: "%1"</source>
+        <translation>تم اكتشاف IP خارجي. IP: "%1"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6693"/>
-        <source>Error: Internal alert queue is full and alerts are dropped, you might see degraded performance. Dropped alert type: &quot;%1&quot;. Message: &quot;%2&quot;</source>
-        <translation>خطأ: قائمة انتظار التنبيهات الداخلية ممتلئة وتم إسقاط التنبيهات، وقد ترى انخفاضًا في الأداء. نوع التنبيه المسقط: &quot;%1&quot;. الرسالة: &quot;%2&quot;</translation>
+        <source>Error: Internal alert queue is full and alerts are dropped, you might see degraded performance. Dropped alert type: "%1". Message: "%2"</source>
+        <translation>خطأ: قائمة انتظار التنبيهات الداخلية ممتلئة وتم إسقاط التنبيهات، وقد ترى انخفاضًا في الأداء. نوع التنبيه المسقط: "%1". الرسالة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6709"/>
-        <source>Moved torrent successfully. Torrent: &quot;%1&quot;. Destination: &quot;%2&quot;</source>
-        <translation>تم النقل بالتورنت بنجاح تورنت: &quot;%1&quot;. الوجهة: &quot;%2&quot;</translation>
+        <source>Moved torrent successfully. Torrent: "%1". Destination: "%2"</source>
+        <translation>تم النقل بالتورنت بنجاح تورنت: "%1". الوجهة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/sessionimpl.cpp" line="6726"/>
-        <source>Failed to move torrent. Torrent: &quot;%1&quot;. Source: &quot;%2&quot;. Destination: &quot;%3&quot;. Reason: &quot;%4&quot;</source>
-        <translation>فشل في التورنت. تورنت: &quot;%1&quot;. المصدر: &quot;%2&quot;. الوجهة: &quot;%3&quot;. السبب: &quot;%4&quot;</translation>
+        <source>Failed to move torrent. Torrent: "%1". Source: "%2". Destination: "%3". Reason: "%4"</source>
+        <translation>فشل في التورنت. تورنت: "%1". المصدر: "%2". الوجهة: "%3". السبب: "%4"</translation>
     </message>
 </context>
 <context>
@@ -2934,40 +2934,40 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="41"/>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="67"/>
-        <source>The old path is invalid: &apos;%1&apos;.</source>
-        <translation type="unfinished">المسار القديم غير صالح: &apos;%1&apos;.</translation>
+        <source>The old path is invalid: '%1'.</source>
+        <translation>المسار القديم غير صالح: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="43"/>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="69"/>
-        <source>The new path is invalid: &apos;%1&apos;.</source>
-        <translation type="unfinished">المسار الجديد غير صالح: &apos;%1&apos;.</translation>
+        <source>The new path is invalid: '%1'.</source>
+        <translation>المسار الجديد غير صالح: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="45"/>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="71"/>
-        <source>Absolute path isn&apos;t allowed: &apos;%1&apos;.</source>
-        <translation type="unfinished">المسار كامل غير مسموح به: &apos;%1&apos;.</translation>
+        <source>Absolute path isn't allowed: '%1'.</source>
+        <translation>المسار المطلق غير مسموح به: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="55"/>
-        <source>The file already exists: &apos;%1&apos;.</source>
-        <translation type="unfinished">الملف موجود بالفعل: &apos;%1&apos;.</translation>
+        <source>The file already exists: '%1'.</source>
+        <translation>الملف موجود بالفعل: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="59"/>
-        <source>No such file: &apos;%1&apos;.</source>
-        <translation type="unfinished">لا يوجد مثل هذا الملف: &apos;%1&apos;.</translation>
+        <source>No such file: '%1'.</source>
+        <translation>لا يوجد ملف بهذا الاسم: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="80"/>
-        <source>The folder already exists: &apos;%1&apos;.</source>
-        <translation type="unfinished">المجلد موجود بالفعل: &apos;%1&apos;.</translation>
+        <source>The folder already exists: '%1'.</source>
+        <translation>المجلد موجود بالفعل: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcontenthandler.cpp" line="87"/>
-        <source>No such folder: &apos;%1&apos;.</source>
-        <translation type="unfinished">لا يوجد مثل هذا المجلد: &apos;%1&apos;.</translation>
+        <source>No such folder: '%1'.</source>
+        <translation>لا يوجد مجلد بهذا الاسم: '%1'.</translation>
     </message>
 </context>
 <context>
@@ -2975,7 +2975,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/torrentcreationtask.cpp" line="76"/>
         <source>Failed to start seeding.</source>
-        <translation>فشل في بدء التوزيع.</translation>
+        <translation>فشل بدء البذر.</translation>
     </message>
 </context>
 <context>
@@ -2987,8 +2987,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcreator.cpp" line="227"/>
-        <source>All files have been filtered out by &apos;Ignore dotfiles&apos; option</source>
-        <translation type="unfinished"></translation>
+        <source>All files have been filtered out by 'Ignore dotfiles' option</source>
+        <translation>تمت تصفية جميع الملفات بواسطة خيار "تجاهل الملفات المخفية"</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentcreator.cpp" line="304"/>
@@ -3002,13 +3002,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>BitTorrent::TorrentImpl</name>
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="862"/>
-        <source>Failed to add peer &quot;%1&quot; to torrent &quot;%2&quot;. Reason: %3</source>
-        <translation>فشل إضافة القرين &quot;%1&quot; إلى التورنت &quot;%2&quot;. السبب: %3</translation>
+        <source>Failed to add peer "%1" to torrent "%2". Reason: %3</source>
+        <translation>فشل إضافة القرين "%1" إلى التورنت "%2". السبب: %3</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="871"/>
-        <source>Peer &quot;%1&quot; is added to torrent &quot;%2&quot;</source>
-        <translation>تم إضافة القرين &apos;%1&apos; إلى التورنت &apos;%2&apos;</translation>
+        <source>Peer "%1" is added to torrent "%2"</source>
+        <translation>تم إضافة القرين '%1' إلى التورنت '%2'</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="941"/>
@@ -3017,13 +3017,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="1379"/>
-        <source>Couldn&apos;t write to file. Reason: &quot;%1&quot;. Torrent is now in &quot;upload only&quot; mode.</source>
-        <translation>لا يمكن الكتابة إلى الملف. السبب: &quot;%1&quot;. أصبح التورنت الآن في وضع &quot;الرفع فقط&quot;.</translation>
+        <source>Couldn't write to file. Reason: "%1". Torrent is now in "upload only" mode.</source>
+        <translation>لا يمكن الكتابة إلى الملف. السبب: "%1". أصبح التورنت الآن في وضع "الرفع فقط".</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="1777"/>
-        <source>Download first and last piece first: %1, torrent: &apos;%2&apos;</source>
-        <translation>تنزيل أول وآخر قطعة أولًا: %1، التورنت: &apos;%2&apos;</translation>
+        <source>Download first and last piece first: %1, torrent: '%2'</source>
+        <translation>تنزيل أول وآخر قطعة أولًا: %1، التورنت: '%2'</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="1778"/>
@@ -3033,7 +3033,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="1778"/>
         <source>Off</source>
-        <translation>مُعطل</translation>
+        <translation>معطّل</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/torrentimpl.cpp" line="2007"/>
@@ -3051,42 +3051,42 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/tracker.cpp" line="231"/>
         <source>Embedded Tracker: Now listening on IP: %1, port: %2</source>
-        <translation>المتتبع المضمن: يتم الآن الاستماع على الآي بي (IP): %1، المنفذ: %2</translation>
+        <translation>المتتبع المدمج: يستمع الآن على IP: %1، المنفذ: %2</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/tracker.cpp" line="236"/>
         <source>Embedded Tracker: Unable to bind to IP: %1, port: %2. Reason: %3</source>
-        <translation>المتتبع المضمن: غير قادر على الارتباط بالآي بي: %1 المنفذ: %2. السبب: %3</translation>
+        <translation>المتتبع المدمج: تعذر الربط بـ IP: %1، المنفذ: %2. السبب: %3</translation>
     </message>
 </context>
 <context>
     <name>CMD Options</name>
     <message>
         <location filename="../app/cmdoptions.cpp" line="164"/>
-        <source>Parameter &apos;%1&apos; must follow syntax &apos;%1=%2&apos;</source>
-        <comment>e.g. Parameter &apos;--webui-port&apos; must follow syntax &apos;--webui-port=value&apos;</comment>
-        <translation>يجب أن يتبع المعلمة &apos;%1&apos; بناء الجملة &apos;%1=%2&apos;</translation>
+        <source>Parameter '%1' must follow syntax '%1=%2'</source>
+        <comment>e.g. Parameter '--webui-port' must follow syntax '--webui-port=value'</comment>
+        <translation>يجب أن يتبع المعلمة '%1' بناء الجملة '%1=%2'</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="213"/>
-        <source>Parameter &apos;%1&apos; must follow syntax &apos;%1=%2&apos;</source>
-        <comment>e.g. Parameter &apos;--webui-port&apos; must follow syntax &apos;--webui-port=&lt;value&gt;&apos;</comment>
-        <translation>يجب أن يتبع المعلمة &apos;%1&apos; بناء الجملة &apos;%1=%2&apos;</translation>
+        <source>Parameter '%1' must follow syntax '%1=%2'</source>
+        <comment>e.g. Parameter '--webui-port' must follow syntax '--webui-port=&lt;value&gt;'</comment>
+        <translation>يجب أن يتبع المعلمة '%1' بناء الجملة '%1=%2'</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="229"/>
-        <source>Expected integer number in environment variable &apos;%1&apos;, but got &apos;%2&apos;</source>
-        <translation>رقم صحيح متوقع في متغير المحيط &apos;%1&apos;، لكن تم الحصول على &apos;%2&apos;</translation>
+        <source>Expected integer number in environment variable '%1', but got '%2'</source>
+        <translation>رقم صحيح متوقع في متغير المحيط '%1'، لكن تم الحصول على '%2'</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="293"/>
-        <source>Expected %1 in environment variable &apos;%2&apos;, but got &apos;%3&apos;</source>
-        <translation>تم توقع %1 في متغير المحيط &apos;%2&apos;، ولكن تم الحصول على &apos;%3&apos;</translation>
+        <source>Expected %1 in environment variable '%2', but got '%3'</source>
+        <translation>تم توقع %1 في متغير المحيط '%2'، ولكن تم الحصول على '%3'</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="401"/>
         <source>Seed mode</source>
-        <translation type="unfinished"></translation>
+        <translation>وضع البذر</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="474"/>
@@ -3121,9 +3121,9 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="274"/>
-        <source>Parameter &apos;%1&apos; must follow syntax &apos;%1=%2&apos;</source>
-        <comment>e.g. Parameter &apos;--add-stopped&apos; must follow syntax &apos;--add-stopped=&lt;true|false&gt;&apos;</comment>
-        <translation>يجب أن يتبع المعلمة &apos;%1&apos; بناء الجملة &apos;%1=%2&apos;</translation>
+        <source>Parameter '%1' must follow syntax '%1=%2'</source>
+        <comment>e.g. Parameter '--add-stopped' must follow syntax '--add-stopped=&lt;true|false&gt;'</comment>
+        <translation>يجب أن يتبع المعلمة '%1' بناء الجملة '%1=%2'</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="374"/>
@@ -3159,13 +3159,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../app/cmdoptions.cpp" line="387"/>
         <source>dir</source>
-        <extracomment>Use appropriate short form or abbreviation of &quot;directory&quot;</extracomment>
+        <extracomment>Use appropriate short form or abbreviation of "directory"</extracomment>
         <translation>دليل</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="388"/>
         <source>Store configuration files in &lt;dir&gt;</source>
-        <translation>تخزين ملفات التضبيط في &lt;dir&gt;</translation>
+        <translation>تخزين ملفات الإعدادات في &lt;dir&gt;</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="389"/>
@@ -3176,12 +3176,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../app/cmdoptions.cpp" line="390"/>
         <source>Store configuration files in directories qBittorrent_&lt;name&gt;</source>
-        <translation>تخزين ملفات التضبيط في الدلائل qBittorrent_&lt;name&gt;</translation>
+        <translation>تخزين ملفات الإعدادات في الدلائل qBittorrent_&lt;name&gt;</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="392"/>
         <source>Hack into libtorrent fastresume files and make file paths relative to the profile directory</source>
-        <translation>اخترق ملفات libtorrent fastresume وعمل مسارات للملفات ذات صلة بدليل الملف الشخصي</translation>
+        <translation>تعديل ملفات fastresume الخاصة بـ libtorrent لجعل مسارات الملفات نسبية إلى دليل الملف الشخصي</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="394"/>
@@ -3211,7 +3211,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../app/cmdoptions.cpp" line="400"/>
         <source>Add torrents as running or stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة التورنتات بحالة تشغيل أو إيقاف</translation>
     </message>
     <message>
         <source>Skip hash check</source>
@@ -3219,7 +3219,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="403"/>
-        <source>Assign torrents to category. If the category doesn&apos;t exist, it will be created.</source>
+        <source>Assign torrents to category. If the category doesn't exist, it will be created.</source>
         <translation>تعيين التورنتات إلى فئة. وإذا كانت الفئة غير موجودة، سيتم إنشائها.</translation>
     </message>
     <message>
@@ -3234,13 +3234,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="409"/>
-        <source>Specify whether the &quot;Add New Torrent&quot; dialog opens when adding a torrent.</source>
-        <translation>حدد ما إذا كان سيتم فتح مربع حوار &quot;إضافة تورنت جديد&quot; عند إضافة تورنت.</translation>
+        <source>Specify whether the "Add New Torrent" dialog opens when adding a torrent.</source>
+        <translation>حدد ما إذا كان سيتم فتح مربع حوار "إضافة تورنت جديد" عند إضافة تورنت.</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="413"/>
-        <source>Option values may be supplied via environment variables. For option named &apos;parameter-name&apos;, environment variable name is &apos;QBT_PARAMETER_NAME&apos; (in upper case, &apos;-&apos; replaced with &apos;_&apos;). To pass flag values, set the variable to &apos;1&apos; or &apos;TRUE&apos;. For example, to disable the splash screen: </source>
-        <translation>يمكن توفير قيم الخيار عبر متغيرات المحيط. بالنسبة للخيار المسمى &quot;parameter-name&quot;، اسم متغير المحيط هو &apos;QBT_PARAMETER_NAME&apos; (في الحالة العلوية، تم استبدال &quot;-&quot; بـ &quot;_&quot;) لتمرير قيم العَلم ، اضبط المتغير على &quot;1&quot; أو &quot;TRUE&quot;. فمثلا، لتعطيل شاشة البداية:</translation>
+        <source>Option values may be supplied via environment variables. For option named 'parameter-name', environment variable name is 'QBT_PARAMETER_NAME' (in upper case, '-' replaced with '_'). To pass flag values, set the variable to '1' or 'TRUE'. For example, to disable the splash screen: </source>
+        <translation>يمكن توفير قيم الخيار عبر متغيرات المحيط. بالنسبة للخيار المسمى "parameter-name"، اسم متغير المحيط هو 'QBT_PARAMETER_NAME' (في الحالة العلوية، تم استبدال "-" بـ "_") لتمرير قيم العَلم ، اضبط المتغير على "1" أو "TRUE". فمثلا، لتعطيل شاشة البداية:</translation>
     </message>
     <message>
         <location filename="../app/cmdoptions.cpp" line="418"/>
@@ -3301,17 +3301,17 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/transferlistfilters/categoryfilterwidget.cpp" line="135"/>
         <source>Start torrents</source>
-        <translation>ابدأ تورنتات</translation>
+        <translation>بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/categoryfilterwidget.cpp" line="137"/>
         <source>Force start torrents</source>
-        <translation type="unfinished"></translation>
+        <translation>فرض بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/categoryfilterwidget.cpp" line="139"/>
         <source>Stop torrents</source>
-        <translation>أوقف تورنتات</translation>
+        <translation>إيقاف التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/categoryfilterwidget.cpp" line="141"/>
@@ -3324,17 +3324,17 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../webui/api/clientdatacontroller.cpp" line="61"/>
         <source>`keys` must be an array</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن تكون `keys` مصفوفة</translation>
     </message>
     <message>
         <location filename="../webui/api/clientdatacontroller.cpp" line="67"/>
         <source>Items of `keys` must be strings</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن تكون عناصر `keys` نصوصًا</translation>
     </message>
     <message>
         <location filename="../webui/api/clientdatacontroller.cpp" line="83"/>
         <source>`data` must be an object</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يكون `data` كائنًا</translation>
     </message>
 </context>
 <context>
@@ -3342,27 +3342,27 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../webui/clientdatastorage.cpp" line="53"/>
         <source>Failed to load web client data. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تحميل بيانات عميل الويب. %1</translation>
     </message>
     <message>
         <location filename="../webui/clientdatastorage.cpp" line="61"/>
-        <source>Failed to parse web client data. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to parse web client data. File: "%1". Error: "%2"</source>
+        <translation>فشل تحليل بيانات عميل الويب. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../webui/clientdatastorage.cpp" line="68"/>
-        <source>Failed to load web client data. File: &quot;%1&quot;. Error: &quot;Invalid data format&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to load web client data. File: "%1". Error: "Invalid data format"</source>
+        <translation>فشل تحميل بيانات عميل الويب. الملف: "%1". الخطأ: "تنسيق بيانات غير صالح"</translation>
     </message>
     <message>
         <location filename="../webui/clientdatastorage.cpp" line="113"/>
         <source>Total web client data must not be larger than %1 bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب ألا يتجاوز إجمالي بيانات عميل الويب %1 بايت</translation>
     </message>
     <message>
         <location filename="../webui/clientdatastorage.cpp" line="116"/>
-        <source>Failed to save web client data. Error: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to save web client data. Error: "%1"</source>
+        <translation>فشل حفظ بيانات عميل الويب. الخطأ: "%1"</translation>
     </message>
 </context>
 <context>
@@ -3455,13 +3455,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/deletionconfirmationdialog.ui" line="91"/>
         <source>Also remove the content files</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة ملفات المحتوى أيضًا</translation>
     </message>
     <message>
         <location filename="../gui/deletionconfirmationdialog.cpp" line="48"/>
-        <source>Are you sure you want to remove &apos;%1&apos; from the transfer list?</source>
-        <comment>Are you sure you want to remove &apos;ubuntu-linux-iso&apos; from the transfer list?</comment>
-        <translation>هل أنت متأكد أنك تريد إزالة &apos;%1&apos; من قائمة النقل؟</translation>
+        <source>Are you sure you want to remove '%1' from the transfer list?</source>
+        <comment>Are you sure you want to remove 'ubuntu-linux-iso' from the transfer list?</comment>
+        <translation>هل أنت متأكد أنك تريد إزالة '%1' من قائمة النقل؟</translation>
     </message>
     <message>
         <location filename="../gui/deletionconfirmationdialog.cpp" line="50"/>
@@ -3473,7 +3473,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         <location filename="../gui/deletionconfirmationdialog.cpp" line="70"/>
         <location filename="../gui/deletionconfirmationdialog.cpp" line="72"/>
         <source>Remove torrent and content</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة التورنت والمحتوى</translation>
     </message>
     <message>
         <location filename="../gui/deletionconfirmationdialog.cpp" line="70"/>
@@ -3561,7 +3561,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/rss/feedlistwidget.cpp" line="111"/>
         <source>RSS feeds</source>
-        <translation>RSS feeds</translation>
+        <translation>خلاصات RSS</translation>
     </message>
     <message>
         <location filename="../gui/rss/feedlistwidget.cpp" line="124"/>
@@ -3579,8 +3579,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>FileLogger</name>
     <message>
         <location filename="../app/filelogger.cpp" line="182"/>
-        <source>An error occurred while trying to open the log file. Logging to file is disabled. File: &quot;%1&quot;. Error: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>An error occurred while trying to open the log file. Logging to file is disabled. File: "%1". Error: "%2".</source>
+        <translation>حدث خطأ أثناء محاولة فتح ملف السجل. تم تعطيل التسجيل في الملف. الملف: "%1". الخطأ: "%2".</translation>
     </message>
 </context>
 <context>
@@ -3653,7 +3653,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/bittorrent/filterparserthread.cpp" line="265"/>
         <source>IP filter line %1 is malformed. End IP is lower than Start IP!</source>
-        <translation type="unfinished"></translation>
+        <translation>السطر %1 في عامل تصفية IP غير صالح. عنوان IP النهائي أقل من عنوان IP الأولي!</translation>
     </message>
     <message>
         <location filename="../base/bittorrent/filterparserthread.cpp" line="281"/>
@@ -3685,30 +3685,30 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/filterpatternformatmenu.cpp" line="36"/>
         <source>Pattern Format</source>
-        <translation type="unfinished"></translation>
+        <translation>تنسيق النمط</translation>
     </message>
     <message>
         <location filename="../gui/filterpatternformatmenu.cpp" line="41"/>
         <source>Plain text</source>
-        <translation type="unfinished"></translation>
+        <translation>نص عادي</translation>
     </message>
     <message>
         <location filename="../gui/filterpatternformatmenu.cpp" line="45"/>
         <source>Wildcards</source>
-        <translation type="unfinished"></translation>
+        <translation>أحرف البدل</translation>
     </message>
     <message>
         <location filename="../gui/filterpatternformatmenu.cpp" line="49"/>
         <source>Regular expression</source>
-        <translation type="unfinished"></translation>
+        <translation>تعبير نمطي</translation>
     </message>
 </context>
 <context>
     <name>GUIAddTorrentManager</name>
     <message>
         <location filename="../gui/guiaddtorrentmanager.cpp" line="116"/>
-        <source>Downloading torrent... Source: &quot;%1&quot;</source>
-        <translation>تحميل التورنت... من المصدر: &quot;%1&quot;</translation>
+        <source>Downloading torrent... Source: "%1"</source>
+        <translation>تحميل التورنت... من المصدر: "%1"</translation>
     </message>
     <message>
         <location filename="../gui/guiaddtorrentmanager.cpp" line="222"/>
@@ -3718,12 +3718,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/guiaddtorrentmanager.cpp" line="228"/>
         <source>Trackers cannot be merged because it is a private torrent.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن دمج المتتبعات لأن هذا تورنت خاص.</translation>
     </message>
     <message>
         <location filename="../gui/guiaddtorrentmanager.cpp" line="234"/>
-        <source>Torrent &apos;%1&apos; is already in the transfer list. Do you want to merge trackers from new source?</source>
-        <translation>التورنت &apos;%1&apos; موجود بالفعل في قائمة النقل. هل تريد دمج المتتبعات من مصدر الجديد؟</translation>
+        <source>Torrent '%1' is already in the transfer list. Do you want to merge trackers from new source?</source>
+        <translation>التورنت '%1' موجود بالفعل في قائمة النقل. هل تريد دمج المتتبعات من مصدر الجديد؟</translation>
     </message>
 </context>
 <context>
@@ -3736,13 +3736,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../base/net/geoipdatabase.cpp" line="220"/>
-        <source>Metadata error: &apos;%1&apos; entry not found.</source>
-        <translation>خطأ في البيانات الوصفية: لم يُعثر على المُدخلة &apos;%1&apos;.</translation>
+        <source>Metadata error: '%1' entry not found.</source>
+        <translation>خطأ في البيانات الوصفية: لم يُعثر على المُدخلة '%1'.</translation>
     </message>
     <message>
         <location filename="../base/net/geoipdatabase.cpp" line="221"/>
-        <source>Metadata error: &apos;%1&apos; entry has invalid type.</source>
-        <translation>خطأ في البيانات الوصفية: المُدخلة &apos;%1&apos; هي نوع غير صالح.</translation>
+        <source>Metadata error: '%1' entry has invalid type.</source>
+        <translation>خطأ في البيانات الوصفية: المُدخلة '%1' هي نوع غير صالح.</translation>
     </message>
     <message>
         <location filename="../base/net/geoipdatabase.cpp" line="231"/>
@@ -3770,17 +3770,17 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/http/connection.cpp" line="141"/>
         <source>Http request size exceeds limitation, closing socket. Limit: %1, IP: %2</source>
-        <translation>يتجاوز حجم طلب Http الحد ، إغلاق مأخذ التوصيل. الحد: %1، الآي بي: %2</translation>
+        <translation>حجم طلب HTTP يتجاوز الحد، سيتم إغلاق المقبس. الحد: %1، IP: %2</translation>
     </message>
     <message>
         <location filename="../base/http/connection.cpp" line="154"/>
-        <source>Bad Http request method, closing socket. IP: %1. Method: &quot;%2&quot;</source>
-        <translation>طريقة طلب Http غير صالحة، إغلاق المقبس. عنوان IP: %1. الطريقة: &quot;%2&quot;</translation>
+        <source>Bad Http request method, closing socket. IP: %1. Method: "%2"</source>
+        <translation>طريقة طلب HTTP غير صالحة، سيتم إغلاق المقبس. IP: %1. الطريقة: "%2"</translation>
     </message>
     <message>
         <location filename="../base/http/connection.cpp" line="161"/>
         <source>Bad Http request, closing socket. IP: %1</source>
-        <translation>طلب Http غير صالح ، إغلاق مأخذ التوصيل. الآي بي: %1</translation>
+        <translation>طلب HTTP غير صالح، سيتم إغلاق المقبس. IP: %1</translation>
     </message>
 </context>
 <context>
@@ -3844,24 +3844,24 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/powermanagement/inhibitordbus.cpp" line="70"/>
         <source>Power management found suitable D-Bus interface. Interface: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>وجدت إدارة الطاقة واجهة D-Bus مناسبة. الواجهة: %1</translation>
     </message>
     <message>
         <location filename="../gui/powermanagement/inhibitordbus.cpp" line="75"/>
         <source>Power management error. Did not find a suitable D-Bus interface.</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ في إدارة الطاقة. لم يتم العثور على واجهة D-Bus مناسبة.</translation>
     </message>
     <message>
         <location filename="../gui/powermanagement/inhibitordbus.cpp" line="163"/>
         <location filename="../gui/powermanagement/inhibitordbus.cpp" line="182"/>
         <location filename="../gui/powermanagement/inhibitordbus.cpp" line="200"/>
         <source>Power management error. Action: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ في إدارة الطاقة. الإجراء: %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../gui/powermanagement/inhibitordbus.cpp" line="220"/>
         <source>Power management unexpected error. State: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ غير متوقع في إدارة الطاقة. الحالة: %1. الخطأ: %2</translation>
     </message>
 </context>
 <context>
@@ -3870,7 +3870,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         <location filename="../gui/powermanagement/inhibitormacos.cpp" line="36"/>
         <source>PMMacOS</source>
         <comment>qBittorrent is active</comment>
-        <translation type="unfinished"></translation>
+        <translation>PMMacOS</translation>
     </message>
 </context>
 <context>
@@ -3878,32 +3878,32 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../base/keyvaluedatastorage.cpp" line="110"/>
         <source>Inserting (updating) database record failed. Database: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل إدراج (تحديث) سجل قاعدة البيانات. قاعدة البيانات: %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/keyvaluedatastorage.cpp" line="155"/>
         <source>Fetching database record failed. Database: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل جلب سجل قاعدة البيانات. قاعدة البيانات: %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/keyvaluedatastorage.cpp" line="192"/>
         <source>Deleting database record failed. Database: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل حذف سجل قاعدة البيانات. قاعدة البيانات: %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/keyvaluedatastorage.cpp" line="406"/>
         <source>Opening database failed. Database: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل فتح قاعدة البيانات. قاعدة البيانات: %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/keyvaluedatastorage.cpp" line="413"/>
         <source>Starting database transaction failed. Database: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل بدء معاملة قاعدة البيانات. قاعدة البيانات: %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/keyvaluedatastorage.cpp" line="424"/>
         <source>Creating database table failed. Database: %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل إنشاء جدول قاعدة البيانات. قاعدة البيانات: %1. الخطأ: %2</translation>
     </message>
 </context>
 <context>
@@ -3916,7 +3916,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../app/legalnotice.cpp" line="51"/>
         <source>qBittorrent is a file sharing program. When you run a torrent, its data will be made available to others by means of upload. Any content you share is your sole responsibility.</source>
-        <translation>كيوبت‎تورنت هو برنامج لتبادل الملفات. عندما تقوم بتشغيل ملف تورنت ، سيتم توفير بياناته للآخرين عن طريق الرفع. أي محتوى تشاركه هو مسؤوليتك وحدك.</translation>
+        <translation>qBittorrent برنامج لتبادل الملفات. عند تشغيل تورنت، ستُتاح بياناته للآخرين عبر الرفع. أي محتوى تشاركه هو مسؤوليتك وحدك.</translation>
     </message>
     <message>
         <location filename="../app/legalnotice.cpp" line="52"/>
@@ -3930,8 +3930,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../app/legalnotice.cpp" line="67"/>
-        <source>Press &apos;Enter&apos; key to continue...</source>
-        <translation>اضغط على مفتاح &quot;Enter&quot; للاستمرار</translation>
+        <source>Press 'Enter' key to continue...</source>
+        <translation>اضغط على مفتاح "Enter" للاستمرار</translation>
     </message>
 </context>
 <context>
@@ -4000,8 +4000,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <location filename="../app/main.cpp" line="309"/>
-        <source>Error when daemonizing. Reason: &quot;%1&quot;. Error code: %2.</source>
-        <translation>خطأ عند تشغيل البرنامج في الخلفية. السبب: &quot;%1&quot;. رمز الخطأ: %2.</translation>
+        <source>Error when daemonizing. Reason: "%1". Error code: %2.</source>
+        <translation>خطأ عند تشغيل البرنامج في الخلفية. السبب: "%1". رمز الخطأ: %2.</translation>
     </message>
 </context>
 <context>
@@ -4039,7 +4039,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="130"/>
         <source>&amp;Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;الملحقات</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="194"/>
@@ -4080,7 +4080,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="329"/>
         <source>Filters Sidebar</source>
-        <translation>تصفيات الشريط الجانبي</translation>
+        <translation>الشريط الجانبي للمرشحات</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="337"/>
@@ -4115,12 +4115,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="407"/>
         <source>Sh&amp;utdown System</source>
-        <translation type="unfinished"></translation>
+        <translation>إ&amp;يقاف النظام</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="415"/>
         <source>&amp;Reboot System</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;إعادة تشغيل النظام</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="423"/>
@@ -4135,32 +4135,32 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="504"/>
         <source>Open Destination Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح مجلد الوجهة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="507"/>
         <source>Open Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح المجلد</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="512"/>
         <source>Manage Plugins...</source>
-        <translation type="unfinished"></translation>
+        <translation>إدارة الملحقات...</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="515"/>
         <source>Manage installed plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>إدارة الملحقات المثبتة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="451"/>
         <source>Manage Cookies...</source>
-        <translation>إدارة الكعكات...</translation>
+        <translation>إدارة ملفات تعريف الارتباط...</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="454"/>
         <source>Manage stored network cookies</source>
-        <translation>إدارة كعكات الشبكة المُخزّنة</translation>
+        <translation>إدارة ملفات تعريف ارتباط الشبكة المخزّنة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="470"/>
@@ -4190,22 +4190,22 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="204"/>
         <source>Sta&amp;rt</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;بدء</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="209"/>
         <source>Sto&amp;p</source>
-        <translation>أو&amp;قف</translation>
+        <translation>إ&amp;يقاف</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="214"/>
         <source>R&amp;esume Session</source>
-        <translation type="unfinished"></translation>
+        <translation>ا&amp;ستئناف الجلسة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="219"/>
         <source>Pau&amp;se Session</source>
-        <translation type="unfinished"></translation>
+        <translation>إ&amp;يقاف الجلسة مؤقتًا</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="247"/>
@@ -4215,47 +4215,47 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="252"/>
         <source>Bottom of Queue</source>
-        <translation>أسفل الصف</translation>
+        <translation>أسفل قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="255"/>
         <source>Move to the bottom of the queue</source>
-        <translation>انتقل  إلى أسفل الصف</translation>
+        <translation>انقل إلى أسفل قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="263"/>
         <source>Top of Queue</source>
-        <translation>قمة الصف</translation>
+        <translation>أعلى قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="266"/>
         <source>Move to the top of the queue</source>
-        <translation>انتقل إلى قمة الصف</translation>
+        <translation>انقل إلى أعلى قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="274"/>
         <source>Move Down Queue</source>
-        <translation>انتقل أسفل في الصف</translation>
+        <translation>نقل للأسفل في قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="277"/>
         <source>Move down in the queue</source>
-        <translation>انتقل في أسفل الصف</translation>
+        <translation>نقل للأسفل في قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="285"/>
         <source>Move Up Queue</source>
-        <translation>انتقل أعلى في الصف</translation>
+        <translation>نقل للأعلى في قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="288"/>
         <source>Move up in the queue</source>
-        <translation>انتقل في أعلى الصف</translation>
+        <translation>نقل للأعلى في قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="383"/>
         <source>&amp;Exit qBittorrent</source>
-        <translation>إ&amp;غلاق البرنامج</translation>
+        <translation>إ&amp;غلاق qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="391"/>
@@ -4265,27 +4265,27 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="399"/>
         <source>&amp;Hibernate System</source>
-        <translation>إ&amp;لباث النظام</translation>
+        <translation>إ&amp;سبات النظام</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="438"/>
         <source>&amp;Statistics</source>
-        <translation>الإ&amp;حصائات</translation>
+        <translation>الإ&amp;حصائيات</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="443"/>
         <source>Check for Updates</source>
-        <translation>البحث عن تحديثات</translation>
+        <translation>التحقق من التحديثات</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="446"/>
         <source>Check for Program Updates</source>
-        <translation>التحقق من وجود تحديثات للتطبيق</translation>
+        <translation>التحقق من تحديثات البرنامج</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="199"/>
         <source>&amp;About</source>
-        <translation>&amp;عن</translation>
+        <translation>&amp;حول</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="181"/>
@@ -4315,14 +4315,14 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="364"/>
         <source>Lock</source>
-        <translation>أوصد</translation>
+        <translation>قفل</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="428"/>
         <location filename="../gui/mainwindow.ui" line="462"/>
         <location filename="../gui/mainwindow.cpp" line="1552"/>
         <source>Show</source>
-        <translation>أظهر</translation>
+        <translation>إظهار</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1710"/>
@@ -4337,13 +4337,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.ui" line="375"/>
         <source>If you like qBittorrent, please donate!</source>
-        <translation>إذا أعجبك كيوبت‎تورنت، رجاءً تبرع!</translation>
+        <translation>إذا أعجبك qBittorrent، فيرجى التبرع!</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1790"/>
         <location filename="../gui/mainwindow.cpp" line="1792"/>
         <source>Execution Log</source>
-        <translation>السجل</translation>
+        <translation>سجل التنفيذ</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="713"/>
@@ -4373,19 +4373,19 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.cpp" line="366"/>
         <source>&amp;Window</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;نافذة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="498"/>
         <location filename="../gui/mainwindow.cpp" line="1323"/>
         <source>qBittorrent is minimized to tray</source>
-        <translation>كيوبت‎تورنت مُصغّر في جوار الساعة</translation>
+        <translation>تم تصغير qBittorrent إلى منطقة الإشعارات</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="498"/>
         <location filename="../gui/mainwindow.cpp" line="1230"/>
         <location filename="../gui/mainwindow.cpp" line="1323"/>
-        <source>This behavior can be changed in the settings. You won&apos;t be reminded again.</source>
+        <source>This behavior can be changed in the settings. You won't be reminded again.</source>
         <translation>هذا السلوك يمكن تغييره من الإعدادات. لن يتم تذكيرك مرة أخرى.</translation>
     </message>
     <message>
@@ -4464,22 +4464,22 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <message>
         <location filename="../gui/mainwindow.cpp" line="1094"/>
         <source>qBittorrent was just updated and needs to be restarted for the changes to be effective.</source>
-        <translation>تم تحديث كيوبت‎تورنت للتو ويحتاج لإعادة تشغيله لتصبح التغييرات فعّالة.</translation>
+        <translation>تم تحديث qBittorrent للتو ويحتاج إلى إعادة تشغيل لتصبح التغييرات فعّالة.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1230"/>
         <source>qBittorrent is closed to tray</source>
-        <translation>تم إغلاق كيوبت‎تورنت إلى جوار الساعة</translation>
+        <translation>تم إغلاق qBittorrent إلى منطقة الإشعارات</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1250"/>
         <source>Some files are currently transferring.</source>
-        <translation>بعض الملفات تنقل حاليا.</translation>
+        <translation>بعض الملفات قيد النقل حاليًا.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1250"/>
         <source>Are you sure you want to quit qBittorrent?</source>
-        <translation>هل أنت متأكد من رغبتك في إغلاق كيوبت‎تورنت؟</translation>
+        <translation>هل أنت متأكد من رغبتك في إغلاق qBittorrent؟</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1252"/>
@@ -4505,34 +4505,35 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         <location filename="../gui/mainwindow.cpp" line="1901"/>
         <source>[PAUSED] %1</source>
         <comment>%1 is the rest of the window title</comment>
-        <translation type="unfinished"></translation>
+        <translation>[متوقف مؤقتًا] %1</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1908"/>
         <source>[D: %1, U: %2] %3</source>
         <comment>D = Download; U = Upload; %3 is the rest of the window title</comment>
-        <translation>[D: %1, U: %2] %3</translation>
+        <translation>[تنزيل: %1، رفع: %2] %3</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1983"/>
-        <source>Failed SHA2-256 hash check for Python installer. File: &quot;%1&quot;. Result hash: &quot;%2&quot;. Expected hash: &quot;%3&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Failed SHA2-256 hash check for Python installer. File: "%1". Result hash: "%2". Expected hash: "%3".</source>
+        <translation>فشل التحقق من تجزئة SHA2-256 لمثبّت Python. الملف: "%1". التجزئة الناتجة: "%2". التجزئة المتوقعة: "%3".</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2005"/>
         <source>Python installer could not be downloaded. Error: %1.
 Please install it manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر تنزيل مثبّت Python. الخطأ: %1.
+يرجى تثبيته يدويًا.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2013"/>
-        <source>Rename Python installer failed. Source: &quot;%1&quot;. Destination: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Rename Python installer failed. Source: "%1". Destination: "%2".</source>
+        <translation>فشل إعادة تسمية مثبّت Python. المصدر: "%1". الوجهة: "%2".</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2030"/>
         <source>Python installation success.</source>
-        <translation type="unfinished"></translation>
+        <translation>نجح تثبيت Python.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2045"/>
@@ -4542,112 +4543,112 @@ Please install it manually.</source>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2046"/>
         <source>Reason: installer crashed.</source>
-        <translation type="unfinished"></translation>
+        <translation>السبب: تعطل المثبّت.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2047"/>
         <source>Python installation failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تثبيت Python.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2050"/>
-        <source>Launching Python installer. File: &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Launching Python installer. File: "%1".</source>
+        <translation>جارٍ تشغيل مثبّت Python. الملف: "%1".</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1652"/>
         <location filename="../gui/mainwindow.cpp" line="1658"/>
         <source>Missing Python Runtime</source>
-        <translation>Python Runtime مفقود</translation>
+        <translation>بيئة تشغيل Python مفقودة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1725"/>
         <source>qBittorrent Update Available</source>
-        <translation>يوجد تحديث متاح</translation>
+        <translation>يتوفر تحديث لـ qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1653"/>
         <source>Python is required to use the search engine but it does not seem to be installed.
 Do you want to install it now?</source>
-        <translation>كيوبت تورنت بحاجة لبايثون ليتمكن من تشغيل محرك البحث، ولكن على ما يبدو أن بايثون غير مثبّت على جهازك.
-هل ترغب بتثبيت بايثون الآن؟</translation>
+        <translation>يحتاج qBittorrent إلى Python لتشغيل محرك البحث، ولكن يبدو أن Python غير مثبّت.
+هل تريد تثبيته الآن؟</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1659"/>
         <source>Python is required to use the search engine but it does not seem to be installed.</source>
-        <translation>كيوبت تورنت بحاجة لبايثون ليتمكن من تشغيل محرك البحث، ولكن على ما يبدو أن بايثون غير مثبّت على جهازك.</translation>
+        <translation>يحتاج qBittorrent إلى Python لتشغيل محرك البحث، ولكن يبدو أن Python غير مثبّت.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1671"/>
         <location filename="../gui/mainwindow.cpp" line="1678"/>
         <source>Old Python Runtime</source>
-        <translation>إصدار بايثون قديم</translation>
+        <translation>إصدار Python قديم</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1722"/>
         <source>A new version is available.</source>
-        <translation>إصدار جديد متاح.</translation>
+        <translation>يتوفر إصدار جديد.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1723"/>
         <source>Do you want to download %1?</source>
-        <translation>هل ترغب بتنزيل %1؟</translation>
+        <translation>هل تريد تنزيل %1؟</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1724"/>
         <source>Open changelog...</source>
-        <translation>فتح سجل التغييرات ...</translation>
+        <translation>فتح سجل التغييرات...</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1746"/>
         <source>No updates available.
 You are already using the latest version.</source>
-        <translation>لا تحديثات متاحة.
-أنت تستخدم أحدث إصدار.</translation>
+        <translation>لا توجد تحديثات متاحة.
+أنت تستخدم أحدث إصدار بالفعل.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1709"/>
         <source>&amp;Check for Updates</source>
-        <translation>&amp;فحص وجود تحديثات</translation>
+        <translation>ال&amp;تحقق من التحديثات</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1672"/>
         <source>Your Python version (%1) is outdated. Minimum requirement: %2.
 Do you want to install a newer version now?</source>
-        <translation>إصدار بايثون لديك قديم (%1).  والإصدار المتطلب يجب أن يكون %2 على الأقل.
-هل ترغب بتثبيت الإصدار الأحدث الآن؟</translation>
+        <translation>إصدار Python لديك (%1) قديم. الحد الأدنى المطلوب: %2.
+هل تريد تثبيت إصدار أحدث الآن؟</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1679"/>
         <source>Your Python version (%1) is outdated. Please upgrade to latest version for search engines to work.
 Minimum requirement: %2.</source>
-        <translation>إصدار بايثون لديك (%1) قديم. يرجى الترقية إلى أحدث إصدار حتى تعمل محركات البحث.
-أدنى إصدار ممكن: %2.</translation>
+        <translation>إصدار Python لديك (%1) قديم. يرجى الترقية إلى أحدث إصدار لتعمل محركات البحث.
+الحد الأدنى المطلوب: %2.</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1931"/>
         <source>Paused</source>
-        <translation>مُلبث</translation>
+        <translation>متوقف مؤقتًا</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1942"/>
         <source>Checking for Updates...</source>
-        <translation>يتفقد وجود تحديثات...</translation>
+        <translation>جارٍ التحقق من التحديثات...</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1943"/>
         <source>Already checking for program updates in the background</source>
-        <translation>يتحقق من وجود تحديثات للتطبيق في الخلفية</translation>
+        <translation>جارٍ التحقق من تحديثات البرنامج في الخلفية بالفعل</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1959"/>
         <source>Python installation in progress...</source>
-        <translation type="unfinished"></translation>
+        <translation>تثبيت Python قيد التقدم...</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1975"/>
-        <source>Failed to open Python installer. File: &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to open Python installer. File: "%1".</source>
+        <translation>فشل فتح مثبّت Python. الملف: "%1".</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="2004"/>
@@ -4658,17 +4659,17 @@ Minimum requirement: %2.</source>
         <location filename="../gui/mainwindow.cpp" line="703"/>
         <location filename="../gui/mainwindow.cpp" line="1080"/>
         <source>Invalid password</source>
-        <translation>كلمة سرّ خاطئة</translation>
+        <translation>كلمة مرور غير صالحة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="247"/>
         <source>Filter torrents...</source>
-        <translation>تصفية التورنت..</translation>
+        <translation>تصفية التورنتات...</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="257"/>
         <source>Filter by:</source>
-        <translation>صنف بواسطة:</translation>
+        <translation>تصفية حسب:</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="703"/>
@@ -4685,7 +4686,7 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1080"/>
         <source>The password is invalid</source>
-        <translation>كلمة السرّ خاطئة</translation>
+        <translation>كلمة المرور غير صالحة</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1925"/>
@@ -4707,17 +4708,27 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1248"/>
         <source>Exiting qBittorrent</source>
-        <translation>إغلاق البرنامج</translation>
+        <translation>جارٍ إغلاق qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1356"/>
         <source>Open Torrent Files</source>
-        <translation>فتح ملف تورنت</translation>
+        <translation>فتح ملفات التورنت</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.cpp" line="1357"/>
         <source>Torrent Files</source>
         <translation>ملفات التورنت</translation>
+    </message>
+<message>
+        <location filename="../gui/mainwindow.ui" line="348"/>
+        <source>Always on &amp;Top</source>
+        <translation>دائمًا في الأ&amp;على</translation>
+    </message>
+    <message>
+        <location filename="../gui/mainwindow.ui" line="351"/>
+        <source>Keep qBittorrent Above Other Windows</source>
+        <translation>إبقاء qBittorrent فوق النوافذ الأخرى</translation>
     </message>
 </context>
 <context>
@@ -4725,22 +4736,22 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="183"/>
         <source>Your dynamic DNS was successfully updated.</source>
-        <translation>تم تحديث dynamic DNS بنجاح.</translation>
+        <translation>تم تحديث DNS الديناميكي بنجاح.</translation>
     </message>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="189"/>
         <source>Dynamic DNS error: The service is temporarily unavailable, it will be retried in 30 minutes.</source>
-        <translation>خطأ في Dynamic DNS :الخدمة غير متوفرة حاليا ستتم إعادة المحاولة بعد 30 دقيقة.</translation>
+        <translation>خطأ في DNS الديناميكي: الخدمة غير متوفرة مؤقتًا، وستتم إعادة المحاولة بعد 30 دقيقة.</translation>
     </message>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="200"/>
         <source>Dynamic DNS error: hostname supplied does not exist under specified account.</source>
-        <translation>خطأ في Dynamic DNS :اسم المستخدم غير موجود.</translation>
+        <translation>خطأ في DNS الديناميكي: اسم المضيف المُدخل غير موجود ضمن الحساب المحدد.</translation>
     </message>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="207"/>
         <source>Dynamic DNS error: Invalid username/password.</source>
-        <translation>خطأ في Dynamic DNS: اسم المستخدم أو كلمة السرّ خاطئة.</translation>
+        <translation>خطأ في DNS الديناميكي: اسم المستخدم أو كلمة المرور غير صالحة.</translation>
     </message>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="214"/>
@@ -4755,22 +4766,22 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="230"/>
         <source>Dynamic DNS error: Your username was blocked due to abuse.</source>
-        <translation>خطأ في Dynamic DNS :اسم المستخدم تم تعطيله لكثرة التحديثات.</translation>
+        <translation>خطأ في DNS الديناميكي: تم حظر اسم المستخدم الخاص بك بسبب إساءة الاستخدام.</translation>
     </message>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="252"/>
         <source>Dynamic DNS error: supplied domain name is invalid.</source>
-        <translation>خطأ في Dynamic DNS :اسم النطاق خاطئ.</translation>
+        <translation>خطأ في DNS الديناميكي: اسم النطاق المُدخل غير صالح.</translation>
     </message>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="265"/>
         <source>Dynamic DNS error: supplied username is too short.</source>
-        <translation>خطأ في Dynamic DNS :اسم المستخدم قصير جداً.</translation>
+        <translation>خطأ في DNS الديناميكي: اسم المستخدم المُدخل قصير جدًا.</translation>
     </message>
     <message>
         <location filename="../base/net/dnsupdater.cpp" line="278"/>
         <source>Dynamic DNS error: supplied password is too short.</source>
-        <translation>خطأ في Dynamic DNS :كلمة السرّ قصيرة جداً.</translation>
+        <translation>خطأ في DNS الديناميكي: كلمة المرور المُدخلة قصيرة جدًا.</translation>
     </message>
 </context>
 <context>
@@ -4798,13 +4809,13 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="236"/>
-        <source>Redirect to unsupported or dangerous protocol: &apos;%1&apos;.</source>
-        <translation type="unfinished"></translation>
+        <source>Redirect to unsupported or dangerous protocol: '%1'.</source>
+        <translation>إعادة توجيه إلى بروتوكول غير مدعوم أو خطير: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="244"/>
-        <source>Redirect from a secure to an insecure protocol: &apos;%1&apos;.</source>
-        <translation type="unfinished"></translation>
+        <source>Redirect from a secure to an insecure protocol: '%1'.</source>
+        <translation>إعادة توجيه من بروتوكول آمن إلى بروتوكول غير آمن: '%1'.</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="277"/>
@@ -4839,37 +4850,37 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="289"/>
         <source>The connection to the proxy server was refused</source>
-        <translation>رفض الاتصال بخادم البروكسي</translation>
+        <translation>تم رفض الاتصال بخادم الوكيل</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="291"/>
         <source>The proxy server closed the connection prematurely</source>
-        <translation>الاتصال مع خادم البروكسي أغلق تمامًا</translation>
+        <translation>أغلق خادم الوكيل الاتصال قبل أوانه</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="293"/>
         <source>The proxy host name was not found</source>
-        <translation>لم يتم العثور على اسم مُضيف البروكسي</translation>
+        <translation>لم يتم العثور على اسم مضيف الوكيل</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="295"/>
         <source>The connection to the proxy timed out or the proxy did not reply in time to the request sent</source>
-        <translation>انتهت مهلة الاتصال بالبروكسي أو أن البروكسي لم يرد في الوقت المناسب على الطلب المرسل</translation>
+        <translation>انتهت مهلة الاتصال بالوكيل أو لم يرد الوكيل في الوقت المناسب على الطلب المرسل</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="297"/>
         <source>The proxy requires authentication in order to honor the request but did not accept any credentials offered</source>
-        <translation>يتطلب البروكسي المصادقة من أجل تلبية الطلب ولكنه لم يقبل أي بيانات اعتماد معروضة</translation>
+        <translation>يتطلب الوكيل المصادقة لتلبية الطلب لكنه لم يقبل أي بيانات اعتماد مقدمة</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="299"/>
         <source>The access to the remote content was denied (403)</source>
-        <translation type="unfinished"></translation>
+        <translation>تم رفض الوصول إلى المحتوى البعيد (403)</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="305"/>
         <source>The remote server requires authentication to serve the content but the credentials provided were not accepted (401)</source>
-        <translation type="unfinished"></translation>
+        <translation>يتطلب الخادم البعيد المصادقة لتقديم المحتوى، لكن بيانات الاعتماد المقدمة لم تُقبل (401)</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="301"/>
@@ -4899,7 +4910,7 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="313"/>
         <source>An unknown proxy-related error was detected</source>
-        <translation>اكتشاف خطأ غير معروف متعلق بالبروكسي</translation>
+        <translation>تم اكتشاف خطأ غير معروف متعلق بالوكيل</translation>
     </message>
     <message>
         <location filename="../base/net/downloadhandlerimpl.cpp" line="315"/>
@@ -4921,13 +4932,13 @@ Minimum requirement: %2.</source>
     <name>Net::DownloadManager</name>
     <message>
         <location filename="../base/net/downloadmanager.cpp" line="156"/>
-        <source>SSL error, URL: &quot;%1&quot;, errors: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>SSL error, URL: "%1", errors: "%2"</source>
+        <translation>خطأ SSL، الرابط: "%1"، الأخطاء: "%2"</translation>
     </message>
     <message>
         <location filename="../base/net/downloadmanager.cpp" line="160"/>
-        <source>Ignoring SSL error, URL: &quot;%1&quot;, errors: &quot;%2&quot;</source>
-        <translation>تجاهل خطأ SSL ، الرابط: &quot;%1&quot;، الأخطاء: &quot;%2&quot;</translation>
+        <source>Ignoring SSL error, URL: "%1", errors: "%2"</source>
+        <translation>تجاهل خطأ SSL ، الرابط: "%1"، الأخطاء: "%2"</translation>
     </message>
 </context>
 <context>
@@ -4941,7 +4952,7 @@ Minimum requirement: %2.</source>
         <location filename="../base/net/geoipmanager.cpp" line="403"/>
         <location filename="../base/net/geoipmanager.cpp" line="406"/>
         <source>N/A</source>
-        <translation>غير موجود</translation>
+        <translation>غير متاح</translation>
     </message>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="153"/>
@@ -4957,7 +4968,7 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="102"/>
         <location filename="../base/net/geoipmanager.cpp" line="477"/>
-        <source>Couldn&apos;t load IP geolocation database. Reason: %1</source>
+        <source>Couldn't load IP geolocation database. Reason: %1</source>
         <translation>تعذر رفع ملف قاعدة بيانات الموقع الجغرافي لعنوان الآي بي. السبب: %1</translation>
     </message>
     <message>
@@ -5517,7 +5528,7 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="273"/>
-        <source>Korea, Democratic People&apos;s Republic of</source>
+        <source>Korea, Democratic People's Republic of</source>
         <translation>جمهورية كوريا الشعبية الديمقراطية</translation>
     </message>
     <message>
@@ -5542,7 +5553,7 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="278"/>
-        <source>Lao People&apos;s Democratic Republic</source>
+        <source>Lao People's Democratic Republic</source>
         <translation>جمهورية لاو الديمقراطية الشعبية</translation>
     </message>
     <message>
@@ -5618,7 +5629,7 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="296"/>
         <source>North Macedonia</source>
-        <translation type="unfinished"></translation>
+        <translation>مقدونيا الشمالية</translation>
     </message>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="297"/>
@@ -5987,7 +5998,7 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="431"/>
-        <source>Couldn&apos;t download IP geolocation database file. Reason: %1</source>
+        <source>Couldn't download IP geolocation database file. Reason: %1</source>
         <translation>تعذر تنزيل ملف قاعدة بيانات الموقع الجغرافي لعنوان الآي بي. السبب: %1</translation>
     </message>
     <message>
@@ -5997,7 +6008,7 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="466"/>
-        <source>Couldn&apos;t save downloaded IP geolocation database file. Reason: %1</source>
+        <source>Couldn't save downloaded IP geolocation database file. Reason: %1</source>
         <translation>تعذر حفظ ملف قاعدة بيانات الموقع الجغرافي لعنوان الآي بي الذي تم تنزيله.
 السبب: %1</translation>
     </message>
@@ -6023,7 +6034,7 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../base/net/geoipmanager.cpp" line="196"/>
-        <source>Cote d&apos;Ivoire</source>
+        <source>Cote d'Ivoire</source>
         <translation>ساحل العاج</translation>
     </message>
     <message>
@@ -6222,63 +6233,63 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="293"/>
         <source>Connection failed, unrecognized reply: %1</source>
-        <translation type="unfinished">فشل الاتصال، الرد غير معروف: %1</translation>
+        <translation>فشل الاتصال، رد غير معروف: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="319"/>
         <source>STARTTLS is required but was not enabled by the server. Unable to send the email.</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوب STARTTLS لكن الخادم لم يفعّله. تعذر إرسال البريد الإلكتروني.</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="345"/>
         <source>Authentication failed, msg: %1</source>
-        <translation type="unfinished">فشلت المصادقة، الرسالة: %1</translation>
+        <translation>فشلت المصادقة، الرسالة: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="364"/>
         <location filename="../base/net/smtpclient.cpp" line="379"/>
         <source>&lt;rcpt to&gt; was rejected by server, msg: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تم رفض &lt;rcpt to&gt; من الخادم، الرسالة: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="366"/>
         <source>&lt;mail from&gt; was rejected by server, msg: %1</source>
-        <translation type="unfinished">&lt;mail from&gt; تم رفضه من قبل الخادم، الرسالة: %1</translation>
+        <translation>تم رفض &lt;mail from&gt; من الخادم، الرسالة: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="392"/>
         <source>&lt;data&gt; was rejected by server, msg: %1</source>
-        <translation type="unfinished">&lt;data&gt; تم رفضه من قبل الخادم، الرسالة: %1</translation>
+        <translation>تم رفض &lt;data&gt; من الخادم، الرسالة: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="406"/>
         <source>Message was rejected by the server, error: %1</source>
-        <translation type="unfinished">تم رفض الرسالة من قبل الخادم، الخطأ: %1</translation>
+        <translation>تم رفض الرسالة من الخادم، الخطأ: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="450"/>
         <source>Both EHLO and HELO failed, msg: %1</source>
-        <translation type="unfinished">فشل كل من EHLO وHELO، الرسالة: %1</translation>
+        <translation>فشل كل من EHLO وHELO، الرسالة: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="491"/>
         <source>STARTTLS is required but was not offered by the server. Unable to send the email.</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوب STARTTLS لكن الخادم لم يعرضه. تعذر إرسال البريد الإلكتروني.</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="537"/>
         <source>The SMTP server does not seem to support any of the authentications modes we support [CRAM-MD5|PLAIN|LOGIN], skipping authentication, knowing it is likely to fail... Server Auth Modes: %1</source>
-        <translation type="unfinished">يبدو أن خادم SMTP لا يدعم أيًا من أوضاع المصادقة التي ندعمها [CRAM-MD5|PLAIN|LOGIN]، ويتخطى المصادقة، مع العلم أنه من المحتمل أن تفشل... أوضاع مصادقة الخادم: %1</translation>
+        <translation>يبدو أن خادم SMTP لا يدعم أيًا من أوضاع المصادقة المدعومة [CRAM-MD5|PLAIN|LOGIN]، لذا سيتم تخطي المصادقة مع العلم أن الفشل محتمل... أوضاع مصادقة الخادم: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="622"/>
         <source>Email Notification Error: %1</source>
-        <translation type="unfinished">خطأ في إشعار البريد الإلكتروني: %1</translation>
+        <translation>خطأ في إشعار البريد الإلكتروني: %1</translation>
     </message>
     <message>
         <location filename="../base/net/smtpclient.cpp" line="634"/>
         <source>Check the email server supports SMTPS (SMTP over SSL) and you are using the correct port</source>
-        <translation type="unfinished"></translation>
+        <translation>تحقق من أن خادم البريد يدعم SMTPS (SMTP عبر SSL) وأنك تستخدم المنفذ الصحيح</translation>
     </message>
 </context>
 <context>
@@ -6427,13 +6438,13 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="462"/>
-        <source>Use separate &quot;Tracker status&quot; filter. Otherwise it gets merged with &quot;Trackers&quot; filter.</source>
-        <translation type="unfinished"></translation>
+        <source>Use separate "Tracker status" filter. Otherwise it gets merged with "Trackers" filter.</source>
+        <translation>استخدم مرشح "حالة المتتبع" منفصلًا. وإلا فسيتم دمجه مع مرشح "المتتبعات".</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="465"/>
-        <source>Use separate &quot;Tracker status&quot; filter</source>
-        <translation type="unfinished"></translation>
+        <source>Use separate "Tracker status" filter</source>
+        <translation>استخدام مرشح "حالة المتتبع" منفصلًا</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="517"/>
@@ -6443,7 +6454,7 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="523"/>
         <source>Start qBittorrent on Windows start up</source>
-        <translation>ابدأ كيوبت‎تورنت عند بدء تشغيل ويندوز</translation>
+        <translation>تشغيل qBittorrent عند بدء تشغيل Windows</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="530"/>
@@ -6463,17 +6474,17 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="641"/>
         <source>Monochrome</source>
-        <translation type="unfinished"></translation>
+        <translation>أحادي اللون</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="756"/>
         <source>Show speed in Dock</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض السرعة في شريط المهام (Dock)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="763"/>
         <source>Show qBittorrent in menu bar</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض qBittorrent في شريط القوائم</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="840"/>
@@ -6497,7 +6508,7 @@ Minimum requirement: %2.</source>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1039"/>
-        <source>Don&apos;t create subfolder</source>
+        <source>Don't create subfolder</source>
         <translation>لا تقم بإنشاء مجلد فرعي</translation>
     </message>
     <message>
@@ -6509,7 +6520,7 @@ Minimum requirement: %2.</source>
         <location filename="../gui/optionsdialog.ui" line="1065"/>
         <source>Add to top of queue</source>
         <extracomment>The torrent will be added to the top of the download queue</extracomment>
-        <translation>أضفه إلى قمة الصف</translation>
+        <translation>أضفه إلى أعلى قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1134"/>
@@ -6519,32 +6530,32 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1157"/>
         <source>Store backup .torrent file</source>
-        <translation type="unfinished"></translation>
+        <translation>تخزين نسخة احتياطية من ملف ‎.torrent</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1163"/>
         <source>Store backup in:</source>
-        <translation type="unfinished"></translation>
+        <translation>تخزين النسخة الاحتياطية في:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1173"/>
         <source>When torrent finished move backup to:</source>
-        <translation type="unfinished"></translation>
+        <translation>عند اكتمال التورنت انقل النسخة الاحتياطية إلى:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1183"/>
         <source>Remove backup when removing torrent</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة النسخة الاحتياطية عند إزالة التورنت</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1196"/>
         <source>De&amp;lete .torrent file afterwards </source>
-        <translation type="unfinished"></translation>
+        <translation>ح&amp;ذف ملف ‎.torrent بعد ذلك </translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1265"/>
-        <source>Keep unselected files in &quot;.unwanted&quot; folder</source>
-        <translation type="unfinished"></translation>
+        <source>Keep unselected files in ".unwanted" folder</source>
+        <translation>الاحتفاظ بالملفات غير المحددة في مجلد ".unwanted"</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1541"/>
@@ -6569,12 +6580,12 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1686"/>
         <source>SMTP encryption:</source>
-        <translation type="unfinished"></translation>
+        <translation>تشفير SMTP:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1698"/>
         <source>Default port: </source>
-        <translation type="unfinished"></translation>
+        <translation>المنفذ الافتراضي: </translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1767"/>
@@ -6584,12 +6595,12 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1783"/>
         <source>Run on torrent added:</source>
-        <translation type="unfinished"></translation>
+        <translation>التشغيل عند إضافة تورنت:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1801"/>
         <source>Run on torrent finished:</source>
-        <translation type="unfinished"></translation>
+        <translation>التشغيل عند اكتمال التورنت:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1873"/>
@@ -6614,7 +6625,7 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2151"/>
         <source>Enable I2P Peer Exchange (I2P PeX) to find more peers (requires restart)</source>
-        <translation type="unfinished"></translation>
+        <translation>تفعيل تبادل القرناء في I2P (I2P PeX) للعثور على قرناء أكثر (يتطلب إعادة التشغيل)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2239"/>
@@ -6634,7 +6645,7 @@ Minimum requirement: %2.</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2327"/>
         <source>RSS feeds will use proxy</source>
-        <translation>سوف تستخدم مواجز&#xa0;RSS الوكيل</translation>
+        <translation>سوف تستخدم مواجز RSS الوكيل</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2330"/>
@@ -6694,8 +6705,8 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2908"/>
-        <source>(&lt;a href=&quot;https://github.com/qbittorrent/qBittorrent/wiki/Anonymous-Mode&quot;&gt;More information&lt;/a&gt;)</source>
-        <translation>(&lt;a href=&quot;https://github.com/qbittorrent/qBittorrent/wiki/Anonymous-Mode&quot;&gt;لمعلومات أكثر&lt;/a&gt;)</translation>
+        <source>(&lt;a href="https://github.com/qbittorrent/qBittorrent/wiki/Anonymous-Mode"&gt;More information&lt;/a&gt;)</source>
+        <translation>(&lt;a href="https://github.com/qbittorrent/qBittorrent/wiki/Anonymous-Mode"&gt;لمعلومات أكثر&lt;/a&gt;)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2941"/>
@@ -6720,17 +6731,17 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3248"/>
         <source>Any of the above</source>
-        <translation type="unfinished"></translation>
+        <translation>أي مما سبق</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3258"/>
         <source>All the above</source>
-        <translation type="unfinished"></translation>
+        <translation>جميع ما سبق</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3492"/>
         <source>Allow closing tabs with middle-click</source>
-        <translation type="unfinished"></translation>
+        <translation>السماح بإغلاق علامات التبويب بالنقر الأوسط</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3550"/>
@@ -6750,7 +6761,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3601"/>
         <source>Same host request delay:</source>
-        <translation type="unfinished"></translation>
+        <translation>تأخير الطلبات لنفس المضيف:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3621"/>
@@ -6793,32 +6804,32 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="494"/>
         <source>Status Bar</source>
-        <translation type="unfinished"></translation>
+        <translation>شريط الحالة</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="500"/>
         <source>Show free disk space</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض المساحة الحرة على القرص</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="507"/>
         <source>Show external IP</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض عنوان IP الخارجي</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="720"/>
         <source>To set qBittorrent as the default program for .torrent files and Magnet links, click the button below and add them manually:</source>
-        <translation type="unfinished"></translation>
+        <translation>لتعيين qBittorrent كبرنامج افتراضي لملفات ‎.torrent وروابط Magnet، انقر على الزر أدناه وأضفها يدويًا:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="736"/>
         <source>Open Windows Default Apps settings page</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح صفحة إعدادات التطبيقات الافتراضية في Windows</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2232"/>
         <source>Some functions are unavailable with the chosen proxy type!</source>
-        <translation type="unfinished"></translation>
+        <translation>بعض الوظائف غير متاحة مع نوع الوكيل المختار!</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2292"/>
@@ -6828,17 +6839,17 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3294"/>
         <source>Stop torrent</source>
-        <translation>أوقف التورنت</translation>
+        <translation>إيقاف التورنت</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3320"/>
         <source>A&amp;utomatically append these trackers to new downloads:</source>
-        <translation type="unfinished"></translation>
+        <translation>إ&amp;ضافة هذه المتتبعات تلقائيًا إلى التنزيلات الجديدة:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3342"/>
         <source>Automatically append trackers from URL to new downloads:</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة المتتبعات من الرابط تلقائيًا إلى التنزيلات الجديدة:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3356"/>
@@ -6848,7 +6859,7 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3368"/>
         <source>Fetched trackers</source>
-        <translation type="unfinished"></translation>
+        <translation>المتتبعات التي تم جلبها</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3433"/>
@@ -6858,17 +6869,17 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3439"/>
         <source>Store opened tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>تخزين علامات التبويب المفتوحة</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3451"/>
         <source>Also store search results</source>
-        <translation type="unfinished"></translation>
+        <translation>تخزين نتائج البحث أيضًا</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3463"/>
         <source>History length</source>
-        <translation type="unfinished"></translation>
+        <translation>طول السجل</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3643"/>
@@ -6888,17 +6899,17 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3666"/>
         <source>RSS Smart Episode Filter</source>
-        <translation>RSS مُصفّي الحلقات الذكي</translation>
+        <translation>مرشح الحلقات الذكي لـ RSS</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3672"/>
         <source>Download REPACK/PROPER episodes</source>
-        <translation>تنزيل REPACK/PROPER الحلقات</translation>
+        <translation>تنزيل حلقات REPACK/PROPER</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3679"/>
         <source>Filters:</source>
-        <translation>تصفيات:</translation>
+        <translation>المرشحات:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3744"/>
@@ -6913,44 +6924,44 @@ Disable encryption: Only connect to peers without protocol encryption</source>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3777"/>
         <source>IP address that the Web UI will bind to.
-Specify an IPv4 or IPv6 address. You can specify &quot;0.0.0.0&quot; for any IPv4 address,
-&quot;::&quot; for any IPv6 address, or &quot;*&quot; for both IPv4 and IPv6.</source>
+Specify an IPv4 or IPv6 address. You can specify "0.0.0.0" for any IPv4 address,
+"::" for any IPv6 address, or "*" for both IPv4 and IPv6.</source>
         <translation>عنوان الآي بي الذي ستلتزم به واجهة الوِب الرسومية.
-حدد عنوان IPv4 أو IPv6. يمكنك تحديد &quot;0.0.0.0&quot; لأي عنوان IPv4 ،
-&quot;::&quot; لأي عنوان IPv6 ، أو &quot;*&quot; لكلا IPv4 و IPv6.</translation>
+حدد عنوان IPv4 أو IPv6. يمكنك تحديد "0.0.0.0" لأي عنوان IPv4 ،
+"::" لأي عنوان IPv6 ، أو "*" لكلا IPv4 و IPv6.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3878"/>
         <source>User</source>
-        <translation type="unfinished"></translation>
+        <translation>المستخدم</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3914"/>
         <source>API Key</source>
-        <translation type="unfinished"></translation>
+        <translation>مفتاح API</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3932"/>
         <source>Generate a key</source>
-        <translation type="unfinished"></translation>
+        <translation>إنشاء مفتاح</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3942"/>
         <source>Copy API key</source>
-        <translation type="unfinished"></translation>
+        <translation>نسخ مفتاح API</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3953"/>
         <location filename="../gui/optionsdialog.cpp" line="1585"/>
         <location filename="../gui/optionsdialog.cpp" line="1638"/>
         <source>Generate API key</source>
-        <translation type="unfinished"></translation>
+        <translation>إنشاء مفتاح API</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3964"/>
         <location filename="../gui/optionsdialog.cpp" line="1607"/>
         <source>Delete API key</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف مفتاح API</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4009"/>
@@ -6975,17 +6986,17 @@ Specify an IPv4 or IPv6 address. You can specify &quot;0.0.0.0&quot; for any IPv
     <message>
         <location filename="../gui/optionsdialog.ui" line="4073"/>
         <source>Disabled</source>
-        <translation>مُعطّل</translation>
+        <translation>معطّل</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4103"/>
         <source>Sessions count limit:</source>
-        <translation type="unfinished"></translation>
+        <translation>حد عدد الجلسات:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4110"/>
         <source>Unlimited</source>
-        <translation type="unfinished"></translation>
+        <translation>غير محدود</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4218"/>
@@ -6998,12 +7009,12 @@ Specify an IPv4 or IPv6 address. You can specify &quot;0.0.0.0&quot; for any IPv
 In order to defend against DNS rebinding attack,
 you should put in domain names used by WebUI server.
 
-Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</source>
+Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>القائمة البيضاء لتصفية قيم رأس خادم HTTP.
 من أجل الدفاع ضد هجوم ارتداد DNS ،
 يجب عليك إدخال أسماء المجالات التي يستخدمها خادم واجهة الوِب الرسومية.
 
-استعمال &apos;;&apos; لتقسيم عدة إدخالات. يمكن استخدام حرف البدل &apos;*&apos;.</translation>
+استعمال ';' لتقسيم عدة إدخالات. يمكن استخدام حرف البدل '*'.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="3818"/>
@@ -7028,12 +7039,12 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="4138"/>
         <source>Use alternative WebUI</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام WebUI بديل</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4287"/>
-        <source>Specify reverse proxy IPs (or subnets, e.g. 0.0.0.0/24) in order to use forwarded client address (X-Forwarded-For header). Use &apos;;&apos; to split multiple entries.</source>
-        <translation>حدد عناوين IP للوكيل العكسي (أو الشبكات الفرعية، على سبيل المثال 0.0.0.0/24) لاستخدام عنوان العميل المُعاد توجيهه (رأس X-Forwarded-For). يستخدم &apos;؛&apos; لتقسيم إدخالات متعددة.</translation>
+        <source>Specify reverse proxy IPs (or subnets, e.g. 0.0.0.0/24) in order to use forwarded client address (X-Forwarded-For header). Use ';' to split multiple entries.</source>
+        <translation>حدد عناوين IP للوكيل العكسي (أو الشبكات الفرعية، على سبيل المثال 0.0.0.0/24) لاستخدام عنوان العميل المُعاد توجيهه (رأس X-Forwarded-For). يستخدم '؛' لتقسيم إدخالات متعددة.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4312"/>
@@ -7043,7 +7054,7 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="606"/>
         <source>Minimize qBittorrent to notification area</source>
-        <translation>تصغير كيوبت‎تورنت إلى جوار الساعة</translation>
+        <translation>تصغير qBittorrent إلى منطقة الإشعارات</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="77"/>
@@ -7053,7 +7064,7 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="87"/>
         <source>WebUI</source>
-        <translation type="unfinished"></translation>
+        <translation>WebUI</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="138"/>
@@ -7068,60 +7079,60 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="185"/>
         <source>Style:</source>
-        <translation type="unfinished"></translation>
+        <translation>النمط:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="204"/>
         <source>Color scheme:</source>
-        <translation type="unfinished"></translation>
+        <translation>نظام الألوان:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="303"/>
         <source>Use different text colors by torrent states</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام ألوان نص مختلفة حسب حالة التورنت</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="313"/>
         <source>Make progress bars follow text colors</source>
         <extracomment>Progress bar color is based on text color.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>جعل أشرطة التقدم تتبع ألوان النص</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="335"/>
         <source>Stopped torrents only</source>
-        <translation type="unfinished"></translation>
+        <translation>التورنتات المتوقفة فقط</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="375"/>
         <location filename="../gui/optionsdialog.ui" line="424"/>
         <source>Start / stop torrent</source>
-        <translation type="unfinished"></translation>
+        <translation>بدء / إيقاف التورنت</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="390"/>
         <location filename="../gui/optionsdialog.ui" line="439"/>
         <source>Open torrent options dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح مربع حوار خيارات التورنت</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="475"/>
         <source>Torrent Content View</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض محتوى التورنت</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="481"/>
         <source>Replaces multi-selection (hold Alt key to invert)</source>
-        <translation type="unfinished"></translation>
+        <translation>يستبدل التحديد المتعدد (اضغط باستمرار على مفتاح Alt للعكس)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="484"/>
         <source>Drag content from qBittorrent</source>
-        <translation type="unfinished"></translation>
+        <translation>سحب المحتوى من qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="628"/>
         <source>Tray icon style:</source>
-        <translation>مظهر الأيقونة في جوار الساعة:</translation>
+        <translation>مظهر الأيقونة في منطقة الإشعارات:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="636"/>
@@ -7137,12 +7148,12 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="688"/>
         <source>Use qBittorrent for .torrent files</source>
-        <translation>استخدام كيوبت‎تورنت لفتح ملفات .torrent</translation>
+        <translation>استخدام qBittorrent لفتح ملفات ‎.torrent</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="695"/>
         <source>Use qBittorrent for magnet links</source>
-        <translation>استخدام كيوبت‎تورنت لفتح الروابط المغناطيسية</translation>
+        <translation>استخدام qBittorrent لفتح روابط Magnet</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="749"/>
@@ -7157,7 +7168,7 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="796"/>
         <source>&amp;Log Files</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ملفات السجل</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="816"/>
@@ -7187,22 +7198,22 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="1072"/>
         <source>The torrent will be added to download list in a stopped state</source>
-        <translation type="unfinished"></translation>
+        <translation>ستتم إضافة التورنت إلى قائمة التنزيل بحالة متوقفة</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1128"/>
         <source>When adding a duplicate torrent</source>
-        <translation type="unfinished"></translation>
+        <translation>عند إضافة تورنت مكرر</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1144"/>
         <source>Ask to merge trackers for manually added torrent</source>
-        <translation type="unfinished"></translation>
+        <translation>السؤال عن دمج المتتبعات للتورنت المضاف يدويًا</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1208"/>
         <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation>احذف أيضًا ملفات .torrent التي تم إلغاء إضافتها</translation>
+        <translation>حذف ملفات ‎.torrent التي تم إلغاء إضافتها أيضًا</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1211"/>
@@ -7273,7 +7284,7 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="594"/>
         <source>Show &amp;qBittorrent in notification area</source>
-        <translation>إظهار كيوبت‎تورنت بجوار الساعة</translation>
+        <translation>إظهار &amp;qBittorrent في منطقة الإشعارات</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="994"/>
@@ -7327,18 +7338,18 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="603"/>
         <source>When minimizing, the main window is closed and must be reopened from the systray icon</source>
-        <translation>عند التصغير، يتم إغلاق النافذة الرئيسية ويجب إعادة فتحها من جوار الساعة</translation>
+        <translation>عند التصغير، يتم إغلاق النافذة الرئيسية ويجب إعادة فتحها من منطقة الإشعارات</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="616"/>
         <source>The systray icon will still be visible when closing the main window</source>
-        <translation>ستظل أيقونة البرنامج بجوار الساعة عند إغلاق النافذة الرئيسية</translation>
+        <translation>ستظل أيقونة البرنامج بمنطقة الإشعارات عند إغلاق النافذة الرئيسية</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="619"/>
         <source>Close qBittorrent to notification area</source>
         <extracomment>The systray icon will still be visible when closing the main window</extracomment>
-        <translation>أغلق كيوبت‎تورنت إلى جوار الساعة</translation>
+        <translation>إغلاق qBittorrent إلى منطقة الإشعارات</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="779"/>
@@ -7387,7 +7398,7 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="1193"/>
         <source>Whether the .torrent file should be deleted after adding it</source>
-        <translation>ما إذا كان يجب حذف ملف .torrent بعد إضافته</translation>
+        <translation>ما إذا كان يجب حذف ملف ‎.torrent بعد إضافته</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1248"/>
@@ -7402,7 +7413,7 @@ Use &apos;;&apos; to split multiple entries. Can use wildcard &apos;*&apos;.</so
     <message>
         <location filename="../gui/optionsdialog.ui" line="1272"/>
         <source>When a torrent is downloaded, offer to add torrents from any .torrent files found inside it</source>
-        <translation>عند تنزيل ملف تورنت ، اعرض إضافة التورنتات من أي ملفات .torrent موجودة بداخله</translation>
+        <translation>عند تنزيل تورنت، اعرض إضافة التورنتات من أي ملفات ‎.torrent موجودة بداخله</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1275"/>
@@ -7449,7 +7460,7 @@ Manual: Various torrent properties (e.g. save path) must be assigned manually</s
     <message>
         <location filename="../gui/optionsdialog.ui" line="549"/>
         <source>qBittorrent window state on start up</source>
-        <translation>qBittorrent حالة النافذة عند بدء التشغيل</translation>
+        <translation>حالة نافذة qBittorrent عند بدء التشغيل</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1084"/>
@@ -7494,7 +7505,7 @@ Manual: Various torrent properties (e.g. save path) must be assigned manually</s
     <message>
         <location filename="../gui/optionsdialog.ui" line="1600"/>
         <source>Blacklist filtered file names from being downloaded from torrent(s).
-Files matching any of the filters in this list will have their priority automatically set to &quot;Do not download&quot;.
+Files matching any of the filters in this list will have their priority automatically set to "Do not download".
 
 Use newlines to separate multiple entries. Can use wildcards as outlined below.
 *: matches zero or more of any characters.
@@ -7502,12 +7513,12 @@ Use newlines to separate multiple entries. Can use wildcards as outlined below.
 [...]: sets of characters can be represented in square brackets.
 
 Examples
-*.exe: filter &apos;.exe&apos; file extension.
+*.exe: filter '.exe' file extension.
 readme.txt: filter exact file name.
-?.txt: filter &apos;a.txt&apos;, &apos;b.txt&apos; but not &apos;aa.txt&apos;.
-readme[0-9].txt: filter &apos;readme1.txt&apos;, &apos;readme2.txt&apos; but not &apos;readme10.txt&apos;.</source>
+?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
+readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
         <translation>أسماء الملفات التي تمت تصفيتها في القائمة السوداء لمنع تنزيلها من التورنت/ات.
-الملفات التي تطابق أيًا من عوامل التصفية في هذه القائمة سيتم تعيين أولويتها تلقائيًا على &quot;عدم التنزيل&quot;.
+الملفات التي تطابق أيًا من عوامل التصفية في هذه القائمة سيتم تعيين أولويتها تلقائيًا على "عدم التنزيل".
 
 استخدم الأسطر الجديدة للفصل بين الإدخالات المتعددة. يمكن استخدام أحرف البدل كما هو موضح أدناه.
 *: يطابق صفرًا أو أكثر من أي حرف.
@@ -7515,10 +7526,10 @@ readme[0-9].txt: filter &apos;readme1.txt&apos;, &apos;readme2.txt&apos; but not
 [...]: يمكن تمثيل مجموعات الأحرف بين قوسين مربعين.
 
 أمثلة
-*.exe: مرشح امتداد الملف &quot;.exe&quot;.
+*.exe: مرشح امتداد الملف ".exe".
 readme.txt: تصفية اسم الملف الدقيق.
-?.txt: قم بتصفية &quot;a.txt&quot; و&quot;b.txt&quot; ولكن ليس &quot;aa.txt&quot;.
-الملف التمهيدي [0-9].txt: قم بتصفية &quot;readme1.txt&quot; و&quot;readme2.txt&quot; ولكن ليس &quot;readme10.txt&quot;.</translation>
+?.txt: قم بتصفية "a.txt" و"b.txt" ولكن ليس "aa.txt".
+الملف التمهيدي [0-9].txt: قم بتصفية "readme1.txt" و"readme2.txt" ولكن ليس "readme10.txt".</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="1659"/>
@@ -7637,7 +7648,7 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.ui" line="2164"/>
         <source>Proxy Server</source>
-        <translation>خادم البروكسي</translation>
+        <translation>خادم الوكيل</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2172"/>
@@ -7675,12 +7686,12 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.ui" line="2314"/>
         <source>Otherwise, the proxy server is only used for tracker connections</source>
-        <translation>خلاف ذلك، خادم البروكسي سيستخدم على اتصالات المتتبعات فقط</translation>
+        <translation>وإلا فسيُستخدم خادم الوكيل لاتصالات المتتبعات فقط</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2317"/>
         <source>Use proxy for peer connections</source>
-        <translation>استخدام البروكسي على اتصالات القرناء</translation>
+        <translation>استخدام الوكيل لاتصالات القرناء</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2252"/>
@@ -7797,8 +7808,8 @@ readme.txt: تصفية اسم الملف الدقيق.
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2141"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If &quot;mixed mode&quot; is enabled I2P torrents are allowed to also get peers from other sources than the tracker, and connect to regular IPs, not providing any anonymization. This may be useful if the user is not interested in the anonymization of I2P, but still wants to be able to connect to I2P peers.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If "mixed mode" is enabled I2P torrents are allowed to also get peers from other sources than the tracker, and connect to regular IPs, not providing any anonymization. This may be useful if the user is not interested in the anonymization of I2P, but still wants to be able to connect to I2P peers.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;إذا تم تفعيل "الوضع المختلط"، يُسمح لتورنتات I2P بالحصول على قرناء من مصادر أخرى غير المتتبع، والاتصال بعناوين IP عادية دون توفير أي إخفاء للهوية. قد يكون هذا مفيدًا إذا لم يكن المستخدم مهتمًا بإخفاء هوية I2P لكنه لا يزال يرغب في الاتصال بقرناء I2P.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2731"/>
@@ -7818,12 +7829,12 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.ui" line="2822"/>
         <source>Exchange peers with compatible Bittorrent clients (µTorrent, Vuze, ...)</source>
-        <translation>استبدال القرناء بعملاء بت تورنت متوافقين (µTorrent، Vuze، ...)</translation>
+        <translation>تبادل القرناء مع عملاء BitTorrent المتوافقين (µTorrent، Vuze، ...)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2825"/>
         <source>Enable Peer Exchange (PeX) to find more peers</source>
-        <translation>تفعيل تبادل القرناء (PeX) للعثور على المزيد من الأقران</translation>
+        <translation>تفعيل تبادل القرناء (PeX) للعثور على المزيد من القرناء</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2835"/>
@@ -7833,7 +7844,7 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.ui" line="2838"/>
         <source>Enable Local Peer Discovery to find more peers</source>
-        <translation>تفعيل اكتشاف القرناء المحليين للعثور على المزيد من الأقران</translation>
+        <translation>تفعيل اكتشاف القرناء المحليين للعثور على المزيد من القرناء</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2850"/>
@@ -7853,7 +7864,7 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.ui" line="2898"/>
         <source>Enable when using a proxy or a VPN connection</source>
-        <translation>تفعيل عند استخدام اتصال بروكسي أو VPN</translation>
+        <translation>تفعيل عند استخدام وكيل أو اتصال VPN</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="2901"/>
@@ -7942,8 +7953,8 @@ readme.txt: تصفية اسم الملف الدقيق.
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4164"/>
-        <source>&lt;a href=&quot;https://github.com/qbittorrent/qBittorrent/wiki/List-of-known-alternate-WebUIs&quot;&gt;List of alternative WebUI&lt;/a&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;a href="https://github.com/qbittorrent/qBittorrent/wiki/List-of-known-alternate-WebUIs"&gt;List of alternative WebUI&lt;/a&gt;</source>
+        <translation>&lt;a href="https://github.com/qbittorrent/qBittorrent/wiki/List-of-known-alternate-WebUIs"&gt;قائمة واجهات WebUI البديلة&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4180"/>
@@ -7958,12 +7969,12 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.ui" line="4193"/>
         <source>Enable Cross-Site Request Forgery (CSRF) protection</source>
-        <translation>تفعيل الحماية عبر الموقع لطلب التزوير (CSRF)</translation>
+        <translation>تفعيل الحماية من تزوير الطلبات عبر المواقع (CSRF)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4200"/>
         <source>Enable cookie Secure flag (requires HTTPS or localhost connection)</source>
-        <translation type="unfinished"></translation>
+        <translation>تفعيل علامة Secure لملفات تعريف الارتباط (تتطلب HTTPS أو اتصال localhost)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4207"/>
@@ -7983,17 +7994,17 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.ui" line="4269"/>
         <source>Enable reverse proxy support</source>
-        <translation>تفعيل دعم البروكسي العكسي</translation>
+        <translation>تفعيل دعم الوكيل العكسي</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4280"/>
         <source>Trusted proxies list:</source>
-        <translation>قائمة البروكسي الموثوق بهم:</translation>
+        <translation>قائمة الوكلاء الموثوق بهم:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4296"/>
         <source>&lt;a href=https://github.com/qbittorrent/qBittorrent/wiki#reverse-proxy-setup-for-webui-access&gt;Reverse proxy setup examples&lt;/a&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;a href=https://github.com/qbittorrent/qBittorrent/wiki#reverse-proxy-setup-for-webui-access&gt;أمثلة إعداد الوكيل العكسي&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.ui" line="4324"/>
@@ -8013,17 +8024,17 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="628"/>
         <source>By enabling these options, you can &lt;strong&gt;irrevocably lose&lt;/strong&gt; your .torrent files!</source>
-        <translation>من خلال تمكين هذه الخيارات ، يمكنك أن &lt;strong&gt;تفقد&lt;/strong&gt; ملفات .torrent الخاصة بك بشكل نهائي!</translation>
+        <translation>بتفعيل هذه الخيارات، يمكنك &lt;strong&gt;فقدان&lt;/strong&gt; ملفات ‎.torrent الخاصة بك بشكل نهائي!</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="635"/>
         <source>If you enable the second option (&amp;ldquo;Also when addition is cancelled&amp;rdquo;) the .torrent file &lt;strong&gt;will be deleted&lt;/strong&gt; even if you press &amp;ldquo;&lt;strong&gt;Cancel&lt;/strong&gt;&amp;rdquo; in the &amp;ldquo;Add torrent&amp;rdquo; dialog</source>
-        <translation>إذا قمت بتفعيل الخيار الثاني (&quot;أيضًا عند إلغاء الإضافة&quot;) ، ملف torrent. &lt;strong&gt;سيتم حذفه&lt;/strong&gt; حتى لو ضغطت على &quot; &lt;strong&gt;إلغاء&lt;/strong&gt; &quot;في مربع حوار &quot;إضافة تورنت&quot;</translation>
+        <translation>إذا فعّلت الخيار الثاني ("أيضًا عند إلغاء الإضافة")، &lt;strong&gt;سيتم حذف&lt;/strong&gt; ملف ‎.torrent حتى لو ضغطت على "&lt;strong&gt;إلغاء&lt;/strong&gt;" في مربع حوار "إضافة تورنت"</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="272"/>
         <source>Select qBittorrent UI Theme file</source>
-        <translation>حدد ملف سمة واجهة مستخدم رسومية كيوبت‎تورنت</translation>
+        <translation>حدد ملف سمة واجهة qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1431"/>
@@ -8048,7 +8059,7 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="340"/>
         <source>Disabled due to failed to detect system tray presence</source>
-        <translation>مُعطل بسبب الفشل في اكتشاف وجود علبة النظام (system tray)</translation>
+        <translation>معطّل لتعذر اكتشاف وجود منطقة الإشعارات</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="586"/>
@@ -8058,7 +8069,7 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="587"/>
         <source>Torrent will stop after metadata is received.</source>
-        <translation>سيتوقف التورنت بعد استقبال البيانات الوصفية</translation>
+        <translation>سيتوقف التورنت بعد استلام البيانات الوصفية.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="589"/>
@@ -8067,124 +8078,124 @@ readme.txt: تصفية اسم الملف الدقيق.
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="590"/>
-        <source>This will also download metadata if it wasn&apos;t there initially.</source>
+        <source>This will also download metadata if it wasn't there initially.</source>
         <translation>سيؤدي هذا أيضًا إلى تنزيل البيانات الوصفية إذا لم تكن موجودة في البداية.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="608"/>
         <location filename="../gui/optionsdialog.cpp" line="614"/>
         <source>Choose backup directory</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر دليل النسخ الاحتياطي</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="674"/>
         <source>Provide the sending email address.</source>
-        <translation type="unfinished"></translation>
+        <translation>أدخل عنوان البريد الإلكتروني للمرسل.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="676"/>
         <source>Provide the recipient email address or addresses.</source>
-        <translation type="unfinished"></translation>
+        <translation>أدخل عنوان (عناوين) البريد الإلكتروني للمستلم.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="678"/>
         <source>Separate multiple emails with a semicolon.</source>
-        <translation type="unfinished"></translation>
+        <translation>افصل بين عناوين البريد المتعددة بفاصلة منقوطة.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="680"/>
         <source>Separate multiple email addresses within each email with a comma.</source>
-        <translation type="unfinished"></translation>
+        <translation>افصل بين عناوين البريد المتعددة داخل كل بريد بفاصلة.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="682"/>
         <location filename="../gui/optionsdialog.cpp" line="694"/>
         <source>Example:</source>
-        <translation type="unfinished">المثال:</translation>
+        <translation>مثال:</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="684"/>
         <source>a@x.com;b@y.com,c@z.com - send two emails: the first to just a@x.com, the second to both b@y.com and c@z.com</source>
-        <translation type="unfinished"></translation>
+        <translation>a@x.com;b@y.com,c@z.com - إرسال بريدين: الأول إلى a@x.com فقط، والثاني إلى b@y.com وc@z.com معًا</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="686"/>
-        <source>Note: b@y.com &amp; c@z.com will both see each other&apos;s email addresses, whereas a@x.com will not see them nor be seen.</source>
-        <translation type="unfinished"></translation>
+        <source>Note: b@y.com &amp; c@z.com will both see each other's email addresses, whereas a@x.com will not see them nor be seen.</source>
+        <translation>ملاحظة: سيرى b@y.com وc@z.com عناوين بريد بعضهما البعض، بينما لن يرى a@x.com عناوينهما ولن يرياه.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="688"/>
         <source>Provide the SMTP server address for sending email notifications.</source>
-        <translation type="unfinished"></translation>
+        <translation>أدخل عنوان خادم SMTP لإرسال إشعارات البريد الإلكتروني.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="690"/>
         <source>The server address can be entered either as a DNS name or an IP address (DNS name recommended).</source>
-        <translation type="unfinished"></translation>
+        <translation>يمكن إدخال عنوان الخادم كاسم DNS أو عنوان IP (يُفضّل اسم DNS).</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="692"/>
         <source>To manually specify the server port, add a colon and then the port number to the end.</source>
-        <translation type="unfinished"></translation>
+        <translation>لتحديد منفذ الخادم يدويًا، أضف نقطتين رأسيتين ثم رقم المنفذ في النهاية.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="696"/>
         <source>smtp.example.com:465 - connect to server smtp.example.com on port 465</source>
-        <translation type="unfinished"></translation>
+        <translation>smtp.example.com:465 - الاتصال بالخادم smtp.example.com عبر المنفذ 465</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="698"/>
         <source>Select the encryption type used when sending SMTP emails</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر نوع التشفير المستخدم عند إرسال رسائل SMTP</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="700"/>
         <source>no encryption used when sending emails</source>
-        <translation type="unfinished"></translation>
+        <translation>بدون تشفير عند إرسال رسائل البريد</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="701"/>
         <source>(last choice if no other option)</source>
-        <translation type="unfinished"></translation>
+        <translation>(الخيار الأخير إذا لم يتوفر خيار آخر)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="701"/>
         <location filename="../gui/optionsdialog.cpp" line="705"/>
         <location filename="../gui/optionsdialog.cpp" line="709"/>
         <source>Default port</source>
-        <translation type="unfinished"></translation>
+        <translation>المنفذ الافتراضي</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="704"/>
         <location filename="../gui/optionsdialog.cpp" line="713"/>
         <source>STARTTLS</source>
-        <translation type="unfinished"></translation>
+        <translation>STARTTLS</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="704"/>
         <source>use STARTTLS encryption when sending emails</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام تشفير STARTTLS عند إرسال رسائل البريد</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="705"/>
         <source>(alternative choice if supported)</source>
-        <translation type="unfinished"></translation>
+        <translation>(خيار بديل إذا كان مدعومًا)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="708"/>
         <location filename="../gui/optionsdialog.cpp" line="714"/>
         <source>SMTPS</source>
-        <translation type="unfinished"></translation>
+        <translation>SMTPS</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="708"/>
         <source>use SMTPS encryption when sending emails</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام تشفير SMTPS عند إرسال رسائل البريد</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="709"/>
         <source>(best choice if supported)</source>
-        <translation type="unfinished"></translation>
+        <translation>(الخيار الأفضل إذا كان مدعومًا)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="732"/>
@@ -8229,12 +8240,12 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="744"/>
         <source>%M: Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>%M: التعليق</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="745"/>
-        <source>Tip: Encapsulate parameter with quotation marks to avoid text being cut off at whitespace (e.g., &quot;%N&quot;)</source>
-        <translation>نصيحة: غلف المعلمات بعلامات اقتباس لتجنب قطع النص عند مسافة بيضاء (على سبيل المثال، &quot;%N&quot;)</translation>
+        <source>Tip: Encapsulate parameter with quotation marks to avoid text being cut off at whitespace (e.g., "%N")</source>
+        <translation>نصيحة: غلف المعلمات بعلامات اقتباس لتجنب قطع النص عند مسافة بيضاء (على سبيل المثال، "%N")</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="813"/>
@@ -8248,8 +8259,8 @@ readme.txt: تصفية اسم الملف الدقيق.
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1196"/>
-        <source>A torrent will be considered slow if its download and upload rates stay below these values for &quot;Torrent inactivity timer&quot; seconds</source>
-        <translation>سيتم اعتبار التورنت بطيئًا إذا ظلت معدلات التنزيل والتحميل أقل من هذه القيم لثواني &quot;مؤقت عدم نشاط التورنت&quot;</translation>
+        <source>A torrent will be considered slow if its download and upload rates stay below these values for "Torrent inactivity timer" seconds</source>
+        <translation>سيتم اعتبار التورنت بطيئًا إذا ظلت معدلات التنزيل والتحميل أقل من هذه القيم لثواني "مؤقت عدم نشاط التورنت"</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1425"/>
@@ -8274,39 +8285,39 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1434"/>
         <source>WebUI configuration failed. Reason: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل إعداد WebUI. السبب: %1</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1586"/>
         <location filename="../gui/optionsdialog.cpp" line="1630"/>
         <source>Rotate API key</source>
-        <translation type="unfinished"></translation>
+        <translation>تدوير مفتاح API</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1588"/>
-        <source>Generate an API key? This key can be used to interact with qBittorrent&apos;s API.</source>
-        <translation type="unfinished"></translation>
+        <source>Generate an API key? This key can be used to interact with qBittorrent's API.</source>
+        <translation>إنشاء مفتاح API؟ يمكن استخدام هذا المفتاح للتفاعل مع واجهة API الخاصة بـ qBittorrent.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1589"/>
         <source>Rotate this API key? The current key will immediately stop working and a new key will be generated.</source>
-        <translation type="unfinished"></translation>
+        <translation>تدوير مفتاح API هذا؟ سيتوقف المفتاح الحالي عن العمل فورًا وسيتم إنشاء مفتاح جديد.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1608"/>
         <source>Delete this API key? The current key will immediately stop working.</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف مفتاح API هذا؟ سيتوقف المفتاح الحالي عن العمل فورًا.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1948"/>
         <source>Default port: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>المنفذ الافتراضي: %1</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1959"/>
         <source>%1 is recommended for best compatibility with Windows dark mode</source>
         <comment>Fusion is recommended for best compatibility with Windows dark mode</comment>
-        <translation type="unfinished"></translation>
+        <translation>يُوصى باستخدام %1 لأفضل توافق مع الوضع الداكن في Windows</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="1966"/>
@@ -8350,22 +8361,22 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2219"/>
         <source>The WebUI username must be at least 3 characters long.</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يتكون اسم مستخدم WebUI من 3 أحرف على الأقل.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2224"/>
         <source>Character Error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ في الأحرف</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2224"/>
         <source>The WebUI username must not contain a colon.</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب ألا يحتوي اسم مستخدم WebUI على نقطتين رأسيتين (:).</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2231"/>
         <source>The WebUI password must be at least 6 characters long.</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن تتكون كلمة مرور WebUI من 6 أحرف على الأقل.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2241"/>
@@ -8379,12 +8390,12 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="630"/>
         <source>When these options are enabled, qBittorrent will &lt;strong&gt;delete&lt;/strong&gt; .torrent files after they were successfully (the first option) or not (the second option) added to its download queue. This will be applied &lt;strong&gt;not only&lt;/strong&gt; to the files opened via &amp;ldquo;Add torrent&amp;rdquo; menu action but to those opened via &lt;strong&gt;file type association&lt;/strong&gt; as well</source>
-        <translation>عندما يتم تفعيل هذه الخيارات، سيقوم كيوبت‎تورنت &lt;strong&gt;بحذف&lt;/strong&gt; ملفات torrent. بعد إضافتها بنجاح (الخيار الأول) أو عدم إضافتها (الخيار الثاني) إلى قائمة انتظار التنزيل الخاصة به. سيتم تطبيق هذا&lt;strong&gt;ليس فقط&lt;/strong&gt; إلى الملفات التي تم فتحها عبر إجراء قائمة &quot;إضافة تورنت&quot; ولكن لتلك التي تم فتحها عبر &lt;strong&gt;اقتران نوع الملف&lt;/strong&gt; كذلك</translation>
+        <translation>عند تفعيل هذه الخيارات، سي&lt;strong&gt;حذف&lt;/strong&gt; qBittorrent ملفات ‎.torrent بعد إضافتها بنجاح (الخيار الأول) أو عدم إضافتها (الخيار الثاني) إلى قائمة انتظار التنزيل. سيُطبَّق هذا &lt;strong&gt;ليس فقط&lt;/strong&gt; على الملفات المفتوحة عبر إجراء قائمة "إضافة تورنت"، بل أيضًا على الملفات المفتوحة عبر &lt;strong&gt;اقتران نوع الملف&lt;/strong&gt;</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="273"/>
         <source>qBittorrent UI Theme file (*.qbtheme config.json)</source>
-        <translation>ملف سمة واجهة رسومية كيوبت‎تورنت (*.qbtheme config.json)</translation>
+        <translation>ملف سمة واجهة qBittorrent (*.qbtheme config.json)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="734"/>
@@ -8393,13 +8404,13 @@ readme.txt: تصفية اسم الملف الدقيق.
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="741"/>
-        <source>%I: Info hash v1 (or &apos;-&apos; if unavailable)</source>
-        <translation>%I: معلومات التحقق من البيانات (الهاش) الإصدار 1 (أو &apos;-&apos; إذا لم تكن متوفرة)</translation>
+        <source>%I: Info hash v1 (or '-' if unavailable)</source>
+        <translation>%I: معلومات التحقق من البيانات (الهاش) الإصدار 1 (أو '-' إذا لم تكن متوفرة)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="742"/>
-        <source>%J: Info hash v2 (or &apos;-&apos; if unavailable)</source>
-        <translation>%J: معلومات التحقق من البيانات (الهاش) الإصدار 2 (أو &apos;-&apos; إذا لم تكن متوفرة)</translation>
+        <source>%J: Info hash v2 (or '-' if unavailable)</source>
+        <translation>%J: معلومات التحقق من البيانات (الهاش) الإصدار 2 (أو '-' إذا لم تكن متوفرة)</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="743"/>
@@ -8416,14 +8427,16 @@ readme.txt: تصفية اسم الملف الدقيق.
     <message>
         <location filename="../gui/optionsdialog.cpp" line="588"/>
         <source>Torrents that have metadata initially will be added as stopped.</source>
-        <translation>ستتم إضافة التورينت التي تحتوي على بيانات وصفية في البداية على أنها متوقفة.</translation>
+        <translation>ستتم إضافة التورنتات التي تحتوي على بيانات وصفية في البداية بحالة متوقفة.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="813"/>
         <source>Attempted to send test email.
 Check your inbox to confirm success.
 Check the Execution Log for errors.</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت محاولة إرسال بريد اختبار.
+تحقق من صندوق الوارد لتأكيد النجاح.
+تحقق من سجل التنفيذ بحثًا عن الأخطاء.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="993"/>
@@ -8438,7 +8451,7 @@ Check the Execution Log for errors.</source>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2241"/>
         <source>The alternative WebUI files location cannot be blank.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن أن يكون موقع ملفات WebUI البديل فارغًا.</translation>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2289"/>
@@ -8473,7 +8486,7 @@ Check the Execution Log for errors.</source>
     </message>
     <message>
         <location filename="../gui/optionsdialog.cpp" line="2300"/>
-        <source>The start time and the end time can&apos;t be the same.</source>
+        <source>The start time and the end time can't be the same.</source>
         <translation>لا يمكن أن يكون وقت البدء مطابق لوقت الانتهاء.</translation>
     </message>
     <message>
@@ -8563,7 +8576,7 @@ Check the Execution Log for errors.</source>
     <message>
         <location filename="../base/bittorrent/peerinfo.cpp" line="383"/>
         <source>Peer is using NAT hole punching</source>
-        <translation type="unfinished"></translation>
+        <translation>القرين يستخدم ثقب NAT</translation>
     </message>
 </context>
 <context>
@@ -8603,7 +8616,7 @@ Check the Execution Log for errors.</source>
         <location filename="../gui/properties/peerlistwidget.cpp" line="120"/>
         <source>Peer ID Client</source>
         <comment>i.e.: Client resolved from Peer ID</comment>
-        <translation>عميل معرف النظير</translation>
+        <translation>عميل معرّف القرين</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="121"/>
@@ -8627,25 +8640,25 @@ Check the Execution Log for errors.</source>
         <location filename="../gui/properties/peerlistwidget.cpp" line="124"/>
         <source>Downloaded</source>
         <comment>i.e: total data downloaded</comment>
-        <translation>تم تنزيله</translation>
+        <translation>المنزّل</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="125"/>
         <source>Uploaded</source>
         <comment>i.e: total data uploaded</comment>
-        <translation>تم رفعه</translation>
+        <translation>المرفوع</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="126"/>
         <source>Relevance</source>
-        <comment>i.e: How relevant this peer is to us. How many pieces it has that we don&apos;t.</comment>
+        <comment>i.e: How relevant this peer is to us. How many pieces it has that we don't.</comment>
         <translation>الصلة</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="127"/>
         <source>Contribution</source>
-        <comment>i.e: How much of this peer&apos;s current progress was provided by us</comment>
-        <translation type="unfinished"></translation>
+        <comment>i.e: How much of this peer's current progress was provided by us</comment>
+        <translation>المساهمة</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="128"/>
@@ -8656,7 +8669,7 @@ Check the Execution Log for errors.</source>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="207"/>
         <source>Column visibility</source>
-        <translation>وضوح العامود</translation>
+        <translation>إظهار الأعمدة</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="233"/>
@@ -8666,7 +8679,7 @@ Check the Execution Log for errors.</source>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="242"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation>قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="296"/>
@@ -8693,7 +8706,7 @@ Check the Execution Log for errors.</source>
         <location filename="../gui/properties/peerlistwidget.cpp" line="312"/>
         <location filename="../gui/properties/peerlistwidget.cpp" line="355"/>
         <source>Ban peer permanently</source>
-        <translation>حظر القرين نهائيا</translation>
+        <translation>حظر القرين نهائيًا</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="323"/>
@@ -8708,7 +8721,7 @@ Check the Execution Log for errors.</source>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="327"/>
         <source>Cannot add peers when the torrent is queued</source>
-        <translation>لا يمكن إضافة قرناء عندما يكون التورنت في الصف</translation>
+        <translation>لا يمكن إضافة قرناء عندما يكون التورنت في قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="331"/>
@@ -8722,18 +8735,18 @@ Check the Execution Log for errors.</source>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="362"/>
-        <source>Peer &quot;%1&quot; is manually banned</source>
-        <translation>تم حظر القرين &quot;%1&quot; يدويًا</translation>
+        <source>Peer "%1" is manually banned</source>
+        <translation>تم حظر القرين "%1" يدويًا</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="453"/>
         <source>N/A</source>
-        <translation>لا يوجد</translation>
+        <translation>غير متاح</translation>
     </message>
     <message>
         <location filename="../gui/properties/peerlistwidget.cpp" line="309"/>
         <source>Copy IP:port</source>
-        <translation>نسخ آي بي: المنفذ</translation>
+        <translation>نسخ IP:المنفذ</translation>
     </message>
 </context>
 <context>
@@ -8770,8 +8783,8 @@ Check the Execution Log for errors.</source>
     </message>
     <message>
         <location filename="../gui/properties/peersadditiondialog.cpp" line="79"/>
-        <source>The peer &apos;%1&apos; is invalid.</source>
-        <translation>القرين &apos;%1&apos; غير صالح.</translation>
+        <source>The peer '%1' is invalid.</source>
+        <translation>القرين '%1' غير صالح.</translation>
     </message>
 </context>
 <context>
@@ -8792,7 +8805,7 @@ Check the Execution Log for errors.</source>
     <message>
         <location filename="../gui/properties/piecesbar.cpp" line="291"/>
         <source>Files in this piece:</source>
-        <translation>الملفات في هذا الجزء:</translation>
+        <translation>الملفات في هذه القطعة:</translation>
     </message>
     <message>
         <location filename="../gui/properties/piecesbar.cpp" line="293"/>
@@ -8820,22 +8833,22 @@ Check the Execution Log for errors.</source>
     <message>
         <location filename="../base/plugins/plugin.cpp" line="60"/>
         <source>Timed out.</source>
-        <translation type="unfinished"></translation>
+        <translation>انتهت المهلة.</translation>
     </message>
     <message>
         <location filename="../base/plugins/plugin.cpp" line="74"/>
         <source>Failed to allocate Lua state.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تخصيص حالة Lua.</translation>
     </message>
     <message>
         <location filename="../base/plugins/plugin.cpp" line="132"/>
         <source>Plugin name is missing or invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الملحق مفقود أو غير صالح.</translation>
     </message>
     <message>
         <location filename="../base/plugins/plugin.cpp" line="140"/>
         <source>Plugin version is missing or invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>إصدار الملحق مفقود أو غير صالح.</translation>
     </message>
 </context>
 <context>
@@ -8865,12 +8878,12 @@ Check the Execution Log for errors.</source>
         <translation type="vanished">مُفعّل</translation>
     </message>
     <message>
-        <source>Warning: Be sure to comply with your country&apos;s copyright laws when downloading torrents from any of these search engines.</source>
+        <source>Warning: Be sure to comply with your country's copyright laws when downloading torrents from any of these search engines.</source>
         <translation type="vanished">تحذير: تأكد من الامتثال لقوانين حقوق الطبع والنشر في بلدك عند تنزيل التورنت من أي من محركات البحث هذه.</translation>
     </message>
     <message>
-        <source>You can get new search engine plugins here: &lt;a href=&quot;https://plugins.qbittorrent.org&quot;&gt;https://plugins.qbittorrent.org&lt;/a&gt;</source>
-        <translation type="vanished">يمكنك الحصول على المكونات الإضافية الجديدة لمحرك البحث هنا: &lt;a href=&quot;https://plugins.qbittorrent.org&quot;&gt;https://plugins.qbittorrent.org&lt;/a&gt;</translation>
+        <source>You can get new search engine plugins here: &lt;a href="https://plugins.qbittorrent.org"&gt;https://plugins.qbittorrent.org&lt;/a&gt;</source>
+        <translation type="vanished">يمكنك الحصول على المكونات الإضافية الجديدة لمحرك البحث هنا: &lt;a href="https://plugins.qbittorrent.org"&gt;https://plugins.qbittorrent.org&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Install a new one</source>
@@ -8935,7 +8948,7 @@ Those plugins were disabled.</source>
         <translation type="vanished">رابط غير صالح</translation>
     </message>
     <message>
-        <source>The link doesn&apos;t seem to point to a search engine plugin.</source>
+        <source>The link doesn't seem to point to a search engine plugin.</source>
         <translation type="vanished">الرابط لا يبدو أنه يشير إلى مُلحقة محرك بحث.</translation>
     </message>
     <message>
@@ -8951,7 +8964,7 @@ Those plugins were disabled.</source>
         <translation type="vanished">جميع ملحقاتك محدّثة.</translation>
     </message>
     <message>
-        <source>Sorry, couldn&apos;t check for plugin updates. %1</source>
+        <source>Sorry, couldn't check for plugin updates. %1</source>
         <translation type="vanished">آسف ، لا يمكن التحقق من وجود تحديثات للملحقات. %1</translation>
     </message>
     <message>
@@ -8959,12 +8972,12 @@ Those plugins were disabled.</source>
         <translation type="vanished">تثبيت ملحقات البحث</translation>
     </message>
     <message>
-        <source>Couldn&apos;t install &quot;%1&quot; search engine plugin. %2</source>
-        <translation type="vanished">تعذر تثبيت &quot;%1&quot; المكون الإضافي لمحرك البحث. %2</translation>
+        <source>Couldn't install "%1" search engine plugin. %2</source>
+        <translation type="vanished">تعذر تثبيت "%1" المكون الإضافي لمحرك البحث. %2</translation>
     </message>
     <message>
-        <source>Couldn&apos;t update &quot;%1&quot; search engine plugin. %2</source>
-        <translation type="vanished">تعذر تحديث &quot;%1&quot; المكون الإضافي لمحرك البحث. %2</translation>
+        <source>Couldn't update "%1" search engine plugin. %2</source>
+        <translation type="vanished">تعذر تحديث "%1" المكون الإضافي لمحرك البحث. %2</translation>
     </message>
 </context>
 <context>
@@ -8991,68 +9004,68 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="17"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>الملحقات</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="29"/>
         <source>Installed plugins:</source>
-        <translation type="unfinished"></translation>
+        <translation>الملحقات المثبتة:</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="52"/>
         <source>ID</source>
-        <translation type="unfinished"></translation>
+        <translation>المعرّف</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="57"/>
         <source>Name</source>
-        <translation type="unfinished">الاسم</translation>
+        <translation>الاسم</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="62"/>
         <source>Version</source>
-        <translation type="unfinished">الإصدار</translation>
+        <translation>الإصدار</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="67"/>
         <source>Invocable</source>
-        <translation type="unfinished"></translation>
+        <translation>قابل للاستدعاء</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="70"/>
-        <source>Plugin provides &apos;invoke&apos; function that is called when user triggers corresponding plugin action from &apos;Plugins&apos; menu.</source>
-        <translation type="unfinished"></translation>
+        <source>Plugin provides 'invoke' function that is called when user triggers corresponding plugin action from 'Plugins' menu.</source>
+        <translation>يوفر الملحق دالة 'invoke' التي تُستدعى عندما يشغّل المستخدم إجراء الملحق المقابل من قائمة "الملحقات".</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="75"/>
         <location filename="../gui/plugins/pluginsdialog.ui" line="117"/>
         <source>Enabled</source>
-        <translation type="unfinished">مُفعّل</translation>
+        <translation>مفعّل</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="98"/>
         <source>Install/Update plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>تثبيت/تحديث الملحقات</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="105"/>
         <source>Close</source>
-        <translation type="unfinished">أغلق</translation>
+        <translation>إغلاق</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.ui" line="122"/>
         <source>Uninstall</source>
-        <translation type="unfinished">إلغاء التثبيت</translation>
+        <translation>إلغاء التثبيت</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="143"/>
         <source>Select plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر الملحقات</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="144"/>
         <source>qBittorrent plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>ملحق qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="213"/>
@@ -9061,7 +9074,7 @@ Those plugins were disabled.</source>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="281"/>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="391"/>
         <source>Yes</source>
-        <translation type="unfinished">نعم</translation>
+        <translation>نعم</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="218"/>
@@ -9070,58 +9083,61 @@ Those plugins were disabled.</source>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="281"/>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="396"/>
         <source>No</source>
-        <translation type="unfinished">لا</translation>
+        <translation>لا</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="314"/>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="323"/>
         <source>Plugin install</source>
-        <translation type="unfinished"></translation>
+        <translation>تثبيت الملحق</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="314"/>
-        <source>Plugin &apos;%1&apos; installed.</source>
-        <translation type="unfinished"></translation>
+        <source>Plugin '%1' installed.</source>
+        <translation>تم تثبيت الملحق '%1'.</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="324"/>
-        <source>Couldn&apos;t install plugin from file &apos;%1&apos;.
+        <source>Couldn't install plugin from file '%1'.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر تثبيت الملحق من الملف '%1'.
+%2</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="335"/>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="346"/>
         <source>Plugin update</source>
-        <translation type="unfinished"></translation>
+        <translation>تحديث الملحق</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="335"/>
-        <source>Plugin &apos;%1&apos; updated to version %2.</source>
-        <translation type="unfinished"></translation>
+        <source>Plugin '%1' updated to version %2.</source>
+        <translation>تم تحديث الملحق '%1' إلى الإصدار %2.</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="347"/>
-        <source>Couldn&apos;t update plugin &apos;%1&apos; from file &apos;%2&apos;.
+        <source>Couldn't update plugin '%1' from file '%2'.
 %3</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر تحديث الملحق '%1' من الملف '%2'.
+%3</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="362"/>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="377"/>
         <source>Plugin uninstall</source>
-        <translation type="unfinished"></translation>
+        <translation>إلغاء تثبيت الملحق</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="362"/>
-        <source>Plugin &apos;%1&apos; uninstalled.</source>
-        <translation type="unfinished"></translation>
+        <source>Plugin '%1' uninstalled.</source>
+        <translation>تم إلغاء تثبيت الملحق '%1'.</translation>
     </message>
     <message>
         <location filename="../gui/plugins/pluginsdialog.cpp" line="378"/>
-        <source>Failed to uninstall plugin &apos;%1&apos;.
+        <source>Failed to uninstall plugin '%1'.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل إلغاء تثبيت الملحق '%1'.
+%2</translation>
     </message>
 </context>
 <context>
@@ -9129,27 +9145,27 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="119"/>
         <source>Failed to load plugins configuration. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تحميل إعدادات الملحقات. %1</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="127"/>
-        <source>Failed to parse plugins configuration from %1. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to parse plugins configuration from %1. Error: "%2"</source>
+        <translation>فشل تحليل إعدادات الملحقات من %1. الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="134"/>
-        <source>Failed to load plugins configuration from %1. Error: &quot;Invalid data format.&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to load plugins configuration from %1. Error: "Invalid data format."</source>
+        <translation>فشل تحميل إعدادات الملحقات من %1. الخطأ: "تنسيق بيانات غير صالح."</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="162"/>
-        <source>Couldn&apos;t store plugins configuration to %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't store plugins configuration to %1. Error: %2</source>
+        <translation>تعذر تخزين إعدادات الملحقات في %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="208"/>
-        <source>&apos;%1&apos; is invalid plugin path. An absolute path is expected.</source>
-        <translation type="unfinished"></translation>
+        <source>'%1' is invalid plugin path. An absolute path is expected.</source>
+        <translation>'%1' مسار ملحق غير صالح. يجب أن يكون مسارًا مطلقًا.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="209"/>
@@ -9157,102 +9173,102 @@ Those plugins were disabled.</source>
         <location filename="../base/plugins/pluginsengine.cpp" line="246"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="296"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="314"/>
-        <source>Couldn&apos;t install plugin. File: %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't install plugin. File: %1. Reason: %2</source>
+        <translation>تعذر تثبيت الملحق. الملف: %1. السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="216"/>
-        <source>&apos;%1&apos; is already scheduled to install.</source>
-        <translation type="unfinished"></translation>
+        <source>'%1' is already scheduled to install.</source>
+        <translation>تمت جدولة تثبيت '%1' بالفعل.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="270"/>
-        <source>The same version of plugin &apos;%1&apos; is already installed.</source>
-        <translation type="unfinished"></translation>
+        <source>The same version of plugin '%1' is already installed.</source>
+        <translation>نفس إصدار الملحق '%1' مثبت بالفعل.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="271"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="279"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="291"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="309"/>
-        <source>Couldn&apos;t update plugin. File: %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't update plugin. File: %1. Reason: %2</source>
+        <translation>تعذر تحديث الملحق. الملف: %1. السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="278"/>
-        <source>The newest version of plugin &apos;%1&apos; is already installed.</source>
-        <translation type="unfinished"></translation>
+        <source>The newest version of plugin '%1' is already installed.</source>
+        <translation>أحدث إصدار من الملحق '%1' مثبت بالفعل.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="287"/>
-        <source>Couldn&apos;t remove file &apos;%1&apos;.</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't remove file '%1'.</source>
+        <translation>تعذرت إزالة الملف '%1'.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="305"/>
-        <source>Couldn&apos;t copy file &apos;%1&apos; to plugins directory.</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't copy file '%1' to plugins directory.</source>
+        <translation>تعذر نسخ الملف '%1' إلى دليل الملحقات.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="328"/>
         <source>Updated plugin. ID: %1. Version: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تحديث الملحق. المعرّف: %1. الإصدار: %2.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="333"/>
         <source>Installed plugin. ID: %1. Version: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تثبيت الملحق. المعرّف: %1. الإصدار: %2.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="344"/>
-        <source>Plugin &apos;%1&apos; is not installed.</source>
-        <translation type="unfinished"></translation>
+        <source>Plugin '%1' is not installed.</source>
+        <translation>الملحق '%1' غير مثبت.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="345"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="353"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="389"/>
-        <source>Couldn&apos;t uninstall plugin. ID: %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't uninstall plugin. ID: %1. Reason: %2</source>
+        <translation>تعذر إلغاء تثبيت الملحق. المعرّف: %1. السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="352"/>
-        <source>Plugin &apos;%1&apos; is already scheduled to uninstall.</source>
-        <translation type="unfinished"></translation>
+        <source>Plugin '%1' is already scheduled to uninstall.</source>
+        <translation>تمت جدولة إلغاء تثبيت الملحق '%1' بالفعل.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="382"/>
         <source>Uninstalled plugin. ID: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم إلغاء تثبيت الملحق. المعرّف: %1.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="406"/>
         <source>Loaded plugin. ID: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تحميل الملحق. المعرّف: %1.</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="410"/>
-        <source>Couldn&apos;t load plugin. File: %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't load plugin. File: %1. Reason: %2</source>
+        <translation>تعذر تحميل الملحق. الملف: %1. السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/plugins/pluginsengine.cpp" line="479"/>
         <location filename="../base/plugins/pluginsengine.cpp" line="517"/>
         <source>Failed to call the plugin. Plugin: %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل استدعاء الملحق. الملحق: %1. السبب: %2</translation>
     </message>
 </context>
 <context>
     <name>PreviewSelectDialog</name>
     <message>
         <location filename="../gui/previewselectdialog.cpp" line="64"/>
-        <source>The following files from torrent &quot;%1&quot; support previewing, please select one of them:</source>
-        <translation>الملفات التالية من التورنت &quot;%1&quot; تدعم المعاينة ، يرجى تحديد واحد منهم:</translation>
+        <source>The following files from torrent "%1" support previewing, please select one of them:</source>
+        <translation>الملفات التالية من التورنت "%1" تدعم المعاينة، يرجى تحديد أحدها:</translation>
     </message>
     <message>
         <location filename="../gui/previewselectdialog.cpp" line="67"/>
         <source>Preview</source>
-        <translation>الاستعراض</translation>
+        <translation>معاينة</translation>
     </message>
     <message>
         <location filename="../gui/previewselectdialog.cpp" line="75"/>
@@ -9274,8 +9290,8 @@ Those plugins were disabled.</source>
         <translation type="vanished">لايمكن الاستعراض</translation>
     </message>
     <message>
-        <source>Sorry, we can&apos;t preview this file: &quot;%1&quot;.</source>
-        <translation type="vanished">عذرًا ، لا يمكننا معاينة هذا الملف: &quot;%1&quot;.</translation>
+        <source>Sorry, we can't preview this file: "%1".</source>
+        <translation type="vanished">عذرًا ، لا يمكننا معاينة هذا الملف: "%1".</translation>
     </message>
     <message>
         <location filename="../gui/previewselectdialog.cpp" line="144"/>
@@ -9285,7 +9301,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/previewselectdialog.cpp" line="152"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation>قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
     <message>
         <location filename="../gui/previewselectdialog.ui" line="14"/>
@@ -9312,12 +9328,12 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../gui/fspathedit_p.cpp" line="311"/>
-        <source>Don&apos;t have read permission to path</source>
+        <source>Don't have read permission to path</source>
         <translation>ليس لديك إذن القراءة للمسار</translation>
     </message>
     <message>
         <location filename="../gui/fspathedit_p.cpp" line="313"/>
-        <source>Don&apos;t have write permission to path</source>
+        <source>Don't have write permission to path</source>
         <translation>ليس لديك إذن الكتابة إلى المسار</translation>
     </message>
 </context>
@@ -9325,8 +9341,8 @@ Those plugins were disabled.</source>
     <name>ProgramUpdater</name>
     <message>
         <location filename="../gui/programupdater.cpp" line="111"/>
-        <source>Failed to download the program update info. URL: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to download the program update info. URL: "%1". Error: "%2"</source>
+        <translation>فشل تنزيل معلومات تحديث البرنامج. الرابط: "%1". الخطأ: "%2"</translation>
     </message>
 </context>
 <context>
@@ -9367,7 +9383,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="262"/>
         <source>Downloaded:</source>
-        <translation>تم تنزيل:</translation>
+        <translation>المنزّل:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="117"/>
@@ -9388,7 +9404,7 @@ Those plugins were disabled.</source>
         <location filename="../gui/properties/propertieswidget.ui" line="175"/>
         <source>Time Active:</source>
         <extracomment>Time (duration) the torrent is active (not stopped)</extracomment>
-        <translation>فترة النشاط</translation>
+        <translation>مدة النشاط:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="204"/>
@@ -9398,7 +9414,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="291"/>
         <source>Uploaded:</source>
-        <translation>تم رفع:</translation>
+        <translation>المرفوع:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="320"/>
@@ -9433,7 +9449,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="494"/>
         <source>Wasted:</source>
-        <translation>تم تضييع:</translation>
+        <translation>المهدر:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="233"/>
@@ -9448,12 +9464,12 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="866"/>
         <source>Info Hash v1:</source>
-        <translation>معلومات التحقق من البيانات (الهاش) الإصدار 1:</translation>
+        <translation>تجزئة المعلومات v1:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="898"/>
         <source>Info Hash v2:</source>
-        <translation>معلومات التحقق من البيانات (الهاش) الإصدار 2:</translation>
+        <translation>تجزئة المعلومات v2:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="965"/>
@@ -9463,12 +9479,12 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="1125"/>
         <source>Select All</source>
-        <translation>اختيار الكل</translation>
+        <translation>تحديد الكل</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="1132"/>
         <source>Select None</source>
-        <translation>اختيار لا شئ</translation>
+        <translation>إلغاء تحديد الكل</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="523"/>
@@ -9483,18 +9499,18 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="581"/>
         <source>Last Seen Complete:</source>
-        <translation>آخر إكمال شوهِد في:</translation>
+        <translation>آخر ظهور مكتملًا:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="610"/>
         <location filename="../gui/properties/propertieswidget.ui" line="629"/>
         <source>Ratio / Time Active (in months), indicates how popular the torrent is</source>
-        <translation type="unfinished"></translation>
+        <translation>نسبة المشاركة / مدة النشاط (بالأشهر)، تشير إلى مدى شعبية التورنت</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="613"/>
         <source>Popularity:</source>
-        <translation type="unfinished"></translation>
+        <translation>الشعبية:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="660"/>
@@ -9509,22 +9525,22 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="718"/>
         <source>Created By:</source>
-        <translation>أنشئ باستخدام:</translation>
+        <translation>أنشأه:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="747"/>
         <source>Added On:</source>
-        <translation>تاريخ الإضافة:</translation>
+        <translation>أُضيف في:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="776"/>
         <source>Completed On:</source>
-        <translation>تاريخ الاكتمال:</translation>
+        <translation>اكتمل في:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="805"/>
         <source>Created On:</source>
-        <translation>تاريخ الإنشاء:</translation>
+        <translation>أُنشئ في:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.ui" line="834"/>
@@ -9551,7 +9567,7 @@ Those plugins were disabled.</source>
         <location filename="../gui/properties/propertieswidget.cpp" line="404"/>
         <location filename="../gui/properties/propertieswidget.cpp" line="407"/>
         <source>%1 (%2 this session)</source>
-        <translation>%1 (%2 هذه الجلسة)</translation>
+        <translation>%1 (%2 في هذه الجلسة)</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="319"/>
@@ -9574,7 +9590,7 @@ Those plugins were disabled.</source>
         <location filename="../gui/properties/propertieswidget.cpp" line="417"/>
         <source>%1 (seeded for %2)</source>
         <comment>e.g. 4m39s (seeded for 3m10s)</comment>
-        <translation>%1 (بذرت لـ %2)</translation>
+        <translation>%1 (تم البذر لمدة %2)</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="427"/>
@@ -9600,18 +9616,18 @@ Those plugins were disabled.</source>
         <location filename="../gui/properties/propertieswidget.cpp" line="611"/>
         <source>Add web seed</source>
         <comment>Add HTTP source</comment>
-        <translation type="unfinished"></translation>
+        <translation>إضافة بذرة ويب</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="612"/>
         <source>Add web seed:</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة بذرة ويب:</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="618"/>
         <location filename="../gui/properties/propertieswidget.cpp" line="671"/>
         <source>This web seed is already in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>بذرة الويب هذه موجودة في القائمة بالفعل.</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="82"/>
@@ -9621,22 +9637,22 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="548"/>
         <source>Add web seed...</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة بذرة ويب...</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="552"/>
         <source>Remove web seed</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة بذرة الويب</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="555"/>
         <source>Copy web seed URL</source>
-        <translation type="unfinished"></translation>
+        <translation>نسخ رابط بذرة الويب</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="557"/>
         <source>Edit web seed URL...</source>
-        <translation type="unfinished"></translation>
+        <translation>تحرير رابط بذرة الويب...</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="597"/>
@@ -9651,12 +9667,12 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="663"/>
         <source>Web seed editing</source>
-        <translation>تعديل القرين عبر الويب</translation>
+        <translation>تحرير بذرة الويب</translation>
     </message>
     <message>
         <location filename="../gui/properties/propertieswidget.cpp" line="664"/>
         <source>Web seed URL:</source>
-        <translation>رابط القرين عبر الويب:</translation>
+        <translation>رابط بذرة الويب:</translation>
     </message>
 </context>
 <context>
@@ -9669,7 +9685,7 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/rss/rss_autodownloader.cpp" line="122"/>
-        <source>Couldn&apos;t save RSS AutoDownloader data in %1. Error: %2</source>
+        <source>Couldn't save RSS AutoDownloader data in %1. Error: %2</source>
         <translation>تعذر حفظ بيانات التنزيل التلقائي لـ RSS في %1. خطأ: %2</translation>
     </message>
     <message>
@@ -9679,22 +9695,22 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/rss/rss_autodownloader.cpp" line="498"/>
-        <source>RSS article &apos;%1&apos; is accepted by rule &apos;%2&apos;. Trying to add torrent...</source>
-        <translation>تم قبول مقالة RSS &apos;%1&apos; بواسطة القاعدة &apos;%2&apos;. جارِ محاولة إضافة تورنت...</translation>
+        <source>RSS article '%1' is accepted by rule '%2'. Trying to add torrent...</source>
+        <translation>تم قبول مقالة RSS '%1' بواسطة القاعدة '%2'. جارِ محاولة إضافة تورنت...</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_autodownloader.cpp" line="504"/>
-        <source>Failed to add torrent from RSS article. Reason: unsupported torrent URL. Only HTTP(S) URLs, magnet URIs and info hashes are supported. Article: &quot;%1&quot;. URL: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to add torrent from RSS article. Reason: unsupported torrent URL. Only HTTP(S) URLs, magnet URIs and info hashes are supported. Article: "%1". URL: "%2"</source>
+        <translation>فشلت إضافة تورنت من مقالة RSS. السبب: رابط تورنت غير مدعوم. يتم دعم روابط HTTP(S) وروابط magnet وتجزئات المعلومات فقط. المقالة: "%1". الرابط: "%2"</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_autodownloader.cpp" line="543"/>
         <source>Failed to read RSS AutoDownloader rules. %1</source>
-        <translation>فشل في قراءة قواعد RSS AutoDownloader %1</translation>
+        <translation>فشل قراءة قواعد التنزيل التلقائي لـ RSS. %1</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_autodownloader.cpp" line="561"/>
-        <source>Couldn&apos;t load RSS AutoDownloader rules. Reason: %1</source>
+        <source>Couldn't load RSS AutoDownloader rules. Reason: %1</source>
         <translation>تعذر تحميل قواعد التنزيل التلقائي لـ RSS. السبب: %1</translation>
     </message>
 </context>
@@ -9702,23 +9718,23 @@ Those plugins were disabled.</source>
     <name>RSS::Feed</name>
     <message>
         <location filename="../base/rss/rss_feed.cpp" line="249"/>
-        <source>Failed to download RSS feed at &apos;%1&apos;. Reason: %2</source>
-        <translation>فشل تحميل موجز RSS في &apos;%1&apos;. السبب: %2</translation>
+        <source>Failed to download RSS feed at '%1'. Reason: %2</source>
+        <translation>فشل تحميل موجز RSS في '%1'. السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_feed.cpp" line="285"/>
-        <source>RSS feed at &apos;%1&apos; updated. Added %2 new articles.</source>
-        <translation>تم تحديث موجز RSS في &apos;%1&apos;. تمت إضافة %2 مقالة جديدة.</translation>
+        <source>RSS feed at '%1' updated. Added %2 new articles.</source>
+        <translation>تم تحديث موجز RSS في '%1'. تمت إضافة %2 مقالة جديدة.</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_feed.cpp" line="282"/>
-        <source>Failed to parse RSS feed at &apos;%1&apos;. Reason: %2</source>
-        <translation>فشل تحليل موجز RSS في &apos;%1&apos;. السبب: %2</translation>
+        <source>Failed to parse RSS feed at '%1'. Reason: %2</source>
+        <translation>فشل تحليل موجز RSS في '%1'. السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_feed.cpp" line="236"/>
-        <source>RSS feed at &apos;%1&apos; is successfully downloaded. Starting to parse it.</source>
-        <translation>تم تحميل موجز RSS في &apos;%1&apos; بنجاح. البدء في تحليلها.</translation>
+        <source>RSS feed at '%1' is successfully downloaded. Starting to parse it.</source>
+        <translation>تم تحميل موجز RSS في '%1' بنجاح. البدء في تحليلها.</translation>
     </message>
 </context>
 <context>
@@ -9730,23 +9746,23 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/rss/feed_serializer.cpp" line="79"/>
-        <source>Failed to save RSS feed in &apos;%1&apos;, Reason: %2</source>
-        <translation>فشل حفظ موجز RSS في &apos;%1&apos;، السبب: %2</translation>
+        <source>Failed to save RSS feed in '%1', Reason: %2</source>
+        <translation>فشل حفظ موجز RSS في '%1'، السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/rss/feed_serializer.cpp" line="90"/>
-        <source>Couldn&apos;t parse RSS Session data. Error: %1</source>
+        <source>Couldn't parse RSS Session data. Error: %1</source>
         <translation>تعذر تحليل بيانات جلسة RSS. خطأ: %1</translation>
     </message>
     <message>
         <location filename="../base/rss/feed_serializer.cpp" line="97"/>
-        <source>Couldn&apos;t load RSS Session data. Invalid data format.</source>
+        <source>Couldn't load RSS Session data. Invalid data format.</source>
         <translation>تعذر تحميل بيانات جلسة RSS. تنسيق البيانات غير صالح.</translation>
     </message>
     <message>
         <location filename="../base/rss/feed_serializer.cpp" line="109"/>
-        <source>Couldn&apos;t load RSS article &apos;%1#%2&apos;. Invalid data format.</source>
-        <translation>تعذر تحميل مقالة RSS &apos;&apos;%1#%2&apos;. تنسيق البيانات غير صالح.</translation>
+        <source>Couldn't load RSS article '%1#%2'. Invalid data format.</source>
+        <translation>تعذر تحميل مقالة RSS ''%1#%2'. تنسيق البيانات غير صالح.</translation>
     </message>
 </context>
 <context>
@@ -9766,13 +9782,13 @@ Those plugins were disabled.</source>
     <name>RSS::Session</name>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="80"/>
-        <source>Couldn&apos;t save RSS session configuration. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>تعذر حفظ تضبيط جلسة RSS. الملف: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>Couldn't save RSS session configuration. File: "%1". Error: "%2"</source>
+        <translation>تعذر حفظ إعدادات جلسة RSS. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="89"/>
-        <source>Couldn&apos;t save RSS session data. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>تعذر حفظ بيانات جلسة RSS. الملف: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>Couldn't save RSS session data. File: "%1". Error: "%2"</source>
+        <translation>تعذر حفظ بيانات جلسة RSS. الملف: "%1". خطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="157"/>
@@ -9782,7 +9798,7 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="177"/>
-        <source>Feed doesn&apos;t exist: %1.</source>
+        <source>Feed doesn't exist: %1.</source>
         <translation>الموجز غير موجود: %1.</translation>
     </message>
     <message>
@@ -9793,13 +9809,13 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="208"/>
         <location filename="../base/rss/rss_session.cpp" line="251"/>
-        <source>Item doesn&apos;t exist: %1.</source>
+        <source>Item doesn't exist: %1.</source>
         <translation>العنصر غير موجود: %1.</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="224"/>
-        <source>Can&apos;t move a folder into itself or its subfolders.</source>
-        <translation type="unfinished"></translation>
+        <source>Can't move a folder into itself or its subfolders.</source>
+        <translation>لا يمكن نقل مجلد إلى داخله أو إلى أحد مجلداته الفرعية.</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="247"/>
@@ -9813,33 +9829,33 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="296"/>
-        <source>Failed to parse RSS session data. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>فشل في تحليل بيانات جلسة RSS. الملف: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>Failed to parse RSS session data. File: "%1". Error: "%2"</source>
+        <translation>فشل في تحليل بيانات جلسة RSS. الملف: "%1". خطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="303"/>
-        <source>Failed to load RSS session data. File: &quot;%1&quot;. Error: &quot;Invalid data format.&quot;</source>
-        <translation>فشل تحميل بيانات جلسة RSS. الملف: &quot;%1&quot;. خطأ: &quot;تنسيق البيانات غير صالح.&quot;</translation>
+        <source>Failed to load RSS session data. File: "%1". Error: "Invalid data format."</source>
+        <translation>فشل تحميل بيانات جلسة RSS. الملف: "%1". خطأ: "تنسيق البيانات غير صالح."</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="334"/>
-        <source>Couldn&apos;t load RSS feed. Feed: &quot;%1&quot;. Reason: URL is required.</source>
-        <translation>تعذر تحميل موجز RSS. موجز: &quot;%1&quot;. السبب: عنوان URL مطلوب.</translation>
+        <source>Couldn't load RSS feed. Feed: "%1". Reason: URL is required.</source>
+        <translation>تعذر تحميل موجز RSS. موجز: "%1". السبب: عنوان URL مطلوب.</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="345"/>
-        <source>Couldn&apos;t load RSS feed. Feed: &quot;%1&quot;. Reason: UID is invalid.</source>
-        <translation>تعذر تحميل موجز RSS. موجز: &quot;%1&quot;. السبب: UID غير صالح.</translation>
+        <source>Couldn't load RSS feed. Feed: "%1". Reason: UID is invalid.</source>
+        <translation>تعذر تحميل موجز RSS. موجز: "%1". السبب: UID غير صالح.</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="352"/>
-        <source>Duplicate RSS feed found. UID: &quot;%1&quot;. Error: Configuration seems to be corrupted.</source>
-        <translation>تم العثور على موجز RSS مكرر .UID المعرف الفريد : &quot;%1&quot;. خطأ: يبدو أن التضبيط تالف.</translation>
+        <source>Duplicate RSS feed found. UID: "%1". Error: Configuration seems to be corrupted.</source>
+        <translation>تم العثور على موجز RSS مكرر .UID المعرف الفريد : "%1". خطأ: يبدو أن الإعدادات تالف.</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="376"/>
-        <source>Couldn&apos;t load RSS item. Item: &quot;%1&quot;. Invalid data format.</source>
-        <translation>تعذر تحميل عنصر RSS. البند 1&quot;. تنسيق البيانات غير صالح.</translation>
+        <source>Couldn't load RSS item. Item: "%1". Invalid data format.</source>
+        <translation>تعذر تحميل عنصر RSS. البند 1". تنسيق البيانات غير صالح.</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="390"/>
@@ -9848,13 +9864,13 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="411"/>
-        <source>Failed to add RSS folder item. Reason: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to add RSS folder item. Reason: "%1"</source>
+        <translation>فشل إضافة عنصر مجلد RSS. السبب: "%1"</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="418"/>
-        <source>Failed to add RSS feed item. Reason: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to add RSS feed item. Reason: "%1"</source>
+        <translation>فشل إضافة عنصر خلاصة RSS. السبب: "%1"</translation>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="432"/>
@@ -9868,7 +9884,7 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/rss/rss_session.cpp" line="440"/>
-        <source>Parent folder doesn&apos;t exist: %1.</source>
+        <source>Parent folder doesn't exist: %1.</source>
         <translation>المجلد الأصلي غير موجود: %1.</translation>
     </message>
 </context>
@@ -9876,18 +9892,18 @@ Those plugins were disabled.</source>
     <name>RSSController</name>
     <message>
         <location filename="../webui/api/rsscontroller.cpp" line="94"/>
-        <source>Invalid &apos;refreshInterval&apos; value</source>
-        <translation type="unfinished"></translation>
+        <source>Invalid 'refreshInterval' value</source>
+        <translation>قيمة 'refreshInterval' غير صالحة</translation>
     </message>
     <message>
         <location filename="../webui/api/rsscontroller.cpp" line="99"/>
-        <source>Feed doesn&apos;t exist: %1.</source>
+        <source>Feed doesn't exist: %1.</source>
         <translation>الموجز غير موجود: %1.</translation>
     </message>
     <message>
         <location filename="../webui/api/rsscontroller.cpp" line="201"/>
         <source>Exactly one rules file is required</source>
-        <translation type="unfinished"></translation>
+        <translation>مطلوب ملف قواعد واحد بالضبط</translation>
     </message>
 </context>
 <context>
@@ -9895,7 +9911,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/rss/rssfeeddialog.ui" line="14"/>
         <source>RSS Feed Options</source>
-        <translation type="unfinished"></translation>
+        <translation>خيارات خلاصة RSS</translation>
     </message>
     <message>
         <location filename="../gui/rss/rssfeeddialog.ui" line="22"/>
@@ -9905,7 +9921,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/rss/rssfeeddialog.ui" line="32"/>
         <source>Refresh interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>فترة التحديث:</translation>
     </message>
     <message>
         <location filename="../gui/rss/rssfeeddialog.cpp" line="43"/>
@@ -9915,7 +9931,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/rss/rssfeeddialog.cpp" line="44"/>
         <source>Default</source>
-        <translation>إهمال</translation>
+        <translation>افتراضي</translation>
     </message>
 </context>
 <context>
@@ -9931,8 +9947,8 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.ui" line="28"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;#&quot;&gt;&lt;span style=&quot; text-decoration: none; color:#ff0000;&quot;&gt;Fetching of RSS feeds is disabled now! You can enable it in application settings.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href="#"&gt;&lt;span style=" text-decoration: none; color:#ff0000;"&gt;Fetching of RSS feeds is disabled now! You can enable it in application settings.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href="#"&gt;&lt;span style=" text-decoration: none; color:#ff0000;"&gt;جلب خلاصات RSS معطّل الآن! يمكنك تفعيله من إعدادات التطبيق.&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.ui" line="40"/>
@@ -9980,7 +9996,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/rss/rsswidget.ui" line="142"/>
         <source>Rename</source>
-        <translation>إعادة التسمية</translation>
+        <translation>إعادة تسمية</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.ui" line="147"/>
@@ -10022,12 +10038,12 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/rss/rsswidget.ui" line="196"/>
         <source>Feed options...</source>
-        <translation type="unfinished"></translation>
+        <translation>خيارات الخلاصة...</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="137"/>
         <source>Filter feed items...</source>
-        <translation type="unfinished"></translation>
+        <translation>تصفية عناصر الخلاصة...</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="312"/>
@@ -10056,38 +10072,41 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="519"/>
-        <source>Blocked opening RSS article URL. URL pointing to local file might be malicious behaviour. Article: &quot;%1&quot;. URL: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Blocked opening RSS article URL. URL pointing to local file might be malicious behaviour. Article: "%1". URL: "%2".</source>
+        <translation>تم حظر فتح رابط مقالة RSS. قد يكون الرابط المؤدي إلى ملف محلي سلوكًا ضارًا. المقالة: "%1". الرابط: "%2".</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="530"/>
         <source>Blocked opening RSS article URL. The following article URL is pointing to local file and it may be malicious behaviour:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تم حظر فتح رابط مقالة RSS. رابط المقالة التالي يشير إلى ملف محلي وقد يكون سلوكًا ضارًا:
+%1</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="487"/>
         <location filename="../gui/rss/rsswidget.cpp" line="532"/>
         <location filename="../gui/rss/rsswidget.cpp" line="539"/>
         <source>There are %1 more articles with the same issue.</source>
-        <translation type="unfinished"></translation>
+        <translation>هناك %1 مقالة أخرى تواجه المشكلة نفسها.</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="473"/>
-        <source>Blocked adding torrent from RSS article. Unsupported torrent URL. Only HTTP(S) URLs, magnet URIs and info hashes are supported. Article: &quot;%1&quot;. URL: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Blocked adding torrent from RSS article. Unsupported torrent URL. Only HTTP(S) URLs, magnet URIs and info hashes are supported. Article: "%1". URL: "%2".</source>
+        <translation>تم حظر إضافة تورنت من مقالة RSS. رابط تورنت غير مدعوم. يتم دعم روابط HTTP(S) وروابط magnet وتجزئات المعلومات فقط. المقالة: "%1". الرابط: "%2".</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="485"/>
         <source>Blocked adding torrent from RSS article. The following article has an unsupported torrent URL and it may be malicious behaviour:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تم حظر إضافة تورنت من مقالة RSS. تحتوي المقالة التالية على رابط تورنت غير مدعوم وقد يكون سلوكًا ضارًا:
+%1</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="537"/>
         <source>The following article has no news URL provided:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>المقالة التالية لا تحتوي على رابط خبر:
+%1</translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="559"/>
@@ -10112,7 +10131,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="749"/>
         <source>Feed: </source>
-        <translation type="unfinished"></translation>
+        <translation>الخلاصة: </translation>
     </message>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="751"/>
@@ -10122,7 +10141,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/rss/rsswidget.cpp" line="753"/>
         <source>Open link</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح الرابط</translation>
     </message>
 </context>
 <context>
@@ -10130,7 +10149,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../webui/api/searchcontroller.cpp" line="105"/>
         <source>Python must be installed to use the Search Engine.</source>
-        <translation>يجب تثبيت &quot;بيثون&quot;  لاستخدام محرك البحث.</translation>
+        <translation>يجب تثبيت "بيثون"  لاستخدام محرك البحث.</translation>
     </message>
     <message>
         <source>Unable to create more than %1 concurrent searches.</source>
@@ -10167,8 +10186,8 @@ Those plugins were disabled.</source>
     <name>SearchDownloadHandler</name>
     <message>
         <location filename="../base/search/searchdownloadhandler.cpp" line="71"/>
-        <source>Error occurred when downloading torrent via search engine. Engine: &quot;%1&quot;. URL: &quot;%2&quot;. Error: &quot;%3&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Error occurred when downloading torrent via search engine. Engine: "%1". URL: "%2". Error: "%3".</source>
+        <translation>حدث خطأ أثناء تنزيل التورنت عبر محرك البحث. المحرك: "%1". الرابط: "%2". الخطأ: "%3".</translation>
     </message>
 </context>
 <context>
@@ -10176,42 +10195,42 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="71"/>
         <source>Process failed to start</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل بدء العملية</translation>
     </message>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="73"/>
         <source>Process crashed</source>
-        <translation type="unfinished"></translation>
+        <translation>تعطلت العملية</translation>
     </message>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="75"/>
         <source>Process timed out</source>
-        <translation type="unfinished"></translation>
+        <translation>انتهت مهلة العملية</translation>
     </message>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="77"/>
         <source>Process write error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ في الكتابة بالعملية</translation>
     </message>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="79"/>
         <source>Process read error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ في القراءة من العملية</translation>
     </message>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="81"/>
         <source>Process unknown error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ غير معروف في العملية</translation>
     </message>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="118"/>
-        <source>Search process failed. Search query: &quot;%1&quot;. Category: &quot;%2&quot;. Engines: &quot;%3&quot;. Error: &quot;%4&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Search process failed. Search query: "%1". Category: "%2". Engines: "%3". Error: "%4".</source>
+        <translation>فشلت عملية البحث. استعلام البحث: "%1". الفئة: "%2". المحركات: "%3". الخطأ: "%4".</translation>
     </message>
     <message>
         <location filename="../base/search/searchhandler.cpp" line="166"/>
-        <source>Error occurred in search engine. Search query: &quot;%1&quot;. Category: &quot;%2&quot;. Engines: &quot;%3&quot;. Error: &quot;%4&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Error occurred in search engine. Search query: "%1". Category: "%2". Engines: "%3". Error: "%4".</source>
+        <translation>حدث خطأ في محرك البحث. استعلام البحث: "%1". الفئة: "%2". المحركات: "%3". الخطأ: "%4".</translation>
     </message>
 </context>
 <context>
@@ -10219,27 +10238,27 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../webui/searchjobmanager.cpp" line="144"/>
         <source>Unable to create more than %1 concurrent searches.</source>
-        <translation type="unfinished">تعذر إنشاء أكثر من %1 عملية بحث متزامنة.</translation>
+        <translation>تعذر إنشاء أكثر من %1 عملية بحث متزامنة.</translation>
     </message>
     <message>
         <location filename="../webui/searchjobmanager.cpp" line="259"/>
-        <source>Failed to load WebUI search session. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to load WebUI search session. File: "%1". Error: "%2"</source>
+        <translation>فشل تحميل جلسة بحث WebUI. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../webui/searchjobmanager.cpp" line="269"/>
-        <source>Failed to parse WebUI search session. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to parse WebUI search session. File: "%1". Error: "%2"</source>
+        <translation>فشل تحليل جلسة بحث WebUI. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../webui/searchjobmanager.cpp" line="339"/>
-        <source>Failed to save WebUI search session. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to save WebUI search session. File: "%1". Error: "%2"</source>
+        <translation>فشل حفظ جلسة بحث WebUI. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../webui/searchjobmanager.cpp" line="376"/>
-        <source>Failed to save WebUI search results. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to save WebUI search results. File: "%1". Error: "%2"</source>
+        <translation>فشل حفظ نتائج بحث WebUI. الملف: "%1". الخطأ: "%2"</translation>
     </message>
 </context>
 <context>
@@ -10256,8 +10275,8 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.ui" line="46"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some search engines search in torrent description and in torrent file names too. Whether such results will be shown in the list below is controlled by this mode.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Everywhere &lt;/span&gt;disables filtering and shows everything returned by the search engines.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Torrent names only&lt;/span&gt; shows only torrents whose names match the search query.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تبحث بعض محركات البحث في وصف التورنت وفي أسماء ملفات التورنت أيضًا. يتحكم هذا الوضع في ما إذا كانت هذه النتائج ستظهر في القائمة أدناه.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;في كل مكان &lt;/span&gt;تعطيل التصفية ويعرض كل ما يتم إرجاعه بواسطة محركات البحث.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;أسماء التورنت فقط&lt;/span&gt;أعرض فقط التورنتات التي تتوافق أسمائها مع طلب البحث.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Some search engines search in torrent description and in torrent file names too. Whether such results will be shown in the list below is controlled by this mode.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Everywhere &lt;/span&gt;disables filtering and shows everything returned by the search engines.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Torrent names only&lt;/span&gt; shows only torrents whose names match the search query.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تبحث بعض محركات البحث في وصف التورنت وفي أسماء ملفات التورنت أيضًا. يتحكم هذا الوضع في ما إذا كانت هذه النتائج ستظهر في القائمة أدناه.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;في كل مكان &lt;/span&gt;تعطيل التصفية ويعرض كل ما يتم إرجاعه بواسطة محركات البحث.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;أسماء التورنت فقط&lt;/span&gt;أعرض فقط التورنتات التي تتوافق أسمائها مع طلب البحث.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.ui" line="69"/>
@@ -10333,7 +10352,7 @@ Those plugins were disabled.</source>
         <location filename="../gui/search/searchjobwidget.cpp" line="111"/>
         <source>Leechers</source>
         <comment>i.e: Number of partial sources</comment>
-        <translation>المحمِّلون</translation>
+        <translation>المُحمِّلون</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="169"/>
@@ -10342,29 +10361,30 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="350"/>
-        <source>Blocked opening search result description page URL. URL pointing to local file might be malicious behaviour. Name: &quot;%1&quot;. URL: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Blocked opening search result description page URL. URL pointing to local file might be malicious behaviour. Name: "%1". URL: "%2".</source>
+        <translation>تم حظر فتح رابط صفحة وصف نتيجة البحث. قد يكون الرابط المؤدي إلى ملف محلي سلوكًا ضارًا. الاسم: "%1". الرابط: "%2".</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="361"/>
         <source>Blocked opening search result description page URL. The following result URL is pointing to local file and it may be malicious behaviour:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تم حظر فتح رابط صفحة وصف نتيجة البحث. رابط النتيجة التالي يشير إلى ملف محلي وقد يكون سلوكًا ضارًا:
+%1</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="363"/>
         <source>There are %1 more results with the same issue.</source>
-        <translation type="unfinished"></translation>
+        <translation>هناك %1 نتيجة أخرى تواجه المشكلة نفسها.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="368"/>
-        <source>Entry &quot;%1&quot; has no description page URL provided.</source>
-        <translation type="unfinished"></translation>
+        <source>Entry "%1" has no description page URL provided.</source>
+        <translation>الإدخال "%1" لا يحتوي على رابط لصفحة الوصف.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="370"/>
         <source>There are %1 more entries with the same issue.</source>
-        <translation type="unfinished"></translation>
+        <translation>هناك %1 إدخالًا آخر يواجه المشكلة نفسها.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="451"/>
@@ -10460,12 +10480,12 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="114"/>
         <source>Published On</source>
-        <translation type="unfinished"></translation>
+        <translation>تاريخ النشر</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="594"/>
         <source>Column visibility</source>
-        <translation>وضوح العامود</translation>
+        <translation>إظهار الأعمدة</translation>
     </message>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="617"/>
@@ -10475,7 +10495,7 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/search/searchjobwidget.cpp" line="626"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation>قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
 </context>
 <context>
@@ -10549,23 +10569,23 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="263"/>
-        <source>Same or newer version of search plugin is already installed. Plugin name: &quot;%1&quot;. Current version: %2. Incoming version: %3</source>
-        <translation type="unfinished"></translation>
+        <source>Same or newer version of search plugin is already installed. Plugin name: "%1". Current version: %2. Incoming version: %3</source>
+        <translation>نفس إصدار ملحق البحث أو إصدار أحدث مثبت بالفعل. اسم الملحق: "%1". الإصدار الحالي: %2. الإصدار الوارد: %3</translation>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="300"/>
         <source>Search plugin installation failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل تثبيت ملحق البحث.</translation>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="317"/>
-        <source>Search plugin has been updated. Plugin name: &quot;%1&quot;. Version: %2.</source>
-        <translation type="unfinished"></translation>
+        <source>Search plugin has been updated. Plugin name: "%1". Version: %2.</source>
+        <translation>تم تحديث ملحق البحث. اسم الملحق: "%1". الإصدار: %2.</translation>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="324"/>
-        <source>Search plugin installation failed. Plugin name: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Search plugin installation failed. Plugin name: "%1"</source>
+        <translation>فشل تثبيت ملحق البحث. اسم الملحق: "%1"</translation>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="423"/>
@@ -10585,13 +10605,13 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="622"/>
-        <source>Error occurred when fetching search engine capabilities. Error: &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Error occurred when fetching search engine capabilities. Error: "%1".</source>
+        <translation>حدث خطأ أثناء جلب إمكانات محرك البحث. الخطأ: "%1".</translation>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="711"/>
-        <source>Plugin &quot;%1&quot; is outdated, updating to version %2</source>
-        <translation>الملحق &quot;%1&quot; قديم ، ويتم التحديث إلى الإصدار %2</translation>
+        <source>Plugin "%1" is outdated, updating to version %2</source>
+        <translation>الملحق "%1" قديم ، ويتم التحديث إلى الإصدار %2</translation>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="718"/>
@@ -10600,8 +10620,8 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../base/search/searchpluginmanager.cpp" line="761"/>
-        <source>Search plugin &apos;%1&apos; contains invalid version string (&apos;%2&apos;)</source>
-        <translation>يحتوي ملحق البحث &apos;%1&apos; على سلسلة إصدار غير صالح (&apos;%2&apos;)</translation>
+        <source>Search plugin '%1' contains invalid version string ('%2')</source>
+        <translation>يحتوي ملحق البحث '%1' على سلسلة إصدار غير صالح ('%2')</translation>
     </message>
 </context>
 <context>
@@ -10609,70 +10629,70 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="17"/>
         <source>Search plugins</source>
-        <translation type="unfinished">ملحقات البحث</translation>
+        <translation>ملحقات البحث</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="29"/>
         <source>Installed search plugins:</source>
-        <translation type="unfinished">ملحقات البحث المثبتة:</translation>
+        <translation>ملحقات البحث المثبتة:</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="52"/>
         <source>Name</source>
-        <translation type="unfinished">الاسم</translation>
+        <translation>الاسم</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="57"/>
         <source>Version</source>
-        <translation type="unfinished">الإصدار</translation>
+        <translation>الإصدار</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="62"/>
         <source>URL</source>
-        <translation type="unfinished"></translation>
+        <translation>الرابط</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="67"/>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="133"/>
         <source>Enabled</source>
-        <translation type="unfinished">مُفعّل</translation>
+        <translation>مفعّل</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="80"/>
-        <source>Warning: Be sure to comply with your country&apos;s copyright laws when downloading torrents from any of these search engines.</source>
-        <translation type="unfinished">تحذير: تأكد من الامتثال لقوانين حقوق الطبع والنشر في بلدك عند تنزيل التورنت من أي من محركات البحث هذه.</translation>
+        <source>Warning: Be sure to comply with your country's copyright laws when downloading torrents from any of these search engines.</source>
+        <translation>تحذير: تأكد من الامتثال لقوانين حقوق النشر في بلدك عند تنزيل التورنتات من أي من محركات البحث هذه.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="95"/>
-        <source>You can get new search engine plugins here: &lt;a href=&quot;https://plugins.qbittorrent.org&quot;&gt;https://plugins.qbittorrent.org&lt;/a&gt;</source>
-        <translation type="unfinished">يمكنك الحصول على المكونات الإضافية الجديدة لمحرك البحث هنا: &lt;a href=&quot;https://plugins.qbittorrent.org&quot;&gt;https://plugins.qbittorrent.org&lt;/a&gt;</translation>
+        <source>You can get new search engine plugins here: &lt;a href="https://plugins.qbittorrent.org"&gt;https://plugins.qbittorrent.org&lt;/a&gt;</source>
+        <translation>يمكنك الحصول على ملحقات محركات بحث جديدة هنا: &lt;a href="https://plugins.qbittorrent.org"&gt;https://plugins.qbittorrent.org&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="107"/>
         <source>Install a new one</source>
-        <translation type="unfinished">تثبيت واحد جديد</translation>
+        <translation>تثبيت ملحق جديد</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="114"/>
         <source>Check for updates</source>
-        <translation type="unfinished">تحقق من وجود تحديثات</translation>
+        <translation>التحقق من التحديثات</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="121"/>
         <source>Close</source>
-        <translation type="unfinished">أغلق</translation>
+        <translation>إغلاق</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.ui" line="138"/>
         <source>Uninstall</source>
-        <translation type="unfinished">إلغاء التثبيت</translation>
+        <translation>إلغاء التثبيت</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="163"/>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="253"/>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="318"/>
         <source>Yes</source>
-        <translation type="unfinished">نعم</translation>
+        <translation>نعم</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="168"/>
@@ -10680,39 +10700,39 @@ Those plugins were disabled.</source>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="258"/>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="323"/>
         <source>No</source>
-        <translation type="unfinished">لا</translation>
+        <translation>لا</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="197"/>
         <source>Resize columns</source>
-        <translation type="unfinished">تغيير حجم الأعمدة</translation>
+        <translation>تغيير حجم الأعمدة</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="205"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation type="unfinished">قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="238"/>
         <source>Uninstall warning</source>
-        <translation type="unfinished">تحذير إلغاء التثبيت</translation>
+        <translation>تحذير إلغاء التثبيت</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="238"/>
         <source>Some plugins could not be uninstalled because they are included in qBittorrent. Only the ones you added yourself can be uninstalled.
 Those plugins were disabled.</source>
-        <translation type="unfinished">لا يمكن إزالة بعض الملحقات التي تأتي مضمنة في كيوبت‎تورنت. يمكن إزالة الملحقات التي أضفتها بنفسك فقط.
-على كل حال، تم تعطيل هذه الملحقات.</translation>
+        <translation>تعذر إلغاء تثبيت بعض الملحقات لأنها مضمنة في qBittorrent. يمكن إلغاء تثبيت الملحقات التي أضفتها بنفسك فقط.
+تم تعطيل تلك الملحقات.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="240"/>
         <source>Uninstall success</source>
-        <translation type="unfinished">نجاح إلغاء التثبيت</translation>
+        <translation>نجح إلغاء التثبيت</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="240"/>
         <source>All selected plugins were uninstalled successfully</source>
-        <translation type="unfinished">تمت إزالة جميع الملحقات المحددةبنجاح</translation>
+        <translation>تم إلغاء تثبيت جميع الملحقات المحددة بنجاح</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="363"/>
@@ -10720,69 +10740,69 @@ Those plugins were disabled.</source>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="485"/>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="517"/>
         <source>Search plugin update</source>
-        <translation type="unfinished">تحديث ملحقات البحث</translation>
+        <translation>تحديث ملحق البحث</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="363"/>
         <source>Plugins installed or updated: %1</source>
-        <translation type="unfinished">تم تثبيت الملحقة أو تحديثها: %1</translation>
+        <translation>الملحقات المثبتة أو المحدثة: %1</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="385"/>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="393"/>
         <source>New search engine plugin URL</source>
-        <translation type="unfinished">رابط ملجق محرك بحث جديد</translation>
+        <translation>رابط ملحق محرك البحث الجديد</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="386"/>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="394"/>
         <source>URL:</source>
-        <translation type="unfinished">الرابط:</translation>
+        <translation>الرابط:</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="391"/>
         <source>Invalid link</source>
-        <translation type="unfinished">رابط غير صالح</translation>
+        <translation>رابط غير صالح</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="391"/>
-        <source>The link doesn&apos;t seem to point to a search engine plugin.</source>
-        <translation type="unfinished">الرابط لا يبدو أنه يشير إلى مُلحقة محرك بحث.</translation>
+        <source>The link doesn't seem to point to a search engine plugin.</source>
+        <translation>لا يبدو أن الرابط يشير إلى ملحق محرك بحث.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="408"/>
         <source>Select search plugins</source>
-        <translation type="unfinished">حدد ملحقات البحث</translation>
+        <translation>اختر ملحقات البحث</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="409"/>
         <source>qBittorrent search plugin</source>
-        <translation type="unfinished">ملحقة بحث كيوبت‎تورنت</translation>
+        <translation>ملحق بحث qBittorrent</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="470"/>
         <source>All your plugins are already up to date.</source>
-        <translation type="unfinished">جميع ملحقاتك محدّثة.</translation>
+        <translation>جميع ملحقاتك محدّثة بالفعل.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="485"/>
-        <source>Sorry, couldn&apos;t check for plugin updates. %1</source>
-        <translation type="unfinished">آسف ، لا يمكن التحقق من وجود تحديثات للملحقات. %1</translation>
+        <source>Sorry, couldn't check for plugin updates. %1</source>
+        <translation>عذرًا، تعذر التحقق من تحديثات الملحقات. %1</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="499"/>
         <source>Search plugin install</source>
-        <translation type="unfinished">تثبيت ملحقات البحث</translation>
+        <translation>تثبيت ملحق البحث</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="500"/>
-        <source>Couldn&apos;t install &quot;%1&quot; search engine plugin. %2</source>
-        <translation type="unfinished">تعذر تثبيت &quot;%1&quot; المكون الإضافي لمحرك البحث. %2</translation>
+        <source>Couldn't install "%1" search engine plugin. %2</source>
+        <translation>تعذر تثبيت ملحق محرك البحث "%1". %2</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginselectdialog.cpp" line="518"/>
-        <source>Couldn&apos;t update &quot;%1&quot; search engine plugin. %2</source>
-        <translation type="unfinished">تعذر تحديث &quot;%1&quot; المكون الإضافي لمحرك البحث. %2</translation>
+        <source>Couldn't update "%1" search engine plugin. %2</source>
+        <translation>تعذر تحديث ملحق محرك البحث "%1". %2</translation>
     </message>
 </context>
 <context>
@@ -10790,22 +10810,22 @@ Those plugins were disabled.</source>
     <message>
         <location filename="../gui/search/searchpluginsourcedialog.ui" line="14"/>
         <source>Plugin source</source>
-        <translation type="unfinished">مصدر الملحقة</translation>
+        <translation>مصدر الملحق</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginsourcedialog.ui" line="26"/>
         <source>Search plugin source:</source>
-        <translation type="unfinished">مصدر ملحق البحث:</translation>
+        <translation>مصدر ملحق البحث:</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginsourcedialog.ui" line="35"/>
         <source>Local file</source>
-        <translation type="unfinished">ملف محلي</translation>
+        <translation>ملف محلي</translation>
     </message>
     <message>
         <location filename="../gui/search/searchpluginsourcedialog.ui" line="42"/>
         <source>Web link</source>
-        <translation type="unfinished">رابط موقع</translation>
+        <translation>رابط ويب</translation>
     </message>
 </context>
 <context>
@@ -10818,10 +10838,10 @@ Those plugins were disabled.</source>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.ui" line="86"/>
-        <source>There aren&apos;t any search plugins installed.
-Click the &quot;Search plugins...&quot; button at the bottom right of the window to install some.</source>
+        <source>There aren't any search plugins installed.
+Click the "Search plugins..." button at the bottom right of the window to install some.</source>
         <translation>لا توجد أي مُلحقات بحث مثبتة.
-انقر فوق زر &quot;مُلحقات البحث...&quot; في الجزء السفلي الأيسر من النافذة لتثبيت البعض.</translation>
+انقر فوق زر "مُلحقات البحث..." في الجزء السفلي الأيسر من النافذة لتثبيت البعض.</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.ui" line="142"/>
@@ -10848,7 +10868,7 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
         <location filename="../gui/search/searchwidget.cpp" line="382"/>
         <source>&lt;b&gt;&amp;quot;foo bar&amp;quot;&lt;/b&gt;: search for &lt;b&gt;foo bar&lt;/b&gt;</source>
         <comment>Search phrase example, illustrates quotes usage, double quotedpair of space delimited words, the whole pair is highlighted</comment>
-        <translation>&lt;b&gt;&quot;السلام عليكم&quot;&lt;/b&gt;: يبحث عن&lt;b&gt;السلام عليكم&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;"السلام عليكم"&lt;/b&gt;: يبحث عن&lt;b&gt;السلام عليكم&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="607"/>
@@ -10890,12 +10910,12 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="854"/>
         <source>Refresh tab</source>
-        <translation type="unfinished"></translation>
+        <translation>تحديث علامة التبويب</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="858"/>
         <source>Stop search</source>
-        <translation type="unfinished"></translation>
+        <translation>إيقاف البحث</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="905"/>
@@ -10929,33 +10949,33 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <name>SearchWidget::DataStorage</name>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="997"/>
-        <source>Failed to load Search UI saved state data. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to load Search UI saved state data. File: "%1". Error: "%2"</source>
+        <translation>فشل تحميل بيانات حالة واجهة البحث المحفوظة. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="1017"/>
-        <source>Failed to load saved search results. Tab: &quot;%1&quot;. File: &quot;%2&quot;. Error: &quot;%3&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to load saved search results. Tab: "%1". File: "%2". Error: "%3"</source>
+        <translation>فشل تحميل نتائج البحث المحفوظة. علامة التبويب: "%1". الملف: "%2". الخطأ: "%3"</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="1049"/>
-        <source>Failed to save Search UI state. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to save Search UI state. File: "%1". Error: "%2"</source>
+        <translation>فشل حفظ حالة واجهة البحث. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="1082"/>
-        <source>Failed to save search results. Tab: &quot;%1&quot;. File: &quot;%2&quot;. Error: &quot;%3&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to save search results. Tab: "%1". File: "%2". Error: "%3"</source>
+        <translation>فشل حفظ نتائج البحث. علامة التبويب: "%1". الملف: "%2". الخطأ: "%3"</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="1098"/>
-        <source>Failed to load Search UI history. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to load Search UI history. File: "%1". Error: "%2"</source>
+        <translation>فشل تحميل سجل واجهة البحث. الملف: "%1". الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../gui/search/searchwidget.cpp" line="1112"/>
-        <source>Failed to save search history. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to save search history. File: "%1". Error: "%2"</source>
+        <translation>فشل حفظ سجل البحث. الملف: "%1". الخطأ: "%2"</translation>
     </message>
 </context>
 <context>
@@ -10985,13 +11005,13 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <name>ShutdownConfirmDialog</name>
     <message>
         <location filename="../gui/shutdownconfirmdialog.ui" line="64"/>
-        <source>Don&apos;t show again</source>
+        <source>Don't show again</source>
         <translation>لا تعرض مرة أخرى</translation>
     </message>
     <message>
         <location filename="../gui/shutdownconfirmdialog.cpp" line="118"/>
         <source>qBittorrent will now exit.</source>
-        <translation>سيتم الخروج من كيوبت‎تورنت الآن.</translation>
+        <translation>سيتم الآن الخروج من qBittorrent.</translation>
     </message>
     <message>
         <location filename="../gui/shutdownconfirmdialog.cpp" line="119"/>
@@ -11051,17 +11071,17 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/shutdownconfirmdialog.cpp" line="138"/>
         <source>The computer is going to reboot.</source>
-        <translation type="unfinished"></translation>
+        <translation>سيتم إعادة تشغيل الكمبيوتر.</translation>
     </message>
     <message>
         <location filename="../gui/shutdownconfirmdialog.cpp" line="139"/>
         <source>&amp;Reboot Now</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;إعادة التشغيل الآن</translation>
     </message>
     <message>
         <location filename="../gui/shutdownconfirmdialog.cpp" line="140"/>
         <source>Reboot confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>تأكيد إعادة التشغيل</translation>
     </message>
     <message>
         <location filename="../gui/shutdownconfirmdialog.cpp" line="150"/>
@@ -11299,27 +11319,27 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/statsdialog.ui" line="202"/>
         <source>Average time in queue:</source>
-        <translation>متوسط الوقت في الصف:</translation>
+        <translation>متوسط الوقت في قائمة الانتظار:</translation>
     </message>
     <message>
         <location filename="../gui/statsdialog.ui" line="230"/>
-        <source>The time it takes from receiving a request from a peer until we&apos;re sending the response back on the socket</source>
-        <translation type="unfinished"></translation>
+        <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
+        <translation>الوقت المستغرق من استلام طلب من قرين حتى إرسال الرد مرة أخرى عبر المقبس</translation>
     </message>
     <message>
         <location filename="../gui/statsdialog.ui" line="233"/>
         <source>Request latency:</source>
-        <translation type="unfinished"></translation>
+        <translation>زمن استجابة الطلب:</translation>
     </message>
     <message>
         <location filename="../gui/statsdialog.ui" line="250"/>
         <source>Tracker statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>إحصائيات المتتبعات</translation>
     </message>
     <message>
         <location filename="../gui/statsdialog.ui" line="256"/>
         <source>Queued tracker announces:</source>
-        <translation type="unfinished"></translation>
+        <translation>إعلانات المتتبعات في قائمة الانتظار:</translation>
     </message>
     <message>
         <location filename="../gui/statsdialog.ui" line="100"/>
@@ -11359,7 +11379,7 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/statsdialog.ui" line="188"/>
         <source>Queued I/O jobs:</source>
-        <translation>وظائف الإدخال/الإخراج في الصف:</translation>
+        <translation>وظائف الإدخال/الإخراج في قائمة الانتظار:</translation>
     </message>
     <message>
         <location filename="../gui/statsdialog.ui" line="160"/>
@@ -11384,7 +11404,7 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/statsdialog.cpp" line="111"/>
         <source>%1 ms</source>
-        <translation type="unfinished">%1 ملي ثانية</translation>
+        <translation>%1 ملي ثانية</translation>
     </message>
 </context>
 <context>
@@ -11403,24 +11423,24 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/statusbar.cpp" line="96"/>
         <source>Free space: N/A</source>
-        <translation type="unfinished"></translation>
+        <translation>المساحة الحرة: غير متاح</translation>
     </message>
     <message>
         <location filename="../gui/statusbar.cpp" line="100"/>
         <location filename="../gui/statusbar.cpp" line="229"/>
         <source>External IP: N/A</source>
-        <translation type="unfinished"></translation>
+        <translation>عنوان IP الخارجي: غير متاح</translation>
     </message>
     <message>
         <location filename="../gui/statusbar.cpp" line="105"/>
         <location filename="../gui/statusbar.cpp" line="204"/>
         <source>DHT: %1 nodes</source>
-        <translation>DHT: %1 nodes</translation>
+        <translation>DHT: %1 عقدة</translation>
     </message>
     <message>
         <location filename="../gui/statusbar.cpp" line="157"/>
         <source>qBittorrent needs to be restarted!</source>
-        <translation>يحتاج كيوبت‎تورنت لإعادة تشغيله!</translation>
+        <translation>يحتاج qBittorrent إلى إعادة التشغيل!</translation>
     </message>
     <message>
         <location filename="../gui/statusbar.cpp" line="177"/>
@@ -11442,17 +11462,17 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/statusbar.cpp" line="215"/>
         <source>Free space: </source>
-        <translation type="unfinished"></translation>
+        <translation>المساحة الحرة: </translation>
     </message>
     <message>
         <location filename="../gui/statusbar.cpp" line="235"/>
         <source>External IPs: %1, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>عناوين IP الخارجية: %1، %2</translation>
     </message>
     <message>
         <location filename="../gui/statusbar.cpp" line="237"/>
         <source>External IP: %1%2</source>
-        <translation type="unfinished"></translation>
+        <translation>عنوان IP الخارجي: %1%2</translation>
     </message>
     <message>
         <location filename="../gui/statusbar.cpp" line="287"/>
@@ -11476,67 +11496,67 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="50"/>
         <source>Downloading (0)</source>
-        <translation>التنزيلات (0)</translation>
+        <translation>قيد التنزيل (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="53"/>
         <source>Seeding (0)</source>
-        <translation>يبذُر (0)</translation>
+        <translation>قيد البذر (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="56"/>
         <source>Completed (0)</source>
-        <translation>المكتمل (0)</translation>
+        <translation>مكتمل (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="59"/>
         <source>Running (0)</source>
-        <translation type="unfinished"></translation>
+        <translation>قيد التشغيل (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="62"/>
         <source>Stopped (0)</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقف (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="65"/>
         <source>Active (0)</source>
-        <translation>النشط (0)</translation>
+        <translation>نشط (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="68"/>
         <source>Inactive (0)</source>
-        <translation>الغير نشط (0)</translation>
+        <translation>غير نشط (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="71"/>
         <source>Stalled (0)</source>
-        <translation>عالق (0)</translation>
+        <translation>متعطّل (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="74"/>
         <source>Stalled Uploading (0)</source>
-        <translation>رفع عالق (0)</translation>
+        <translation>رفع متعطّل (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="77"/>
         <source>Stalled Downloading (0)</source>
-        <translation>تنزيل عالق (0)</translation>
+        <translation>تنزيل متعطّل (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="80"/>
         <source>Checking (0)</source>
-        <translation>يفحص (0)</translation>
+        <translation>قيد الفحص (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="83"/>
         <source>Moving (0)</source>
-        <translation>نقل (0)</translation>
+        <translation>قيد النقل (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="86"/>
         <source>Errored (0)</source>
-        <translation>الخطأ (0)</translation>
+        <translation>به خطأ (0)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="164"/>
@@ -11546,87 +11566,87 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="165"/>
         <source>Downloading (%1)</source>
-        <translation>التنزيلات (%1)</translation>
+        <translation>قيد التنزيل (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="166"/>
         <source>Seeding (%1)</source>
-        <translation>يبذُر (%1)</translation>
+        <translation>قيد البذر (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="167"/>
         <source>Completed (%1)</source>
-        <translation>المُكتمل (%1)</translation>
+        <translation>مكتمل (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="168"/>
         <source>Running (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>قيد التشغيل (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="169"/>
         <source>Stopped (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>متوقف (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="219"/>
         <source>Start torrents</source>
-        <translation>ابدأ تورنتات</translation>
+        <translation>بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="221"/>
         <source>Force start torrents</source>
-        <translation type="unfinished"></translation>
+        <translation>فرض بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="223"/>
         <source>Stop torrents</source>
-        <translation>أوقف تورنتات</translation>
+        <translation>إيقاف التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="176"/>
         <source>Moving (%1)</source>
-        <translation>نقل (%1)</translation>
+        <translation>قيد النقل (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="225"/>
         <source>Remove torrents</source>
-        <translation>إزالة التورنت</translation>
+        <translation>إزالة التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="170"/>
         <source>Active (%1)</source>
-        <translation>النشط (%1)</translation>
+        <translation>نشط (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="171"/>
         <source>Inactive (%1)</source>
-        <translation>الغير نشط (%1)</translation>
+        <translation>غير نشط (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="172"/>
         <source>Stalled (%1)</source>
-        <translation>عالق (%1)</translation>
+        <translation>متعطّل (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="173"/>
         <source>Stalled Uploading (%1)</source>
-        <translation>رفع عالق (%1)</translation>
+        <translation>رفع متعطّل (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="174"/>
         <source>Stalled Downloading (%1)</source>
-        <translation>تنزيل عالق (%1)</translation>
+        <translation>تنزيل متعطّل (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="175"/>
         <source>Checking (%1)</source>
-        <translation>يفحص (%1)</translation>
+        <translation>قيد الفحص (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/statusfilterwidget.cpp" line="177"/>
         <source>Errored (%1)</source>
-        <translation>الخطأ (%1)</translation>
+        <translation>به خطأ (%1)</translation>
     </message>
 </context>
 <context>
@@ -11667,22 +11687,22 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="126"/>
         <source>Remove torrents</source>
-        <translation>إزالة التورنت</translation>
+        <translation>إزالة التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="120"/>
         <source>Start torrents</source>
-        <translation>ابدأ تورنتات</translation>
+        <translation>بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="122"/>
         <source>Force start torrents</source>
-        <translation type="unfinished"></translation>
+        <translation>فرض بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="124"/>
         <source>Stop torrents</source>
-        <translation>أوقف تورنتات</translation>
+        <translation>إيقاف التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="169"/>
@@ -11692,17 +11712,17 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="169"/>
         <source>Add tag</source>
-        <translation>أضف وسم</translation>
+        <translation>إضافة وسم</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="176"/>
         <source>Invalid tag name</source>
-        <translation>اسم وسم غير سليم</translation>
+        <translation>اسم وسم غير صالح</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="177"/>
-        <source>Tag name &apos;%1&apos; is invalid</source>
-        <translation>اسم الوسم &apos;%1&apos; غير صالح</translation>
+        <source>Tag name '%1' is invalid</source>
+        <translation>اسم الوسم '%1' غير صالح</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/tagfilterwidget.cpp" line="193"/>
@@ -11730,7 +11750,7 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/torrentcategorydialog.ui" line="64"/>
         <source>Save path for incomplete torrents:</source>
-        <translation>حفظ مسار التورنتات غير المكتملة:</translation>
+        <translation>مسار حفظ التورنتات غير المكتملة:</translation>
     </message>
     <message>
         <location filename="../gui/torrentcategorydialog.ui" line="72"/>
@@ -11740,7 +11760,7 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     <message>
         <location filename="../gui/torrentcategorydialog.ui" line="83"/>
         <source>Default</source>
-        <translation>إهمال</translation>
+        <translation>افتراضي</translation>
     </message>
     <message>
         <location filename="../gui/torrentcategorydialog.ui" line="88"/>
@@ -11789,12 +11809,12 @@ Click the &quot;Search plugins...&quot; button at the bottom right of the window
     </message>
     <message>
         <location filename="../gui/torrentcategorydialog.cpp" line="95"/>
-        <source>Category name cannot contain &apos;\&apos;.
-Category name cannot start/end with &apos;/&apos;.
-Category name cannot contain &apos;//&apos; sequence.</source>
-        <translation>اسم الفئة لا يمكن أن يحتوي على &apos;\&apos;.
-اسم الفئة لا يمكن أن يبدأ أو ينتهي بـ &apos;/&apos;.
-اسم الفئة لا يمكن أن يحتوي على &apos;//&apos;.</translation>
+        <source>Category name cannot contain '\'.
+Category name cannot start/end with '/'.
+Category name cannot contain '//' sequence.</source>
+        <translation>اسم الفئة لا يمكن أن يحتوي على '\'.
+اسم الفئة لا يمكن أن يبدأ أو ينتهي بـ '/'.
+اسم الفئة لا يمكن أن يحتوي على '//'.</translation>
     </message>
     <message>
         <location filename="../gui/torrentcategorydialog.cpp" line="102"/>
@@ -11805,8 +11825,8 @@ Category name cannot contain &apos;//&apos; sequence.</source>
         <location filename="../gui/torrentcategorydialog.cpp" line="103"/>
         <source>Category with the given name already exists.
 Please choose a different name and try again.</source>
-        <translation>يوجد فئة بهذا الاسم بالفعل.
-رجاءً اختر اسمًا مختلفًا وحاول مجددًا.</translation>
+        <translation>توجد فئة بهذا الاسم بالفعل.
+يرجى اختيار اسم مختلف والمحاولة مرة أخرى.</translation>
     </message>
 </context>
 <context>
@@ -11847,40 +11867,40 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentlayoutdialog.ui" line="14"/>
         <source>Manage Torrent Content</source>
-        <translation type="unfinished"></translation>
+        <translation>إدارة محتوى التورنت</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentlayoutdialog.ui" line="35"/>
         <source>Common path:</source>
-        <translation type="unfinished"></translation>
+        <translation>المسار المشترك:</translation>
     </message>
     <message numerus="yes">
         <location filename="../gui/torrentcontentlayoutdialog.cpp" line="122"/>
         <source>There are %n more renaming error(s).</source>
         <comment>There are 5 more renaming errors.</comment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>لا توجد أخطاء إضافية في إعادة التسمية.</numerusform>
+            <numerusform>هناك خطأ إضافي واحد في إعادة التسمية.</numerusform>
+            <numerusform>هناك خطآن إضافيان في إعادة التسمية.</numerusform>
+            <numerusform>هناك %n أخطاء إضافية في إعادة التسمية.</numerusform>
+            <numerusform>هناك %n خطأً إضافيًا في إعادة التسمية.</numerusform>
+            <numerusform>هناك %n خطأ إضافي في إعادة التسمية.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentlayoutdialog.cpp" line="126"/>
         <source>Rename error</source>
-        <translation type="unfinished">خطأ في إعادة التسمية</translation>
+        <translation>خطأ في إعادة التسمية</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentlayoutdialog.cpp" line="156"/>
         <source>Resize columns</source>
-        <translation type="unfinished">تغيير حجم الأعمدة</translation>
+        <translation>تغيير حجم الأعمدة</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentlayoutdialog.cpp" line="166"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation type="unfinished">قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
 </context>
 <context>
@@ -11888,12 +11908,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentlayoutmodel.cpp" line="59"/>
         <source>Index</source>
-        <translation type="unfinished"></translation>
+        <translation>الفهرس</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentlayoutmodel.cpp" line="62"/>
         <source>Path</source>
-        <translation type="unfinished">المسار</translation>
+        <translation>المسار</translation>
     </message>
 </context>
 <context>
@@ -11926,23 +11946,23 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentmodel.cpp" line="170"/>
         <source>Total Size</source>
-        <translation>الحجم الكلي</translation>
+        <translation>الحجم الإجمالي</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentmodel.cpp" line="308"/>
-        <source>The name is invalid: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>The name is invalid: "%1"</source>
+        <translation>الاسم غير صالح: "%1"</translation>
     </message>
     <message numerus="yes">
         <location filename="../gui/torrentcontentmodel.cpp" line="801"/>
-        <source>Failed to rename folder &apos;%1&apos; to &apos;%2&apos;. There are %n file(s) left in the old folder.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <source>Failed to rename folder '%1' to '%2'. There are %n file(s) left in the old folder.</source>
+        <translation>
+            <numerusform>فشلت إعادة تسمية المجلد '%1' إلى '%2'. لم يتبقَّ أي ملف في المجلد القديم.</numerusform>
+            <numerusform>فشلت إعادة تسمية المجلد '%1' إلى '%2'. بقي ملف واحد في المجلد القديم.</numerusform>
+            <numerusform>فشلت إعادة تسمية المجلد '%1' إلى '%2'. بقي ملفان في المجلد القديم.</numerusform>
+            <numerusform>فشلت إعادة تسمية المجلد '%1' إلى '%2'. بقي %n ملفات في المجلد القديم.</numerusform>
+            <numerusform>فشلت إعادة تسمية المجلد '%1' إلى '%2'. بقي %n ملفًا في المجلد القديم.</numerusform>
+            <numerusform>فشلت إعادة تسمية المجلد '%1' إلى '%2'. بقي %n ملف في المجلد القديم.</numerusform>
         </translation>
     </message>
 </context>
@@ -11981,7 +12001,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentmodelitem.cpp" line="131"/>
         <source>N/A</source>
-        <translation>غير موجود</translation>
+        <translation>غير متاح</translation>
     </message>
 </context>
 <context>
@@ -12004,7 +12024,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="386"/>
         <source>Column visibility</source>
-        <translation>وضوح الصفوف</translation>
+        <translation>إظهار الأعمدة</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="409"/>
@@ -12014,7 +12034,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="419"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation>قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="439"/>
@@ -12029,7 +12049,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="443"/>
         <source>Copy path</source>
-        <translation type="unfinished"></translation>
+        <translation>نسخ المسار</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="446"/>
@@ -12039,7 +12059,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="450"/>
         <source>Batch rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة التسمية الجماعية...</translation>
     </message>
     <message>
         <location filename="../gui/torrentcontentwidget.cpp" line="454"/>
@@ -12093,17 +12113,17 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../webui/api/torrentcreatorcontroller.cpp" line="156"/>
         <source>Too many active tasks</source>
-        <translation type="unfinished"></translation>
+        <translation>مهام نشطة كثيرة جدًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentcreatorcontroller.cpp" line="244"/>
         <source>Torrent creation is still unfinished.</source>
-        <translation type="unfinished"></translation>
+        <translation>إنشاء التورنت لم يكتمل بعد.</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentcreatorcontroller.cpp" line="247"/>
         <source>Torrent creation failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل إنشاء التورنت.</translation>
     </message>
 </context>
 <context>
@@ -12173,17 +12193,17 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="231"/>
         <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-        <translation type="unfinished"></translation>
+        <translation>إذا تم تحديده، فلن تتم إضافة أسماء الملفات التي تبدأ بنقطة (`.`) إلى التورنت الذي يتم إنشاؤه.</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="234"/>
         <source>Ignore dotfiles</source>
-        <translation type="unfinished"></translation>
+        <translation>تجاهل الملفات المخفية</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="244"/>
-        <source>Private torrent (Won&apos;t distribute on DHT network)</source>
-        <translation>تورنت خاص (لن توزع على شبكة DHT)</translation>
+        <source>Private torrent (Won't distribute on DHT network)</source>
+        <translation>تورنت خاص (لن يُوزّع على شبكة DHT)</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="251"/>
@@ -12208,7 +12228,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="286"/>
         <source>Disabled</source>
-        <translation>مُعطّل</translation>
+        <translation>معطّل</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="289"/>
@@ -12228,7 +12248,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="352"/>
         <source>Web seed URLs:</source>
-        <translation>روابط وِب البذر:</translation>
+        <translation>روابط بذور الويب:</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.ui" line="332"/>
@@ -12258,7 +12278,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="238"/>
         <source>Calculating...</source>
-        <translation type="unfinished"></translation>
+        <translation>جارٍ الحساب...</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="285"/>
@@ -12279,27 +12299,27 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="291"/>
         <source>Torrent Files (*.torrent)</source>
-        <translation>ملفات التورنت (torrent.*)</translation>
+        <translation>ملفات التورنت (*.torrent)</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="296"/>
         <source>Invalid file name</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم ملف غير صالح</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="296"/>
-        <source>The name is invalid: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>The name is invalid: "%1"</source>
+        <translation>الاسم غير صالح: "%1"</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="381"/>
         <source>Add torrent to transfer list failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشلت إضافة التورنت إلى قائمة النقل.</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="381"/>
-        <source>Reason: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Reason: "%1"</source>
+        <translation>السبب: "%1"</translation>
     </message>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="382"/>
@@ -12314,7 +12334,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentcreatordialog.cpp" line="352"/>
         <source>Torrent created:</source>
-        <translation>التورنت المُنشئ:</translation>
+        <translation>تم إنشاء التورنت:</translation>
     </message>
 </context>
 <context>
@@ -12322,22 +12342,22 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="169"/>
         <source>Failed to load Watched Folders configuration. %1</source>
-        <translation>فشل تحميل تضبيط المجلدات المراقبة. %1</translation>
+        <translation>فشل تحميل إعدادات المجلدات المراقبة. %1</translation>
     </message>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="177"/>
-        <source>Failed to parse Watched Folders configuration from %1. Error: &quot;%2&quot;</source>
-        <translation>فشل تحليل تضبيط المجلدات المراقبة من %1. خطأ: &quot;%2&quot;</translation>
+        <source>Failed to parse Watched Folders configuration from %1. Error: "%2"</source>
+        <translation>فشل تحليل إعدادات المجلدات المراقبة من %1. الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="184"/>
-        <source>Failed to load Watched Folders configuration from %1. Error: &quot;Invalid data format.&quot;</source>
-        <translation>فشل تحميل تكوين المجلدات المراقبة من %1. خطأ: &quot;تنسيق البيانات غير صالح.&quot;</translation>
+        <source>Failed to load Watched Folders configuration from %1. Error: "Invalid data format."</source>
+        <translation>فشل تحميل تكوين المجلدات المراقبة من %1. خطأ: "تنسيق البيانات غير صالح."</translation>
     </message>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="257"/>
-        <source>Couldn&apos;t store Watched Folders configuration to %1. Error: %2</source>
-        <translation>تعذر تخزين تضبيط &quot;المجلدات المراقبة&quot; إلى %1.  خطأ: %2</translation>
+        <source>Couldn't store Watched Folders configuration to %1. Error: %2</source>
+        <translation>تعذر تخزين إعدادات المجلدات المراقبة في %1. الخطأ: %2</translation>
     </message>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="276"/>
@@ -12355,7 +12375,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="412"/>
         <source>Invalid Magnet URI. URI: %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>رابط Magnet غير صالح. URI: %1. السبب: %2</translation>
     </message>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="420"/>
@@ -12374,8 +12394,8 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../base/torrentfileswatcher.cpp" line="534"/>
-        <source>Watching folder: &quot;%1&quot;</source>
-        <translation>مراقبة مجلد: &quot;%1&quot;</translation>
+        <source>Watching folder: "%1"</source>
+        <translation>مراقبة مجلد: "%1"</translation>
     </message>
 </context>
 <context>
@@ -12388,12 +12408,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="35"/>
         <source>Automatic mode means that various torrent properties (e.g. save path) will be decided by the associated category</source>
-        <translation>الوضع التلقائي يعني أن العديد من خصائص التورنت (مثل مسار الحفظ) سيتم تحديده عن طريق الفئة المرتبطة بها</translation>
+        <translation>الوضع التلقائي يعني أن خصائص التورنت المختلفة (مثل مسار الحفظ) ستُحدَّد بواسطة الفئة المرتبطة.</translation>
     </message>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="38"/>
         <source>Automatic Torrent Management</source>
-        <translation>إدارة تلقائية للتورنت</translation>
+        <translation>الإدارة التلقائية للتورنت</translation>
     </message>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="45"/>
@@ -12413,7 +12433,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="177"/>
         <source>Torrent Share Limits</source>
-        <translation type="unfinished"></translation>
+        <translation>حدود مشاركة التورنت</translation>
     </message>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="137"/>
@@ -12429,7 +12449,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="101"/>
         <source>Torrent Speed Limits</source>
-        <translation type="unfinished"></translation>
+        <translation>حدود سرعة التورنت</translation>
     </message>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="124"/>
@@ -12440,7 +12460,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="167"/>
         <source>These will not exceed the global limits</source>
-        <translation>هذه لن تتجاوز الحدود العامة</translation>
+        <translation>لن تتجاوز هذه الحدود العامة</translation>
     </message>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="107"/>
@@ -12455,7 +12475,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="198"/>
         <source>Download in sequential order</source>
-        <translation>تنزيل بترتيب تسلسلي</translation>
+        <translation>التنزيل بالترتيب التسلسلي</translation>
     </message>
     <message>
         <location filename="../gui/torrentoptionsdialog.ui" line="218"/>
@@ -12475,7 +12495,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentoptionsdialog.cpp" line="64"/>
         <source>Currently used categories</source>
-        <translation>الفئات المستخدمة حاليا</translation>
+        <translation>الفئات المستخدمة حاليًا</translation>
     </message>
     <message>
         <location filename="../gui/torrentoptionsdialog.cpp" line="74"/>
@@ -12500,26 +12520,26 @@ Please choose a different name and try again.</source>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="476"/>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="481"/>
         <source>Default</source>
-        <translation>إهمال</translation>
+        <translation>افتراضي</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="111"/>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="116"/>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="121"/>
         <source>Unlimited</source>
-        <translation type="unfinished"></translation>
+        <translation>غير محدود</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="112"/>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="117"/>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="122"/>
         <source>Set to</source>
-        <translation type="unfinished"></translation>
+        <translation>تعيين إلى</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.ui" line="42"/>
         <source>Seeding time:</source>
-        <translation type="unfinished"></translation>
+        <translation>وقت البذر:</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.ui" line="55"/>
@@ -12537,22 +12557,22 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentsharelimitswidget.ui" line="68"/>
         <source>Inactive seeding time:</source>
-        <translation type="unfinished"></translation>
+        <translation>وقت البذر غير النشط:</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.ui" line="98"/>
         <source>Mode:</source>
-        <translation type="unfinished"></translation>
+        <translation>الوضع:</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.ui" line="125"/>
         <source>Action when the limit is reached:</source>
-        <translation type="unfinished"></translation>
+        <translation>الإجراء عند بلوغ الحد:</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="68"/>
         <source>Stop torrent</source>
-        <translation>أوقف التورنت</translation>
+        <translation>إيقاف التورنت</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="71"/>
@@ -12562,7 +12582,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="74"/>
         <source>Remove torrent and its content</source>
-        <translation type="unfinished"></translation>
+        <translation>إزالة التورنت ومحتواه</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="77"/>
@@ -12572,24 +12592,24 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="91"/>
         <source>Match any limit</source>
-        <translation type="unfinished"></translation>
+        <translation>تحقيق أي حد</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="94"/>
         <source>Match all the limits</source>
-        <translation type="unfinished"></translation>
+        <translation>تحقيق جميع الحدود</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="477"/>
         <source>Default (%1)</source>
         <comment>Default (share limit action)</comment>
-        <translation type="unfinished"></translation>
+        <translation>الافتراضي (%1)</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="482"/>
         <source>Default (%1)</source>
         <comment>Default (share limits mode)</comment>
-        <translation type="unfinished"></translation>
+        <translation>الافتراضي (%1)</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="486"/>
@@ -12598,24 +12618,24 @@ Please choose a different name and try again.</source>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="492"/>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="497"/>
         <source>From category</source>
-        <translation type="unfinished"></translation>
+        <translation>من الفئة</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="493"/>
         <source>From category (%1)</source>
         <comment>From category (share limit action)</comment>
-        <translation type="unfinished"></translation>
+        <translation>من الفئة (%1)</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.cpp" line="498"/>
         <source>From category (%1)</source>
         <comment>From category (share limits mode)</comment>
-        <translation type="unfinished"></translation>
+        <translation>من الفئة (%1)</translation>
     </message>
     <message>
         <location filename="../gui/torrentsharelimitswidget.ui" line="19"/>
         <source>Ratio:</source>
-        <translation type="unfinished"></translation>
+        <translation>نسبة المشاركة:</translation>
     </message>
 </context>
 <context>
@@ -12628,7 +12648,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrenttagsdialog.cpp" line="100"/>
         <source>Add tag</source>
-        <translation>أضف وسم</translation>
+        <translation>إضافة وسم</translation>
     </message>
     <message>
         <location filename="../gui/torrenttagsdialog.cpp" line="101"/>
@@ -12638,12 +12658,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/torrenttagsdialog.cpp" line="107"/>
         <source>Invalid tag name</source>
-        <translation>اسم وسم غير سليم</translation>
+        <translation>اسم وسم غير صالح</translation>
     </message>
     <message>
         <location filename="../gui/torrenttagsdialog.cpp" line="107"/>
-        <source>Tag name &apos;%1&apos; is invalid.</source>
-        <translation>وسم &apos;%1&apos; غير صالح.</translation>
+        <source>Tag name '%1' is invalid.</source>
+        <translation>وسم '%1' غير صالح.</translation>
     </message>
     <message>
         <location filename="../gui/torrenttagsdialog.cpp" line="111"/>
@@ -12660,8 +12680,8 @@ Please choose a different name and try again.</source>
     <name>TorrentsController</name>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1332"/>
-        <source>Error: &apos;%1&apos; is not a valid torrent file.</source>
-        <translation>خطأ: ملف التورنت &apos;%1&apos; غير صالح.</translation>
+        <source>Error: '%1' is not a valid torrent file.</source>
+        <translation>خطأ: ملف التورنت '%1' غير صالح.</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="570"/>
@@ -12676,8 +12696,8 @@ Please choose a different name and try again.</source>
         <location filename="../webui/api/torrentscontroller.cpp" line="258"/>
         <location filename="../webui/api/torrentscontroller.cpp" line="1975"/>
         <location filename="../webui/api/torrentscontroller.cpp" line="2014"/>
-        <source>&apos;%1&apos; parameter has invalid value</source>
-        <translation type="unfinished"></translation>
+        <source>'%1' parameter has invalid value</source>
+        <translation>قيمة المعلمة '%1' غير صالحة</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="572"/>
@@ -12687,67 +12707,67 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1182"/>
         <source>Cannot specify filePriorities when adding multiple torrents</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن تحديد filePriorities عند إضافة تورنتات متعددة</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1184"/>
         <source>Cannot specify filePriorities when uploading torrent files</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن تحديد filePriorities عند رفع ملفات التورنت</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1198"/>
         <source>`downloader` must be a valid search plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يكون `downloader` ملحق بحث صالحًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1261"/>
         <source>Length of filePriorities must equal number of files in torrent</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يساوي طول filePriorities عدد الملفات في التورنت</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1278"/>
         <location filename="../webui/api/torrentscontroller.cpp" line="1293"/>
         <source>`filePriorities` may only be specified when metadata has already been fetched</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن تحديد `filePriorities` إلا بعد جلب البيانات الوصفية</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1379"/>
         <source>Must specify at least one of [newUrl, tier]</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب تحديد واحد على الأقل من [newUrl, tier]</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1387"/>
         <source>tier must be an integer</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يكون tier عددًا صحيحًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1389"/>
         <source>tier must be between 0 and 255</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يكون tier بين 0 و255</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1399"/>
         <source>New tracker URL is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>رابط المتتبع الجديد غير صالح</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1417"/>
         <source>New tracker URL already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>رابط المتتبع الجديد موجود بالفعل</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1440"/>
         <source>Tracker not found</source>
-        <translation type="unfinished"></translation>
+        <translation>المتتبع غير موجود</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1481"/>
         <source>No valid peers were specified</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم تحديد أي قرناء صالحين</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1537"/>
-        <source>Torrent&apos;s metadata has not yet downloaded</source>
+        <source>Torrent's metadata has not yet downloaded</source>
         <translation>البيانات الوصفية للتورنت لم تنزل بعد</translation>
     </message>
     <message>
@@ -12794,17 +12814,17 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2021"/>
         <source>Category does not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>الفئة غير موجودة</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2158"/>
         <source>File name has invalid characters</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الملف يحتوي على أحرف غير صالحة</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2186"/>
         <source>Folder name has invalid characters</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم المجلد يحتوي على أحرف غير صالحة</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2219"/>
@@ -12816,88 +12836,88 @@ Please choose a different name and try again.</source>
         <location filename="../webui/api/torrentscontroller.cpp" line="2371"/>
         <location filename="../webui/api/torrentscontroller.cpp" line="2434"/>
         <source>Must specify URI or hash</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب تحديد URI أو تجزئة</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2282"/>
         <source>downloader must be a valid search plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يكون downloader ملحق بحث صالحًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2313"/>
-        <source>Unable to download metadata for &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Unable to download metadata for '%1'</source>
+        <translation>تعذر تنزيل البيانات الوصفية لـ '%1'</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2361"/>
-        <source>Unable to parse &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>Unable to parse '%1'</source>
+        <translation>تعذر تحليل '%1'</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2408"/>
         <source>Must specify torrent file(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب تحديد ملف (ملفات) تورنت</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2326"/>
         <location filename="../webui/api/torrentscontroller.cpp" line="2421"/>
-        <source>&apos;%1&apos; is not a valid torrent file.</source>
-        <translation type="unfinished"></translation>
+        <source>'%1' is not a valid torrent file.</source>
+        <translation>'%1' ليس ملف تورنت صالحًا.</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2450"/>
         <source>Metadata is not yet available</source>
-        <translation type="unfinished"></translation>
+        <translation>البيانات الوصفية غير متاحة بعد</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2454"/>
         <source>Unable to export torrent metadata. Error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر تصدير البيانات الوصفية للتورنت. الخطأ: %1</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2466"/>
         <source>Torrent not found</source>
-        <translation type="unfinished"></translation>
+        <translation>التورنت غير موجود</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2469"/>
         <source>Torrent metadata not available</source>
-        <translation type="unfinished"></translation>
+        <translation>البيانات الوصفية للتورنت غير متاحة</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2478"/>
-        <source>&quot;%1&quot; is not a valid file index</source>
-        <translation type="unfinished"></translation>
+        <source>"%1" is not a valid file index</source>
+        <translation>"%1" ليس فهرس ملف صالحًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2481"/>
         <source>File index %1 is out of bounds</source>
-        <translation type="unfinished"></translation>
+        <translation>فهرس الملف %1 خارج النطاق</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2497"/>
-        <source>&quot;%1&quot; is not a valid file path</source>
-        <translation type="unfinished"></translation>
+        <source>"%1" is not a valid file path</source>
+        <translation>"%1" ليس مسار ملف صالحًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2501"/>
         <source>File not fully downloaded</source>
-        <translation type="unfinished"></translation>
+        <translation>الملف لم يُنزّل بالكامل</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2528"/>
-        <source>Parse magnet URI failed. URI: &quot;%1&quot;. Error: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Parse magnet URI failed. URI: "%1". Error: "%2".</source>
+        <translation>فشل تحليل رابط magnet. URI: "%1". الخطأ: "%2".</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2576"/>
-        <source>Reading downloaded torrent data failed. Data: &quot;%1&quot;. Error: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Reading downloaded torrent data failed. Data: "%1". Error: "%2".</source>
+        <translation>فشلت قراءة بيانات التورنت المنزّلة. البيانات: "%1". الخطأ: "%2".</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="2593"/>
-        <source>Parse torrent failed. URL: &quot;%1&quot;. Error: &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Parse torrent failed. URL: "%1". Error: "%2".</source>
+        <translation>فشل تحليل التورنت. الرابط: "%1". الخطأ: "%2".</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1774"/>
@@ -12906,28 +12926,28 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="448"/>
-        <source>&quot;%1&quot; is not a valid URL</source>
-        <translation type="unfinished"></translation>
+        <source>"%1" is not a valid URL</source>
+        <translation>"%1" ليس رابطًا صالحًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="451"/>
         <source>URL scheme must be one of [%1]</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يكون مخطط الرابط أحد [%1]</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="714"/>
-        <source>&apos;sort&apos; parameter is invalid</source>
-        <translation>معلمة &quot;sort&quot; غير صالح</translation>
+        <source>'sort' parameter is invalid</source>
+        <translation>معلمة "sort" غير صالح</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="984"/>
-        <source>&quot;%1&quot; is not an existing URL</source>
-        <translation type="unfinished"></translation>
+        <source>"%1" is not an existing URL</source>
+        <translation>"%1" ليس رابطًا موجودًا</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1052"/>
-        <source>&quot;%1&quot; is not a valid file index.</source>
-        <translation>&quot;%1&quot; ليس فهرس ملف صالح.</translation>
+        <source>"%1" is not a valid file index.</source>
+        <translation>"%1" ليس فهرس ملف صالح.</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1054"/>
@@ -12942,8 +12962,8 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1778"/>
-        <source>WebUI Set location: moving &quot;%1&quot;, from &quot;%2&quot; to &quot;%3&quot;</source>
-        <translation>تعيين وجهة واجهة الوِب الرسومية: ينقل &quot;%1&quot; من &quot;%2&quot; إلى &quot;%3&quot;</translation>
+        <source>WebUI Set location: moving "%1", from "%2" to "%3"</source>
+        <translation>تعيين وجهة واجهة الوِب الرسومية: ينقل "%1" من "%2" إلى "%3"</translation>
     </message>
     <message>
         <location filename="../webui/api/torrentscontroller.cpp" line="1849"/>
@@ -12989,12 +13009,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="67"/>
         <source>Disabled</source>
-        <translation>مُعطّل</translation>
+        <translation>معطّل</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="68"/>
         <source>Disabled for this torrent</source>
-        <translation>معطل لهذا التورنت</translation>
+        <translation>معطّل لهذا التورنت</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="69"/>
@@ -13004,12 +13024,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="73"/>
         <source>N/A</source>
-        <translation>لا يوجد</translation>
+        <translation>غير متاح</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="219"/>
         <source>Updating...</source>
-        <translation>يُحدّث...</translation>
+        <translation>جارٍ التحديث...</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="226"/>
@@ -13019,12 +13039,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="228"/>
         <source>Tracker error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ المتتبع</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="230"/>
         <source>Unreachable</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن الوصول</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="232"/>
@@ -13034,27 +13054,27 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="235"/>
         <source>Invalid state!</source>
-        <translation type="unfinished"></translation>
+        <translation>حالة غير صالحة!</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="499"/>
         <source>URL/Announce Endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>الرابط/نقطة نهاية الإعلان</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="503"/>
         <source>BT Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>بروتوكول BT</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="517"/>
         <source>Next Announce</source>
-        <translation type="unfinished"></translation>
+        <translation>الإعلان التالي</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="519"/>
         <source>Min Announce</source>
-        <translation type="unfinished"></translation>
+        <translation>أدنى فاصل للإعلان</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="501"/>
@@ -13079,7 +13099,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="511"/>
         <source>Leeches</source>
-        <translation>المُحمّلِين</translation>
+        <translation>المُحمِّلون</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistmodel.cpp" line="513"/>
@@ -13102,7 +13122,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="274"/>
         <source>Tracker editing</source>
-        <translation>تعديل المتتبع</translation>
+        <translation>تحرير المتتبع</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="274"/>
@@ -13113,7 +13133,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="281"/>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="299"/>
         <source>Tracker editing failed</source>
-        <translation>فشل تعديل المتتبع</translation>
+        <translation>فشل تحرير المتتبع</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="281"/>
@@ -13128,7 +13148,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="371"/>
         <source>Edit tracker URL...</source>
-        <translation>تعديل رابط المتتبع...</translation>
+        <translation>تحرير رابط المتتبع...</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="373"/>
@@ -13156,7 +13176,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="464"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation>قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="365"/>
@@ -13166,17 +13186,17 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="385"/>
         <source>Force reannounce to selected</source>
-        <translation type="unfinished"></translation>
+        <translation>فرض إعادة الإعلان للمحدد</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="390"/>
         <source>Force reannounce to all</source>
-        <translation type="unfinished"></translation>
+        <translation>فرض إعادة الإعلان للكل</translation>
     </message>
     <message>
         <location filename="../gui/trackerlist/trackerlistwidget.cpp" line="432"/>
         <source>Column visibility</source>
-        <translation>وضوح العامود</translation>
+        <translation>إظهار الأعمدة</translation>
     </message>
 </context>
 <context>
@@ -13195,32 +13215,32 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistfilters/trackerstatusfilterwidget.cpp" line="64"/>
         <source>Tracker error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ المتتبع (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackerstatusfilterwidget.cpp" line="66"/>
         <source>Other error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ آخر (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackerstatusfilterwidget.cpp" line="146"/>
         <source>Start torrents</source>
-        <translation>ابدأ التورنتات</translation>
+        <translation>بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackerstatusfilterwidget.cpp" line="148"/>
         <source>Force start torrents</source>
-        <translation type="unfinished"></translation>
+        <translation>فرض بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackerstatusfilterwidget.cpp" line="150"/>
         <source>Stop torrents</source>
-        <translation>أوقف التورنتات</translation>
+        <translation>إيقاف التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackerstatusfilterwidget.cpp" line="152"/>
         <source>Remove torrents</source>
-        <translation>إزالة التورنت</translation>
+        <translation>إزالة التورنتات</translation>
     </message>
 </context>
 <context>
@@ -13267,8 +13287,8 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../gui/trackersadditiondialog.cpp" line="115"/>
-        <source>Error occurred when downloading the trackers list. Reason: &quot;%1&quot;</source>
-        <translation>حدث خطأ أثناء تنزيل قائمة المتتبعات. السبب: &quot;%1&quot;</translation>
+        <source>Error occurred when downloading the trackers list. Reason: "%1"</source>
+        <translation>حدث خطأ أثناء تنزيل قائمة المتتبعات. السبب: "%1"</translation>
     </message>
 </context>
 <context>
@@ -13286,12 +13306,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="120"/>
         <source>Tracker error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ المتتبع (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="122"/>
         <source>Other error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ آخر (%1)</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="546"/>
@@ -13301,37 +13321,37 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="551"/>
         <source>Start torrents</source>
-        <translation>ابدأ التورنتات</translation>
+        <translation>بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="553"/>
         <source>Force start torrents</source>
-        <translation type="unfinished"></translation>
+        <translation>فرض بدء التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="555"/>
         <source>Stop torrents</source>
-        <translation>أوقف التورنتات</translation>
+        <translation>إيقاف التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="557"/>
         <source>Remove torrents</source>
-        <translation>إزالة التورنت</translation>
+        <translation>إزالة التورنتات</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="685"/>
         <source>Removal confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>تأكيد الإزالة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="686"/>
-        <source>Are you sure you want to remove tracker &quot;%1&quot; from all torrents?</source>
-        <translation type="unfinished"></translation>
+        <source>Are you sure you want to remove tracker "%1" from all torrents?</source>
+        <translation>هل أنت متأكد من رغبتك في إزالة المتتبع "%1" من جميع التورنتات؟</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="688"/>
-        <source>Don&apos;t ask me again.</source>
-        <translation type="unfinished"></translation>
+        <source>Don't ask me again.</source>
+        <translation>لا تسألني مرة أخرى.</translation>
     </message>
     <message>
         <location filename="../gui/transferlistfilters/trackersfilterwidget.cpp" line="116"/>
@@ -13344,8 +13364,8 @@ Please choose a different name and try again.</source>
     <name>TransferController</name>
     <message>
         <location filename="../webui/api/transfercontroller.cpp" line="171"/>
-        <source>&apos;mode&apos;: invalid argument</source>
-        <translation>&quot;الوضع&quot;: وسيطة غير صالحة</translation>
+        <source>'mode': invalid argument</source>
+        <translation>"الوضع": وسيطة غير صالحة</translation>
     </message>
 </context>
 <context>
@@ -13373,7 +13393,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistfilterswidget.cpp" line="149"/>
         <source>Tracker status</source>
-        <translation type="unfinished"></translation>
+        <translation>حالة المتتبع</translation>
     </message>
 </context>
 <context>
@@ -13381,58 +13401,58 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="96"/>
         <source>Downloading</source>
-        <translation>يُنزّل</translation>
+        <translation>قيد التنزيل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="97"/>
         <source>Stalled</source>
         <comment>Torrent is waiting for download to begin</comment>
-        <translation>عالق</translation>
+        <translation>متعطّل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="98"/>
         <source>Downloading metadata</source>
         <comment>Used when loading a magnet link</comment>
-        <translation>ينزّل البيانات الوصفية</translation>
+        <translation>تنزيل البيانات الوصفية</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="99"/>
         <source>[F] Downloading metadata</source>
-        <comment>Used when forced to load a magnet link. You probably shouldn&apos;t translate the F.</comment>
-        <translation>[إجباري] يُنزّل البيانات الوصفية</translation>
+        <comment>Used when forced to load a magnet link. You probably shouldn't translate the F.</comment>
+        <translation>[قسري] تنزيل البيانات الوصفية</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="100"/>
         <source>[F] Downloading</source>
-        <comment>Used when the torrent is forced started. You probably shouldn&apos;t translate the F.</comment>
-        <translation>[إجباري] يُنزّل</translation>
+        <comment>Used when the torrent is forced started. You probably shouldn't translate the F.</comment>
+        <translation>[قسري] قيد التنزيل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="101"/>
         <location filename="../gui/transferlistmodel.cpp" line="102"/>
         <source>Seeding</source>
         <comment>Torrent is complete and in upload-only mode</comment>
-        <translation>يبذُر</translation>
+        <translation>قيد البذر</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="103"/>
         <source>[F] Seeding</source>
-        <comment>Used when the torrent is forced started. You probably shouldn&apos;t translate the F.</comment>
-        <translation>[إجباري] يبذُر</translation>
+        <comment>Used when the torrent is forced started. You probably shouldn't translate the F.</comment>
+        <translation>[قسري] قيد البذر</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="104"/>
         <location filename="../gui/transferlistmodel.cpp" line="105"/>
         <source>Queued</source>
         <comment>Torrent is queued</comment>
-        <translation>مصتف</translation>
+        <translation>في قائمة الانتظار</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="106"/>
         <location filename="../gui/transferlistmodel.cpp" line="107"/>
         <source>Checking</source>
         <comment>Torrent local data is being checked</comment>
-        <translation>يفحص</translation>
+        <translation>قيد الفحص</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="108"/>
@@ -13443,13 +13463,13 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="110"/>
         <source>Completed</source>
-        <translation>مُكتمل</translation>
+        <translation>مكتمل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="111"/>
         <source>Moving</source>
         <comment>Torrent local data are being moved/relocated</comment>
-        <translation>نقل</translation>
+        <translation>قيد النقل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="112"/>
@@ -13460,7 +13480,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="113"/>
         <source>Errored</source>
         <comment>Torrent status, the torrent has an error</comment>
-        <translation>خطأ</translation>
+        <translation>به خطأ</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="163"/>
@@ -13519,12 +13539,12 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="171"/>
         <source>Ratio</source>
         <comment>Share ratio</comment>
-        <translation>النسبة</translation>
+        <translation>نسبة المشاركة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="172"/>
         <source>Popularity</source>
-        <translation type="unfinished"></translation>
+        <translation>الشعبية</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="173"/>
@@ -13546,7 +13566,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="176"/>
         <source>Created On</source>
         <comment>Torrent was initially created on 01/01/2010 08:00</comment>
-        <translation type="unfinished"></translation>
+        <translation>تاريخ الإنشاء</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="177"/>
@@ -13581,13 +13601,13 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="182"/>
         <source>Downloaded</source>
         <comment>Amount of data downloaded (e.g. in MB)</comment>
-        <translation>تم تنزيله</translation>
+        <translation>المنزّل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="183"/>
         <source>Uploaded</source>
         <comment>Amount of data uploaded (e.g. in MB)</comment>
-        <translation>رُفعت</translation>
+        <translation>المرفوع</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="186"/>
@@ -13599,7 +13619,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="187"/>
         <source>Time Active</source>
         <comment>Time (duration) the torrent is active (not stopped)</comment>
-        <translation>فترة النشاط</translation>
+        <translation>مدة النشاط</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="369"/>
@@ -13615,31 +13635,31 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="188"/>
         <source>Save Path</source>
         <comment>Torrent save path</comment>
-        <translation>حفظ المسار</translation>
+        <translation>مسار الحفظ</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="184"/>
         <source>Session Downloaded</source>
         <comment>Amount of data downloaded since program open (e.g. in MB)</comment>
-        <translation type="unfinished"></translation>
+        <translation>المنزّل في الجلسة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="185"/>
         <source>Session Uploaded</source>
         <comment>Amount of data uploaded since program open (e.g. in MB)</comment>
-        <translation type="unfinished"></translation>
+        <translation>المرفوع في الجلسة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="189"/>
         <source>Incomplete Save Path</source>
         <comment>Torrent incomplete save path</comment>
-        <translation>مسار الحفظ غير مكتمل</translation>
+        <translation>مسار حفظ الملفات غير المكتملة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="190"/>
         <source>Completed</source>
         <comment>Amount of data completed (e.g. in MB)</comment>
-        <translation>تم تنزيل</translation>
+        <translation>مكتمل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="191"/>
@@ -13651,7 +13671,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="192"/>
         <source>Last Seen Complete</source>
         <comment>Indicates the time when the torrent was last seen complete/whole</comment>
-        <translation>آخر إكمال شوهِد في</translation>
+        <translation>آخر ظهور مكتملًا</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="193"/>
@@ -13663,7 +13683,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="194"/>
         <source>Total Size</source>
         <comment>i.e. Size including unwanted data</comment>
-        <translation>الحجم الكلي</translation>
+        <translation>الحجم الإجمالي</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="195"/>
@@ -13687,7 +13707,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="198"/>
         <source>Reannounce In</source>
         <comment>Indicates the time until next trackers reannounce</comment>
-        <translation type="unfinished"></translation>
+        <translation>إعادة الإعلان خلال</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="199"/>
@@ -13698,14 +13718,14 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="207"/>
         <source>Ratio / Time Active (in months), indicates how popular the torrent is</source>
-        <translation type="unfinished"></translation>
+        <translation>نسبة المشاركة / مدة النشاط (بالأشهر)، تشير إلى مدى شعبية التورنت</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="261"/>
         <location filename="../gui/transferlistmodel.cpp" line="354"/>
         <location filename="../gui/transferlistmodel.cpp" line="370"/>
         <source>N/A</source>
-        <translation>لا يوجد</translation>
+        <translation>غير متاح</translation>
     </message>
     <message>
         <location filename="../gui/transferlistmodel.cpp" line="318"/>
@@ -13717,7 +13737,7 @@ Please choose a different name and try again.</source>
         <location filename="../gui/transferlistmodel.cpp" line="331"/>
         <source>%1 (seeded for %2)</source>
         <comment>e.g. 4m39s (seeded for 3m10s)</comment>
-        <translation>%1 (بذرت لـ %2)</translation>
+        <translation>%1 (تم البذر لمدة %2)</translation>
     </message>
 </context>
 <context>
@@ -13725,22 +13745,22 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="696"/>
         <source>Column visibility</source>
-        <translation>وضوح الصفوف</translation>
+        <translation>إظهار الأعمدة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="662"/>
         <source>Recheck confirmation</source>
-        <translation>اعادة التأكد</translation>
+        <translation>تأكيد إعادة الفحص</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="662"/>
         <source>Are you sure you want to recheck the selected torrent(s)?</source>
-        <translation>هل أنت متأكد من رغبتك في اعادة التأكد من الملفات المختارة؟</translation>
+        <translation>هل أنت متأكد من رغبتك في إعادة فحص التورنت (التورنتات) المحددة؟</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="961"/>
         <source>Rename</source>
-        <translation>تغيير التسمية</translation>
+        <translation>إعادة تسمية</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="961"/>
@@ -13755,12 +13775,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="642"/>
         <source>Unable to preview</source>
-        <translation>غير قادر على المعاينة</translation>
+        <translation>تعذرت المعاينة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="642"/>
-        <source>The selected torrent &quot;%1&quot; does not contain previewable files</source>
-        <translation>لا يحتوي التورنت المحدد &quot;%1&quot; على ملفات قابلة للمعاينة</translation>
+        <source>The selected torrent "%1" does not contain previewable files</source>
+        <translation>لا يحتوي التورنت المحدد "%1" على ملفات قابلة للمعاينة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="725"/>
@@ -13770,7 +13790,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="734"/>
         <source>Resize all non-hidden columns to the size of their contents</source>
-        <translation>قم بتغيير حجم جميع الأعمدة غير المخفية إلى حجم محتوياتها</translation>
+        <translation>ضبط حجم جميع الأعمدة الظاهرة لتناسب محتوياتها</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="764"/>
@@ -13780,22 +13800,22 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="765"/>
         <source>Are you sure you want to enable Automatic Torrent Management for the selected torrent(s)? They may be relocated.</source>
-        <translation>هل أنت متأكد من أنك تريد تفعيل الإدارة التلقائية للتورنت المحدد؟ قد يتم نقلهم.</translation>
+        <translation>هل أنت متأكد من رغبتك في تفعيل الإدارة التلقائية للتورنت (التورنتات) المحددة؟ قد يتم نقلها.</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="846"/>
         <source>Choose folder to save exported .torrent files</source>
-        <translation>اختر مجلدًا لحفظ ملفات torrent. المصدرة</translation>
+        <translation>اختر مجلدًا لحفظ ملفات ‎.torrent المصدّرة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="860"/>
-        <source>Export .torrent file failed. Torrent: &quot;%1&quot;. Save path: &quot;%2&quot;. Reason: &quot;%3&quot;</source>
-        <translation>فشل تصدير ملف .torrent. تورنت: &quot;%1&quot;. حفظ المسار: &quot;%2&quot;. السبب: &quot;%3&quot;</translation>
+        <source>Export .torrent file failed. Torrent: "%1". Save path: "%2". Reason: "%3"</source>
+        <translation>فشل تصدير ملف ‎.torrent. التورنت: "%1". مسار الحفظ: "%2". السبب: "%3"</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="885"/>
         <source>Export .torrent file error</source>
-        <translation>خطأ في تصدير ملف torrent.</translation>
+        <translation>خطأ في تصدير ملف ‎.torrent</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="896"/>
@@ -13805,7 +13825,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="896"/>
         <source>Remove all tags from selected torrents?</source>
-        <translation>إزالة جميع الوسوم من التورنتات المُختارة؟</translation>
+        <translation>إزالة جميع الوسوم من التورنتات المحددة؟</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="911"/>
@@ -13819,8 +13839,8 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="922"/>
-        <source>Tag name: &apos;%1&apos; is invalid</source>
-        <translation>اسم الوسم: &apos;%1&apos; غير صالح</translation>
+        <source>Tag name: '%1' is invalid</source>
+        <translation>اسم الوسم: '%1' غير صالح</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1010"/>
@@ -13835,61 +13855,61 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1014"/>
         <source>Open destination &amp;folder</source>
-        <translation>فتح وج&amp;هة المجلد</translation>
+        <translation>فتح مجلد ال&amp;وجهة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1016"/>
         <source>Move &amp;up</source>
         <comment>i.e. move up in the queue</comment>
-        <translation>&amp;حرّك لأعلى</translation>
+        <translation>نقل لأ&amp;على</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1018"/>
         <source>Move &amp;down</source>
         <comment>i.e. Move down in the queue</comment>
-        <translation>حرّك لأس&amp;فل</translation>
+        <translation>نقل لأس&amp;فل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1020"/>
         <source>Move to &amp;top</source>
         <comment>i.e. Move to top of the queue</comment>
-        <translation>حرّك لأقمة</translation>
+        <translation>نقل إلى الأ&amp;على</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1022"/>
         <source>Move to &amp;bottom</source>
         <comment>i.e. Move to bottom of the queue</comment>
-        <translation>انتق&amp;ل لأسفل</translation>
+        <translation>نقل إلى الأس&amp;فل</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1024"/>
         <source>Set loc&amp;ation...</source>
-        <translation>تحديد المك&amp;ان...</translation>
+        <translation>تعيين الم&amp;وقع...</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1026"/>
         <source>Force rec&amp;heck</source>
-        <translation>فرض إعا&amp;دة التحقق</translation>
+        <translation>فرض إعادة ال&amp;فحص</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1028"/>
         <source>Force r&amp;eannounce</source>
-        <translation>فر&amp;ض الإعلان</translation>
+        <translation>فرض إعادة الإ&amp;علان</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1030"/>
         <source>&amp;Magnet link</source>
-        <translation>&amp;رابط المغناطيس</translation>
+        <translation>&amp;رابط Magnet</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1032"/>
         <source>Torrent &amp;ID</source>
-        <translation>مع&amp;رف التورنت</translation>
+        <translation>معرّف ال&amp;تورنت</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1034"/>
         <source>&amp;Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;تعليق</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1036"/>
@@ -13909,27 +13929,27 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1042"/>
         <source>Content &amp;Path</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;مسار المحتوى</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1046"/>
         <source>Re&amp;name...</source>
-        <translation>&amp;غيّر الاسم</translation>
+        <translation>إعادة الت&amp;سمية...</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1048"/>
         <source>Manage content...</source>
-        <translation type="unfinished"></translation>
+        <translation>إدارة المحتوى...</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1057"/>
         <source>Edit trac&amp;kers...</source>
-        <translation>تحر&amp;ير التتبع...</translation>
+        <translation>تحرير المتت&amp;بعات...</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1059"/>
         <source>E&amp;xport .torrent...</source>
-        <translation>&amp;تصدير .torrent...</translation>
+        <translation>&amp;تصدير ‎.torrent...</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1206"/>
@@ -13968,12 +13988,12 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1308"/>
         <source>Can not force reannounce if torrent is Stopped/Queued/Errored/Checking</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن فرض إعادة الإعلان إذا كان التورنت متوقفًا/في قائمة الانتظار/به خطأ/قيد الفحص</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1315"/>
         <source>&amp;Queue</source>
-        <translation>&amp;صف</translation>
+        <translation>قائمة الانت&amp;ظار</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1322"/>
@@ -13983,50 +14003,50 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1333"/>
         <source>Exported torrent is not necessarily the same as the imported</source>
-        <translation>التورنت المُصدَّر ليس بالضرورة نفس المستورد</translation>
+        <translation>قد لا يكون التورنت المصدَّر مطابقًا للتورنت المستورد</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1527"/>
         <source>Preview impossible</source>
-        <translation type="unfinished">لايمكن الاستعراض</translation>
+        <translation>لا يمكن المعاينة</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1528"/>
-        <source>Sorry, we can&apos;t preview this file: &quot;%1&quot;.</source>
-        <translation type="unfinished">عذرًا ، لا يمكننا معاينة هذا الملف: &quot;%1&quot;.</translation>
+        <source>Sorry, we can't preview this file: "%1".</source>
+        <translation>عذرًا، لا يمكننا معاينة هذا الملف: "%1".</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1050"/>
         <source>Download in sequential order</source>
-        <translation>تنزيل بترتيب تسلسلي</translation>
+        <translation>التنزيل بالترتيب التسلسلي</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="783"/>
         <source>Add tags</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة وسوم</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="886"/>
         <source>Errors occurred when exporting .torrent files. Check execution log for details.</source>
-        <translation>حدثت أخطاء عند تصدير ملفات .torrent. تحقق من سجل التنفيذ للحصول على التفاصيل.</translation>
+        <translation>حدثت أخطاء عند تصدير ملفات ‎.torrent. راجع سجل التنفيذ للحصول على التفاصيل.</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1002"/>
         <source>&amp;Start</source>
         <comment>Resume/start the torrent</comment>
-        <translation>&amp;ابدأ</translation>
+        <translation>&amp;بدء</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1004"/>
         <source>Sto&amp;p</source>
         <comment>Stop the torrent</comment>
-        <translation>أو&amp;قف</translation>
+        <translation>إ&amp;يقاف</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1006"/>
         <source>Force Star&amp;t</source>
         <comment>Force Resume/start the torrent</comment>
-        <translation type="unfinished"></translation>
+        <translation>&amp;فرض البدء</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1008"/>
@@ -14042,17 +14062,17 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1054"/>
         <source>Automatic Torrent Management</source>
-        <translation>إدارة ذاتية للتورنت</translation>
+        <translation>الإدارة التلقائية للتورنت</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1055"/>
         <source>Automatic mode means that various torrent properties (e.g. save path) will be decided by the associated category</source>
-        <translation>الوضع التلقائي يعني أن العديد من خصائص التورنت (مثل مسار الحفظ) سيتم تحديده عن طريق الفئة المرتبطة بها</translation>
+        <translation>الوضع التلقائي يعني أن خصائص التورنت المختلفة (مثل مسار الحفظ) ستُحدَّد بواسطة الفئة المرتبطة.</translation>
     </message>
     <message>
         <location filename="../gui/transferlistwidget.cpp" line="1044"/>
         <source>Super seeding mode</source>
-        <translation>نمط البذر الخارق</translation>
+        <translation>وضع البذر الخارق</translation>
     </message>
 </context>
 <context>
@@ -14060,7 +14080,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/uithemedialog.ui" line="14"/>
         <source>UI Theme Configuration</source>
-        <translation>تضبيط سمة واجهة المستخدم</translation>
+        <translation>إعدادات سمة واجهة المستخدم</translation>
     </message>
     <message>
         <location filename="../gui/uithemedialog.ui" line="33"/>
@@ -14070,7 +14090,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/uithemedialog.ui" line="78"/>
         <source>Note that some custom colors may not be applied in some desktop environments.</source>
-        <translation type="unfinished"></translation>
+        <translation>لاحظ أن بعض الألوان المخصصة قد لا تُطبق في بعض بيئات سطح المكتب.</translation>
     </message>
     <message>
         <location filename="../gui/uithemedialog.ui" line="100"/>
@@ -14102,7 +14122,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../gui/uithemedialog.cpp" line="265"/>
         <source>UI Theme Configuration.</source>
-        <translation>تضبيط سمة واجهة المستخدم</translation>
+        <translation>إعدادات سمة واجهة المستخدم.</translation>
     </message>
     <message>
         <location filename="../gui/uithemedialog.cpp" line="266"/>
@@ -14111,18 +14131,18 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../gui/uithemedialog.cpp" line="353"/>
-        <source>Couldn&apos;t save UI Theme configuration. Reason: %1</source>
-        <translation>تعذر حفظ تضبيط سمة واجهة المستخدم. السبب: %1</translation>
+        <source>Couldn't save UI Theme configuration. Reason: %1</source>
+        <translation>تعذر حفظ إعدادات سمة واجهة المستخدم. السبب: %1</translation>
     </message>
     <message>
         <location filename="../gui/uithemedialog.cpp" line="384"/>
         <location filename="../gui/uithemedialog.cpp" line="393"/>
-        <source>Couldn&apos;t remove icon file. File: %1.</source>
+        <source>Couldn't remove icon file. File: %1.</source>
         <translation>لا يمكن إزالة ملف الأيقونة. الملف: %1.</translation>
     </message>
     <message>
         <location filename="../gui/uithemedialog.cpp" line="402"/>
-        <source>Couldn&apos;t copy icon file. Source: %1. Destination: %2.</source>
+        <source>Couldn't copy icon file. Source: %1. Destination: %2.</source>
         <translation>لا يمكن نسخ ملف الأيقونة. المصدر: %1. الوجهة: %2.</translation>
     </message>
 </context>
@@ -14130,26 +14150,26 @@ Please choose a different name and try again.</source>
     <name>UIThemeManager</name>
     <message>
         <location filename="../gui/uithememanager.cpp" line="98"/>
-        <source>Set app style failed. Unknown style: &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Set app style failed. Unknown style: "%1"</source>
+        <translation>فشل تعيين نمط التطبيق. نمط غير معروف: "%1"</translation>
     </message>
     <message>
         <location filename="../gui/uithememanager.cpp" line="116"/>
-        <source>Failed to load UI theme from file: &quot;%1&quot;</source>
-        <translation>فشل تحميل سمة الواجهة الرسومية من الملف: &quot;%1&quot;</translation>
+        <source>Failed to load UI theme from file: "%1"</source>
+        <translation>فشل تحميل سمة الواجهة الرسومية من الملف: "%1"</translation>
     </message>
 </context>
 <context>
     <name>UIThemeSource</name>
     <message>
         <location filename="../gui/uithemesource.cpp" line="55"/>
-        <source>Couldn&apos;t parse UI Theme configuration file. Reason: %1</source>
-        <translation>تعذر تحليل ملف تضبيط سمة واجهة المستخدم. السبب: %1</translation>
+        <source>Couldn't parse UI Theme configuration file. Reason: %1</source>
+        <translation>تعذر تحليل ملف إعدادات سمة واجهة المستخدم. السبب: %1</translation>
     </message>
     <message>
         <location filename="../gui/uithemesource.cpp" line="62"/>
         <source>UI Theme configuration file has invalid format. Reason: %1</source>
-        <translation>ملف تضبيط سمة واجهة المستخدم له تنسيق غير صالح. السبب: %1</translation>
+        <translation>ملف إعدادات سمة واجهة المستخدم له تنسيق غير صالح. السبب: %1</translation>
     </message>
     <message>
         <location filename="../gui/uithemesource.cpp" line="63"/>
@@ -14158,21 +14178,21 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../gui/uithemesource.cpp" line="78"/>
-        <source>Invalid color for ID &quot;%1&quot; is provided by theme</source>
-        <translation>تم توفير لون غير صالح للمعرف &quot;%1&quot; حسب السمة</translation>
+        <source>Invalid color for ID "%1" is provided by theme</source>
+        <translation>تم توفير لون غير صالح للمعرف "%1" حسب السمة</translation>
     </message>
 </context>
 <context>
     <name>Upgrade</name>
     <message>
         <location filename="../app/upgrade.cpp" line="64"/>
-        <source>Migrate preferences failed: WebUI https, file: &quot;%1&quot;, error: &quot;%2&quot;</source>
-        <translation>فشل ترحيل التفضيلات: واجهة الوِب الرسومية https ، الملف: &quot;%1&quot;، الخطأ: &quot;%2&quot;</translation>
+        <source>Migrate preferences failed: WebUI https, file: "%1", error: "%2"</source>
+        <translation>فشل ترحيل التفضيلات: واجهة الوِب الرسومية https ، الملف: "%1"، الخطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../app/upgrade.cpp" line="79"/>
-        <source>Migrated preferences: WebUI https, exported data to file: &quot;%1&quot;</source>
-        <translation>التفضيلات التي تم ترحيلها: واجهة الوِب الرسومية https ، البيانات المصدرة إلى ملف: &quot;%1&quot;</translation>
+        <source>Migrated preferences: WebUI https, exported data to file: "%1"</source>
+        <translation>التفضيلات التي تم ترحيلها: واجهة الوِب الرسومية https ، البيانات المصدرة إلى ملف: "%1"</translation>
     </message>
     <message>
         <location filename="../app/upgrade.cpp" line="176"/>
@@ -14180,64 +14200,64 @@ Please choose a different name and try again.</source>
         <location filename="../app/upgrade.cpp" line="242"/>
         <location filename="../app/upgrade.cpp" line="413"/>
         <location filename="../app/upgrade.cpp" line="514"/>
-        <source>Invalid value found in configuration file, reverting it to default. Key: &quot;%1&quot;. Invalid value: &quot;%2&quot;.</source>
-        <translation>تم العثور على قيمة غير صالحة في ملف التكوين ، وإعادتها إلى الوضع الافتراضي. المفتاح: &quot;%1&quot;. قيمة غير صالحة: &quot;%2&quot;.</translation>
+        <source>Invalid value found in configuration file, reverting it to default. Key: "%1". Invalid value: "%2".</source>
+        <translation>تم العثور على قيمة غير صالحة في ملف التكوين ، وإعادتها إلى الوضع الافتراضي. المفتاح: "%1". قيمة غير صالحة: "%2".</translation>
     </message>
 </context>
 <context>
     <name>Utils::ForeignApps</name>
     <message>
         <location filename="../base/utils/foreignapps.cpp" line="93"/>
-        <source>Found Python executable. Name: &quot;%1&quot;. Version: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Found Python executable. Name: "%1". Version: "%2"</source>
+        <translation>تم العثور على ملف Python التنفيذي. الاسم: "%1". الإصدار: "%2"</translation>
     </message>
     <message>
         <location filename="../base/utils/foreignapps.cpp" line="198"/>
-        <source>Python failed to meet minimum version requirement. Path: &quot;%1&quot;. Found version: &quot;%2&quot;. Minimum supported version: &quot;%3&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Python failed to meet minimum version requirement. Path: "%1". Found version: "%2". Minimum supported version: "%3".</source>
+        <translation>لا يستوفي Python الحد الأدنى من متطلبات الإصدار. المسار: "%1". الإصدار الذي تم العثور عليه: "%2". الحد الأدنى المدعوم: "%3".</translation>
     </message>
     <message>
         <location filename="../base/utils/foreignapps.cpp" line="213"/>
-        <source>Failed to find Python executable. Path: &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to find Python executable. Path: "%1".</source>
+        <translation>تعذر العثور على ملف Python التنفيذي. المسار: "%1".</translation>
     </message>
     <message>
         <location filename="../base/utils/foreignapps.cpp" line="237"/>
-        <source>Failed to find `%1` executable in PATH environment variable. PATH: &quot;%2&quot;</source>
-        <translation type="unfinished"></translation>
+        <source>Failed to find `%1` executable in PATH environment variable. PATH: "%2"</source>
+        <translation>تعذر العثور على الملف التنفيذي `%1` في متغير البيئة PATH. PATH: "%2"</translation>
     </message>
     <message>
         <location filename="../base/utils/foreignapps.cpp" line="256"/>
         <source>Failed to find Python executable</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر العثور على ملف Python التنفيذي</translation>
     </message>
 </context>
 <context>
     <name>Utils::IO</name>
     <message>
         <location filename="../base/utils/io.cpp" line="83"/>
-        <source>File open error. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>خطأ في فتح الملف. الملف: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>File open error. File: "%1". Error: "%2"</source>
+        <translation>خطأ في فتح الملف. الملف: "%1". خطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/utils/io.cpp" line="91"/>
-        <source>File size exceeds limit. File: &quot;%1&quot;. File size: %2. Size limit: %3</source>
-        <translation>حجم الملف يتجاوز الحد. الملف: &quot;%1&quot;. حجم الملف: %2. حد الحجم: %3</translation>
+        <source>File size exceeds limit. File: "%1". File size: %2. Size limit: %3</source>
+        <translation>حجم الملف يتجاوز الحد. الملف: "%1". حجم الملف: %2. حد الحجم: %3</translation>
     </message>
     <message>
         <location filename="../base/utils/io.cpp" line="97"/>
-        <source>File size exceeds data size limit. File: &quot;%1&quot;. File size: %2. Array limit: %3</source>
-        <translation type="unfinished"></translation>
+        <source>File size exceeds data size limit. File: "%1". File size: %2. Array limit: %3</source>
+        <translation>حجم الملف يتجاوز حد حجم البيانات. الملف: "%1". حجم الملف: %2. حد المصفوفة: %3</translation>
     </message>
     <message>
         <location filename="../base/utils/io.cpp" line="107"/>
-        <source>File read error. File: &quot;%1&quot;. Error: &quot;%2&quot;</source>
-        <translation>خطأ في قراءة الملف. الملف: &quot;%1&quot;. خطأ: &quot;%2&quot;</translation>
+        <source>File read error. File: "%1". Error: "%2"</source>
+        <translation>خطأ في قراءة الملف. الملف: "%1". خطأ: "%2"</translation>
     </message>
     <message>
         <location filename="../base/utils/io.cpp" line="122"/>
-        <source>Read size mismatch. File: &quot;%1&quot;. Expected: %2. Actual: %3</source>
-        <translation>عدم تطابق حجم القراءة . الملف: &quot;%1&quot;. المتوقع: %2. الفعلي: %3</translation>
+        <source>Read size mismatch. File: "%1". Expected: %2. Actual: %3</source>
+        <translation>عدم تطابق حجم القراءة . الملف: "%1". المتوقع: %2. الفعلي: %3</translation>
     </message>
 </context>
 <context>
@@ -14282,18 +14302,18 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../gui/watchedfoldersmodel.cpp" line="112"/>
-        <source>Folder &apos;%1&apos; is already in watch list.</source>
-        <translation>المجلد &apos;%1&apos; موجود بالفعل في قائمة المراقبة.</translation>
+        <source>Folder '%1' is already in watch list.</source>
+        <translation>المجلد '%1' موجود بالفعل في قائمة المراقبة.</translation>
     </message>
     <message>
         <location filename="../gui/watchedfoldersmodel.cpp" line="116"/>
-        <source>Folder &apos;%1&apos; doesn&apos;t exist.</source>
-        <translation>المجلد &apos;%1&apos; غير موجود.</translation>
+        <source>Folder '%1' doesn't exist.</source>
+        <translation>المجلد '%1' غير موجود.</translation>
     </message>
     <message>
         <location filename="../gui/watchedfoldersmodel.cpp" line="118"/>
-        <source>Folder &apos;%1&apos; isn&apos;t readable.</source>
-        <translation>المجلد &apos;%1&apos; غير قابل للقراءة.</translation>
+        <source>Folder '%1' isn't readable.</source>
+        <translation>المجلد '%1' غير قابل للقراءة.</translation>
     </message>
 </context>
 <context>
@@ -14311,27 +14331,27 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../webui/webapplication.cpp" line="474"/>
         <source>Using built-in WebUI.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتم استخدام WebUI المدمج.</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="476"/>
-        <source>Using custom WebUI. Location: &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <source>Using custom WebUI. Location: "%1".</source>
+        <translation>يتم استخدام WebUI مخصص. الموقع: "%1".</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="488"/>
         <source>WebUI translation for selected locale (%1) has been successfully loaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تحميل ترجمة WebUI بنجاح للغة المحددة (%1).</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="493"/>
-        <source>Couldn&apos;t load WebUI translation for selected locale (%1).</source>
-        <translation type="unfinished"></translation>
+        <source>Couldn't load WebUI translation for selected locale (%1).</source>
+        <translation>تعذر تحميل ترجمة WebUI للغة المحددة (%1).</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="560"/>
-        <source>Missing &apos;:&apos; separator in WebUI custom HTTP header: &quot;%1&quot;</source>
-        <translation>فاصل &apos;:&apos; مفقودة في رأس HTTP المخصص لواجهة الوِب الرسومية: &quot;%1&quot;</translation>
+        <source>Missing ':' separator in WebUI custom HTTP header: "%1"</source>
+        <translation>فاصل ':' مفقودة في رأس HTTP المخصص لواجهة الوِب الرسومية: "%1"</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="631"/>
@@ -14345,28 +14365,28 @@ Please choose a different name and try again.</source>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="992"/>
-        <source>WebUI: Cross-site request blocked. Source IP: &apos;%1&apos;. Sec-Fetch-Site header: &apos;%2&apos;. Target origin: &apos;%3&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>WebUI: Cross-site request blocked. Source IP: '%1'. Sec-Fetch-Site header: '%2'. Target origin: '%3'</source>
+        <translation>WebUI: تم حظر طلب عبر المواقع. عنوان IP المصدر: '%1'. رأس Sec-Fetch-Site: '%2'. الأصل المستهدف: '%3'</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="1008"/>
-        <source>WebUI: Origin header &amp; Target origin mismatch! Source IP: &apos;%1&apos;. Origin header: &apos;%2&apos;. Target origin: &apos;%3&apos;</source>
-        <translation>واجهة الوِب الرسومية: رأس الأصل وعدم تطابق أصل الهدف! آي بي المصدر: &apos;%1&apos;. رأس الأصل: &apos;%2&apos;. أصل الهدف: &apos;%3&apos;</translation>
+        <source>WebUI: Origin header &amp; Target origin mismatch! Source IP: '%1'. Origin header: '%2'. Target origin: '%3'</source>
+        <translation>واجهة الوِب الرسومية: رأس الأصل وعدم تطابق أصل الهدف! آي بي المصدر: '%1'. رأس الأصل: '%2'. أصل الهدف: '%3'</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="1020"/>
-        <source>WebUI: Referer header &amp; Target origin mismatch! Source IP: &apos;%1&apos;. Referer header: &apos;%2&apos;. Target origin: &apos;%3&apos;</source>
-        <translation>واجهة الوِب الرسومية: رأس المُحيل وعدم تطابق أصل الهدف! آي بي المصدر: &apos;%1&apos;. رأس المُحيل: &apos;%2&apos;. أصل الهدف: &apos;%3&apos;</translation>
+        <source>WebUI: Referer header &amp; Target origin mismatch! Source IP: '%1'. Referer header: '%2'. Target origin: '%3'</source>
+        <translation>واجهة الوِب الرسومية: رأس المُحيل وعدم تطابق أصل الهدف! آي بي المصدر: '%1'. رأس المُحيل: '%2'. أصل الهدف: '%3'</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="1041"/>
-        <source>WebUI: Invalid Host header, port mismatch. Request source IP: &apos;%1&apos;. Server port: &apos;%2&apos;. Received Host header: &apos;%3&apos;</source>
-        <translation>واجهة الوِب الرسومية: رأس مضيف غير صالح، عدم تطابق المنفذ. طلب الآي بي المصدر: &apos;%1&apos;. منفذ الخادم: &apos;%2&apos;. رأس المضيف المتلقى: &apos;%3&apos;</translation>
+        <source>WebUI: Invalid Host header, port mismatch. Request source IP: '%1'. Server port: '%2'. Received Host header: '%3'</source>
+        <translation>واجهة الوِب الرسومية: رأس مضيف غير صالح، عدم تطابق المنفذ. طلب الآي بي المصدر: '%1'. منفذ الخادم: '%2'. رأس المضيف المتلقى: '%3'</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="1061"/>
-        <source>WebUI: Invalid Host header. Request source IP: &apos;%1&apos;. Received Host header: &apos;%2&apos;</source>
-        <translation>واجهة الوِب الرسومية: رأس مضيف غير صالح. طلب آي بي المصدر: &apos;%1&apos;. رأس المضيف المتلقى: &apos;%2&apos;</translation>
+        <source>WebUI: Invalid Host header. Request source IP: '%1'. Received Host header: '%2'</source>
+        <translation>واجهة الوِب الرسومية: رأس مضيف غير صالح. طلب آي بي المصدر: '%1'. رأس المضيف المتلقى: '%2'</translation>
     </message>
     <message>
         <location filename="../webui/webapplication.cpp" line="1082"/>
@@ -14394,27 +14414,27 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../webui/webui.cpp" line="69"/>
         <source>Credentials are not set</source>
-        <translation type="unfinished"></translation>
+        <translation>بيانات الاعتماد غير مضبوطة</translation>
     </message>
     <message>
         <location filename="../webui/webui.cpp" line="120"/>
         <source>WebUI: HTTPS setup successful</source>
-        <translation type="unfinished"></translation>
+        <translation>WebUI: نجح إعداد HTTPS</translation>
     </message>
     <message>
         <location filename="../webui/webui.cpp" line="122"/>
         <source>WebUI: HTTPS setup failed, fallback to HTTP</source>
-        <translation type="unfinished"></translation>
+        <translation>WebUI: فشل إعداد HTTPS، سيتم الرجوع إلى HTTP</translation>
     </message>
     <message>
         <location filename="../webui/webui.cpp" line="134"/>
         <source>WebUI: Now listening on IP: %1, port: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>WebUI: الآن يستمع على IP: %1، المنفذ: %2</translation>
     </message>
     <message>
         <location filename="../webui/webui.cpp" line="138"/>
         <source>Unable to bind to IP: %1, port: %2. Reason: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر الربط بـ IP: %1، المنفذ: %2. السبب: %3</translation>
     </message>
 </context>
 <context>
@@ -14479,7 +14499,7 @@ Please choose a different name and try again.</source>
         <location filename="../base/utils/misc.cpp" line="239"/>
         <source>%1s</source>
         <comment>e.g: 10 seconds</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1 ث</translation>
     </message>
     <message>
         <location filename="../base/utils/misc.cpp" line="244"/>
@@ -14503,7 +14523,7 @@ Please choose a different name and try again.</source>
         <location filename="../base/utils/misc.cpp" line="262"/>
         <source>%1y %2d</source>
         <comment>e.g: 2 years 10 days</comment>
-        <translation>%1y %2d</translation>
+        <translation>%1 سنة %2 يوم</translation>
     </message>
     <message>
         <location filename="../base/utils/misc.cpp" line="109"/>
@@ -14520,7 +14540,7 @@ Please choose a different name and try again.</source>
     <message>
         <location filename="../base/utils/os.cpp" line="98"/>
         <source>qBittorrent will reboot the computer now because all downloads are complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>سيعيد qBittorrent تشغيل الكمبيوتر الآن لأن جميع التنزيلات اكتملت.</translation>
     </message>
     <message>
         <location filename="../base/utils/misc.cpp" line="237"/>
