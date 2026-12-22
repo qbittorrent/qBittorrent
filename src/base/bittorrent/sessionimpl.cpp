@@ -2554,17 +2554,29 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     if (minSeeders > 0 && torrent->isStopped())
     {
         // using a lambda but consider making this a function on demand if more usages emerge
-        const auto scrapeIfDue = [torrent]()
+        const auto scrapeIfDue = [this, torrent]()
         {
             if (torrent->trackers().isEmpty())
                 return;
             const qint64 now = QDateTime::currentSecsSinceEpoch();
             if ((now - torrent->lastScrapeRequested()) >= 900) // 15 minutes
             {
+                // Mirror the announce policy: scrape the same trackers announces would contact
                 const auto nativeHandle = torrent->nativeHandle();
-                const int trackerCount = static_cast<int>(nativeHandle.trackers().size());
-                for (int i = 0; i < trackerCount; ++i)
+                const auto nativeTrackers = nativeHandle.trackers();
+                const bool allTrackers = announceToAllTrackers();
+                const bool allTiers = announceToAllTiers();
+                int scrapedTier = -1;
+                for (int i = 0; i < static_cast<int>(nativeTrackers.size()); ++i)
+                {
+                    const int tier = nativeTrackers[i].tier;
+                    if (!allTiers && (scrapedTier != -1) && (tier != scrapedTier))
+                        break; // first tier only
+                    if (!allTrackers && (tier == scrapedTier))
+                        continue; // first tracker per tier
                     nativeHandle.scrape_tracker(i);
+                    scrapedTier = tier;
+                }
                 torrent->setLastScrapeRequested(now);
             }
         };
