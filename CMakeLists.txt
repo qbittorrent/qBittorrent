@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16 FATAL_ERROR) # Policies <= CMP0097 default to NEW
+cmake_minimum_required(VERSION 3.27 FATAL_ERROR)
 
 project(qBittorrent
     DESCRIPTION "The qBittorrent BitTorrent client"

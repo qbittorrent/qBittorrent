@@ -15,7 +15,7 @@ qBittorrent - A BitTorrent client in C++ / Qt
 
   - zlib >= 1.2.11
 
-  - CMake >= 3.16
+  - CMake >= 3.27
       * Compile-time only
 
   - Python >= 3.13.0
