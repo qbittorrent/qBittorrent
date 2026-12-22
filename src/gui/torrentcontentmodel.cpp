@@ -436,7 +436,7 @@ QVariant TorrentContentModel::data(const QModelIndex &index, const int role) con
         if ((index.column() == TorrentContentModelItem::COL_SIZE)
             || (index.column() == TorrentContentModelItem::COL_REMAINING))
         {
-            return QVariant {Qt::AlignRight | Qt::AlignVCenter};
+            return QVariant {Qt::AlignAbsolute | Qt::AlignRight | Qt::AlignVCenter};
         }
 
         return {};
@@ -483,7 +483,7 @@ QVariant TorrentContentModel::headerData(int section, Qt::Orientation orientatio
         if ((section == TorrentContentModelItem::COL_SIZE)
             || (section == TorrentContentModelItem::COL_REMAINING))
         {
-            return QVariant {Qt::AlignRight | Qt::AlignVCenter};
+            return QVariant {Qt::AlignAbsolute | Qt::AlignRight | Qt::AlignVCenter};
         }
 
         return {};

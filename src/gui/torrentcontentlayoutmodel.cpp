@@ -117,7 +117,7 @@ QVariant TorrentContentLayoutModel::data(const QModelIndex &index, int role) con
 
     case Qt::TextAlignmentRole:
         if (index.column() == COL_INDEX)
-            return Qt::AlignRight;
+            return QVariant(Qt::AlignAbsolute | Qt::AlignRight);
 
         break;
 
