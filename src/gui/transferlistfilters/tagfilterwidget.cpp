@@ -112,6 +112,8 @@ void TagFilterWidget::showMenu()
     {
         menu->addAction(UIThemeManager::instance()->getIcon(u"edit-clear"_s, u"list-remove"_s), tr("Remove tag")
             , this, &TagFilterWidget::removeTag);
+        menu->addAction(UIThemeManager::instance()->getIcon(u"edit-rename"_s), tr("Rename tag...")
+            , this, &TagFilterWidget::renameTag);
     }
 
     menu->addAction(UIThemeManager::instance()->getIcon(u"edit-clear"_s, u"list-remove"_s), tr("Remove unused tags")
@@ -158,15 +160,15 @@ void TagFilterWidget::rowsInserted(const QModelIndex &parent, int start, int end
     updateGeometry();
 }
 
-Tag TagFilterWidget::askTagName()
+Tag TagFilterWidget::askTagName(const QString &title, const Tag &initialTag)
 {
     bool ok = false;
-    Tag tag;
+    Tag tag = initialTag;
     bool invalid = true;
     while (invalid)
     {
         invalid = false;
-        tag = Tag(AutoExpandableDialog::getText(this, tr("Add tag"), tr("Tag:")
+        tag = Tag(AutoExpandableDialog::getText(this, title, tr("Tag:")
                 , QLineEdit::Normal, tag.toString(), &ok));
         if (ok && !tag.isEmpty())
         {
@@ -185,7 +187,7 @@ Tag TagFilterWidget::askTagName()
 
 void TagFilterWidget::addTag()
 {
-    const Tag tag = askTagName();
+    const Tag tag = askTagName(tr("Add tag"), Tag());
     if (tag.isEmpty())
         return;
 
@@ -193,6 +195,23 @@ void TagFilterWidget::addTag()
         QMessageBox::warning(this, tr("Tag exists"), tr("Tag name already exists."));
     else
         BitTorrent::Session::instance()->addTag(tag);
+}
+
+void TagFilterWidget::renameTag()
+{
+    const auto selectedRows = selectionModel()->selectedRows();
+    if (selectedRows.empty() || TagFilterModel::isSpecialItem(selectedRows.first()))
+        return;
+
+    const Tag oldTag = static_cast<TagFilterProxyModel *>(model())->tag(selectedRows.first());
+    const Tag newTag = askTagName(tr("Rename tag"), oldTag);
+    if (newTag.isEmpty() || (newTag == oldTag))
+        return;
+
+    if (BitTorrent::Session::instance()->tags().contains(newTag))
+        QMessageBox::warning(this, tr("Tag exists"), tr("Tag name already exists."));
+    else
+        BitTorrent::Session::instance()->renameTag(oldTag, newTag);
 }
 
 void TagFilterWidget::removeTag()
