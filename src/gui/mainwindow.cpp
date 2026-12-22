@@ -159,6 +159,8 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     Preferences *const pref = Preferences::instance();
     m_uiLocked = pref->isUILocked();
     m_displaySpeedInTitle = pref->speedInTitleBar();
+    if (pref->isAlwaysOnTop())
+        setWindowFlag(Qt::WindowStaysOnTopHint, true);
 #ifdef Q_OS_MACOS
     m_statusItem->setVisible(pref->isMacOSMenuBarIconEnabled());
 #else
@@ -404,6 +406,7 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     m_ui->actionTopToolBar->setChecked(pref->isToolbarDisplayed());
     m_ui->actionShowStatusbar->setChecked(pref->isStatusbarDisplayed());
     m_ui->actionSpeedInTitleBar->setChecked(pref->speedInTitleBar());
+    m_ui->actionAlwaysOnTop->setChecked(pref->isAlwaysOnTop());
     m_ui->actionRSSReader->setChecked(pref->isRSSWidgetEnabled());
     m_ui->actionSearchWidget->setChecked(pref->isSearchEnabled());
     m_ui->actionExecutionLogs->setChecked(isExecutionLogEnabled());
@@ -1642,6 +1645,21 @@ void MainWindow::on_actionSpeedInTitleBar_triggered()
     m_displaySpeedInTitle = static_cast<QAction *>(sender())->isChecked();
     Preferences::instance()->showSpeedInTitleBar(m_displaySpeedInTitle);
     refreshWindowTitle();
+}
+
+void MainWindow::on_actionAlwaysOnTop_triggered(const bool checked)
+{
+    Preferences::instance()->setAlwaysOnTop(checked);
+    const bool wasVisible = isVisible();
+    const bool wasMinimized = isMinimized();
+    setWindowFlag(Qt::WindowStaysOnTopHint, checked);
+    if (wasVisible)
+    {
+        if (wasMinimized)
+            showMinimized();
+        else
+            show();
+    }
 }
 
 void MainWindow::on_actionRSSReader_triggered()
