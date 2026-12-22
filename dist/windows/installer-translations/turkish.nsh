@@ -63,3 +63,5 @@ LangString uninst_warning ${LANG_TURKISH} "qBittorrent çalışıyor. Lütfen ka
 LangString uninst_tor_warn ${LANG_TURKISH} ".torrent ilişkilendirmesi kaldırılamıyor. Şununla ilişkilendirildi:"
 ;LangString uninst_mag_warn ${LANG_ENGLISH} "Not removing magnet association. It is associated with:"
 LangString uninst_mag_warn ${LANG_TURKISH} "Magnet ilişkilendirmesi kaldırılamıyor. Şununla ilişkilendirildi:"
+;LangString uninst_findproc_other_error ${LANG_ENGLISH} "Unexpected error occurred when finding `qbittorrent.exe` process. Code:"
+LangString uninst_findproc_other_error ${LANG_ENGLISH} "`qbittorrent.exe` işlemi bulunurken beklenmeyen bir hata meydana geldi. Kod:"
