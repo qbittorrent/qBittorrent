@@ -146,7 +146,7 @@
                   </font>
                  </property>
                  <property name="text">
-                  <string>Changing Interface settings requires application restart</string>
+                  <string>Changing style, color scheme or custom theme requires application restart</string>
                  </property>
                 </widget>
                </item>

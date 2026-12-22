@@ -109,6 +109,7 @@ public:
     void setInstanceName(const QString &name) override;
 
     bool loadTranslation(const QString &locale) override;
+    void reloadUI() override;
 
     qint64 launchTimeSecsSinceEpoch() const override;
 
