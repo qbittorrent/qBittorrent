@@ -1075,6 +1075,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                                         ratioLimit: responseData.ratio_limit,
                                         seedingTimeLimit: responseData.seeding_time_limit,
                                         inactiveSeedingTimeLimit: responseData.inactive_seeding_time_limit,
+                                        minimumSeedsLimit: responseData.minimum_seeds_limit,
                                         shareLimitAction: responseData.share_limit_action,
                                         shareLimitsMode: responseData.share_limits_mode,
                                         torrents: new Set()
@@ -1091,6 +1092,8 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                                         categoryData.seedingTimeLimit = responseData.seeding_time_limit;
                                     if (responseData.inactive_seeding_time_limit !== undefined)
                                         categoryData.inactiveSeedingTimeLimit = responseData.inactive_seeding_time_limit;
+                                    if (responseData.minimum_seeds_limit !== undefined)
+                                        categoryData.minimumSeedsLimit = responseData.minimum_seeds_limit;
                                     if (responseData.share_limit_action !== undefined)
                                         categoryData.shareLimitAction = responseData.share_limit_action;
                                     if (responseData.share_limits_mode !== undefined)

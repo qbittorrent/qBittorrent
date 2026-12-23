@@ -932,6 +932,15 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                 </tr>
                 <tr>
                     <td>
+                        <input type="checkbox" id="minimumSeedsCheckbox" onclick="qBittorrent.Preferences.updateMaxRatioTimeEnabled();">
+                        <label id="minimumSeedsLabel" for="minimumSeedsCheckbox">QBT_TR_HTML(When seed count reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
+                    </td>
+                    <td>
+                        <input type="text" id="minimumSeedsValue" style="width: 6em;" aria-labelledby="minimumSeedsLabel">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
                         <input type="radio" name="shareLimitMode" id="shareLimitModeAny" value="MatchAny">
                         <label for="shareLimitModeAny">QBT_TR_HTML(Any of the above)QBT_TR[CONTEXT=OptionsDialog]</label>
                         <input type="radio" name="shareLimitMode" id="shareLimitModeAll" value="MatchAll">
@@ -2381,12 +2390,14 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
 
             const isMaxInactiveSeedingTimeEnabled = document.getElementById("maxInactiveSeedingTimeCheckbox").checked;
             document.getElementById("maxInactiveSeedingTimeValue").disabled = !isMaxInactiveSeedingTimeEnabled;
+            const isMinimumSeedsEnabled = document.getElementById("minimumSeedsCheckbox").checked;
+            document.getElementById("minimumSeedsValue").disabled = !isMinimumSeedsEnabled;
 
-            document.getElementById("maxRatioSelect").disabled = !(isMaxRatioEnabled || isMaxSeedingTimeEnabled || isMaxInactiveSeedingTimeEnabled);
+            document.getElementById("maxRatioSelect").disabled = !(isMaxRatioEnabled || isMaxSeedingTimeEnabled || isMaxInactiveSeedingTimeEnabled || isMinimumSeedsEnabled);
 
             const shareLimitModeGroup = document.getElementsByName("shareLimitMode");
             for (const radioEl of shareLimitModeGroup)
-                radioEl.disabled = !(isMaxRatioEnabled || isMaxSeedingTimeEnabled || isMaxInactiveSeedingTimeEnabled);
+                radioEl.disabled = !(isMaxRatioEnabled || isMaxSeedingTimeEnabled || isMaxInactiveSeedingTimeEnabled || isMinimumSeedsEnabled);
         };
 
         const updateAddTrackersEnabled = () => {
@@ -2841,6 +2852,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("maxSeedingTimeValue").value = (pref.max_seeding_time_enabled ? Number(pref.max_seeding_time) : 1440);
                     document.getElementById("maxInactiveSeedingTimeCheckbox").checked = pref.max_inactive_seeding_time_enabled;
                     document.getElementById("maxInactiveSeedingTimeValue").value = (pref.max_inactive_seeding_time_enabled ? Number(pref.max_inactive_seeding_time) : 1440);
+                    document.getElementById("minimumSeedsCheckbox").checked = pref.minimum_seeds_enabled;
+                    document.getElementById("minimumSeedsValue").value = (pref.minimum_seeds_enabled ? Number(pref.minimum_seeds) : 10);
                     let maxRatioAct = 0;
                     switch (Number(pref.max_ratio_act)) {
                         case 0: // Stop
@@ -3351,6 +3364,16 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             }
             settings["max_inactive_seeding_time_enabled"] = document.getElementById("maxInactiveSeedingTimeCheckbox").checked;
             settings["max_inactive_seeding_time"] = maxInactiveSeedingTime;
+            let minimumSeeds = -1;
+            if (document.getElementById("minimumSeedsCheckbox").checked) {
+                minimumSeeds = Number(document.getElementById("minimumSeedsValue").value);
+                if (Number.isNaN(minimumSeeds) || (minimumSeeds < 0)) {
+                    alert("QBT_TR_JS(Seed count limit must not have a negative value.)QBT_TR[CONTEXT=HttpServer]");
+                    return;
+                }
+            }
+            settings["minimum_seeds_enabled"] = document.getElementById("minimumSeedsCheckbox").checked;
+            settings["minimum_seeds"] = minimumSeeds;
             settings["share_limits_mode"] = document.querySelector('input[name="shareLimitMode"]:checked').value;
             settings["max_ratio_act"] = Number(document.getElementById("maxRatioSelect").value);
 

@@ -237,6 +237,7 @@ namespace
         cls.addPropertyReadWrite("ratioLimit", &ShareLimits::ratioLimit);
         cls.addPropertyReadWrite("seedingTimeLimit", &ShareLimits::seedingTimeLimit);
         cls.addPropertyReadWrite("inactiveSeedingTimeLimit", &ShareLimits::inactiveSeedingTimeLimit);
+        cls.addPropertyReadWrite("minimumSeedsLimit", &ShareLimits::minimumSeedsLimit);
         cls.addPropertyReadWrite("mode", &ShareLimits::mode);
         cls.addPropertyReadWrite("action", &ShareLimits::action);
     }

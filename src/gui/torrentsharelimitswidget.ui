@@ -106,6 +106,35 @@
        </property>
       </widget>
      </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="labelMinimumSeeds">
+       <property name="text">
+        <string>Seed count:</string>
+       </property>
+       <property name="buddy">
+        <cstring>comboBoxMinimumSeedsMode</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QComboBox" name="comboBoxMinimumSeedsMode"/>
+     </item>
+     <item row="3" column="2">
+      <widget class="QSpinBox" name="spinBoxMinimumSeedsValue">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
+       <property name="maximum">
+        <number>9999999</number>
+       </property>
+       <property name="value">
+        <number>10</number>
+       </property>
+       <property name="accessibleName">
+        <string>Seed count:</string>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item>

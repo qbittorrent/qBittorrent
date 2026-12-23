@@ -3446,7 +3446,30 @@ Disable encryption: Only connect to peers without protocol encryption</string>
                  </property>
                 </widget>
                </item>
-               <item row="3" column="0" colspan="2">
+               <item row="3" column="0">
+                <widget class="QCheckBox" name="checkMinimumSeeds">
+                 <property name="text">
+                  <string>When seed count reaches</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QSpinBox" name="spinMinimumSeeds">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="maximum">
+                  <number>9999999</number>
+                 </property>
+                 <property name="value">
+                  <number>10</number>
+                 </property>
+                 <property name="accessibleName">
+                  <string>When seed count reaches</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="0" colspan="2">
                 <layout class="QHBoxLayout" name="layoutShareLimitsMode">
                  <item>
                   <widget class="QRadioButton" name="radioButtonShareLimitsModeAny">
@@ -3480,7 +3503,7 @@ Disable encryption: Only connect to peers without protocol encryption</string>
                  </item>
                 </layout>
                </item>
-               <item row="4" column="0">
+               <item row="5" column="0">
                 <widget class="QLabel" name="labelRatioLimitAct">
                  <property name="text">
                   <string>then</string>
@@ -3493,7 +3516,7 @@ Disable encryption: Only connect to peers without protocol encryption</string>
                  </property>
                 </widget>
                </item>
-               <item row="4" column="1">
+               <item row="5" column="1">
                 <widget class="QComboBox" name="comboRatioLimitAct">
                  <property name="enabled">
                   <bool>false</bool>

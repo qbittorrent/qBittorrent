@@ -330,7 +330,9 @@ void AppController::preferencesAction()
     data[u"max_seeding_time_enabled"_s] = (shareLimits.seedingTimeLimit >= 0);
     data[u"max_seeding_time"_s] = shareLimits.seedingTimeLimit;
     data[u"max_inactive_seeding_time_enabled"_s] = (shareLimits.inactiveSeedingTimeLimit >= 0);
+    data[u"minimum_seeds_enabled"_s] = (shareLimits.minimumSeedsLimit >= 0);
     data[u"max_inactive_seeding_time"_s] = shareLimits.inactiveSeedingTimeLimit;
+    data[u"minimum_seeds"_s] = shareLimits.minimumSeedsLimit;
     data[u"share_limits_mode"_s] = Utils::String::fromEnum(shareLimits.mode);
     data[u"max_ratio_act"_s] = static_cast<int>(shareLimits.action);
     // Add trackers
@@ -902,6 +904,10 @@ void AppController::setPreferencesAction()
         shareLimits.inactiveSeedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT;
     else if (hasKey(u"max_inactive_seeding_time"_s))
         shareLimits.inactiveSeedingTimeLimit = it.value().toInt();
+    if (hasKey(u"minimum_seeds_enabled"_s) && !it.value().toBool())
+        shareLimits.minimumSeedsLimit = BitTorrent::NO_MINIMUM_SEEDS_LIMIT;
+    else if (hasKey(u"minimum_seeds"_s))
+        shareLimits.minimumSeedsLimit = it.value().toInt();
     if (hasKey(u"share_limits_mode"_s))
         shareLimits.mode = Utils::String::toEnum(it.value().toString(), BitTorrent::ShareLimitsMode::MatchAny);
     if (hasKey(u"max_ratio_act"_s))

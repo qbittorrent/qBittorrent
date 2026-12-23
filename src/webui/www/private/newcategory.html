@@ -95,13 +95,15 @@
             const shareLimitFields = [
                 ["categoryRatioLimitMode", "categoryRatioLimit", "ratioLimit"],
                 ["categorySeedingTimeLimitMode", "categorySeedingTimeLimit", "seedingTimeLimit"],
-                ["categoryInactiveSeedingTimeLimitMode", "categoryInactiveSeedingTimeLimit", "inactiveSeedingTimeLimit"]
+                ["categoryInactiveSeedingTimeLimitMode", "categoryInactiveSeedingTimeLimit", "inactiveSeedingTimeLimit"],
+                ["categoryMinimumSeedsLimitMode", "categoryMinimumSeedsLimit", "minimumSeedsLimit"]
             ];
 
             const rememberedShareLimit = {
                 categoryRatioLimit: "1.00",
                 categorySeedingTimeLimit: "1440",
-                categoryInactiveSeedingTimeLimit: "1440"
+                categoryInactiveSeedingTimeLimit: "1440",
+                categoryMinimumSeedsLimit: "10"
             };
 
             // what an unset limit resolves to, so that a disabled box can show the value it
@@ -184,6 +186,7 @@
                 ratioLimit: pref.max_ratio,
                 seedingTimeLimit: pref.max_seeding_time,
                 inactiveSeedingTimeLimit: pref.max_inactive_seeding_time,
+                minimumSeedsLimit: pref.minimum_seeds,
                 shareLimitsMode: pref.share_limits_mode,
                 // `app/preferences` reports the global share limit action as the raw enum value
                 shareLimitAction: ShareLimitActionNames[Number(pref.max_ratio_act)]
@@ -202,6 +205,7 @@
                     ratioLimit: resolve(own.ratioLimit, UseDefaultLimit, parent.ratioLimit),
                     seedingTimeLimit: resolve(own.seedingTimeLimit, UseDefaultLimit, parent.seedingTimeLimit),
                     inactiveSeedingTimeLimit: resolve(own.inactiveSeedingTimeLimit, UseDefaultLimit, parent.inactiveSeedingTimeLimit),
+                    minimumSeedsLimit: resolve(own.minimumSeedsLimit, UseDefaultLimit, parent.minimumSeedsLimit),
                     shareLimitsMode: resolve(own.shareLimitsMode, "Default", parent.shareLimitsMode),
                     shareLimitAction: resolve(own.shareLimitAction, "Default", parent.shareLimitAction)
                 };
@@ -279,6 +283,7 @@
                 setShareLimit("categoryRatioLimitMode", "categoryRatioLimit", "ratioLimit", categoryData.ratioLimit);
                 setShareLimit("categorySeedingTimeLimitMode", "categorySeedingTimeLimit", "seedingTimeLimit", categoryData.seedingTimeLimit);
                 setShareLimit("categoryInactiveSeedingTimeLimitMode", "categoryInactiveSeedingTimeLimit", "inactiveSeedingTimeLimit", categoryData.inactiveSeedingTimeLimit);
+                setShareLimit("categoryMinimumSeedsLimitMode", "categoryMinimumSeedsLimit", "minimumSeedsLimit", categoryData.minimumSeedsLimit);
                 document.getElementById("categoryShareLimitsMode").value = categoryData.shareLimitsMode ?? "Default";
                 document.getElementById("categoryShareLimitAction").value = categoryData.shareLimitAction ?? "Default";
             }
@@ -333,6 +338,7 @@
                     ratioLimit: getShareLimit("categoryRatioLimitMode", "categoryRatioLimit"),
                     seedingTimeLimit: getShareLimit("categorySeedingTimeLimitMode", "categorySeedingTimeLimit"),
                     inactiveSeedingTimeLimit: getShareLimit("categoryInactiveSeedingTimeLimitMode", "categoryInactiveSeedingTimeLimit"),
+                    minimumSeedsLimit: getShareLimit("categoryMinimumSeedsLimitMode", "categoryMinimumSeedsLimit"),
                     shareLimitsMode: document.getElementById("categoryShareLimitsMode").value,
                     shareLimitAction: document.getElementById("categoryShareLimitAction").value
                 };
@@ -514,6 +520,15 @@
                 </select>
                 <input type="number" id="categoryInactiveSeedingTimeLimit" step="1" min="0" disabled aria-labelledby="categoryInactiveSeedingTimeLimitLabel">
                 <span>QBT_TR_HTML(min)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</span>
+
+                <label id="categoryMinimumSeedsLimitLabel" for="categoryMinimumSeedsLimitMode">QBT_TR_HTML(Seed count:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
+                <select id="categoryMinimumSeedsLimitMode">
+                    <option selected value="default">QBT_TR_HTML(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="unlimited">QBT_TR_HTML(Unlimited)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="custom">QBT_TR_HTML(Set to)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                </select>
+                <input type="number" id="categoryMinimumSeedsLimit" step="1" min="0" disabled aria-labelledby="categoryMinimumSeedsLimitLabel">
+                <span></span>
 
                 <label for="categoryShareLimitsMode">QBT_TR_HTML(Mode:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
                 <select id="categoryShareLimitsMode" class="shareLimitsWideSelect">
