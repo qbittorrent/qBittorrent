@@ -1157,7 +1157,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="memoryWorkingSetLimit">QBT_TR_HTML(Physical memory (RAM) usage limit:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://wikipedia.org/wiki/Working_set" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="memoryWorkingSetLimit" placeholder="512" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="memoryWorkingSetLimit" placeholder="512"><span class="settingsInputUnitLabel">QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1183,7 +1183,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="saveResumeDataInterval">QBT_TR_HTML(Save resume data interval:)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="text" id="saveResumeDataInterval" placeholder="60" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(min)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="saveResumeDataInterval" placeholder="60"><span class="settingsInputUnitLabel">QBT_TR_HTML(min)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1191,7 +1191,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="saveStatisticsInterval">QBT_TR_HTML(Save statistics interval:)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="text" id="saveStatisticsInterval" placeholder="15" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(min)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="saveStatisticsInterval" placeholder="15"><span class="settingsInputUnitLabel">QBT_TR_HTML(min)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1199,7 +1199,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="torrentFileSizeLimit">QBT_TR_HTML(.torrent file size limit:)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="text" id="torrentFileSizeLimit" placeholder="100" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="torrentFileSizeLimit" placeholder="100"><span class="settingsInputUnitLabel">QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1231,7 +1231,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="refreshInterval">QBT_TR_HTML(Refresh interval:)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="text" id="refreshInterval" placeholder="1500" style="width: 15em;" title="QBT_TR_HTML(It controls the internal state update interval which in turn will affect UI updates)QBT_TR[CONTEXT=OptionsDialog]">&nbsp;&nbsp;QBT_TR_HTML(ms)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="refreshInterval" placeholder="1500" title="QBT_TR_HTML(It controls the internal state update interval which in turn will affect UI updates)QBT_TR[CONTEXT=OptionsDialog]"><span class="settingsInputUnitLabel">QBT_TR_HTML(ms)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1335,7 +1335,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="sessionShutdownTimeout">QBT_TR_HTML(BitTorrent session shutdown timeout [-1: unlimited]:)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
-                        <input type="text" id="sessionShutdownTimeout" placeholder="10" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="sessionShutdownTimeout" placeholder="10"><span class="settingsInputUnitLabel">QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
             </tbody>
@@ -1398,7 +1398,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="outstandMemoryWhenCheckingTorrents">QBT_TR_HTML(Outstanding memory when checking torrents:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#checking_mem_usage" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="outstandMemoryWhenCheckingTorrents" placeholder="32" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="outstandMemoryWhenCheckingTorrents" placeholder="32"><span class="settingsInputUnitLabel">QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr id="rowDiskCache">
@@ -1406,7 +1406,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="diskCache">QBT_TR_HTML(Disk cache:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#cache_size" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="diskCache" placeholder="-1" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="diskCache" placeholder="-1"><span class="settingsInputUnitLabel">QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr id="rowDiskCacheExpiryInterval">
@@ -1414,7 +1414,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="diskCacheExpiryInterval">QBT_TR_HTML(Disk cache expiry interval:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#cache_expiry" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="diskCacheExpiryInterval" placeholder="60" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="diskCacheExpiryInterval" placeholder="60"><span class="settingsInputUnitLabel">QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1422,7 +1422,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="diskQueueSize">QBT_TR_HTML(Disk queue size:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#max_queued_disk_bytes" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="diskQueueSize" placeholder="1024" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="diskQueueSize" placeholder="1024"><span class="settingsInputUnitLabel">QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr id="rowDiskIOType">
@@ -1491,7 +1491,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="sendBufferWatermark">QBT_TR_HTML(Send buffer watermark:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#send_buffer_watermark" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="sendBufferWatermark" placeholder="500" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="sendBufferWatermark" placeholder="500"><span class="settingsInputUnitLabel">QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1499,7 +1499,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="sendBufferLowWatermark">QBT_TR_HTML(Send buffer low watermark:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#send_buffer_low_watermark" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="sendBufferLowWatermark" placeholder="10" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="sendBufferLowWatermark" placeholder="10"><span class="settingsInputUnitLabel">QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1507,7 +1507,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="sendBufferWatermarkFactor">QBT_TR_HTML(Send buffer watermark factor:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#send_buffer_watermark_factor" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="sendBufferWatermarkFactor" placeholder="50" style="width: 15em;">&nbsp;&nbsp;%
+                        <span class="settingsInputUnit"><input type="text" id="sendBufferWatermarkFactor" placeholder="50"><span class="settingsInputUnitLabel">%</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1531,7 +1531,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="socketSendBufferSize">QBT_TR_HTML(Socket send buffer size [0: system default]:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#send_socket_buffer_size" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="socketSendBufferSize" placeholder="0" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="socketSendBufferSize" placeholder="0"><span class="settingsInputUnitLabel">QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1539,7 +1539,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="socketReceiveBufferSize">QBT_TR_HTML(Socket receive buffer size [0: system default]:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#recv_socket_buffer_size" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="socketReceiveBufferSize" placeholder="0" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="socketReceiveBufferSize" placeholder="0"><span class="settingsInputUnitLabel">QBT_TR_HTML(KiB)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1571,7 +1571,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="UPnPLeaseDuration">QBT_TR_HTML(UPnP lease duration [0: permanent lease]:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#upnp_lease_duration" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="UPnPLeaseDuration" placeholder="0" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="UPnPLeaseDuration" placeholder="0"><span class="settingsInputUnitLabel">QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1598,7 +1598,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="hostnameCacheTTL">QBT_TR_HTML(Internal hostname resolver cache expiry interval)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#resolver_cache_timeout" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="hostnameCacheTTL" placeholder="600" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="hostnameCacheTTL" placeholder="600"><span class="settingsInputUnitLabel">QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1717,7 +1717,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="stopTrackerTimeout">QBT_TR_HTML(Stop tracker timeout [0: disabled]:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#stop_tracker_timeout" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="stopTrackerTimeout" placeholder="2" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="stopTrackerTimeout" placeholder="2"><span class="settingsInputUnitLabel">QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1725,7 +1725,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="peerTurnover">QBT_TR_HTML(Peer turnover disconnect percentage:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#peer_turnover" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="peerTurnover" placeholder="4" style="width: 15em;">&nbsp;&nbsp;%
+                        <span class="settingsInputUnit"><input type="text" id="peerTurnover" placeholder="4"><span class="settingsInputUnitLabel">%</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1733,7 +1733,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="peerTurnoverCutoff">QBT_TR_HTML(Peer turnover threshold percentage:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#peer_turnover" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="peerTurnoverCutoff" placeholder="90" style="width: 15em;">&nbsp;&nbsp;%
+                        <span class="settingsInputUnit"><input type="text" id="peerTurnoverCutoff" placeholder="90"><span class="settingsInputUnitLabel">%</span></span>
                     </td>
                 </tr>
                 <tr>
@@ -1741,7 +1741,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="peerTurnoverInterval">QBT_TR_HTML(Peer turnover disconnect interval:)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#peer_turnover" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="peerTurnoverInterval" placeholder="300" style="width: 15em;">&nbsp;&nbsp;QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]
+                        <span class="settingsInputUnit"><input type="text" id="peerTurnoverInterval" placeholder="300"><span class="settingsInputUnitLabel">QBT_TR_HTML(sec)QBT_TR[CONTEXT=OptionsDialog]</span></span>
                     </td>
                 </tr>
                 <tr>

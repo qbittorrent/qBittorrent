@@ -181,10 +181,53 @@ body:has(#desktopFooterWrapper:not(.invisible)) #filtersColumn #Filters {
     height: 100% !important;
 }
 
+#mainColumn {
+    box-sizing: border-box;
+    padding-right: 12px;
+}
+
 #propertiesPanel_header {
+    align-items: center;
     background-color: var(--color-background-primary);
     border-bottom: 0;
+    display: flex !important; /* override Mocha inline display:block */
     height: 44px;
+}
+
+#propertiesPanel_headerContent {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 4px 8px;
+}
+
+#propertiesPanel_header .toolbarTabs {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+#propertiesPanel_headerCollapseBox {
+    float: none;
+    height: 36px;
+    margin-left: auto;
+    order: 2;
+    padding: 0;
+    width: 36px;
+}
+
+#propertiesPanel_collapseToggle {
+    background-position: center;
+    background-size: 20px;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    height: 36px !important;
+    margin: 0;
+    width: 36px !important;
 }
 
 /* Footer */

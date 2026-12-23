@@ -237,8 +237,25 @@ div:has(> div.dynamicTableDiv):not(.invisible) {
     overflow: hidden;
 }
 
+#transferList {
+    /* table border + padding + header + 3 content rows */
+    min-height: calc(2px + 8px + 36px + (3 * 47px));
+}
+
+#transferList_wrapper {
+    min-height: calc(2px + 8px + 36px + (3 * 47px) + 12px);
+}
+
 :root.compact .dynamicTableDiv > table.dynamicTable {
     min-height: calc(100% - 30px);
+}
+
+:root.compact #transferList {
+    min-height: calc(2px + 8px + 30px + (3 * 29px));
+}
+
+:root.compact #transferList_wrapper {
+    min-height: calc(2px + 8px + 30px + (3 * 29px) + 12px);
 }
 
 /* Trackers table */

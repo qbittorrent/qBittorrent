@@ -700,7 +700,7 @@ hr {
     margin-top: 0;
     min-height: 44px;
     overflow-y: hidden;
-    padding: 4px 8px;
+    padding: 4px 12px 4px 4px;
     position: relative;
 }
 
@@ -1058,9 +1058,14 @@ td.noWrap {
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-lg);
     font-variant-numeric: tabular-nums;
+    height: auto;
     margin: 0 12px 8px 0;
     overflow: auto;
     padding: 12px;
+
+    > div {
+        height: auto;
+    }
 }
 
 #propGeneral hr {
@@ -1228,6 +1233,56 @@ td.noWrap {
 #preferencesPage #AdvancedTab fieldset.settings > table input[type="number"] {
     height: 34px;
     width: 200px !important;
+}
+
+#preferencesPage #AdvancedTab .settingsInputUnit {
+    align-items: center;
+    background-color: var(--color-background-surface);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: 4px;
+    height: 34px;
+    padding: 0 8px;
+    width: 200px;
+}
+
+#preferencesPage #AdvancedTab .settingsInputUnit:hover {
+    border-color: var(--color-border-control-hover);
+}
+
+#preferencesPage #AdvancedTab .settingsInputUnit:focus-within {
+    border-color: var(--color-accent-blue);
+    box-shadow: var(--shadow-focus-primary);
+}
+
+#preferencesPage #AdvancedTab .settingsInputUnit input[type="text"],
+#preferencesPage #AdvancedTab .settingsInputUnit input[type="number"] {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    flex: 1 1 auto;
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+    width: auto !important;
+}
+
+#preferencesPage #AdvancedTab .settingsInputUnit input[type="text"]:hover,
+#preferencesPage #AdvancedTab .settingsInputUnit input[type="number"]:hover,
+#preferencesPage #AdvancedTab .settingsInputUnit input[type="text"]:focus-visible,
+#preferencesPage #AdvancedTab .settingsInputUnit input[type="number"]:focus-visible {
+    border: 0;
+    box-shadow: none;
+}
+
+#preferencesPage #AdvancedTab .settingsInputUnitLabel {
+    color: var(--color-text-muted);
+    flex: 0 0 auto;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
 }
 
 #preferencesPage fieldset.settings fieldset.settings {
