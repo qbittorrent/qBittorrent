@@ -346,14 +346,15 @@ void PeerListWidget::banSelectedPeers()
     // Store selected rows first as selected peers may disconnect
     const QModelIndexList selectedIndexes = selectionModel()->selectedRows();
 
-    struct peerData {
+    struct PeerData
+    {
         QString ip;
         QString client;
         QString peerId;
         QString country;
     };
 
-    QVector<peerData> selectedPeers;
+    QVector<PeerData> selectedPeers;
     selectedPeers.reserve(selectedIndexes.size());
 
     for (const QModelIndex &index : selectedIndexes)
@@ -367,7 +368,7 @@ void PeerListWidget::banSelectedPeers()
         const Net::GeoIPManager *const geoIPManager = Net::GeoIPManager::instance();
         const QString country = geoIPManager ? Net::GeoIPManager::CountryName(geoIPManager->lookup(host)) : QString();
 
-        peerData tmp{ip, client, peerId, country};
+        PeerData tmp {ip, client, peerId, country};
         selectedPeers += tmp;
     }
 
@@ -376,7 +377,7 @@ void PeerListWidget::banSelectedPeers()
         , tr("Are you sure you want to permanently ban the selected peers?"));
     if (btn != QMessageBox::Yes) return;
 
-    for (const peerData &data : selectedPeers)
+    for (const PeerData &data : selectedPeers)
     {
         BitTorrent::Session::instance()->banIP(data.ip);
         LogMsg(tr("Peer \"%1\" is manually banned. PeerID: '%2' Client: '%3' Country: '%4'").arg(data.ip, data.peerId, data.client, data.country));
@@ -390,14 +391,15 @@ void PeerListWidget::shadowbanSelectedPeers()
     // Store selected rows first as selected peers may disconnect
     const QModelIndexList selectedIndexes = selectionModel()->selectedRows();
 
-    struct peerData {
+    struct PeerData
+    {
         QString ip;
         QString client;
         QString peerId;
         QString country;
     };
 
-    QVector<peerData> selectedPeers;
+    QVector<PeerData> selectedPeers;
     selectedPeers.reserve(selectedIndexes.size());
 
     for (const QModelIndex &index : selectedIndexes)
@@ -411,16 +413,16 @@ void PeerListWidget::shadowbanSelectedPeers()
         const Net::GeoIPManager *const geoIPManager = Net::GeoIPManager::instance();
         const QString country = geoIPManager ? Net::GeoIPManager::CountryName(geoIPManager->lookup(host)) : QString();
 
-        peerData tmp{ip, client, peerId, country};
+        PeerData tmp {ip, client, peerId, country};
         selectedPeers += tmp;
     }
 
     // Confirm before banning peer
     const QMessageBox::StandardButton btn = QMessageBox::question(this, tr("Shadowban peer")
-            , tr("Are you sure you want to shadowban the selected peers?"));
+        , tr("Are you sure you want to shadowban the selected peers?"));
     if (btn != QMessageBox::Yes) return;
 
-    for (const peerData &data : selectedPeers)
+    for (const PeerData &data : selectedPeers)
     {
         BitTorrent::Session::instance()->shadowbanIP(data.ip);
         LogMsg(tr("Peer \"%1\" is manually shadowbanned. PeerID: '%2' Client: '%3' Country: '%4'").arg(data.ip, data.peerId, data.client, data.country));

@@ -34,7 +34,7 @@
 #include <QHostAddress>
 #include <QTest>
 
-#include "base/bittorrent/peer_blacklist.hpp"
+#include "base/bittorrent/peerblacklist.hpp"
 #include "base/bittorrent/peerinfo.h"
 #include "base/logger.h"
 #include "base/net/geoipmanager.h"
@@ -105,7 +105,7 @@ private slots:
     void testLookupWithoutManagerReturnsEmpty() const
     {
         QVERIFY(Net::GeoIPManager::instance() == nullptr);
-        QVERIFY(lookup_peer_country(makePeer()).isEmpty());
+        QVERIFY(lookupPeerCountry(makePeer()).isEmpty());
     }
 
     void testBadPeerPeerIdRuleStillApplies() const
@@ -113,7 +113,7 @@ private slots:
         QVERIFY(Net::GeoIPManager::instance() == nullptr);
 
         // The PeerID based detection does not depend on GeoIP ...
-        QVERIFY(is_bad_peer(makePeer(u"1.2.3.4"_s, 6881, "client", "-XL0012-")));
+        QVERIFY(isBadPeer(makePeer(u"1.2.3.4"_s, 6881, "client", "-XL0012-")));
     }
 
     void testBadPeerCountryRuleIsSkipped() const
@@ -122,7 +122,7 @@ private slots:
 
         // ... but the rule that requires the peer to be located in CN cannot
         // fire without the database. This used to crash.
-        QVERIFY(!is_bad_peer(makePeer(u"1.2.3.4"_s, 6881, "dt/torrent 1.0", "-AA0000-")));
+        QVERIFY(!isBadPeer(makePeer(u"1.2.3.4"_s, 6881, "dt/torrent 1.0", "-AA0000-")));
     }
 
     void testPeerInfoCountryWithoutManager() const

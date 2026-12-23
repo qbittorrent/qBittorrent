@@ -28,6 +28,8 @@
 
 #include "shadowbanlistoptionsdialog.h"
 
+#include <algorithm>
+
 #include <QHostAddress>
 #include <QMessageBox>
 #include <QSortFilterProxyModel>
@@ -41,10 +43,10 @@
 #define SETTINGS_KEY(name) u"ShadowBanListOptionsDialog/" name
 
 ShadowBanListOptionsDialog::ShadowBanListOptionsDialog(QWidget *parent)
-    : QDialog(parent)
-    , m_ui(new Ui::ShadowBanListOptionsDialog)
-    , m_storeDialogSize(SETTINGS_KEY(u"Size"_s))
-    , m_model(new QStringListModel(BitTorrent::Session::instance()->shadowBannedIPs(), this))
+    : QDialog {parent}
+    , m_ui {new Ui::ShadowBanListOptionsDialog}
+    , m_storeDialogSize {SETTINGS_KEY(u"Size"_s)}
+    , m_model {new QStringListModel(BitTorrent::Session::instance()->shadowBannedIPs(), this)}
 {
     m_ui->setupUi(this);
 
@@ -73,14 +75,14 @@ void ShadowBanListOptionsDialog::on_buttonBox_accepted()
     if (m_modified)
     {
         // save to session
-        QStringList IPList;
+        QStringList ipList;
         // Operate on the m_sortFilter to grab the strings in sorted order
         for (int i = 0; i < m_sortFilter->rowCount(); ++i)
         {
             QModelIndex index = m_sortFilter->index(i, 0);
-            IPList << index.data().toString();
+            ipList << index.data().toString();
         }
-        BitTorrent::Session::instance()->setShadowBannedIPs(IPList);
+        BitTorrent::Session::instance()->setShadowBannedIPs(ipList);
         QDialog::accept();
     }
     else

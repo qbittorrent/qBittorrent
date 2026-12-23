@@ -47,7 +47,6 @@ namespace BitTorrent
     class PeerInfo;
 }
 
-
 class PeerListWidget final : public QTreeView
 {
     Q_OBJECT

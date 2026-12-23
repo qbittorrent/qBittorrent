@@ -31,10 +31,10 @@
 
 #include <QDialog>
 
+#include "base/net/downloadmanager.h"
 #include "base/net/proxytype.h"
 #include "base/pathfwd.h"
 #include "base/settingvalue.h"
-#include "base/net/downloadmanager.h"
 #include "guiapplicationcomponent.h"
 
 class QListWidgetItem;

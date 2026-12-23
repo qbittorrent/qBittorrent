@@ -48,6 +48,7 @@
 #include <QSet>
 #include <QThreadPool>
 
+#include "base/net/downloadmanager.h"
 #include "base/path.h"
 #include "base/settingvalue.h"
 #include "base/utils/thread.h"
@@ -57,7 +58,6 @@
 #include "session.h"
 #include "sessionstatus.h"
 #include "torrentinfo.h"
-#include "base/net/downloadmanager.h"
 
 class QString;
 class QTimer;

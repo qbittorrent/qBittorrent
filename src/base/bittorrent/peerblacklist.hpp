@@ -30,6 +30,18 @@
 
 #include <regex>
 
+// Ascertaining a call stack is only useful (and cheap enough to be free) in
+// debug builds, where it is written to the log as raw return addresses. Resolve
+// them against the matching PDB with a symbolizer (cdb, or a DIA-based tool)
+// when reproducing a problem. Release builds compile this out entirely.
+#if !defined(NDEBUG)
+#if defined(Q_OS_WIN)
+#include <windows.h> // ::CaptureStackBackTrace
+#elif defined(Q_OS_UNIX)
+#include <execinfo.h> // ::backtrace
+#endif
+#endif
+
 #include <libtorrent/torrent_info.hpp>
 #include <libtorrent/version.hpp>
 
@@ -39,32 +51,21 @@
 
 #include "base/logger.h"
 #include "base/net/geoipmanager.h"
-
-#include "peer_filter_plugin.hpp"
+#include "peerfilterplugin.h"
 
 #if !defined(NDEBUG)
-// Ascertaining a call stack is only useful (and cheap enough to be free) in
-// debug builds, where it is written to the log as raw return addresses. Resolve
-// them against the matching PDB with a symbolizer (cdb, or a DIA-based tool)
-// when reproducing a problem. Release builds compile this out entirely.
-#  if defined(Q_OS_WIN)
-#    include <windows.h> // ::CaptureStackBackTrace
-#  elif defined(Q_OS_UNIX)
-#    include <execinfo.h> // ::backtrace
-#  endif
-
 inline QString callStackToString()
 {
     constexpr int maxFrames = 32;
     void *frames[maxFrames] = {};
     int firstFrame = 0;
     int count = 0;
-#  if defined(Q_OS_WIN)
+#if defined(Q_OS_WIN)
     count = ::CaptureStackBackTrace(1, maxFrames, frames, nullptr);
-#  elif defined(Q_OS_UNIX)
+#elif defined(Q_OS_UNIX)
     count = ::backtrace(frames, maxFrames);
     firstFrame = 1; // drop backtrace()'s own frame
-#  endif
+#endif
 
     QStringList addresses;
     addresses.reserve(count - firstFrame);
@@ -74,7 +75,7 @@ inline QString callStackToString()
 }
 #endif
 
-inline lt::tcp::endpoint peer_remote_endpoint(const lt::peer_info &info)
+inline lt::tcp::endpoint peerRemoteEndpoint(const lt::peer_info &info)
 {
 #if LIBTORRENT_VERSION_NUM >= 20100
     return info.remote_endpoint();
@@ -93,10 +94,10 @@ inline lt::tcp::endpoint peer_remote_endpoint(const lt::peer_info &info)
 // (GeoIPManager::lookup with a null `this`). Report the condition once and
 // treat the peer as having no country, exactly as when geolocation lookups are
 // disabled.
-inline QString lookup_peer_country(const lt::peer_info &info)
+inline QString lookupPeerCountry(const lt::peer_info &info)
 {
     if (const Net::GeoIPManager *const geoIPManager = Net::GeoIPManager::instance())
-        return geoIPManager->lookup(QHostAddress(peer_remote_endpoint(info).data()));
+        return geoIPManager->lookup(QHostAddress(peerRemoteEndpoint(info).data()));
 
     static bool reported = false;
     if (!reported)
@@ -116,55 +117,52 @@ inline QString lookup_peer_country(const lt::peer_info &info)
 }
 
 // bad peer filter
-inline bool is_bad_peer(const lt::peer_info& info)
+inline bool isBadPeer(const lt::peer_info &info)
 {
-  static const std::regex id_filter("-(XL|SD|XF|QD|BN|DL|TS|DT|HP|GT)(\\d+)-");
-  static const std::regex ua_filter(R"((\d+.\d+.\d+.\d+|cacao_torrent))");
-  static const std::regex consume_filter(R"(((dt|hp|xm)/torrent|Gopeed dev|Rain \d+(\.\d+)*|(Taipei-torrent( dev)?)))", std::regex_constants::icase);
+    static const std::regex idFilter("-(XL|SD|XF|QD|BN|DL|TS|DT|HP|GT)(\\d+)-");
+    static const std::regex uaFilter(R"((\d+.\d+.\d+.\d+|cacao_torrent))");
+    static const std::regex consumeFilter(R"(((dt|hp|xm)/torrent|Gopeed dev|Rain \d+(\.\d+)*|(Taipei-torrent( dev)?)))", std::regex_constants::icase);
 
-  // Anyway, block dt/torrent and Taipei-torrent with specific case first.
-  if (std::regex_match(info.client, consume_filter)) {
-      return true;
-  }
+    // Anyway, block dt/torrent and Taipei-torrent with specific case first.
+    if (std::regex_match(info.client, consumeFilter))
+        return true;
 
-  return std::regex_match(info.pid.data(), info.pid.data() + 8, id_filter) || std::regex_match(info.client, ua_filter);
+    return std::regex_match(info.pid.data(), info.pid.data() + 8, idFilter)
+        || std::regex_match(info.client, uaFilter);
 }
-
 
 // drop connection action
-inline void drop_connection(lt::peer_connection_handle ph)
+inline void dropConnection(lt::peer_connection_handle ph)
 {
-  ph.disconnect(boost::asio::error::connection_refused, lt::operation_t::bittorrent, lt::disconnect_severity_t{0});
+    ph.disconnect(boost::asio::error::connection_refused, lt::operation_t::bittorrent, lt::disconnect_severity_t{0});
 }
 
-
-template<typename F>
-auto wrap_filter(F filter)
+template <typename F>
+auto wrapFilter(F filter)
 {
-  return [=](const lt::peer_info& info, bool handshake, bool* stop_filtering) {
-    bool matched = filter(info);
-    *stop_filtering = !handshake && !matched;
-    return matched;
-  };
+    return [=](const lt::peer_info &info, bool handshake, bool *stopFiltering) -> bool
+    {
+        bool matched = filter(info);
+        *stopFiltering = !handshake && !matched;
+        return matched;
+    };
 }
 
-
-inline std::shared_ptr<lt::torrent_plugin> create_peer_action_plugin(
-    const lt::torrent_handle& th,
-    filter_function filter,
-    action_function action)
+inline std::shared_ptr<lt::torrent_plugin> createPeerActionPlugin(
+    const lt::torrent_handle &th,
+    FilterFunction filter,
+    ActionFunction action)
 {
-  // ignore private torrents
-  if (th.torrent_file() && th.torrent_file()->priv())
-    return nullptr;
+    // ignore private torrents
+    if (th.torrent_file() && th.torrent_file()->priv())
+        return nullptr;
 
-  return std::make_shared<peer_action_plugin>(std::move(filter), std::move(action));
+    return std::make_shared<PeerActionPlugin>(std::move(filter), std::move(action));
 }
-
 
 // plugins factory functions
 
-inline std::shared_ptr<lt::torrent_plugin> create_drop_bad_peers_plugin(lt::torrent_handle const& th, client_data)
+inline std::shared_ptr<lt::torrent_plugin> createDropBadPeersPlugin(const lt::torrent_handle &th, ClientData)
 {
-  return create_peer_action_plugin(th, wrap_filter(is_bad_peer), drop_connection);
+    return createPeerActionPlugin(th, wrapFilter(isBadPeer), dropConnection);
 }

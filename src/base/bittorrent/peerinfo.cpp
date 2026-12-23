@@ -27,7 +27,6 @@
  */
 
 #include "peerinfo.h"
-
 #include <libtorrent/version.hpp>
 
 #include <QBitArray>
@@ -137,11 +136,11 @@ bool PeerInfo::isShadowBanned() const
     {
         return false;
     }
-    QString peer_ip = address().ip.toString();
-    QStringList shadowbannedIPs =
-        CachedSettingValue<QStringList>(u"State/ShadowBannedIPs"_s, QStringList(), Algorithm::sorted<QStringList>).get();
+    QString peerIP = address().ip.toString();
+    const QStringList shadowbannedIPs = CachedSettingValue<QStringList>(
+        u"State/ShadowBannedIPs"_s, QStringList(), Algorithm::sorted<QStringList>).get();
 
-    return shadowbannedIPs.contains(peer_ip);
+    return shadowbannedIPs.contains(peerIP);
 }
 
 bool PeerInfo::optimisticUnchoke() const

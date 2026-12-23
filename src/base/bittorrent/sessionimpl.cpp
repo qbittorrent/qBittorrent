@@ -29,6 +29,7 @@
 
 #include "sessionimpl.h"
 
+#include <libtorrent/version.hpp>
 #include <algorithm>
 #include <concepts>
 #include <cstdint>
@@ -39,8 +40,8 @@
 
 #ifdef Q_OS_WIN
 #include <windows.h>
-#include <wincrypt.h>
 #include <iphlpapi.h>
+#include <wincrypt.h>
 #endif
 
 #include <boost/asio/ip/tcp.hpp>
@@ -58,7 +59,6 @@
 #include <libtorrent/session_stats.hpp>
 #include <libtorrent/session_status.hpp>
 #include <libtorrent/torrent_info.hpp>
-#include <libtorrent/version.hpp>
 
 #if (LIBTORRENT_VERSION_NUM >= 20100) && TORRENT_USE_I2P
 #include <libtorrent/extensions/i2p_pex.hpp>
@@ -112,9 +112,9 @@
 #include "loadtorrentparams.h"
 #include "lttypecast.h"
 #include "nativesessionextension.h"
-#include "peer_blacklist.hpp"
-#include "peer_filter_session_plugin.hpp"
-#include "peer_shadowban_plugin.hpp"
+#include "peerblacklist.hpp"
+#include "peerfiltersessionplugin.hpp"
+#include "peershadowbanplugin.cpp"
 #include "portforwarderimpl.h"
 #include "resumedatastorage.h"
 #include "torrentcontentremover.h"
@@ -648,8 +648,8 @@ SessionImpl::SessionImpl(QObject *parent)
     , m_I2POutboundLengthVariance {BITTORRENT_SESSION_KEY(u"I2P/OutboundLengthVariance"_s), 0, clampValue(-7, 7)}
     , m_torrentContentRemoveOption {BITTORRENT_SESSION_KEY(u"TorrentContentRemoveOption"_s), TorrentContentRemoveOption::Delete}
     , m_startPaused {BITTORRENT_SESSION_KEY(u"StartPaused"_s)}
-    , m_shadowBan(BITTORRENT_SESSION_KEY(u"ShadowBan"_s), false)
-    , m_shadowBannedIPs(u"State/ShadowBannedIPs"_s, QStringList(), Algorithm::sorted<QStringList>)
+    , m_shadowBan {BITTORRENT_SESSION_KEY(u"ShadowBan"_s), false}
+    , m_shadowBannedIPs {u"State/ShadowBannedIPs"_s, QStringList(), Algorithm::sorted<QStringList>}
     , m_seedingLimitTimer {new QTimer(this)}
     , m_resumeDataTimer {new QTimer(this)}
     , m_ioThread {new QThread}
@@ -1882,10 +1882,10 @@ void SessionImpl::initializeNativeSession()
     LogMsg(tr("Distributed Hash Table (DHT) support: %1").arg(isDHTEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
     LogMsg(tr("Local Peer Discovery support: %1").arg(isLSDEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
 
-    m_nativeSession->add_extension(&create_drop_bad_peers_plugin);
-    m_nativeSession->add_extension(std::make_shared<peer_filter_session_plugin>());
+    m_nativeSession->add_extension(&createDropBadPeersPlugin);
+    m_nativeSession->add_extension(std::make_shared<PeerFilterSessionPlugin>());
     if (isShadowBanEnabled())
-        m_nativeSession->add_extension(&create_peer_shadowban_plugin);
+        m_nativeSession->add_extension(&createPeerShadowbanPlugin);
 
     LogMsg(tr("Peer Exchange (PeX) support: %1").arg(isPeXEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
     LogMsg(tr("Anonymous mode: %1").arg(isAnonymousModeEnabled() ? tr("ON") : tr("OFF")), Log::INFO);
@@ -5520,9 +5520,10 @@ bool SessionImpl::isShadowBanEnabled() const
     return m_shadowBan;
 }
 
-void SessionImpl::setShadowBan(bool value)
+void SessionImpl::setShadowBan(const bool value)
 {
-    if (value != isShadowBanEnabled()) {
+    if (value != isShadowBanEnabled())
+    {
         m_shadowBan = value;
         LogMsg(tr("Restart is required to toggle Auto Ban Shadow Ban"), Log::WARNING);
     }
@@ -5537,8 +5538,10 @@ void SessionImpl::setShadowBannedIPs(const QStringList &newList)
 {
     if (newList == m_shadowBannedIPs)
         return; // do nothing
+
     // here filter out incorrect IP
     QStringList filteredList;
+
     for (const QString &ip : newList)
     {
         if (Utils::Net::isValidIP(ip))
@@ -5551,16 +5554,18 @@ void SessionImpl::setShadowBannedIPs(const QStringList &newList)
         else
         {
             LogMsg(tr("Rejected invalid IP address while applying the list of shadow banned IP addresses. IP: \"%1\"")
-                   .arg(ip)
-                , Log::WARNING);
+                   .arg(ip), Log::WARNING);
         }
     }
+
     // now we have to sort IPs and make them unique
     filteredList.sort();
     filteredList.removeDuplicates();
+
     // Again ensure that the new list is different from the stored one.
     if (filteredList == m_shadowBannedIPs)
         return; // do nothing
+
     // store to session settings
     // also here we have to recreate filter list including 3rd party ban file
     // and install it again into m_session

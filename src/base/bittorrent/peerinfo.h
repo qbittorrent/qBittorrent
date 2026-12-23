@@ -31,6 +31,7 @@
 #include <libtorrent/peer_info.hpp>
 
 #include <QCoreApplication>
+#include <QString>
 
 class QBitArray;
 
