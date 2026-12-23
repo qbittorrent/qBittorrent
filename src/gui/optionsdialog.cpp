@@ -166,6 +166,7 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     , m_storeLastViewedPage {SETTINGS_KEY(u"LastViewedPage"_s)}
 {
     m_ui->setupUi(this);
+    Utils::Gui::nameNestedGroupBoxes(this);
     m_applyButton = m_ui->buttonBox->button(QDialogButtonBox::Apply);
 
 #ifdef Q_OS_UNIX
@@ -394,9 +395,7 @@ void OptionsDialog::loadBehaviorTabOptions()
 
     connect(m_ui->comboLanguage, qComboBoxCurrentIndexChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->comboStyle, qComboBoxCurrentIndexChanged, this, &ThisType::enableApplyButton);
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     connect(m_ui->comboColorScheme, qComboBoxCurrentIndexChanged, this, &ThisType::enableApplyButton);
-#endif
 
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     connect(m_ui->checkUseSystemIcon, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
@@ -495,9 +494,7 @@ void OptionsDialog::saveBehaviorTabOptions() const
 
     pref->setStyle(m_ui->comboStyle->currentData().toString());
 
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     UIThemeManager::instance()->setColorScheme(m_ui->comboColorScheme->currentData().value<ColorScheme>());
-#endif
 
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     pref->useSystemIcons(m_ui->checkUseSystemIcon->isChecked());
@@ -720,7 +717,6 @@ void OptionsDialog::loadDownloadsTabOptions()
     changeSMTPEncryptionPortInfoLabel();
     m_ui->groupMailNotifAuth->setChecked(pref->getMailNotificationSMTPAuth());
     m_ui->mailNotifUsername->setText(pref->getMailNotificationSMTPUsername());
-    m_ui->mailNotifPassword->setText(pref->getMailNotificationSMTPPassword());
 
     m_ui->groupBoxRunOnAdded->setChecked(pref->isAutoRunOnTorrentAddedEnabled());
     m_ui->groupBoxRunOnFinished->setChecked(pref->isAutoRunOnTorrentFinishedEnabled());
@@ -883,7 +879,8 @@ void OptionsDialog::saveDownloadsTabOptions() const
     pref->setMailNotificationSMTPEncryptionType(m_ui->comboSMTPEncryption->currentData().value<Net::SMTPEncryptionType>());
     pref->setMailNotificationSMTPAuth(m_ui->groupMailNotifAuth->isChecked());
     pref->setMailNotificationSMTPUsername(m_ui->mailNotifUsername->text());
-    pref->setMailNotificationSMTPPassword(m_ui->mailNotifPassword->text());
+    if (const QString password = m_ui->mailNotifPassword->text(); !password.isEmpty())
+        pref->setMailNotificationSMTPPassword(password);
 
     pref->setAutoRunOnTorrentAddedEnabled(m_ui->groupBoxRunOnAdded->isChecked());
     pref->setAutoRunOnTorrentAddedProgram(m_ui->lineEditRunOnAdded->text().trimmed());
@@ -986,7 +983,6 @@ void OptionsDialog::loadConnectionTabOptions()
     m_ui->textProxyIP->setText(proxyConf.ip);
     m_ui->spinProxyPort->setValue(proxyConf.port);
     m_ui->textProxyUsername->setText(proxyConf.username);
-    m_ui->textProxyPassword->setText(proxyConf.password);
     m_ui->checkProxyAuth->setChecked(proxyConf.authEnabled);
     m_ui->checkProxyHostnameLookup->setChecked(proxyConf.hostnameLookupEnabled);
 
@@ -1079,13 +1075,14 @@ void OptionsDialog::saveConnectionTabOptions() const
 #endif
 
     auto *proxyConfigManager = Net::ProxyConfigurationManager::instance();
-    Net::ProxyConfiguration proxyConf;
+    Net::ProxyConfiguration proxyConf = proxyConfigManager->proxyConfiguration();
     proxyConf.type = getProxyType();
     proxyConf.ip = getProxyIp();
     proxyConf.port = getProxyPort();
     proxyConf.authEnabled = m_ui->checkProxyAuth->isChecked();
     proxyConf.username = getProxyUsername();
-    proxyConf.password = getProxyPassword();
+    if (const QString password = getProxyPassword(); !password.isEmpty())
+        proxyConf.password = password;
     proxyConf.hostnameLookupEnabled = m_ui->checkProxyHostnameLookup->isChecked();
     proxyConfigManager->setProxyConfiguration(proxyConf);
 
@@ -1484,7 +1481,6 @@ void OptionsDialog::loadWebUITabOptions()
     m_ui->comboDNSService->setCurrentIndex(static_cast<int>(pref->getDynDNSService()));
     m_ui->domainNameTxt->setText(pref->getDynDomainName());
     m_ui->DNSUsernameTxt->setText(pref->getDynDNSUsername());
-    m_ui->DNSPasswordTxt->setText(pref->getDynDNSPassword());
 
     connect(m_ui->checkWebUI, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->textWebUIAddress, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
@@ -1576,7 +1572,8 @@ void OptionsDialog::saveWebUITabOptions() const
     pref->setDynDNSService(static_cast<DNS::Service>(m_ui->comboDNSService->currentIndex()));
     pref->setDynDomainName(m_ui->domainNameTxt->text());
     pref->setDynDNSUsername(m_ui->DNSUsernameTxt->text());
-    pref->setDynDNSPassword(m_ui->DNSPasswordTxt->text());
+    if (const QString password = m_ui->DNSPasswordTxt->text(); !password.isEmpty())
+        pref->setDynDNSPassword(password);
 }
 
 void OptionsDialog::onBtnWebUIAPIKeyCopyClicked()
@@ -1986,18 +1983,10 @@ void OptionsDialog::initializeStyleCombo()
 
 void OptionsDialog::initializeColorSchemeOptions()
 {
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     m_ui->comboColorScheme->addItem(tr("Dark", "Dark color scheme"), QVariant::fromValue(ColorScheme::Dark));
     m_ui->comboColorScheme->addItem(tr("Light", "Light color scheme"), QVariant::fromValue(ColorScheme::Light));
     m_ui->comboColorScheme->addItem(tr("System", "System color scheme"), QVariant::fromValue(ColorScheme::System));
     m_ui->comboColorScheme->setCurrentIndex(m_ui->comboColorScheme->findData(QVariant::fromValue(UIThemeManager::instance()->colorScheme())));
-#else
-    m_ui->labelColorScheme->hide();
-    m_ui->comboColorScheme->hide();
-    m_ui->layoutStyle->removeWidget(m_ui->labelColorScheme);
-    m_ui->layoutStyle->removeWidget(m_ui->comboColorScheme);
-    m_ui->layoutStyle->removeItem(m_ui->spacerColorScheme);
-#endif
 }
 
 #ifdef Q_OS_WIN
@@ -2035,15 +2024,12 @@ unsigned short OptionsDialog::getProxyPort() const
 
 QString OptionsDialog::getProxyUsername() const
 {
-    QString username = m_ui->textProxyUsername->text().trimmed();
-    return username;
+    return m_ui->textProxyUsername->text().trimmed();
 }
 
 QString OptionsDialog::getProxyPassword() const
 {
-    QString password = m_ui->textProxyPassword->text();
-    password = password.trimmed();
-    return password;
+    return m_ui->textProxyPassword->text().trimmed();
 }
 
 // Locale Settings

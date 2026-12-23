@@ -171,7 +171,7 @@ namespace
             if (readResult.error().status == Utils::IO::ReadError::NotExist)
                 return {};
 
-            return nonstd::make_unexpected(readResult.error().message);
+            return nonstd::unexpected(readResult.error().message);
         }
 
         const QList<QByteArrayView> lines = Utils::ByteArray::splitToViews(readResult.value(), "\n");
@@ -191,50 +191,50 @@ namespace
             if (readResult.error().status == Utils::IO::ReadError::NotExist)
                 return {};
 
-            return nonstd::make_unexpected(readResult.error().message);
+            return nonstd::unexpected(readResult.error().message);
         }
 
         const QString formatErrorMsg = SearchWidget::tr("Invalid data format.");
         QJsonParseError jsonError;
         const QJsonDocument sessionDoc = QJsonDocument::fromJson(readResult.value(), &jsonError);
         if (jsonError.error != QJsonParseError::NoError)
-            return nonstd::make_unexpected(jsonError.errorString());
+            return nonstd::unexpected(jsonError.errorString());
 
         if (!sessionDoc.isObject())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         const QJsonObject sessionObj = sessionDoc.object();
         const QJsonValue tabsVal = sessionObj[KEY_SESSION_TABS];
         if (!tabsVal.isArray())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         QList<TabData> tabs;
         QSet<QString> tabIDs;
         for (const QJsonValue &tabVal : asConst(tabsVal.toArray()))
         {
             if (!tabVal.isObject())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QJsonObject tabObj = tabVal.toObject();
 
             const QJsonValue tabIDVal = tabObj[KEY_TAB_ID];
             if (!tabIDVal.isString())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QJsonValue patternVal = tabObj[KEY_TAB_SEARCHPATTERN];
             if (!patternVal.isString())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QString tabID = tabIDVal.toString();
             tabIDs.insert(tabID);
             tabs.emplaceBack(TabData {tabID, patternVal.toString()});
             if (tabs.size() != tabIDs.size()) // duplicate ID
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
         }
 
         const QJsonValue currentTabVal = sessionObj[KEY_SESSION_CURRENTTAB];
         if (!currentTabVal.isString())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         return SessionData {.tabs = tabs, .currentTabID = currentTabVal.toString()};
     }
@@ -246,7 +246,7 @@ namespace
         {
             if (readResult.error().status != Utils::IO::ReadError::NotExist)
             {
-                return nonstd::make_unexpected(readResult.error().message);
+                return nonstd::unexpected(readResult.error().message);
             }
 
             return {};
@@ -256,17 +256,17 @@ namespace
         QJsonParseError jsonError;
         const QJsonDocument searchResultsDoc = QJsonDocument::fromJson(readResult.value(), &jsonError);
         if (jsonError.error != QJsonParseError::NoError)
-            return nonstd::make_unexpected(jsonError.errorString());
+            return nonstd::unexpected(jsonError.errorString());
 
         if (!searchResultsDoc.isArray())
-            return nonstd::make_unexpected(formatErrorMsg);
+            return nonstd::unexpected(formatErrorMsg);
 
         const QJsonArray resultsList = searchResultsDoc.array();
         QList<SearchResult> searchResults;
         for (const QJsonValue &resultVal : resultsList)
         {
             if (!resultVal.isObject())
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             const QJsonObject resultObj = resultVal.toObject();
             SearchResult &searchResult = searchResults.emplaceBack();
@@ -274,32 +274,32 @@ namespace
             if (const QJsonValue fileNameVal = resultObj[KEY_RESULT_FILENAME]; fileNameVal.isString())
                 searchResult.fileName = fileNameVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue fileURLVal = resultObj[KEY_RESULT_FILEURL]; fileURLVal.isString())
                 searchResult.fileUrl= fileURLVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue fileSizeVal = resultObj[KEY_RESULT_FILESIZE]; fileSizeVal.isDouble())
                 searchResult.fileSize= fileSizeVal.toInteger();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue seedersCountVal = resultObj[KEY_RESULT_SEEDERSCOUNT]; seedersCountVal.isDouble())
                 searchResult.nbSeeders = seedersCountVal.toInteger();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue leechersCountVal = resultObj[KEY_RESULT_LEECHERSCOUNT]; leechersCountVal.isDouble())
                 searchResult.nbLeechers = leechersCountVal.toInteger();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue engineNameVal = resultObj[KEY_RESULT_ENGINENAME]; engineNameVal.isString())
                 searchResult.engineName = engineNameVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue engineFullNameVal = resultObj[KEY_RESULT_ENGINEFULLNAME]; engineFullNameVal.isString())
             {
@@ -312,23 +312,23 @@ namespace
             }
             else
             {
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
             }
 
             if (const QJsonValue siteURLVal = resultObj[KEY_RESULT_SITEURL]; siteURLVal.isString())
                 searchResult.siteUrl = siteURLVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue descrLinkVal = resultObj[KEY_RESULT_DESCRLINK]; descrLinkVal.isString())
                 searchResult.descrLink = descrLinkVal.toString();
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
 
             if (const QJsonValue pubDateVal = resultObj[KEY_RESULT_PUBDATE]; pubDateVal.isDouble())
                 searchResult.pubDate = QDateTime::fromSecsSinceEpoch(pubDateVal.toInteger());
             else
-                return nonstd::make_unexpected(formatErrorMsg);
+                return nonstd::unexpected(formatErrorMsg);
         }
 
         return searchResults;

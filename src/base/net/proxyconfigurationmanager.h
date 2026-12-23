@@ -29,8 +29,8 @@
 #pragma once
 
 #include <QObject>
+#include <QString>
 
-#include "base/global.h"
 #include "base/settingvalue.h"
 #include "proxytype.h"
 
@@ -45,8 +45,9 @@ namespace Net
         QString username;
         QString password;
         bool hostnameLookupEnabled = true;
+
+        friend bool operator==(const ProxyConfiguration &left, const ProxyConfiguration &right) = default;
     };
-    bool operator==(const ProxyConfiguration &left, const ProxyConfiguration &right);
 
     class ProxyConfigurationManager final : public QObject
     {

@@ -28,7 +28,7 @@
 
 #include "pluginsengine.h"
 
-#include <QDir>
+#include <QDirListing>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMetaEnum>
@@ -395,10 +395,11 @@ void PluginsEngine::uninstallPluginImpl()
 
 void PluginsEngine::loadPlugins()
 {
-    const QDir pluginsDir {pluginsPath().data()};
-    for (const QString &file : pluginsDir.entryList({u"*.lua"_s}))
+    const QDirListing::IteratorFlags flags = QDirListing::IteratorFlag::FilesOnly | QDirListing::IteratorFlag::ResolveSymlinks;
+    const QDirListing listing {pluginsPath().data(), {u"*.lua"_s}, flags};
+    for (const QDirListing::DirEntry &entry : listing)
     {
-        if (auto result = loadPlugin(Path(pluginsDir.absoluteFilePath(file))))
+        if (auto result = loadPlugin(Path(entry.absoluteFilePath())))
         {
             PluginEntry &pluginEntry = result.value();
             const QString pluginID = pluginEntry.id;
@@ -407,7 +408,7 @@ void PluginsEngine::loadPlugins()
         }
         else
         {
-            LogMsg(tr("Couldn't load plugin. File: %1. Reason: %2").arg(file, result.error()), Log::WARNING);
+            LogMsg(tr("Couldn't load plugin. File: %1. Reason: %2").arg(entry.fileName(), result.error()), Log::WARNING);
         }
     }
 
@@ -476,8 +477,9 @@ void PluginsEngine::callEventHandlers(const char *eventHandlerName, Args&&... ar
         }
         catch (const std::exception &ex)
         {
-            LogMsg(tr("Failed to call the plugin. Plugin: %1. Reason: %2")
-                    .arg(pluginEntry.id, QString::fromStdString(ex.what())), Log::WARNING);
+            LogMsg(tr("Failed to call the plugin. Plugin: %1. Function: %2. Reason: %3")
+                    .arg(pluginEntry.id, QString::fromLatin1(eventHandlerName), QString::fromStdString(ex.what()))
+                            , Log::WARNING);
         }
     }
 }
@@ -523,7 +525,7 @@ nonstd::expected<PluginsEngine::PluginEntry, QString> PluginsEngine::loadPlugin(
 {
     auto loadResult = Plugin::load(path);
     if (!loadResult)
-        return nonstd::make_unexpected(loadResult.error());
+        return nonstd::unexpected(loadResult.error());
 
     PluginEntry pluginEntry {
         .plugin = loadResult.value(),

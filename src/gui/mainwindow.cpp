@@ -250,11 +250,14 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
 
     m_columnFilterComboBox = new QComboBox;
 
+    auto *columnFilterLabel = new QLabel(tr("Filter by:"));
+    columnFilterLabel->setBuddy(m_columnFilterComboBox);
+
     QHBoxLayout *columnFilterLayout = new QHBoxLayout;
     columnFilterLayout->setContentsMargins(0, 0, 0, 0);
     columnFilterLayout->addWidget(columnFilterSpacer);
     columnFilterLayout->addWidget(m_columnFilterEdit);
-    columnFilterLayout->addWidget(new QLabel(tr("Filter by:")), 0);
+    columnFilterLayout->addWidget(columnFilterLabel, 0);
     columnFilterLayout->addWidget(m_columnFilterComboBox, 0);
 
     m_columnFilterWidget = new QWidget(this);
@@ -267,6 +270,7 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
 
     // Transfer List tab
     m_transferListWidget = new TransferListWidget(app, this);
+    m_transferListWidget->setAccessibleName(tr("Transfers"));
     m_propertiesWidget = new PropertiesWidget(hSplitter);
     connect(m_transferListWidget, &TransferListWidget::currentTorrentChanged, m_propertiesWidget, &PropertiesWidget::loadTorrentInfos);
     connect(m_propertiesWidget, &PropertiesWidget::openAdvancedSettingsLinkActivated, this, [this]
@@ -362,7 +366,9 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     m_ui->actionOptions->setMenuRole(QAction::PreferencesRole);
 
 #ifdef Q_OS_MACOS
-    // Set up native macOS Window menu
+    // Set up native macOS menus
+    MacUtils::setupFileMenu(m_ui->menuFile);
+
     auto *windowMenu = new QMenu(tr("&Window"), this);
     m_ui->menubar->insertMenu(m_ui->menuHelp->menuAction(), windowMenu);
     MacUtils::setupWindowMenu(windowMenu);
@@ -941,11 +947,6 @@ void MainWindow::createKeyboardShortcuts()
     m_ui->actionDelete->setShortcutContext(Qt::WidgetShortcut);  // nullify its effect: delete key event is handled by respective widgets, not here
     m_ui->actionDownloadFromURL->setShortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_O);
     m_ui->actionExit->setShortcut(Qt::CTRL | Qt::Key_Q);
-#ifdef Q_OS_MACOS
-    m_ui->actionCloseWindow->setShortcut(QKeySequence::Close);
-#else
-    m_ui->actionCloseWindow->setVisible(false);
-#endif
 
     const auto *switchTransferShortcut = new QShortcut((Qt::ALT | Qt::Key_1), this);
     connect(switchTransferShortcut, &QShortcut::activated, this, &MainWindow::displayTransferTab);
@@ -1037,16 +1038,6 @@ void MainWindow::on_actionExit_triggered()
     m_forceExit = true;
     close();
 }
-
-#ifdef Q_OS_MACOS
-void MainWindow::on_actionCloseWindow_triggered()
-{
-    // On macOS window close is basically equivalent to window hide.
-    // If you decide to implement this functionality for other OS,
-    // then you will also need ui lock checks like in actionExit.
-    close();
-}
-#endif
 
 QWidget *MainWindow::currentTabWidget() const
 {
@@ -1215,8 +1206,21 @@ void MainWindow::closeEvent(QCloseEvent *e)
 #ifdef Q_OS_MACOS
     if (!m_forceExit)
     {
-        hide();
         e->ignore();
+
+        if (m_hideOnFullScreenExit)
+            return;
+
+        if (isFullScreen())
+        {
+            m_hideOnFullScreenExit = true;
+            // Let AppKit close the full-screen window while keeping the Qt window alive.
+            MacUtils::closeNativeWindow(this);
+        }
+        else
+        {
+            hide();
+        }
         return;
     }
 #else
@@ -1295,7 +1299,17 @@ void MainWindow::createTorrentTriggered(const Path &path)
 
 bool MainWindow::event(QEvent *e)
 {
-#ifndef Q_OS_MACOS
+#ifdef Q_OS_MACOS
+    if ((e->type() == QEvent::WindowStateChange) && m_hideOnFullScreenExit && !isFullScreen())
+    {
+        m_hideOnFullScreenExit = false;
+        QMetaObject::invokeMethod(this, [this]
+        {
+            if (!m_forceExit)
+                hide();
+        }, Qt::QueuedConnection);
+    }
+#else
     switch (e->type())
     {
     case QEvent::WindowStateChange:
@@ -1719,6 +1733,14 @@ void MainWindow::handleUpdateCheckFinished(ProgramUpdater *updater, const bool i
     const ProgramUpdater::Version newVersion = updater->getNewVersion();
     if (newVersion.isValid())
     {
+        if (!invokedByUser && !isVisible())
+        {
+            app()->desktopIntegration()->showNotification(tr("qBittorrent Update Available")
+                , tr("Use Check for Updates to download version %1.").arg(newVersion.toString()));
+            cleanup();
+            return;
+        }
+
         const QString msg {tr("A new version is available.") + u"<br/>"
             + tr("Do you want to download %1?").arg(newVersion.toString()) + u"<br/><br/>"
             + u"<a href=\"https://www.qbittorrent.org/news\">%1</a>"_s.arg(tr("Open changelog..."))};

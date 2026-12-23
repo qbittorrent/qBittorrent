@@ -32,7 +32,7 @@
 #include <limits>
 
 #include <QDateTime>
-#include <QDir>
+#include <QDirListing>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -141,7 +141,7 @@ SearchJobManager::SearchJobManager(QObject *parent)
 nonstd::expected<int, QString> SearchJobManager::startSearch(const QString &pattern, const QString &category, const QStringList &plugins)
 {
     if (m_searchHandlers.size() >= MAX_CONCURRENT_SEARCHES)
-        return nonstd::make_unexpected(tr("Unable to create more than %1 concurrent searches.").arg(MAX_CONCURRENT_SEARCHES));
+        return nonstd::unexpected(tr("Unable to create more than %1 concurrent searches.").arg(MAX_CONCURRENT_SEARCHES));
 
     const int id = generateSearchId();
     const std::shared_ptr<SearchHandler> searchHandler = std::shared_ptr<SearchHandler>(SearchPluginManager::instance()->startSearch(pattern, category, plugins));
@@ -394,11 +394,11 @@ void SearchJobManager::removeAllResultFiles() const
 {
     const Path dataFolderPath = specialFolderLocation(SpecialFolder::Data) / DATA_FOLDER;
     // Remove all .json files except Session.json
-    const QStringList entries = QDir(dataFolderPath.data()).entryList({u"*.json"_s}, QDir::Files);
-    for (const QString &entry : entries)
+    const QDirListing listing {dataFolderPath.data(), {u"*.json"_s}, QDirListing::IteratorFlag::FilesOnly};
+    for (const QDirListing::DirEntry &entry : listing)
     {
-        if (entry != SESSION_FILE_NAME)
-            std::ignore = Utils::Fs::removeFile(dataFolderPath / Path(entry));
+        if (const QString filename = entry.fileName(); filename != SESSION_FILE_NAME)
+            std::ignore = Utils::Fs::removeFile(dataFolderPath / Path(filename));
     }
 }
 
