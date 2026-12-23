@@ -1091,8 +1091,8 @@ void TorrentImpl::setShareLimits(ShareLimits shareLimits)
         shareLimits.seedingTimeLimit = NO_SEEDING_TIME_LIMIT;
     if (shareLimits.inactiveSeedingTimeLimit < DEFAULT_SEEDING_TIME_LIMIT)
         shareLimits.inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT;
-    if (shareLimits.minimumSeedsLimit < DEFAULT_MINIMUM_SEEDS_LIMIT)
-        shareLimits.minimumSeedsLimit = NO_MINIMUM_SEEDS_LIMIT;
+    if (shareLimits.minSeedCountLimit < DEFAULT_MIN_SEED_COUNT_LIMIT)
+        shareLimits.minSeedCountLimit = NO_MIN_SEED_COUNT_LIMIT;
 
     if (m_shareLimits != shareLimits)
     {
@@ -1112,8 +1112,8 @@ ShareLimits TorrentImpl::effectiveShareLimits() const
             ? categoryShareLimits.seedingTimeLimit : m_shareLimits.seedingTimeLimit,
         .inactiveSeedingTimeLimit = (m_shareLimits.inactiveSeedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
             ? categoryShareLimits.inactiveSeedingTimeLimit : m_shareLimits.inactiveSeedingTimeLimit,
-        .minimumSeedsLimit = (m_shareLimits.minimumSeedsLimit == DEFAULT_MINIMUM_SEEDS_LIMIT)
-            ? categoryShareLimits.minimumSeedsLimit : m_shareLimits.minimumSeedsLimit,
+        .minSeedCountLimit = (m_shareLimits.minSeedCountLimit == DEFAULT_MIN_SEED_COUNT_LIMIT)
+            ? categoryShareLimits.minSeedCountLimit : m_shareLimits.minSeedCountLimit,
         .mode = (m_shareLimits.mode == ShareLimitsMode::Default)
             ? categoryShareLimits.mode : m_shareLimits.mode,
         .action = (m_shareLimits.action == ShareLimitAction::Default)
@@ -1471,10 +1471,10 @@ qlonglong TorrentImpl::eta() const
             etaList.append(inactiveSeedingTimeEta);
         }
 
-        if (shareLimits.minimumSeedsLimit >= 0)
+        if (shareLimits.minSeedCountLimit >= 0)
         {
-            const qint64 minimumSeedsEta = (totalSeedsCount() >= shareLimits.minimumSeedsLimit) ? ZERO_ETA : MAX_ETA;
-            etaList.append(minimumSeedsEta);
+            const qint64 minSeedCountEta = (totalSeedsCount() >= shareLimits.minSeedCountLimit) ? ZERO_ETA : MAX_ETA;
+            etaList.append(minSeedCountEta);
         }
 
         if (etaList.isEmpty())

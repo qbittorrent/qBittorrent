@@ -313,7 +313,7 @@ BitTorrent::LoadResumeDataResult BitTorrent::BencodeResumeDataStorage::loadTorre
             : fromLTString(ratioLimitString).toDouble(),
         .seedingTimeLimit = static_cast<int>(resumeDataRoot.dict_find_int_value("qBt-seedingTimeLimit", DEFAULT_SEEDING_TIME_LIMIT)),
         .inactiveSeedingTimeLimit = static_cast<int>(resumeDataRoot.dict_find_int_value("qBt-inactiveSeedingTimeLimit", DEFAULT_SEEDING_TIME_LIMIT)),
-        .minimumSeedsLimit = static_cast<int>(resumeDataRoot.dict_find_int_value("qBt-minimumSeedsLimit", DEFAULT_MINIMUM_SEEDS_LIMIT)),
+        .minSeedCountLimit = static_cast<int>(resumeDataRoot.dict_find_int_value("qBt-minSeedCountLimit", DEFAULT_MIN_SEED_COUNT_LIMIT)),
         .mode = Utils::String::toEnum(fromLTString(resumeDataRoot.dict_find_string_value("qBt-shareLimitsMode")), ShareLimitsMode::Default),
         .action = Utils::String::toEnum(fromLTString(resumeDataRoot.dict_find_string_value("qBt-shareLimitAction")), ShareLimitAction::Default)
     };
@@ -574,7 +574,7 @@ namespace
         data["qBt-ratioLimit"] = static_cast<int>(m_resumeData.shareLimits.ratioLimit * 1000);
         data["qBt-seedingTimeLimit"] = m_resumeData.shareLimits.seedingTimeLimit;
         data["qBt-inactiveSeedingTimeLimit"] = m_resumeData.shareLimits.inactiveSeedingTimeLimit;
-        data["qBt-minimumSeedsLimit"] = m_resumeData.shareLimits.minimumSeedsLimit;
+        data["qBt-minSeedCountLimit"] = m_resumeData.shareLimits.minSeedCountLimit;
         data["qBt-shareLimitsMode"] = Utils::String::fromEnum(m_resumeData.shareLimits.mode).toStdString();
         data["qBt-shareLimitAction"] = Utils::String::fromEnum(m_resumeData.shareLimits.action).toStdString();
 

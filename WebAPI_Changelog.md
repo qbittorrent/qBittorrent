@@ -31,12 +31,12 @@
   * `app/preferences` endpoint includes `natpmp_gateway` (string) option
   * `app/setPreferences` endpoint allows to set `natpmp_gateway` (string) option
 * [#25614](https://github.com/qbittorrent/qBittorrent/pull/25614)
-  * `app/preferences` endpoint includes `minimum_seeds_enabled` (bool) and `minimum_seeds` (int) options
-  * `app/setPreferences` endpoint allows to set `minimum_seeds_enabled` (bool) and `minimum_seeds` (int) options
-  * `torrents/info` and `sync/maindata` endpoints include `minimum_seeds` (int) and `minimum_seeds_limit` (int) data
-  * `torrents/categories` and `sync/maindata` endpoints include `minimum_seeds_limit` (int) category data
-  * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minimumSeedsLimit` (int) parameter
-  * `torrents/setShareLimits` endpoint requires `minimumSeedsLimit` (int) parameter
+  * `app/preferences` endpoint includes `min_seed_count_enabled` (bool) and `min_seed_count` (int) options
+  * `app/setPreferences` endpoint allows to set `min_seed_count_enabled` (bool) and `min_seed_count` (int) options
+  * `torrents/info` and `sync/maindata` endpoints include `min_seed_count` (int) and `min_seed_count_limit` (int) data
+  * `torrents/categories` and `sync/maindata` endpoints include `min_seed_count_limit` (int) category data
+  * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minSeedCountLimit` (int) parameter
+  * `torrents/setShareLimits` endpoint requires `minSeedCountLimit` (int) parameter
 
 ## 2.16.2
 

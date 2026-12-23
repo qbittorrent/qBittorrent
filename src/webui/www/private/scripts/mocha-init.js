@@ -382,8 +382,8 @@ const initializeWindows = () => {
         // check if all selected torrents have same share ratio
         for (const hash of hashes) {
             const row = torrentsTable.getRow(hash).full_data;
-            const origValues = `${row.ratio_limit}|${row.seeding_time_limit}|${row.inactive_seeding_time_limit}|${row.minimum_seeds_limit}|${row.max_ratio}`
-                + `|${row.max_seeding_time}|${row.max_inactive_seeding_time}|${row.minimum_seeds}|${row.share_limit_action}|${row.share_limits_mode}`;
+            const origValues = `${row.ratio_limit}|${row.seeding_time_limit}|${row.inactive_seeding_time_limit}|${row.min_seed_count_limit}|${row.max_ratio}`
+                + `|${row.max_seeding_time}|${row.max_inactive_seeding_time}|${row.min_seed_count}|${row.share_limit_action}|${row.share_limits_mode}`;
 
             // initialize value
             if (shareRatio === null)

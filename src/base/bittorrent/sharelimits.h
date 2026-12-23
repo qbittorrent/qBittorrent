@@ -39,8 +39,8 @@ namespace BitTorrent
     inline const int DEFAULT_SEEDING_TIME_LIMIT = -2;
     inline const int NO_SEEDING_TIME_LIMIT = -1;
 
-    inline const int DEFAULT_MINIMUM_SEEDS_LIMIT = -2;
-    inline const int NO_MINIMUM_SEEDS_LIMIT = -1;
+    inline const int DEFAULT_MIN_SEED_COUNT_LIMIT = -2;
+    inline const int NO_MIN_SEED_COUNT_LIMIT = -1;
 
     // Using `Q_ENUM_NS()` without a wrapper namespace in our case is not advised
     // since `Q_NAMESPACE` cannot be used when the same namespace resides at different files.
@@ -79,7 +79,7 @@ namespace BitTorrent
         qreal ratioLimit = DEFAULT_RATIO_LIMIT;
         int seedingTimeLimit = DEFAULT_SEEDING_TIME_LIMIT;
         int inactiveSeedingTimeLimit = DEFAULT_SEEDING_TIME_LIMIT;
-        int minimumSeedsLimit = DEFAULT_MINIMUM_SEEDS_LIMIT;
+        int minSeedCountLimit = DEFAULT_MIN_SEED_COUNT_LIMIT;
 
         ShareLimitsMode mode = ShareLimitsMode::Default;
 

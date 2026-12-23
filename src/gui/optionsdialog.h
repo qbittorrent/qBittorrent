@@ -175,7 +175,7 @@ private:
     qreal getMaxRatio() const;
     int getMaxSeedingMinutes() const;
     int getMaxInactiveSeedingMinutes() const;
-    int getMinimumSeeds() const;
+    int getMinSeedCount() const;
     // Proxy options
     bool isProxyEnabled() const;
     QString getProxyIp() const;

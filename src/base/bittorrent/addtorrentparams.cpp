@@ -52,7 +52,7 @@ const QString PARAM_DOWNLOADLIMIT = u"download_limit"_s;
 const QString PARAM_RATIOLIMIT = u"ratio_limit"_s;
 const QString PARAM_SEEDINGTIMELIMIT = u"seeding_time_limit"_s;
 const QString PARAM_INACTIVESEEDINGTIMELIMIT = u"inactive_seeding_time_limit"_s;
-const QString PARAM_MINIMUMSEEDSLIMIT = u"minimum_seeds_limit"_s;
+const QString PARAM_MINSEEDCOUNTLIMIT = u"min_seed_count_limit"_s;
 const QString PARAM_SHARELIMITACTION = u"share_limit_action"_s;
 const QString PARAM_SHARELIMITSMODE = u"share_limits_mode"_s;
 const QString PARAM_SSL_CERTIFICATE = u"ssl_certificate"_s;
@@ -136,7 +136,7 @@ BitTorrent::AddTorrentParams BitTorrent::parseAddTorrentParams(const QJsonObject
             .ratioLimit = jsonObj.value(PARAM_RATIOLIMIT).toDouble(DEFAULT_RATIO_LIMIT),
             .seedingTimeLimit = jsonObj.value(PARAM_SEEDINGTIMELIMIT).toInt(DEFAULT_SEEDING_TIME_LIMIT),
             .inactiveSeedingTimeLimit = jsonObj.value(PARAM_INACTIVESEEDINGTIMELIMIT).toInt(DEFAULT_SEEDING_TIME_LIMIT),
-            .minimumSeedsLimit = jsonObj.value(PARAM_MINIMUMSEEDSLIMIT).toInt(DEFAULT_MINIMUM_SEEDS_LIMIT),
+            .minSeedCountLimit = jsonObj.value(PARAM_MINSEEDCOUNTLIMIT).toInt(DEFAULT_MIN_SEED_COUNT_LIMIT),
             .mode = getEnum<ShareLimitsMode>(jsonObj, PARAM_SHARELIMITSMODE, ShareLimitsMode::Default),
             .action = getEnum<ShareLimitAction>(jsonObj, PARAM_SHARELIMITACTION, ShareLimitAction::Default)
         },
@@ -166,7 +166,7 @@ QJsonObject BitTorrent::serializeAddTorrentParams(const AddTorrentParams &params
         {PARAM_RATIOLIMIT, params.shareLimits.ratioLimit},
         {PARAM_SEEDINGTIMELIMIT, params.shareLimits.seedingTimeLimit},
         {PARAM_INACTIVESEEDINGTIMELIMIT, params.shareLimits.inactiveSeedingTimeLimit},
-        {PARAM_MINIMUMSEEDSLIMIT, params.shareLimits.minimumSeedsLimit},
+        {PARAM_MINSEEDCOUNTLIMIT, params.shareLimits.minSeedCountLimit},
         {PARAM_SHARELIMITACTION, Utils::String::fromEnum(params.shareLimits.action)},
         {PARAM_SHARELIMITSMODE, Utils::String::fromEnum(params.shareLimits.mode)},
         {PARAM_SSL_CERTIFICATE, QString::fromLatin1(params.sslParameters.certificate.toPem())},

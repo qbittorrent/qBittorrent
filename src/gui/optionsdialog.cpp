@@ -1244,20 +1244,20 @@ void OptionsDialog::loadBittorrentTabOptions()
         m_ui->checkMaxInactiveSeedingMinutes->setChecked(false);
         m_ui->spinMaxInactiveSeedingMinutes->setEnabled(false);
     }
-    if (shareLimits.minimumSeedsLimit >= 0)
+    if (shareLimits.minSeedCountLimit >= 0)
     {
         // Enable
-        m_ui->checkMinimumSeeds->setChecked(true);
-        m_ui->spinMinimumSeeds->setEnabled(true);
-        m_ui->spinMinimumSeeds->setValue(shareLimits.minimumSeedsLimit);
+        m_ui->checkMinSeedCount->setChecked(true);
+        m_ui->spinMinSeedCount->setEnabled(true);
+        m_ui->spinMinSeedCount->setValue(shareLimits.minSeedCountLimit);
     }
     else
     {
         // Disable
-        m_ui->checkMinimumSeeds->setChecked(false);
-        m_ui->spinMinimumSeeds->setEnabled(false);
+        m_ui->checkMinSeedCount->setChecked(false);
+        m_ui->spinMinSeedCount->setEnabled(false);
     }
-    m_ui->comboRatioLimitAct->setEnabled((shareLimits.ratioLimit >= 0.) || (shareLimits.seedingTimeLimit >= 0) || (shareLimits.inactiveSeedingTimeLimit >= 0) || (shareLimits.minimumSeedsLimit >= 0));
+    m_ui->comboRatioLimitAct->setEnabled((shareLimits.ratioLimit >= 0.) || (shareLimits.seedingTimeLimit >= 0) || (shareLimits.inactiveSeedingTimeLimit >= 0) || (shareLimits.minSeedCountLimit >= 0));
 
     const QHash<BitTorrent::ShareLimitAction, int> actIndex =
     {
@@ -1311,10 +1311,10 @@ void OptionsDialog::loadBittorrentTabOptions()
     connect(m_ui->checkMaxInactiveSeedingMinutes, &QAbstractButton::toggled, this, &ThisType::toggleComboRatioLimitAct);
     connect(m_ui->checkMaxInactiveSeedingMinutes, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->spinMaxInactiveSeedingMinutes, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
-    connect(m_ui->checkMinimumSeeds, &QAbstractButton::toggled, m_ui->spinMinimumSeeds, &QWidget::setEnabled);
-    connect(m_ui->checkMinimumSeeds, &QAbstractButton::toggled, this, &ThisType::toggleComboRatioLimitAct);
-    connect(m_ui->checkMinimumSeeds, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
-    connect(m_ui->spinMinimumSeeds, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->checkMinSeedCount, &QAbstractButton::toggled, m_ui->spinMinSeedCount, &QWidget::setEnabled);
+    connect(m_ui->checkMinSeedCount, &QAbstractButton::toggled, this, &ThisType::toggleComboRatioLimitAct);
+    connect(m_ui->checkMinSeedCount, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->spinMinSeedCount, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
 
     connect(m_ui->checkEnableAddTrackers, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->textTrackers, &QPlainTextEdit::textChanged, this, &ThisType::enableApplyButton);
@@ -1355,7 +1355,7 @@ void OptionsDialog::saveBittorrentTabOptions() const
         .ratioLimit = getMaxRatio(),
         .seedingTimeLimit = getMaxSeedingMinutes(),
         .inactiveSeedingTimeLimit = getMaxInactiveSeedingMinutes(),
-        .minimumSeedsLimit = getMinimumSeeds(),
+        .minSeedCountLimit = getMinSeedCount(),
         .mode = (m_ui->radioButtonShareLimitsModeAll->isChecked() ? BitTorrent::ShareLimitsMode::MatchAll : BitTorrent::ShareLimitsMode::MatchAny),
         .action = actIndex.value(m_ui->comboRatioLimitAct->currentIndex())
     });
@@ -1803,11 +1803,11 @@ int OptionsDialog::getMaxInactiveSeedingMinutes() const
         : -1;
 }
 
-// Return Minimum Seeds
-int OptionsDialog::getMinimumSeeds() const
+// Return Min Seed Count
+int OptionsDialog::getMinSeedCount() const
 {
-    return m_ui->checkMinimumSeeds->isChecked()
-        ? m_ui->spinMinimumSeeds->value()
+    return m_ui->checkMinSeedCount->isChecked()
+        ? m_ui->spinMinSeedCount->value()
         : -1;
 }
 
@@ -1899,7 +1899,7 @@ void OptionsDialog::enableApplyButton()
 void OptionsDialog::toggleComboRatioLimitAct()
 {
     // Verify if the share action button must be enabled
-    m_ui->comboRatioLimitAct->setEnabled(m_ui->checkMaxRatio->isChecked() || m_ui->checkMaxSeedingMinutes->isChecked() || m_ui->checkMaxInactiveSeedingMinutes->isChecked() || m_ui->checkMinimumSeeds->isChecked());
+    m_ui->comboRatioLimitAct->setEnabled(m_ui->checkMaxRatio->isChecked() || m_ui->checkMaxSeedingMinutes->isChecked() || m_ui->checkMaxInactiveSeedingMinutes->isChecked() || m_ui->checkMinSeedCount->isChecked());
 }
 
 void OptionsDialog::adjustProxyOptions()

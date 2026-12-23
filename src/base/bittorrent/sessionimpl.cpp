@@ -567,8 +567,8 @@ SessionImpl::SessionImpl(QObject *parent)
         , NO_SEEDING_TIME_LIMIT, lowerLimited(NO_SEEDING_TIME_LIMIT))
     , m_globalMaxInactiveSeedingMinutes(BITTORRENT_SESSION_KEY(u"GlobalMaxInactiveSeedingMinutes"_s)
         , NO_SEEDING_TIME_LIMIT, lowerLimited(NO_SEEDING_TIME_LIMIT))
-    , m_globalMinimumSeedsLimit(BITTORRENT_SESSION_KEY(u"GlobalMinimumSeedsLimit"_s)
-        , NO_MINIMUM_SEEDS_LIMIT, lowerLimited(NO_MINIMUM_SEEDS_LIMIT))
+    , m_globalMinSeedCountLimit(BITTORRENT_SESSION_KEY(u"GlobalMinSeedCountLimit"_s)
+        , NO_MIN_SEED_COUNT_LIMIT, lowerLimited(NO_MIN_SEED_COUNT_LIMIT))
     , m_isAddTorrentToQueueTop(BITTORRENT_SESSION_KEY(u"AddTorrentToTopOfQueue"_s), false)
     , m_isAddTorrentStopped(BITTORRENT_SESSION_KEY(u"AddTorrentStopped"_s), false)
     , m_torrentStopCondition(BITTORRENT_SESSION_KEY(u"TorrentStopCondition"_s), Torrent::StopCondition::None)
@@ -660,7 +660,7 @@ SessionImpl::SessionImpl(QObject *parent)
         .ratioLimit = m_globalMaxRatio,
         .seedingTimeLimit = m_globalMaxSeedingMinutes,
         .inactiveSeedingTimeLimit = m_globalMaxInactiveSeedingMinutes,
-        .minimumSeedsLimit = m_globalMinimumSeedsLimit,
+        .minSeedCountLimit = m_globalMinSeedCountLimit,
         .mode = m_shareLimitsMode,
         .action = m_shareLimitAction
     };
@@ -1124,7 +1124,7 @@ ShareLimits SessionImpl::categoryShareLimits(const QString &categoryName) const
     const bool hasDefaults = (categoryShareLimits.ratioLimit == DEFAULT_RATIO_LIMIT)
             || (categoryShareLimits.seedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
             || (categoryShareLimits.inactiveSeedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
-            || (categoryShareLimits.minimumSeedsLimit == DEFAULT_MINIMUM_SEEDS_LIMIT)
+            || (categoryShareLimits.minSeedCountLimit == DEFAULT_MIN_SEED_COUNT_LIMIT)
             || (categoryShareLimits.mode == ShareLimitsMode::Default)
             || (categoryShareLimits.action == ShareLimitAction::Default);
     if (!hasDefaults)
@@ -1138,8 +1138,8 @@ ShareLimits SessionImpl::categoryShareLimits(const QString &categoryName) const
             ? categoryShareLimits.seedingTimeLimit : parentCategoryShareLimits.seedingTimeLimit,
         .inactiveSeedingTimeLimit = (categoryShareLimits.inactiveSeedingTimeLimit != DEFAULT_SEEDING_TIME_LIMIT)
             ? categoryShareLimits.inactiveSeedingTimeLimit : parentCategoryShareLimits.inactiveSeedingTimeLimit,
-        .minimumSeedsLimit = (categoryShareLimits.minimumSeedsLimit != DEFAULT_MINIMUM_SEEDS_LIMIT)
-            ? categoryShareLimits.minimumSeedsLimit : parentCategoryShareLimits.minimumSeedsLimit,
+        .minSeedCountLimit = (categoryShareLimits.minSeedCountLimit != DEFAULT_MIN_SEED_COUNT_LIMIT)
+            ? categoryShareLimits.minSeedCountLimit : parentCategoryShareLimits.minSeedCountLimit,
         .mode = (categoryShareLimits.mode != ShareLimitsMode::Default)
             ? categoryShareLimits.mode : parentCategoryShareLimits.mode,
         .action = (categoryShareLimits.action != ShareLimitAction::Default)
@@ -1369,7 +1369,7 @@ void SessionImpl::setShareLimits(ShareLimits shareLimits)
         shareLimits.ratioLimit = NO_RATIO_LIMIT;
     shareLimits.seedingTimeLimit = std::max(shareLimits.seedingTimeLimit, NO_SEEDING_TIME_LIMIT);
     shareLimits.inactiveSeedingTimeLimit = std::max(shareLimits.inactiveSeedingTimeLimit, NO_SEEDING_TIME_LIMIT);
-    shareLimits.minimumSeedsLimit = std::max(shareLimits.minimumSeedsLimit, NO_MINIMUM_SEEDS_LIMIT);
+    shareLimits.minSeedCountLimit = std::max(shareLimits.minSeedCountLimit, NO_MIN_SEED_COUNT_LIMIT);
 
     Q_ASSERT(shareLimits.action != ShareLimitAction::Default);
     if (shareLimits.action == ShareLimitAction::Default) [[unlikely]]
@@ -1386,7 +1386,7 @@ void SessionImpl::setShareLimits(ShareLimits shareLimits)
         m_globalMaxRatio = shareLimits.ratioLimit;
         m_globalMaxSeedingMinutes = shareLimits.seedingTimeLimit;
         m_globalMaxInactiveSeedingMinutes = shareLimits.inactiveSeedingTimeLimit;
-        m_globalMinimumSeedsLimit = shareLimits.minimumSeedsLimit;
+        m_globalMinSeedCountLimit = shareLimits.minSeedCountLimit;
         m_shareLimitAction = shareLimits.action;
         m_shareLimitsMode = shareLimits.mode;
 
@@ -2545,7 +2545,7 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     if ((shareLimits.ratioLimit < 0)
             && (shareLimits.seedingTimeLimit < 0)
             && (shareLimits.inactiveSeedingTimeLimit < 0)
-            && (shareLimits.minimumSeedsLimit < 0))
+            && (shareLimits.minSeedCountLimit < 0))
     {
         return;
     }
@@ -2574,10 +2574,10 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
             description = tr("Torrent reached the inactive seeding time limit.");
         }
         else if (const int seeds = torrent->totalSeedsCount();
-            (shareLimits.minimumSeedsLimit >= 0) && (seeds >= shareLimits.minimumSeedsLimit))
+            (shareLimits.minSeedCountLimit >= 0) && (seeds >= shareLimits.minSeedCountLimit))
         {
             reached = true;
-            description = tr("Torrent reached the minimum seeds limit.");
+            description = tr("Torrent reached the minimum seed count limit.");
         }
     }
     else
@@ -2601,7 +2601,7 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
             reached = false;
         }
         else if (const int seeds = torrent->totalSeedsCount();
-            (shareLimits.minimumSeedsLimit >= 0) && (seeds < shareLimits.minimumSeedsLimit))
+            (shareLimits.minSeedCountLimit >= 0) && (seeds < shareLimits.minSeedCountLimit))
         {
             reached = false;
         }
@@ -5598,14 +5598,14 @@ void SessionImpl::updateShareLimitsTimer()
         return (shareLimits.ratioLimit >= 0)
                 || (shareLimits.seedingTimeLimit >= 0)
                 || (shareLimits.inactiveSeedingTimeLimit >= 0)
-                || (shareLimits.minimumSeedsLimit >= 0);
+                || (shareLimits.minSeedCountLimit >= 0);
     });
 
     const ShareLimits shareLimits = this->shareLimits();
     if ((shareLimits.ratioLimit == NO_RATIO_LIMIT)
         && (shareLimits.seedingTimeLimit == NO_SEEDING_TIME_LIMIT)
         && (shareLimits.inactiveSeedingTimeLimit == NO_SEEDING_TIME_LIMIT)
-        && (shareLimits.minimumSeedsLimit == NO_MINIMUM_SEEDS_LIMIT)
+        && (shareLimits.minSeedCountLimit == NO_MIN_SEED_COUNT_LIMIT)
         && !hasPerTorrentShareLimits)
     {
         if (m_seedingLimitTimer->isActive())
@@ -6452,7 +6452,7 @@ TorrentImpl *SessionImpl::createTorrent(const lt::torrent_handle &nativeHandle, 
         && ((torrentShareLimits.ratioLimit >= 0)
             || (torrentShareLimits.seedingTimeLimit >= 0)
             || (torrentShareLimits.inactiveSeedingTimeLimit >= 0)
-            || (torrentShareLimits.minimumSeedsLimit >= 0)))
+            || (torrentShareLimits.minSeedCountLimit >= 0)))
     {
         m_seedingLimitTimer->start();
     }

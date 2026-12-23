@@ -143,7 +143,7 @@ namespace
     const Column DB_COLUMN_RATIO_LIMIT = makeColumn(u"ratio_limit"_s);
     const Column DB_COLUMN_SEEDING_TIME_LIMIT = makeColumn(u"seeding_time_limit"_s);
     const Column DB_COLUMN_INACTIVE_SEEDING_TIME_LIMIT = makeColumn(u"inactive_seeding_time_limit"_s);
-    const Column DB_COLUMN_MINIMUM_SEEDS_LIMIT = makeColumn(u"minimum_seeds_limit"_s);
+    const Column DB_COLUMN_MIN_SEED_COUNT_LIMIT = makeColumn(u"min_seed_count_limit"_s);
     const Column DB_COLUMN_SHARE_LIMITS_MODE = makeColumn(u"share_limits_mode"_s);
     const Column DB_COLUMN_SHARE_LIMIT_ACTION = makeColumn(u"share_limit_action"_s);
     const Column DB_COLUMN_HAS_OUTER_PIECES_PRIORITY = makeColumn(u"has_outer_pieces_priority"_s);
@@ -476,7 +476,7 @@ void BitTorrent::DBResumeDataStorage::createDB() const
             makeColumnDefinition(DB_COLUMN_RATIO_LIMIT, u"INTEGER NOT NULL"_s),
             makeColumnDefinition(DB_COLUMN_SEEDING_TIME_LIMIT, u"INTEGER NOT NULL"_s),
             makeColumnDefinition(DB_COLUMN_INACTIVE_SEEDING_TIME_LIMIT, u"INTEGER NOT NULL"_s),
-            makeColumnDefinition(DB_COLUMN_MINIMUM_SEEDS_LIMIT, u"INTEGER NOT NULL"_s),
+            makeColumnDefinition(DB_COLUMN_MIN_SEED_COUNT_LIMIT, u"INTEGER NOT NULL"_s),
             makeColumnDefinition(DB_COLUMN_SHARE_LIMITS_MODE, u"TEXT NOT NULL DEFAULT `Default`"_s),
             makeColumnDefinition(DB_COLUMN_SHARE_LIMIT_ACTION, u"TEXT NOT NULL DEFAULT `Default`"_s),
             makeColumnDefinition(DB_COLUMN_HAS_OUTER_PIECES_PRIORITY, u"INTEGER NOT NULL"_s),
@@ -596,7 +596,7 @@ void BitTorrent::DBResumeDataStorage::updateDB(const int fromVersion) const
             addColumn(DB_TABLE_TORRENTS, DB_COLUMN_SHARE_LIMITS_MODE, u"TEXT NOT NULL DEFAULT `Default`"_s);
 
         if (fromVersion <= 10)
-            addColumn(DB_TABLE_TORRENTS, DB_COLUMN_MINIMUM_SEEDS_LIMIT, u"INTEGER NOT NULL DEFAULT -2"_s);
+            addColumn(DB_TABLE_TORRENTS, DB_COLUMN_MIN_SEED_COUNT_LIMIT, u"INTEGER NOT NULL DEFAULT -2"_s);
 
         const QString updateMetaVersionQuery = makeUpdateStatement(DB_TABLE_META, {DB_COLUMN_NAME, DB_COLUMN_VALUE});
         if (!query.prepare(updateMetaVersionQuery))
@@ -652,7 +652,7 @@ LoadResumeDataResult DBResumeDataStorage::parseQueryResultRow(const QSqlQuery &q
         .ratioLimit = query.value(DB_COLUMN_RATIO_LIMIT.name).toInt() / 1000.0,
         .seedingTimeLimit = query.value(DB_COLUMN_SEEDING_TIME_LIMIT.name).toInt(),
         .inactiveSeedingTimeLimit = query.value(DB_COLUMN_INACTIVE_SEEDING_TIME_LIMIT.name).toInt(),
-        .minimumSeedsLimit = query.value(DB_COLUMN_MINIMUM_SEEDS_LIMIT.name).toInt(),
+        .minSeedCountLimit = query.value(DB_COLUMN_MIN_SEED_COUNT_LIMIT.name).toInt(),
         .mode = Utils::String::toEnum(query.value(DB_COLUMN_SHARE_LIMITS_MODE.name).toString(), ShareLimitsMode::Default),
         .action = Utils::String::toEnum(query.value(DB_COLUMN_SHARE_LIMIT_ACTION.name).toString(), ShareLimitAction::Default)
     };
@@ -878,7 +878,7 @@ namespace
             DB_COLUMN_RATIO_LIMIT,
             DB_COLUMN_SEEDING_TIME_LIMIT,
             DB_COLUMN_INACTIVE_SEEDING_TIME_LIMIT,
-            DB_COLUMN_MINIMUM_SEEDS_LIMIT,
+            DB_COLUMN_MIN_SEED_COUNT_LIMIT,
             DB_COLUMN_SHARE_LIMITS_MODE,
             DB_COLUMN_SHARE_LIMIT_ACTION,
             DB_COLUMN_HAS_OUTER_PIECES_PRIORITY,
@@ -948,7 +948,7 @@ namespace
             query.bindValue(DB_COLUMN_RATIO_LIMIT.placeholder, static_cast<int>(m_resumeData.shareLimits.ratioLimit * 1000));
             query.bindValue(DB_COLUMN_SEEDING_TIME_LIMIT.placeholder, m_resumeData.shareLimits.seedingTimeLimit);
             query.bindValue(DB_COLUMN_INACTIVE_SEEDING_TIME_LIMIT.placeholder, m_resumeData.shareLimits.inactiveSeedingTimeLimit);
-            query.bindValue(DB_COLUMN_MINIMUM_SEEDS_LIMIT.placeholder, m_resumeData.shareLimits.minimumSeedsLimit);
+            query.bindValue(DB_COLUMN_MIN_SEED_COUNT_LIMIT.placeholder, m_resumeData.shareLimits.minSeedCountLimit);
             query.bindValue(DB_COLUMN_SHARE_LIMITS_MODE.placeholder, Utils::String::fromEnum(m_resumeData.shareLimits.mode));
             query.bindValue(DB_COLUMN_SHARE_LIMIT_ACTION.placeholder, Utils::String::fromEnum(m_resumeData.shareLimits.action));
             query.bindValue(DB_COLUMN_HAS_OUTER_PIECES_PRIORITY.placeholder, m_resumeData.firstLastPiecePriority);

@@ -3447,14 +3447,14 @@ Disable encryption: Only connect to peers without protocol encryption</string>
                 </widget>
                </item>
                <item row="3" column="0">
-                <widget class="QCheckBox" name="checkMinimumSeeds">
+                <widget class="QCheckBox" name="checkMinSeedCount">
                  <property name="text">
                   <string>When seed count reaches</string>
                  </property>
                 </widget>
                </item>
                <item row="3" column="1">
-                <widget class="QSpinBox" name="spinMinimumSeeds">
+                <widget class="QSpinBox" name="spinMinSeedCount">
                  <property name="enabled">
                   <bool>false</bool>
                  </property>

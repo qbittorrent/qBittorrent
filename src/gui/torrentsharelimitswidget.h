@@ -57,7 +57,7 @@ public:
     void setRatioLimit(qreal ratioLimit);
     void setSeedingTimeLimit(int seedingTimeLimit);
     void setInactiveSeedingTimeLimit(int inactiveSeedingTimeLimit);
-    void setMinimumSeedsLimit(int minimumSeedsLimit);
+    void setMinSeedCountLimit(int minSeedCountLimit);
     void setShareLimitsMode(BitTorrent::ShareLimitsMode mode);
     void setShareLimitAction(BitTorrent::ShareLimitAction action);
 
@@ -66,7 +66,7 @@ public:
     std::optional<qreal> ratioLimit() const;
     std::optional<int> seedingTimeLimit() const;
     std::optional<int> inactiveSeedingTimeLimit() const;
-    std::optional<int> minimumSeedsLimit() const;
+    std::optional<int> minSeedCountLimit() const;
     std::optional<BitTorrent::ShareLimitsMode> shareLimitsMode() const;
     std::optional<BitTorrent::ShareLimitAction> shareLimitAction() const;
 
@@ -74,19 +74,19 @@ private:
     void onRatioLimitModeChanged(int currentIndex, int previousIndex);
     void onSeedingTimeLimitModeChanged(int currentIndex, int previousIndex);
     void onInactiveSeedingTimeLimitModeChanged(int currentIndex, int previousIndex);
-    void onMinimumSeedsLimitModeChanged(int currentIndex, int previousIndex);
+    void onMinSeedCountLimitModeChanged(int currentIndex, int previousIndex);
     void resetDefaultItemsText();
 
     Ui::TorrentShareLimitsWidget *m_ui = nullptr;
 
     int m_seedingTimeLimit = 1440;
     int m_inactiveSeedingTimeLimit = 1440;
-    int m_minimumSeedsLimit = 10;
+    int m_minSeedCountLimit = 10;
     qreal m_ratioLimit = 1;
 
     int m_defaultSeedingTimeLimit = -1;
     int m_defaultInactiveSeedingTimeLimit = -1;
-    int m_defaultMinimumSeedsLimit = -1;
+    int m_defaultMinSeedCountLimit = -1;
     qreal m_defaultRatioLimit = -1;
     BitTorrent::ShareLimitsMode m_defaultShareLimitsMode = BitTorrent::ShareLimitsMode::Default;
     BitTorrent::ShareLimitAction m_defaultShareLimitAction = BitTorrent::ShareLimitAction::Default;
