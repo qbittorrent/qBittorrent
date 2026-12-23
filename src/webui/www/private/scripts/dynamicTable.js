@@ -91,7 +91,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         const elapsedSeconds = Math.max(Math.floor((Date.now() / 1000) - timestampSeconds), 1);
         return {
-            text: "QBT_TR(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]"
+            text: "QBT_TR_JS(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]"
                 .replace("%1", window.qBittorrent.Misc.friendlyDuration(elapsedSeconds)),
             title: absoluteDate
         };
