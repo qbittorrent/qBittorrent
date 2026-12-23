@@ -4369,10 +4369,6 @@ Gunakan ';' untuk memisahkan banyak kata. Dapat menggunakan wildcard '*'.</trans
         <translation>Penerjemah</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent dibuat dengan pustaka berikut:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Kewarganegaraan:</translation>
     </message>

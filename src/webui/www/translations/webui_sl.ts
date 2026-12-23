@@ -4369,10 +4369,6 @@ Uporabi ';' da razčleniš vnose. Lahko uporbiš nadomestni znak '*'.</translati
         <translation>Prevajalci</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorent je bil ustvarjen s sledečimi knjižnicami:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Državljanstvo:</translation>
     </message>

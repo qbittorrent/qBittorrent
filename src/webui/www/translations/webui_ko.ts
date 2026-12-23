@@ -4351,7 +4351,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>An advanced BitTorrent client programmed in C++, based on Qt toolkit and libtorrent-rasterbar.</source>
-        <translation>Qt 툴킷과 libtorrent-rasterbar를 기반으로 C++로 프로그래밍된 발전된 형태의 BitTorrent 클라이언트입니다.</translation>
+        <translation>Qt 툴킷과 libtorrent-rasterbar를 기반으로 C++로 개발된 고급 BitTorrent 클라이언트입니다.</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -4367,11 +4367,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>Translators</source>
-        <translation>번역자</translation>
-    </message>
-    <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent는 다음 라이브러리로 만들었습니다:</translation>
+        <translation>번역가</translation>
     </message>
     <message>
         <source>Nationality:</source>
@@ -4383,7 +4379,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>The free IP to Country Lite database by DB-IP is used for resolving the countries of peers. The database is licensed under the Creative Commons Attribution 4.0 International License</source>
-        <translation>DB-IP에 의한 Country Lite 데이터베이스에 대한 개방된 IP는 피어의 국가를 해결하는 데 사용됩니다. 데이터베이스는 Creative Commons Attribution 4.0 International License에 따라 사용이 허가됩니다</translation>
+        <translation>DB-IP의 무료 IP to Country Lite 데이터베이스는 피어 국가를 확인하는 데 사용됩니다. 데이터베이스는 Creative Commons Attribution 4.0 국제 라이선스에 따라 라이선스가 부여됩니다.</translation>
     </message>
     <message>
         <source>Authors</source>
@@ -4403,7 +4399,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent는 다음 라이브러리를 사용합니다:</translation>
     </message>
 </context>
 <context>
@@ -4599,7 +4595,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>Fetching of RSS feeds is disabled now! You can enable it in application settings.</source>
-        <translation>RSS 피드 가져오기가 이제 비활성화되었습니다! 앱 설정에서 활성화할 수 있습니다.</translation>
+        <translation>현재 RSS 피드 가져오기 기능이 현재 비활성화되어 있습니다! 응용 프로그램 설정에서 이 기능을 활성화할 수 있습니다.</translation>
     </message>
     <message>
         <source>Deletion confirmation</source>
@@ -4643,7 +4639,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>Blocked opening RSS article URL. Only http:// and https:// links can be opened.</source>
-        <translation>열기 차단됨 RSS 문서 URL. http:// 및 https:// 링크만 열 수 있습니다.</translation>
+        <translation>RSS 기사 URL 열기가 차단되었습니다. http:// 및 https:// 링크만 열 수 있습니다.</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
@@ -4674,7 +4670,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source> will match all articles.</source>
-        <translation>은(는) 모든 규약과 일치됩니다.</translation>
+        <translation>은(는)  모든 기사에 일치합니다.</translation>
     </message>
     <message>
         <source>Episode filter rules: </source>
@@ -4742,7 +4738,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>Add new rule...</source>
-        <translation>새로운 규칙 추가…</translation>
+        <translation>새 규칙 추가…</translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list of downloaded episodes for the selected rule?</source>
@@ -4750,7 +4746,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>Must Contain:</source>
-        <translation>포함(필수):</translation>
+        <translation>포함해야 할 항목:</translation>
     </message>
     <message>
         <source>Infinite range: &lt;b&gt;1x25-;&lt;/b&gt; matches episodes 25 and upward of season one, and all episodes of later seasons</source>
@@ -4762,7 +4758,7 @@ DNS 재결합 공격을 방어하기 위해
     </message>
     <message>
         <source>Must Not Contain:</source>
-        <translation>미포함(필수):</translation>
+        <translation>포함하지 말아야 할 항목:</translation>
     </message>
     <message>
         <source>Single number: &lt;b&gt;1x25;&lt;/b&gt; matches episode 25 of season one</source>

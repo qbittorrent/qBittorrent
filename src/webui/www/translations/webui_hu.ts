@@ -4370,10 +4370,6 @@ Több bejegyzést ';' karakterrel válasszon el. A '*' helyettesítő karakter i
         <translation>Fordítók</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">A qBittorrent a következő programkönyvtárakkal készült:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nemzetiség:</translation>
     </message>
@@ -4403,7 +4399,7 @@ Több bejegyzést ';' karakterrel válasszon el. A '*' helyettesítő karakter i
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>A qBittorrent a következő programkönyvtárakat használja:</translation>
     </message>
 </context>
 <context>

@@ -4369,10 +4369,6 @@ Brug ';' til af adskille flere indtastninger. Jokertegnet '*' kan bruges.</trans
         <translation>Oversættere</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent blev bygget med følgende biblioteker:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nationalitet:</translation>
     </message>

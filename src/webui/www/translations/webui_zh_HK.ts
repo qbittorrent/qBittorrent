@@ -4369,10 +4369,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>翻譯</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent使用下列函式庫建立：</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>國家：</translation>
     </message>

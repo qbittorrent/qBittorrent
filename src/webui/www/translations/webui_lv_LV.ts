@@ -16,11 +16,11 @@
     </message>
     <message>
         <source>Start torrent</source>
-        <translation>Sākt lejupielādi</translation>
+        <translation>Sākt torentu</translation>
     </message>
     <message>
         <source>Torrent Management Mode:</source>
-        <translation>Torrenta pārvaldības režīms:</translation>
+        <translation>Torenta pārvaldības režīms:</translation>
     </message>
     <message>
         <source>Content layout:</source>
@@ -28,7 +28,7 @@
     </message>
     <message>
         <source>Original</source>
-        <translation>Oriģinālais</translation>
+        <translation>Sākotnējais</translation>
     </message>
     <message>
         <source>Create subfolder</source>
@@ -40,31 +40,31 @@
     </message>
     <message>
         <source>Manual</source>
-        <translation>Manuāli</translation>
+        <translation>Manuāls</translation>
     </message>
     <message>
         <source>Automatic</source>
-        <translation>Automātiski</translation>
+        <translation>Automātisks</translation>
     </message>
     <message>
         <source>Metadata received</source>
-        <translation>Metadati ielādēti</translation>
+        <translation>Saņemti metadati</translation>
     </message>
     <message>
         <source>Files checked</source>
-        <translation>Faili pārbaudīti</translation>
+        <translation>Datnes pārbaudītas</translation>
     </message>
     <message>
         <source>Stop condition:</source>
-        <translation>Apturēšanas nosacījumi:</translation>
+        <translation>Apturēšanas nosacījums:</translation>
     </message>
     <message>
         <source>None</source>
-        <translation>Nevienu</translation>
+        <translation>Nav</translation>
     </message>
     <message>
         <source>Add to top of queue</source>
-        <translation>Novietot saraksta augšā</translation>
+        <translation>Pievienot rindas sākumā</translation>
     </message>
     <message>
         <source>Download in sequential order</source>
@@ -76,7 +76,7 @@
     </message>
     <message>
         <source>Torrent information</source>
-        <translation>Torrenta informācija</translation>
+        <translation>Torenta informācija</translation>
     </message>
     <message>
         <source>Save path:</source>
@@ -84,15 +84,15 @@
     </message>
     <message>
         <source>Info hash v1:</source>
-        <translation>Jaucējkods v1:</translation>
+        <translation>Informācijas jaucējvērtība v1:</translation>
     </message>
     <message>
         <source>Rename torrent</source>
-        <translation>Pārdēvēt torrentu</translation>
+        <translation>Pārdēvēt torentu</translation>
     </message>
     <message>
         <source>Add torrent</source>
-        <translation type="unfinished" />
+        <translation>Pievienot torentu</translation>
     </message>
     <message>
         <source>Not available</source>
@@ -108,15 +108,15 @@
     </message>
     <message>
         <source>Torrent settings</source>
-        <translation>Torrenta iestatījumi</translation>
+        <translation>Torenta iestatījumi</translation>
     </message>
     <message>
         <source>Normal</source>
-        <translation>Normāla</translation>
+        <translation>Parasta</translation>
     </message>
     <message>
         <source>Save files to location:</source>
-        <translation>Saglabāt failus šeit:</translation>
+        <translation>Saglabāt datnes vietā:</translation>
     </message>
     <message>
         <source>Set as default category</source>
@@ -128,11 +128,11 @@
     </message>
     <message>
         <source>Filter files...</source>
-        <translation>Meklēt failos...</translation>
+        <translation>Filtrēt datnes...</translation>
     </message>
     <message>
         <source>Use another path for incomplete torrent</source>
-        <translation>Izmantot citu vietu nepabeigtiem torrentiem</translation>
+        <translation>Izmantot citu vietu nepabeigtam torentam</translation>
     </message>
     <message>
         <source>Date:</source>
@@ -140,7 +140,7 @@
     </message>
     <message>
         <source>Save as .torrent file</source>
-        <translation type="unfinished" />
+        <translation>Saglabāt kā .torrent datni</translation>
     </message>
     <message>
         <source>All</source>
@@ -148,11 +148,11 @@
     </message>
     <message>
         <source>N/A</source>
-        <translation>Nav zināms</translation>
+        <translation>—</translation>
     </message>
     <message>
         <source>Maximum</source>
-        <translation>Augstākā</translation>
+        <translation>Maksimālā</translation>
     </message>
     <message>
         <source>Do not download</source>
@@ -160,7 +160,7 @@
     </message>
     <message>
         <source>Download first and last pieces first</source>
-        <translation>Vispirms ielādēt pirmās un pēdējās daļiņas</translation>
+        <translation>Vispirms lejupielādēt pirmo un pēdējo gabalu</translation>
     </message>
     <message>
         <source>Comment:</source>
@@ -168,19 +168,19 @@
     </message>
     <message>
         <source>Unable to download torrent file</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās lejupielādēt torenta datni</translation>
     </message>
     <message>
         <source>Info hash v2:</source>
-        <translation>Jaucējkods v2:</translation>
+        <translation>Informācijas jaucējvērtība v2:</translation>
     </message>
     <message>
         <source>Tags:</source>
-        <translation>Atzīmes:</translation>
+        <translation>Birkas:</translation>
     </message>
     <message>
         <source>Files</source>
-        <translation>Faili</translation>
+        <translation>Datnes</translation>
     </message>
     <message>
         <source>Limit download rate</source>
@@ -193,11 +193,12 @@
     <message>
         <source>If set, qBittorrent will assume that all files are present for this torrent and that they all match the hashes in the torrent file. The use case for this mode is if a torrent is created and seeded, or if the user already knows that all the files are complete, this is a way to perform only basic file checks and skip initial hash checks.
 The piece hash will be checked when it is requested for the first time by a peer. If a hash check fails, all files in this torrent will be rechecked.</source>
-        <translation type="unfinished" />
+        <translation>Ja iestatīts, qBittorrent pieņems, ka visas šī torenta datnes ir pieejamas un tās visas atbilst torenta datnes jaucējvērtībām. Šis režīms noder, ja torents ir izveidots un tiek dots vai ja lietotājs jau zina, ka visas datnes ir pilnīgas: tā var veikt tikai pamata datņu pārbaudes un izlaist sākotnējās jaucējvērtību pārbaudes.
+Gabala jaucējvērtība tiks pārbaudīta, kad dalībnieks to pirmo reizi pieprasīs. Ja jaucējvērtības pārbaude neizdodas, visas šī torenta datnes tiks pārbaudītas atkārtoti.</translation>
     </message>
     <message>
         <source>Seed mode</source>
-        <translation type="unfinished" />
+        <translation>Došanas režīms</translation>
     </message>
     <message>
         <source>Download</source>
@@ -205,11 +206,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>%1 free</source>
-        <translation type="unfinished" />
+        <translation>%1 brīvs</translation>
     </message>
     <message>
         <source>%1 needed · %2 free</source>
-        <translation type="unfinished" />
+        <translation>Vajag %1 · brīvs %2</translation>
     </message>
 </context>
 <context>
@@ -231,11 +232,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Remove category</source>
-        <translation>Dzēst kategoriju</translation>
+        <translation>Noņemt kategoriju</translation>
     </message>
     <message>
         <source>Remove unused categories</source>
-        <translation>Dzēst nelietotās kategorijas</translation>
+        <translation>Noņemt neizmantotās kategorijas</translation>
     </message>
     <message>
         <source>New Category</source>
@@ -243,11 +244,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Edit category...</source>
-        <translation>Labot kategoriju</translation>
+        <translation>Rediģēt kategoriju...</translation>
     </message>
     <message>
         <source>Remove torrents</source>
-        <translation>Dzēst torrentus</translation>
+        <translation>Noņemt torentus</translation>
     </message>
     <message>
         <source>Add subcategory...</source>
@@ -255,62 +256,62 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Start torrents</source>
-        <translation>Palaist torrentus</translation>
+        <translation>Sākt torentus</translation>
     </message>
     <message>
         <source>Stop torrents</source>
-        <translation>Apstādināt torrentus</translation>
+        <translation>Apturēt torentus</translation>
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Piespiedu kārtā sākt torentus</translation>
     </message>
 </context>
 <context>
     <name>HttpServer</name>
     <message>
         <source>Exit qBittorrent</source>
-        <translation>Aizvērt qBittorrent</translation>
+        <translation>Iziet no qBittorrent</translation>
     </message>
     <message>
         <source>Global upload rate limit must be greater than 0 or disabled.</source>
-        <translation>Galvenajam atļautajam kopējam augšupielādes ātrumam ir jābūt lielākam par 0 vai arī nekādam.</translation>
+        <translation>Globālajam augšupielādes ātruma ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Global download rate limit must be greater than 0 or disabled.</source>
-        <translation>Galvenajam atļautajam kopējam lejupielādes ātrumam ir jābūt lielākam par 0 vai arī nekādam.</translation>
+        <translation>Globālajam lejupielādes ātruma ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Alternative upload rate limit must be greater than 0 or disabled.</source>
-        <translation>Alternatīvajam atļautajam kopējam augšupielādes ātrumam ir jābūt lielākam par 0 vai arī nekādam.</translation>
+        <translation>Alternatīvajam augšupielādes ātruma ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Alternative download rate limit must be greater than 0 or disabled.</source>
-        <translation>Alternatīvajam atļautajam kopējam lejupielādes ātrumam ir jābūt lielākam par 0 vai arī nekādam.</translation>
+        <translation>Alternatīvajam lejupielādes ātruma ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Maximum active downloads must be greater than -1.</source>
-        <translation>Atļautajam aktīvo lejupielāžu skaitam jābūt lielākam par -1.</translation>
+        <translation>Maksimālajam aktīvo lejupielāžu skaitam jābūt lielākam par -1.</translation>
     </message>
     <message>
         <source>Maximum active uploads must be greater than -1.</source>
-        <translation>Atļautajam aktīvo augšupielāžu skaitam jābūt lielākam par -1.</translation>
+        <translation>Maksimālajam aktīvo augšupielāžu skaitam jābūt lielākam par -1.</translation>
     </message>
     <message>
         <source>Maximum active torrents must be greater than -1.</source>
-        <translation>Atļautajam aktīvo torrentu skaitam jābūt lielākam par -1.</translation>
+        <translation>Maksimālajam aktīvo torentu skaitam jābūt lielākam par -1.</translation>
     </message>
     <message>
         <source>Maximum number of connections limit must be greater than 0 or disabled.</source>
-        <translation>Atļautajam savienojumu skaitam jābūt lielākam par 0 vai arī atslēgtam.</translation>
+        <translation>Maksimālā savienojumu skaita ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Maximum number of connections per torrent limit must be greater than 0 or disabled.</source>
-        <translation>Atļautajam savienojumu skaitam uz katru torrentu jābūt lielākam par 0 vai arī atslēgtam.</translation>
+        <translation>Maksimālā savienojumu skaita uz torentu ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Maximum number of upload slots per torrent limit must be greater than 0 or disabled.</source>
-        <translation>Atļautajam augšupielādes slotu skaitam uz katru torrentu jābūt lielākam par 0 vai arī atslēgtam.</translation>
+        <translation>Maksimālā augšupielādes slotu skaita uz torentu ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -318,7 +319,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Apply</source>
-        <translation>Apstiprināt</translation>
+        <translation>Lietot</translation>
     </message>
     <message>
         <source>Add</source>
@@ -326,7 +327,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>More information</source>
-        <translation>Papildus informācija</translation>
+        <translation>Vairāk informācijas</translation>
     </message>
     <message>
         <source>Information about certificates</source>
@@ -334,7 +335,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Set location</source>
-        <translation>Nomainīt saglabāšanas vietu</translation>
+        <translation>Iestatīt vietu</translation>
     </message>
     <message>
         <source>Monday</source>
@@ -373,7 +374,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Logout</source>
-        <translation>Iziet</translation>
+        <translation>Izrakstīties</translation>
     </message>
     <message>
         <source>Save</source>
@@ -385,15 +386,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Global number of upload slots limit must be greater than 0 or disabled.</source>
-        <translation>Atļautajam kopējam augšupielādes slotu skaitam ir jābūt lielākam par 0 vai arī nekādam.</translation>
+        <translation>Globālā augšupielādes slotu skaita ierobežojumam jābūt lielākam par 0 vai atspējotam.</translation>
     </message>
     <message>
         <source>Invalid category name:\nPlease do not use any special characters in the category name.</source>
-        <translation>Nederīgs kategorijas nosaukums:\nLūdzu nelietojiet nekādus īpašos simbolus kategorijas nosaukumā.</translation>
+        <translation>Nederīgs kategorijas nosaukums:\nNelietojiet kategorijas nosaukumā īpašās rakstzīmes.</translation>
     </message>
     <message>
         <source>Upload rate threshold must be greater than 0.</source>
-        <translation>Augšupielādes ātruma slieksnim ir jābūt lielākam par 0</translation>
+        <translation>Augšupielādes ātruma slieksnim jābūt lielākam par 0.</translation>
     </message>
     <message>
         <source>Edit</source>
@@ -401,11 +402,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Free space: %1</source>
-        <translation>Brīvās vietas diskā: %1</translation>
+        <translation>Brīvā vieta: %1</translation>
     </message>
     <message>
         <source>Torrent inactivity timer must be greater than 0.</source>
-        <translation>Torrenta neaktivitātes taimerim ir jābūt lielākam par 0.</translation>
+        <translation>Torenta neaktivitātes taimerim jābūt lielākam par 0.</translation>
     </message>
     <message>
         <source>Saving Management</source>
@@ -413,7 +414,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Download rate threshold must be greater than 0.</source>
-        <translation>Lejupielādes ātruma slieksnim ir jābūt lielākam par 0</translation>
+        <translation>Lejupielādes ātruma slieksnim jābūt lielākam par 0.</translation>
     </message>
     <message>
         <source>Open documentation</source>
@@ -421,23 +422,23 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Register to handle magnet links...</source>
-        <translation>Ieslēgt magnētsaišu atbalstu...</translation>
+        <translation>Reģistrēt magnētsaišu apstrādei...</translation>
     </message>
     <message>
         <source>Unable to add peers. Please ensure you are adhering to the IP:port format.</source>
-        <translation>Neizdevās pievienot Koplietotājus. Pārliecinieties, ka izmantojāt pareizu IP:ports formātu.</translation>
+        <translation>Neizdevās pievienot dalībniekus. Pārliecinieties, ka izmantojat formātu IP:ports.</translation>
     </message>
     <message>
         <source>Name cannot be empty</source>
-        <translation>Nosaukumu nevar atstāt tukšu</translation>
+        <translation>Nosaukums nevar būt tukšs</translation>
     </message>
     <message>
         <source>Name is unchanged</source>
-        <translation>Nosaukums palika nemainīts</translation>
+        <translation>Nosaukums nav mainīts</translation>
     </message>
     <message>
         <source>Failed to update name</source>
-        <translation>Neizdevās nosaukuma maiņa</translation>
+        <translation>Neizdevās atjaunināt nosaukumu</translation>
     </message>
     <message>
         <source>OK</source>
@@ -445,31 +446,31 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>The port used for incoming connections must be between 0 and 65535.</source>
-        <translation>Ienākošo savienojumu portam ir jābūt starp 0 un 65535.</translation>
+        <translation>Ienākošo savienojumu portam jābūt no 0 līdz 65535.</translation>
     </message>
     <message>
         <source>Original author</source>
-        <translation>Programmas radītājs</translation>
+        <translation>Sākotnējais autors</translation>
     </message>
     <message>
         <source>The port used for the WebUI must be between 1 and 65535.</source>
-        <translation>Tālvadības kontroles paneļa portam ir jābūt starp 1 un 65535.</translation>
+        <translation>WebUI portam jābūt no 1 līdz 65535.</translation>
     </message>
     <message>
         <source>%1 has been shutdown</source>
-        <translation>%1 ir ticis izslēgts</translation>
+        <translation>%1 ir izslēgts</translation>
     </message>
     <message>
         <source>JavaScript Required! You must enable JavaScript for the WebUI to work properly</source>
-        <translation>Nepieciešams JavaScript! Jums ir jāieslēdz JavaScript, lai Tālvadības panelis strādātu pareizi</translation>
+        <translation>Vajadzīgs JavaScript! Lai WebUI darbotos pareizi, jāiespējo JavaScript</translation>
     </message>
     <message>
         <source>External IP: N/A</source>
-        <translation type="unfinished" />
+        <translation>Ārējā IP adrese: —</translation>
     </message>
     <message>
         <source>Reverse proxy setup examples</source>
-        <translation type="unfinished" />
+        <translation>Reversā starpniekservera iestatīšanas piemēri</translation>
     </message>
     <message>
         <source>Remember choice</source>
@@ -477,55 +478,55 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Are you sure you want to remove these %1 torrents from the transfer list?</source>
-        <translation>Vai esat pārliecināts, ka vēlaties izdzēst šos %1 torrentus no Torrentu saraksta?</translation>
+        <translation>Vai tiešām noņemt šos %1 torentus no pārsūtīšanu saraksta?</translation>
     </message>
     <message>
         <source>Unable to delete torrents.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās dzēst torentus.</translation>
     </message>
     <message>
         <source>URL</source>
-        <translation>Adrese</translation>
+        <translation>URL</translation>
     </message>
     <message>
         <source>External IP: %1%2</source>
-        <translation>Publiskā IP: %1%2</translation>
+        <translation>Ārējā IP adrese: %1%2</translation>
     </message>
     <message>
         <source>Edit web seed</source>
-        <translation type="unfinished" />
+        <translation>Rediģēt tīmekļa devēju</translation>
     </message>
     <message>
         <source>Are you sure you want to remove %1 from the transfer list?</source>
-        <translation type="unfinished" />
+        <translation>Vai tiešām noņemt %1 no pārsūtīšanu saraksta?</translation>
     </message>
     <message>
         <source>Unable to set Auto Torrent Management for the selected torrents.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās iestatīt automātisku torentu pārvaldību atlasītajiem torentiem.</translation>
     </message>
     <message>
         <source>Unable to stop torrents.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās apturēt torentus.</translation>
     </message>
     <message>
         <source>Unable to download file</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās lejupielādēt datni</translation>
     </message>
     <message>
         <source>External IPs: %1, %2</source>
-        <translation>Publiskās IP adreses: %1, %2</translation>
+        <translation>Ārējās IP adreses: %1, %2</translation>
     </message>
     <message>
         <source>Unable to recheck torrents.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās atkārtoti pārbaudīt torentus.</translation>
     </message>
     <message>
         <source>List of web seeds to add (one per line):</source>
-        <translation type="unfinished" />
+        <translation>Pievienojamo tīmekļa devēju saraksts (pa vienam katrā rindā):</translation>
     </message>
     <message>
         <source>Unable to start torrents.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās sākt torentus.</translation>
     </message>
     <message>
         <source>Add web seeds</source>
@@ -533,79 +534,79 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Unable to delete API key.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās dzēst API atslēgu.</translation>
     </message>
     <message>
         <source>Seeding time limit must not have a negative value.</source>
-        <translation type="unfinished" />
+        <translation>Došanas laika ierobežojumam nedrīkst būt negatīva vērtība.</translation>
     </message>
     <message>
         <source>Share ratio limit must not have a negative value.</source>
-        <translation type="unfinished" />
+        <translation>Došanas attiecības ierobežojumam nedrīkst būt negatīva vērtība.</translation>
     </message>
     <message>
         <source>Peer turnover interval must be greater than or equal to 0.</source>
-        <translation type="unfinished" />
+        <translation>Dalībnieku nomaiņas intervālam jābūt lielākam vai vienādam ar 0.</translation>
     </message>
     <message>
         <source>Unable to parse response.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās parsēt atbildi.</translation>
     </message>
     <message>
         <source>Unable to rotate API key.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās nomainīt API atslēgu.</translation>
     </message>
     <message>
         <source>Peer turnover must be between 0 and 100.</source>
-        <translation type="unfinished" />
+        <translation>Dalībnieku nomaiņai jābūt no 0 līdz 100.</translation>
     </message>
     <message>
         <source>Outstanding memory when checking torrents must be greater than 0 and less than 1024.</source>
-        <translation type="unfinished" />
+        <translation>Neapstrādātajai atmiņai torentu pārbaudes laikā jābūt lielākai par 0 un mazākai par 1024.</translation>
     </message>
     <message>
         <source>Unable to load program preferences, qBittorrent is probably unreachable.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās ielādēt programmas iestatījumus, qBittorrent, iespējams, nav sasniedzams.</translation>
     </message>
     <message>
         <source>Peer turnover cutoff must be between 0 and 100.</source>
-        <translation type="unfinished" />
+        <translation>Dalībnieku nomaiņas robežai jābūt no 0 līdz 100.</translation>
     </message>
     <message>
         <source>Peer DSCP must be between 0 and 255.</source>
-        <translation type="unfinished" />
+        <translation>Dalībnieku DSCP jābūt no 0 līdz 255.</translation>
     </message>
     <message>
         <source>Unable to add torrents.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās pievienot torentus.</translation>
     </message>
     <message>
         <source>Unable to save preferences, qBittorrent is probably unreachable.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās saglabāt iestatījumus, qBittorrent, iespējams, nav sasniedzams.</translation>
     </message>
     <message>
         <source>Error:</source>
-        <translation type="unfinished" />
+        <translation>Kļūda:</translation>
     </message>
     <message>
         <source>BitTorrent session shutdown timeout must be between -1 and 2147483647.</source>
-        <translation type="unfinished" />
+        <translation>BitTorrent sesijas izslēgšanas noildzei jābūt no -1 līdz 2147483647.</translation>
     </message>
     <message>
         <source>Unable to resume the session.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās atsākt sesiju.</translation>
     </message>
     <message>
         <source>Unable to force start torrents.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās piespiedu kārtā sākt torentus.</translation>
     </message>
     <message>
         <source>Invalid path to Python executable. Path contains unnecessary leading and trailing quotes.</source>
-        <translation type="unfinished" />
+        <translation>Nederīgs ceļš uz Python izpildāmo datni. Ceļā ir liekas pēdiņas sākumā un beigās.</translation>
     </message>
     <message>
         <source>Unable to pause the session.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās pauzēt sesiju.</translation>
     </message>
 </context>
 <context>
@@ -620,7 +621,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>File</source>
-        <translation>Fails</translation>
+        <translation>Datne</translation>
     </message>
     <message>
         <source>Help</source>
@@ -632,7 +633,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Options...</source>
-        <translation>Iestatījumi...</translation>
+        <translation>Opcijas...</translation>
     </message>
     <message>
         <source>Top Toolbar</source>
@@ -644,7 +645,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Speed in Title Bar</source>
-        <translation>Ātrums Nosaukuma joslā</translation>
+        <translation>Ātrums virsraksta joslā</translation>
     </message>
     <message>
         <source>Donate!</source>
@@ -656,11 +657,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>About</source>
-        <translation>Par BitTorrent</translation>
+        <translation>Par</translation>
     </message>
     <message>
         <source>Add Torrent File...</source>
-        <translation>Pievienot Torrentu failus...</translation>
+        <translation>Pievienot torenta datni...</translation>
     </message>
     <message>
         <source>Documentation</source>
@@ -668,7 +669,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Add Torrent Link...</source>
-        <translation>Pievienot Torrentu saites...</translation>
+        <translation>Pievienot torenta saiti...</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -680,11 +681,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Are you sure you want to quit qBittorrent?</source>
-        <translation>Vai esat pārliecināts, ka vēlaties aizvērt qBittorrent?</translation>
+        <translation>Vai tiešām iziet no qBittorrent?</translation>
     </message>
     <message>
         <source>Alternative speed limits</source>
-        <translation>Alternatīvie atļautie ātrumi</translation>
+        <translation>Alternatīvie ātruma ierobežojumi</translation>
     </message>
     <message>
         <source>Search Engine</source>
@@ -692,67 +693,67 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Filter torrent list...</source>
-        <translation>Meklēt torrentu sarakstā...</translation>
+        <translation>Filtrēt torentu sarakstu...</translation>
     </message>
     <message>
         <source>Search</source>
-        <translation>Meklētājs</translation>
+        <translation>Meklēt</translation>
     </message>
     <message>
         <source>Transfers</source>
-        <translation>Torrenti</translation>
+        <translation>Pārsūtīšanas</translation>
     </message>
     <message>
         <source>Move up in the queue</source>
-        <translation>Novietot augstāk sarakstā</translation>
+        <translation>Pārvietot rindā augšup</translation>
     </message>
     <message>
         <source>Move Up Queue</source>
-        <translation>Novietot augstāk sarakstā</translation>
+        <translation>Augšup rindā</translation>
     </message>
     <message>
         <source>Bottom of Queue</source>
-        <translation>Novietot saraksta apakšā</translation>
+        <translation>Rindas beigās</translation>
     </message>
     <message>
         <source>Move to the bottom of the queue</source>
-        <translation>Novietot saraksta apakšā</translation>
+        <translation>Pārvietot uz rindas beigām</translation>
     </message>
     <message>
         <source>Top of Queue</source>
-        <translation>Novietot saraksta augšā</translation>
+        <translation>Rindas sākumā</translation>
     </message>
     <message>
         <source>Move Down Queue</source>
-        <translation>Novietot zemāk sarakstā</translation>
+        <translation>Lejup rindā</translation>
     </message>
     <message>
         <source>Move down in the queue</source>
-        <translation>Novietot zemāk sarakstā</translation>
+        <translation>Pārvietot rindā lejup</translation>
     </message>
     <message>
         <source>Move to the top of the queue</source>
-        <translation>Novietot saraksta augšā</translation>
+        <translation>Pārvietot uz rindas sākumu</translation>
     </message>
     <message>
         <source>Your browser does not support this feature</source>
-        <translation>Jūsu interneta pārlūks neatbalsta šo iespēju</translation>
+        <translation>Jūsu pārlūks neatbalsta šo funkciju</translation>
     </message>
     <message>
         <source>To use this feature, the WebUI needs to be accessed over HTTPS</source>
-        <translation>Lai izmantotu šo iespēju, WebUI ir jāatver caur HTTPS</translation>
+        <translation>Lai izmantotu šo funkciju, WebUI jāatver, izmantojot HTTPS</translation>
     </message>
     <message>
         <source>Connection status: Firewalled</source>
-        <translation>Savienojuma statuss: Aiz ugunsmūra</translation>
+        <translation>Savienojuma statuss: aiz ugunsmūra</translation>
     </message>
     <message>
         <source>Connection status: Connected</source>
-        <translation>Savienojuma statuss: Savienots</translation>
+        <translation>Savienojuma statuss: savienots</translation>
     </message>
     <message>
         <source>Alternative speed limits: Off</source>
-        <translation>Alternatīvie ielādes ātrumi: Nē</translation>
+        <translation>Alternatīvie ātruma ierobežojumi: izslēgti</translation>
     </message>
     <message>
         <source>Download speed icon</source>
@@ -760,7 +761,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Alternative speed limits: On</source>
-        <translation>Alternatīvie ielādes ātrumi: Jā</translation>
+        <translation>Alternatīvie ātruma ierobežojumi: ieslēgti</translation>
     </message>
     <message>
         <source>Upload speed icon</source>
@@ -768,7 +769,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Connection status: Disconnected</source>
-        <translation>Savienojuma statuss: Nav savienots</translation>
+        <translation>Savienojuma statuss: atvienots</translation>
     </message>
     <message>
         <source>RSS Reader</source>
@@ -780,7 +781,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Filters Sidebar</source>
-        <translation>Filtru sāna josla</translation>
+        <translation>Filtru sānjosla</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -788,15 +789,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Remove</source>
-        <translation>Dzēst</translation>
+        <translation>Noņemt</translation>
     </message>
     <message>
         <source>Execution Log</source>
-        <translation>Reģistrs</translation>
+        <translation>Izpildes žurnāls</translation>
     </message>
     <message>
         <source>Log</source>
-        <translation>Reģistrs</translation>
+        <translation>Žurnāls</translation>
     </message>
     <message>
         <source>[D: %1, U: %2]</source>
@@ -804,7 +805,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Filter by:</source>
-        <translation>Meklēt pēc:</translation>
+        <translation>Filtrēt pēc:</translation>
     </message>
     <message>
         <source>Save Path</source>
@@ -812,106 +813,106 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Stop</source>
-        <translation>Pārtraukt</translation>
+        <translation>Apturēt</translation>
     </message>
     <message>
         <source>Use regular expression</source>
-        <translation type="unfinished" />
+        <translation>Izmantot regulāro izteiksmi</translation>
     </message>
     <message>
         <source>Would you like to start all torrents?</source>
-        <translation type="unfinished" />
+        <translation>Vai sākt visus torentus?</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation>Palaist</translation>
+        <translation>Sākt</translation>
     </message>
     <message>
         <source>Manage Cookies...</source>
-        <translation>Sīkfailu pārvaldība...</translation>
+        <translation>Pārvaldīt sīkdatnes...</translation>
     </message>
     <message>
         <source>Unable to export torrent file</source>
-        <translation>Neizdevās izgūt .torrent datni</translation>
+        <translation>Neizdevās eksportēt torenta datni</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation>Nosaukumu</translation>
+        <translation>Nosaukums</translation>
     </message>
     <message>
         <source>Would you like to stop all torrents?</source>
-        <translation type="unfinished" />
+        <translation>Vai apturēt visus torentus?</translation>
     </message>
     <message>
         <source>Start All</source>
-        <translation>Palaist visus</translation>
+        <translation>Sākt visus</translation>
     </message>
     <message>
         <source>Stop All</source>
-        <translation type="unfinished" />
+        <translation>Apturēt visus</translation>
     </message>
     <message>
         <source>Torrent Creator</source>
-        <translation>Torrentu veidotājs</translation>
+        <translation>Torentu veidotājs</translation>
     </message>
     <message>
         <source>Filter feed items...</source>
-        <translation type="unfinished" />
+        <translation>Filtrēt barotnes vienumus...</translation>
     </message>
     <message>
         <source>Info Hash v1</source>
-        <translation>Jaucējkods v1</translation>
+        <translation>Informācijas jaucējvērtība v1</translation>
     </message>
     <message>
         <source>Invert Selection</source>
-        <translation type="unfinished" />
+        <translation>Invertēt atlasi</translation>
     </message>
     <message>
         <source>Select All</source>
-        <translation>Izvēlēties visus</translation>
+        <translation>Atlasīt visu</translation>
     </message>
     <message>
         <source>Remove torrent and content</source>
-        <translation type="unfinished" />
+        <translation>Noņemt torentu un saturu</translation>
     </message>
     <message>
         <source>Remove torrent</source>
-        <translation>Dzēst torrentu</translation>
+        <translation>Noņemt torentu</translation>
     </message>
     <message>
         <source>Info Hash v2</source>
-        <translation>Jaucējkods v2</translation>
+        <translation>Informācijas jaucējvērtība v2</translation>
     </message>
     <message>
         <source>Resume session</source>
-        <translation type="unfinished" />
+        <translation>Atsākt sesiju</translation>
     </message>
     <message>
         <source>[PAUSED]</source>
-        <translation type="unfinished" />
+        <translation>[PAUZĒTS]</translation>
     </message>
     <message>
         <source>Global Speed Limits</source>
-        <translation>Atļautie Kopējie ātrumi</translation>
+        <translation>Globālie ātruma ierobežojumi</translation>
     </message>
     <message>
         <source>Pause session</source>
-        <translation type="unfinished" />
+        <translation>Pauzēt sesiju</translation>
     </message>
     <message>
         <source>Pause Session</source>
-        <translation type="unfinished" />
+        <translation>Pauzēt sesiju</translation>
     </message>
     <message>
         <source>Resume Session</source>
-        <translation type="unfinished" />
+        <translation>Atsākt sesiju</translation>
     </message>
 </context>
 <context>
     <name>OptionsDialog</name>
     <message>
         <source>Options</source>
-        <translation>Iestatījumi</translation>
+        <translation>Opcijas</translation>
     </message>
     <message>
         <source>Downloads</source>
@@ -939,15 +940,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Schedule the use of alternative rate limits</source>
-        <translation>Uzstādīt laiku Alternatīvo atļauto ātrumu pielietošanai</translation>
+        <translation>Ieplānot alternatīvo ātruma ierobežojumu lietošanu</translation>
     </message>
     <message>
         <source>Torrent Queueing</source>
-        <translation>Torrentu saraksts</translation>
+        <translation>Torentu rindošana</translation>
     </message>
     <message>
         <source>Web User Interface (Remote control)</source>
-        <translation>Tālvadības kontroles panelis (Web UI)</translation>
+        <translation>Tīmekļa lietotāja saskarne (tālvadība)</translation>
     </message>
     <message>
         <source>IP address:</source>
@@ -963,27 +964,27 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Bypass authentication for clients on localhost</source>
-        <translation>Izlaist pierakstīšanos uz saimnieka datora</translation>
+        <translation>Neprasīt autentifikāciju klientiem resursdatorā localhost</translation>
     </message>
     <message>
         <source>Bypass authentication for clients in whitelisted IP subnets</source>
-        <translation>Izlaist pierakstīšanos klientiem, kuri atrodas apakštīklu IP baltajā sarakstā</translation>
+        <translation>Neprasīt autentifikāciju klientiem atļautajos IP apakštīklos</translation>
     </message>
     <message>
         <source>Update my dynamic domain name</source>
-        <translation>Atjaunināt manu dinamiskā domēna nosaukumu</translation>
+        <translation>Atjaunināt manu dinamisko domēna nosaukumu</translation>
     </message>
     <message>
         <source>Pre-allocate disk space for all files</source>
-        <translation>Rezervēt vietu uz diska jaunajiem failiem</translation>
+        <translation>Iepriekš rezervēt vietu diskā visām datnēm</translation>
     </message>
     <message>
         <source>Append .!qB extension to incomplete files</source>
-        <translation>Pievienot .!qB galotni nepabeigtajiem failiem</translation>
+        <translation>Pievienot nepabeigtajām datnēm paplašinājumu .!qB</translation>
     </message>
     <message>
         <source>Automatically add torrents from:</source>
-        <translation>Automātiski pievienot torrentus no:</translation>
+        <translation>Automātiski pievienot torentus no:</translation>
     </message>
     <message>
         <source>SMTP server:</source>
@@ -991,7 +992,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Authentication</source>
-        <translation>Pierakstīšanās</translation>
+        <translation>Autentifikācija</translation>
     </message>
     <message>
         <source>Username:</source>
@@ -1007,15 +1008,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Listening Port</source>
-        <translation>Portu iestatījumi</translation>
+        <translation>Klausīšanās ports</translation>
     </message>
     <message>
         <source>Port used for incoming connections:</source>
-        <translation>Ports, kuru izmanto ienākošajiem savienojumiem:</translation>
+        <translation>Ienākošajiem savienojumiem izmantotais ports:</translation>
     </message>
     <message>
         <source>Use UPnP / NAT-PMP port forwarding from my router</source>
-        <translation>Lietot mana rūtera UPnP / NAT-PMP portu pāradresāciju</translation>
+        <translation>Izmantot maršrutētāja UPnP / NAT-PMP portu pāradresāciju</translation>
     </message>
     <message>
         <source>Connections Limits</source>
@@ -1023,19 +1024,19 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Maximum number of connections per torrent:</source>
-        <translation>Atļautais savienojumu skaits katram torrentam:</translation>
+        <translation>Maksimālais savienojumu skaits vienam torentam:</translation>
     </message>
     <message>
         <source>Global maximum number of connections:</source>
-        <translation>Atļautais kopējais savienojumu skaits:</translation>
+        <translation>Globālais maksimālais savienojumu skaits:</translation>
     </message>
     <message>
         <source>Maximum number of upload slots per torrent:</source>
-        <translation>Atļautais augšupielādes slotu skaits katram torrentam:</translation>
+        <translation>Maksimālais augšupielādes slotu skaits vienam torentam:</translation>
     </message>
     <message>
         <source>Global maximum number of upload slots:</source>
-        <translation>Atļautais kopējais augšupielādes slotu skaits:</translation>
+        <translation>Globālais maksimālais augšupielādes slotu skaits:</translation>
     </message>
     <message>
         <source>Proxy Server</source>
@@ -1043,7 +1044,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Type:</source>
-        <translation>Lietot:</translation>
+        <translation>Tips:</translation>
     </message>
     <message>
         <source>SOCKS4</source>
@@ -1059,7 +1060,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Host:</source>
-        <translation>Adrese:</translation>
+        <translation>Resursdators:</translation>
     </message>
     <message>
         <source>Port:</source>
@@ -1067,11 +1068,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Use proxy for peer connections</source>
-        <translation>Izmantot starpniekserveri koplietotāju savienojumiem</translation>
+        <translation>Izmantot starpniekserveri savienojumiem ar dalībniekiem</translation>
     </message>
     <message>
         <source>Filter path (.dat, .p2p, .p2b):</source>
-        <translation>Filtra atrašanās vieta (.dat, .p2p, .p2b):</translation>
+        <translation>Filtra ceļš (.dat, .p2p, .p2b):</translation>
     </message>
     <message>
         <source>Manually banned IP addresses...</source>
@@ -1079,11 +1080,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Apply to trackers</source>
-        <translation>Pielietot trakeriem</translation>
+        <translation>Lietot arī trakeriem</translation>
     </message>
     <message>
         <source>Global Rate Limits</source>
-        <translation>Galvenie atļautie kopējie ātrumi</translation>
+        <translation>Globālie ātruma ierobežojumi</translation>
     </message>
     <message>
         <source>Upload:</source>
@@ -1095,7 +1096,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Alternative Rate Limits</source>
-        <translation>Alternatīvie atļautie kopējie ātrumi</translation>
+        <translation>Alternatīvie ātruma ierobežojumi</translation>
     </message>
     <message>
         <source>From:</source>
@@ -1113,7 +1114,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Every day</source>
-        <translation>Katru dienu.</translation>
+        <translation>Katru dienu</translation>
     </message>
     <message>
         <source>Weekdays</source>
@@ -1125,15 +1126,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Rate Limits Settings</source>
-        <translation>Ielādes ātrumu ierobežojumu iestatījumi</translation>
+        <translation>Ātruma ierobežojumu iestatījumi</translation>
     </message>
     <message>
         <source>Apply rate limit to transport overhead</source>
-        <translation>Pielietot ātruma ierobežojums tikai transporta izmaksām</translation>
+        <translation>Lietot ātruma ierobežojumu transporta papildslodzei</translation>
     </message>
     <message>
         <source>Apply rate limit to µTP protocol</source>
-        <translation>Pielietot ierobežojumus µTP protokolam</translation>
+        <translation>Lietot ātruma ierobežojumu µTP protokolam</translation>
     </message>
     <message>
         <source>Privacy</source>
@@ -1141,15 +1142,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable DHT (decentralized network) to find more peers</source>
-        <translation>Ieslēgt DHT (necentralizēto tīklu), lai atrastu vēl vairāk koplietotājus</translation>
+        <translation>Iespējot DHT (decentralizēto tīklu), lai atrastu vairāk dalībnieku</translation>
     </message>
     <message>
         <source>Enable Peer Exchange (PeX) to find more peers</source>
-        <translation>Ieslēgt datu apmaiņu koplietotāju starpā (PeX), lai atrastu vairāk koplietotājus</translation>
+        <translation>Iespējot dalībnieku apmaiņu (PeX), lai atrastu vairāk dalībnieku</translation>
     </message>
     <message>
         <source>Enable Local Peer Discovery to find more peers</source>
-        <translation>Ieslēgt Vietējo koplietotāju meklēšanu, lai atrastu vēl vairāk koplietotājus</translation>
+        <translation>Iespējot lokālo dalībnieku atklāšanu, lai atrastu vairāk dalībnieku</translation>
     </message>
     <message>
         <source>Encryption mode:</source>
@@ -1161,27 +1162,27 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Disable encryption</source>
-        <translation>Atslēgt šifrēšanu</translation>
+        <translation>Atspējot šifrēšanu</translation>
     </message>
     <message>
         <source>Enable anonymous mode</source>
-        <translation>Ieslēgt anonīmo režīmu</translation>
+        <translation>Iespējot anonīmo režīmu</translation>
     </message>
     <message>
         <source>Maximum active downloads:</source>
-        <translation>Atļautais aktīvo lejupielāžu skaits:</translation>
+        <translation>Maksimālais aktīvo lejupielāžu skaits:</translation>
     </message>
     <message>
         <source>Maximum active uploads:</source>
-        <translation>Atļautais aktīvo augšupielāžu skaits:</translation>
+        <translation>Maksimālais aktīvo augšupielāžu skaits:</translation>
     </message>
     <message>
         <source>Maximum active torrents:</source>
-        <translation>Atļautais kopējais aktīvo torrentu skaits:</translation>
+        <translation>Maksimālais aktīvo torentu skaits:</translation>
     </message>
     <message>
         <source>Do not count slow torrents in these limits</source>
-        <translation>Neiekļaut šajās robežās lēnos torrentus.</translation>
+        <translation>Neieskaitīt lēnos torentus šajos ierobežojumos</translation>
     </message>
     <message>
         <source>then</source>
@@ -1189,11 +1190,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Use UPnP / NAT-PMP to forward the port from my router</source>
-        <translation>Lietot UPnP / NAT-PMP lai pāradresētu portu manā maršrutētājā</translation>
+        <translation>Izmantot UPnP / NAT-PMP, lai pāradresētu portu maršrutētājā</translation>
     </message>
     <message>
         <source>Certificate:</source>
-        <translation>Sertifikāts</translation>
+        <translation>Sertifikāts:</translation>
     </message>
     <message>
         <source>Key:</source>
@@ -1205,47 +1206,47 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Domain name:</source>
-        <translation>Domēna vārds:</translation>
+        <translation>Domēna nosaukums:</translation>
     </message>
     <message>
         <source>Supported parameters (case sensitive):</source>
-        <translation>Nodrošinātie parametri (reģistrjūtīgi):</translation>
+        <translation>Atbalstītie parametri (reģistrjutīgi):</translation>
     </message>
     <message>
         <source>%N: Torrent name</source>
-        <translation>%N: Torrent faila nosaukums</translation>
+        <translation>%N: torenta nosaukums</translation>
     </message>
     <message>
         <source>%L: Category</source>
-        <translation>%L: Kategorija</translation>
+        <translation>%L: kategorija</translation>
     </message>
     <message>
         <source>%F: Content path (same as root path for multifile torrent)</source>
-        <translation>%F: Satura ceļš (tāpat kā saknes ceļš daudz-failu torrentam)</translation>
+        <translation>%F: satura ceļš (vairākdatņu torentam tas pats, kas saknes ceļš)</translation>
     </message>
     <message>
         <source>%R: Root path (first torrent subdirectory path)</source>
-        <translation>%R: Saknes ceļš (pirmā torrent apakšdirektorija ceļš)</translation>
+        <translation>%R: saknes ceļš (torenta pirmās apakšmapes ceļš)</translation>
     </message>
     <message>
         <source>%D: Save path</source>
-        <translation>%D: Saglabāšanas vieta</translation>
+        <translation>%D: saglabāšanas vieta</translation>
     </message>
     <message>
         <source>%C: Number of files</source>
-        <translation>%C: Failu skaits</translation>
+        <translation>%C: datņu skaits</translation>
     </message>
     <message>
         <source>%Z: Torrent size (bytes)</source>
-        <translation>%Z: Torrenta izmērs (baitos)</translation>
+        <translation>%Z: torenta izmērs (baitos)</translation>
     </message>
     <message>
         <source>%T: Current tracker</source>
-        <translation>%T: Pašreizējais trakeris</translation>
+        <translation>%T: pašreizējais trakeris</translation>
     </message>
     <message>
         <source>Tip: Encapsulate parameter with quotation marks to avoid text being cut off at whitespace (e.g., "%N")</source>
-        <translation>Padoms: Lai izvairītos no teksta sadalīšanās, ja lietojat atstarpes, ievietojiet parametru pēdiņās (piemēram, "%N")</translation>
+        <translation>Padoms: ievietojiet parametru pēdiņās, lai teksts netiktu sadalīts pie atstarpēm (piem., "%N")</translation>
     </message>
     <message>
         <source>minutes</source>
@@ -1257,63 +1258,63 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable clickjacking protection</source>
-        <translation>Ieslēgt aizsardzību pret clickjacking</translation>
+        <translation>Iespējot aizsardzību pret klikšķu nolaupīšanu (clickjacking)</translation>
     </message>
     <message>
         <source>Enable Cross-Site Request Forgery (CSRF) protection</source>
-        <translation>Ieslēgt aizsardzību pret Cross-Site Request Forgery (CSRF)</translation>
+        <translation>Iespējot aizsardzību pret starpvietņu pieprasījumu viltošanu (CSRF)</translation>
     </message>
     <message>
         <source>Delete .torrent files afterwards</source>
-        <translation>Izdzēst .torrent failu pēc tā pievienošanas</translation>
+        <translation>Pēc tam dzēst .torrent datnes</translation>
     </message>
     <message>
         <source>Download rate threshold:</source>
-        <translation>Nepārsniedz Lejupielādes ātrumu:</translation>
+        <translation>Lejupielādes ātruma slieksnis:</translation>
     </message>
     <message>
         <source>Upload rate threshold:</source>
-        <translation>Nepārsniedz Auģsupielādes ātrumu:</translation>
+        <translation>Augšupielādes ātruma slieksnis:</translation>
     </message>
     <message>
         <source>Change current password</source>
-        <translation>Mainīt patreizējo paroli</translation>
+        <translation>Mainīt pašreizējo paroli</translation>
     </message>
     <message>
         <source>Automatic</source>
-        <translation>Automātiski</translation>
+        <translation>Automātisks</translation>
     </message>
     <message>
         <source>Default Save Path:</source>
-        <translation>Noklusētā saglabāšanas vieta:</translation>
+        <translation>Noklusējuma saglabāšanas vieta:</translation>
     </message>
     <message>
         <source>Do not start the download automatically</source>
-        <translation>Neuzsākt lejupielādi automātiski</translation>
+        <translation>Nesākt lejupielādi automātiski</translation>
     </message>
     <message>
         <source>Switch torrent to Manual Mode</source>
-        <translation>Pārslēgt torrentu Manuālajā režīmā</translation>
+        <translation>Pārslēgt torentu manuālajā režīmā</translation>
     </message>
     <message>
         <source>When Torrent Category changed:</source>
-        <translation>Mainot torrenta kategoriju:</translation>
+        <translation>Mainot torenta kategoriju:</translation>
     </message>
     <message>
         <source>Relocate affected torrents</source>
-        <translation>Pārvietot ietekmētos torrentus</translation>
+        <translation>Pārvietot ietekmētos torentus</translation>
     </message>
     <message>
         <source>Apply rate limit to peers on LAN</source>
-        <translation>Pielietot ierobežojumus koplietotājiem LAN tīklā</translation>
+        <translation>Lietot ātruma ierobežojumu dalībniekiem LAN tīklā</translation>
     </message>
     <message>
         <source>0 means unlimited</source>
-        <translation>0 nozīmē neirobežots</translation>
+        <translation>0 nozīmē neierobežotu</translation>
     </message>
     <message>
         <source>Relocate torrent</source>
-        <translation>Pārvietot torrentu</translation>
+        <translation>Pārvietot torentu</translation>
     </message>
     <message>
         <source>When Default Save Path changed:</source>
@@ -1321,7 +1322,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable Host header validation</source>
-        <translation>Ieslēgt Hosta header apstiprināšanu</translation>
+        <translation>Iespējot galvenes „Host” pārbaudi</translation>
     </message>
     <message>
         <source>Security</source>
@@ -1337,79 +1338,79 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Switch affected torrents to Manual Mode</source>
-        <translation>Pārslēgt ietekmētos torrentus Manuālajā režīmā</translation>
+        <translation>Pārslēgt ietekmētos torentus manuālajā režīmā</translation>
     </message>
     <message>
         <source>Files location:</source>
-        <translation>Failu atrašanās vieta:</translation>
+        <translation>Datņu atrašanās vieta:</translation>
     </message>
     <message>
         <source>Manual</source>
-        <translation>Manuāli</translation>
+        <translation>Manuāls</translation>
     </message>
     <message>
         <source>Torrent inactivity timer:</source>
-        <translation>Torrentu neaktivitātes skaitītājs:</translation>
+        <translation>Torenta neaktivitātes taimeris:</translation>
     </message>
     <message>
         <source>Default Torrent Management Mode:</source>
-        <translation>Noklusētais torrentu pārvaldības režīms:</translation>
+        <translation>Noklusējuma torentu pārvaldības režīms:</translation>
     </message>
     <message>
         <source>When adding a torrent</source>
-        <translation>Pievienojot torrentu</translation>
+        <translation>Pievienojot torentu</translation>
     </message>
     <message>
         <source>μTP-TCP mixed mode algorithm:</source>
-        <translation>μTP-TCP jaukta režīma algoritms:</translation>
+        <translation>μTP-TCP jauktā režīma algoritms:</translation>
     </message>
     <message>
         <source>Upload rate based</source>
-        <translation>Pamatojoties uz Augšupielādes ātrumu</translation>
+        <translation>Atkarībā no augšupielādes ātruma</translation>
     </message>
     <message>
         <source>%G: Tags (separated by comma)</source>
-        <translation>%G: Atzīmes (atdalītas ar komatu)</translation>
+        <translation>%G: birkas (atdalītas ar komatu)</translation>
     </message>
     <message>
         <source>Socket backlog size:</source>
-        <translation>Soketa rindas izmērs:</translation>
+        <translation>Ligzdas rindas izmērs:</translation>
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation>Ieslēgt torrentu super-augšupielādi</translation>
+        <translation>Iespējot torentam superdošanu</translation>
     </message>
     <message>
         <source>Prefer TCP</source>
-        <translation>Priekšroku TCP</translation>
+        <translation>Priekšroka TCP</translation>
     </message>
     <message>
         <source>Outstanding memory when checking torrents:</source>
-        <translation>Atmiņa straumju pārbaudēm:</translation>
+        <translation>Neapstrādātā atmiņa, pārbaudot torentus:</translation>
     </message>
     <message>
         <source>Anti-leech</source>
-        <translation>Anti-leech</translation>
+        <translation>Pret ņēmējiem (anti-leech)</translation>
     </message>
     <message>
         <source>When ratio reaches</source>
-        <translation>Kad reitings sasniedz</translation>
+        <translation>Kad attiecība sasniedz</translation>
     </message>
     <message>
         <source>Allow multiple connections from the same IP address:</source>
-        <translation>Atļaut vairākus savienojumus no vienas IP adreses</translation>
+        <translation>Atļaut vairākus savienojumus no vienas IP adreses:</translation>
     </message>
     <message>
         <source>File pool size:</source>
-        <translation>Failu kopas lielums:</translation>
+        <translation>Datņu krājuma izmērs:</translation>
     </message>
     <message>
         <source>Any interface</source>
-        <translation>Automātiski</translation>
+        <translation>Jebkura saskarne</translation>
     </message>
     <message>
         <source>Always announce to all tiers:</source>
-        <translation>Vienmēr atjaunināt datus ar visiem trakeriem visās grupās</translation>
+        <translation>Vienmēr paziņot visiem līmeņiem:</translation>
     </message>
     <message>
         <source>Embedded tracker port:</source>
@@ -1421,7 +1422,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Remove torrent and its files</source>
-        <translation>Izdzēst torrentu un failus</translation>
+        <translation>Noņemt torentu un tā datnes</translation>
     </message>
     <message>
         <source>qBittorrent Section</source>
@@ -1429,7 +1430,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Send buffer watermark factor:</source>
-        <translation>Bufera sliekšņa koeficents:</translation>
+        <translation>Sūtīšanas bufera sliekšņa koeficients:</translation>
     </message>
     <message>
         <source>libtorrent Section</source>
@@ -1437,7 +1438,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Recheck torrents on completion:</source>
-        <translation>Pārbaudīt torrentus pēc ielādes pabeigšanas:</translation>
+        <translation>Atkārtoti pārbaudīt torentus pēc pabeigšanas:</translation>
     </message>
     <message>
         <source>Allow encryption</source>
@@ -1445,35 +1446,35 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Send upload piece suggestions:</source>
-        <translation>Nosūtīt ieteikumus augšupielādes daļiņām:</translation>
+        <translation>Sūtīt augšupielādes gabalu ieteikumus:</translation>
     </message>
     <message>
         <source>Enable embedded tracker:</source>
-        <translation>Ieslēgt iebūvēto trakeri:</translation>
+        <translation>Iespējot iebūvēto trakeri:</translation>
     </message>
     <message>
         <source>Remove torrent</source>
-        <translation>Dzēst torrentu</translation>
+        <translation>Noņemt torentu</translation>
     </message>
     <message>
         <source>Asynchronous I/O threads:</source>
-        <translation>Asinhronās I/O plūsmas:</translation>
+        <translation>Asinhronie I/O pavedieni:</translation>
     </message>
     <message>
         <source>Send buffer watermark:</source>
-        <translation>Nosūtīt bufera slieksni:</translation>
+        <translation>Sūtīšanas bufera slieksnis:</translation>
     </message>
     <message>
         <source>Peer proportional (throttles TCP)</source>
-        <translation>Vienmērīgi koplietotājiem (regulē TCP)</translation>
+        <translation>Proporcionāli dalībniekiem (ierobežo TCP)</translation>
     </message>
     <message>
         <source>Fixed slots</source>
-        <translation>Fiksētas laika nišas</translation>
+        <translation>Fiksēti sloti</translation>
     </message>
     <message>
         <source>Advanced</source>
-        <translation>Papildus</translation>
+        <translation>Papildu</translation>
     </message>
     <message>
         <source>min</source>
@@ -1481,11 +1482,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Upload choking algorithm:</source>
-        <translation>Augšupielādes regulēšanas algoritms:</translation>
+        <translation>Augšupielādes aizturēšanas algoritms:</translation>
     </message>
     <message>
         <source>Seeding Limits</source>
-        <translation>Augšupielādes ierobežojumi</translation>
+        <translation>Došanas ierobežojumi</translation>
     </message>
     <message>
         <source>KiB</source>
@@ -1493,11 +1494,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Round-robin</source>
-        <translation>Vienmērīgi sadalīt</translation>
+        <translation>Pēc kārtas (round-robin)</translation>
     </message>
     <message>
         <source>Upload slots behavior:</source>
-        <translation>Augšupielādes nišu darbība:</translation>
+        <translation>Augšupielādes slotu darbība:</translation>
     </message>
     <message>
         <source>MiB</source>
@@ -1505,15 +1506,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Send buffer low watermark:</source>
-        <translation>Zems bufera slieksnis:</translation>
+        <translation>Sūtīšanas bufera apakšējais slieksnis:</translation>
     </message>
     <message>
         <source>Save resume data interval:</source>
-        <translation>Progresa datu saglabāšanas intervāls</translation>
+        <translation>Atsākšanas datu saglabāšanas intervāls:</translation>
     </message>
     <message>
         <source>Always announce to all trackers in a tier:</source>
-        <translation>Vienmēr atjaunināt datus ar visiem trakeriem grupā</translation>
+        <translation>Vienmēr paziņot visiem līmeņa trakeriem:</translation>
     </message>
     <message>
         <source>Session timeout:</source>
@@ -1521,19 +1522,19 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Resolve peer countries:</source>
-        <translation>Rādīt koplietotāju valstis:</translation>
+        <translation>Noteikt dalībnieku valstis:</translation>
     </message>
     <message>
         <source>ban for:</source>
-        <translation>liegt piekļuvi uz:</translation>
+        <translation>bloķēt uz:</translation>
     </message>
     <message>
         <source>Ban client after consecutive failures:</source>
-        <translation>Liegt piekļuvi pēc atkārtotiem mēģinājumiem:</translation>
+        <translation>Bloķēt klientu pēc secīgām neveiksmēm:</translation>
     </message>
     <message>
         <source>Header: value pairs, one per line</source>
-        <translation>Galvene: Katrā rindā pa vienam vērtību pārim</translation>
+        <translation>Pāri „galvene: vērtība”, viens katrā rindā</translation>
     </message>
     <message>
         <source>Add custom HTTP headers</source>
@@ -1545,15 +1546,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable fetching RSS feeds</source>
-        <translation>Ieslēgt RSS kanālu nolasīšanu</translation>
+        <translation>Iespējot RSS barotņu ielādi</translation>
     </message>
     <message>
         <source>Peer turnover threshold percentage:</source>
-        <translation>Koplietotāju atvienošanas slieksņa procents:</translation>
+        <translation>Dalībnieku nomaiņas sliekšņa procents:</translation>
     </message>
     <message>
         <source>RSS Torrent Auto Downloader</source>
-        <translation>RSS automātiskais torrentu lejupielādētājs</translation>
+        <translation>RSS torentu automātiskais lejupielādētājs</translation>
     </message>
     <message>
         <source>RSS</source>
@@ -1561,7 +1562,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Network interface:</source>
-        <translation>Interneta savienojums</translation>
+        <translation>Tīkla saskarne:</translation>
     </message>
     <message>
         <source>RSS Reader</source>
@@ -1569,7 +1570,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Edit auto downloading rules...</source>
-        <translation>Rediģēt automātiskās lejupielādes nosacījumus...</translation>
+        <translation>Rediģēt automātiskās lejupielādes noteikumus...</translation>
     </message>
     <message>
         <source>Download REPACK/PROPER episodes</source>
@@ -1577,35 +1578,35 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Feeds refresh interval:</source>
-        <translation>Ziņu atsvaidzināšanas intervāls:</translation>
+        <translation>Barotņu atsvaidzināšanas intervāls:</translation>
     </message>
     <message>
         <source>Peer turnover disconnect percentage:</source>
-        <translation>Koplietotāju atvienošanas procents:</translation>
+        <translation>Dalībnieku nomaiņas atvienošanas procents:</translation>
     </message>
     <message>
         <source>Maximum number of articles per feed:</source>
-        <translation>Atļautais ziņu skaits katram kanālam:</translation>
+        <translation>Maksimālais rakstu skaits barotnē:</translation>
     </message>
     <message>
         <source> min</source>
-        <translation>min</translation>
+        <translation> min</translation>
     </message>
     <message>
         <source>Peer turnover disconnect interval:</source>
-        <translation>Koplietotaju atvienošanas intervāls:</translation>
+        <translation>Dalībnieku nomaiņas atvienošanas intervāls:</translation>
     </message>
     <message>
         <source>Optional IP address to bind to:</source>
-        <translation>Piesaistīt papildu IP adresi</translation>
+        <translation>Neobligāta IP adrese, kurai piesaistīties:</translation>
     </message>
     <message>
         <source>Disallow connection to peers on privileged ports:</source>
-        <translation>Neatļaut savienojumu, ja koplietotājs izmanto priviliģētus portus</translation>
+        <translation>Neatļaut savienojumus ar dalībniekiem priviliģētajos portos:</translation>
     </message>
     <message>
         <source>Enable auto downloading of RSS torrents</source>
-        <translation>Ieslēgt RSS automātisko lejupielādi</translation>
+        <translation>Iespējot RSS torentu automātisko lejupielādi</translation>
     </message>
     <message>
         <source>RSS Smart Episode Filter</source>
@@ -1613,15 +1614,15 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Validate HTTPS tracker certificate:</source>
-        <translation>Apstiprināt HTTPS trakeru sertifikātus</translation>
+        <translation>Validēt HTTPS trakeru sertifikātus:</translation>
     </message>
     <message>
         <source>Peer connection protocol:</source>
-        <translation>Koplietotāju savienojumu protokols</translation>
+        <translation>Dalībnieku savienojuma protokols:</translation>
     </message>
     <message>
         <source>Torrent content layout:</source>
-        <translation>Torrenta satura izkārtojums:</translation>
+        <translation>Torenta satura izkārtojums:</translation>
     </message>
     <message>
         <source>Create subfolder</source>
@@ -1629,7 +1630,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Original</source>
-        <translation>Oriģinālais</translation>
+        <translation>Sākotnējais</translation>
     </message>
     <message>
         <source>Don't create subfolder</source>
@@ -1637,7 +1638,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Outgoing connections per second:</source>
-        <translation>Izejošo savienojumu skaits sekundē</translation>
+        <translation>Izejošie savienojumi sekundē:</translation>
     </message>
     <message>
         <source>Random</source>
@@ -1645,11 +1646,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>%K: Torrent ID</source>
-        <translation>%K: Torrenta ID</translation>
+        <translation>%K: torenta ID</translation>
     </message>
     <message>
         <source>Reannounce to all trackers when IP or port changed:</source>
-        <translation>Atjaunināt datus ar trakeriem, ja tiek mainīti IP vai porti</translation>
+        <translation>Atkārtoti paziņot visiem trakeriem, kad mainās IP vai ports:</translation>
     </message>
     <message>
         <source>Trusted proxies list:</source>
@@ -1657,23 +1658,23 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Enable reverse proxy support</source>
-        <translation>Atļaut reversos starptniekserverus</translation>
+        <translation>Iespējot reversā starpniekservera atbalstu</translation>
     </message>
     <message>
         <source>%J: Info hash v2</source>
-        <translation>%J: Jaucējkods v2</translation>
+        <translation>%J: informācijas jaucējvērtība v2</translation>
     </message>
     <message>
         <source>%I: Info hash v1</source>
-        <translation>%I: Jaucējkods v1</translation>
+        <translation>%I: informācijas jaucējvērtība v1</translation>
     </message>
     <message>
         <source>IP address reported to trackers (requires restart):</source>
-        <translation>IP adrese, kuru paziņot trakeriem (nepieciešams restarts):</translation>
+        <translation>Trakeriem paziņotā IP adrese (jāpārstartē):</translation>
     </message>
     <message>
         <source>Set to 0 to let your system pick an unused port</source>
-        <translation>Izvēlies 0, ja vēlies, lai sistēma izvēlas neizmantotu portu</translation>
+        <translation>Iestatiet 0, lai sistēma izvēlētos neizmantotu portu</translation>
     </message>
     <message>
         <source>Server-side request forgery (SSRF) mitigation:</source>
@@ -1685,23 +1686,23 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Log performance warnings</source>
-        <translation>Reģistrēt darbības brīdinājumus</translation>
+        <translation>Žurnalēt veiktspējas brīdinājumus</translation>
     </message>
     <message>
         <source>Maximum outstanding requests to a single peer:</source>
-        <translation>Atļautais neapstrādāto pieprasījumu skaits vienam koplietotājam:</translation>
+        <translation>Maksimālais neapstrādāto pieprasījumu skaits vienam dalībniekam:</translation>
     </message>
     <message>
         <source>Max active checking torrents:</source>
-        <translation>Atļautais aktīvo pārbaužu skaits:</translation>
+        <translation>Maksimālais vienlaikus pārbaudāmo torentu skaits:</translation>
     </message>
     <message>
         <source>Memory mapped files</source>
-        <translation>Atmiņas kartētie faili</translation>
+        <translation>Atmiņā kartētas datnes</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation>Noklusētais</translation>
+        <translation>Noklusējums</translation>
     </message>
     <message>
         <source>POSIX-compliant</source>
@@ -1709,31 +1710,31 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>It controls the internal state update interval which in turn will affect UI updates</source>
-        <translation>Tas kontrolē iekšējā stāvokļa atjaunināšanas intervālu, kas savukārt ietekmēs lietotāja saskarnes atjauninājumus</translation>
+        <translation>Nosaka iekšējā stāvokļa atjaunināšanas intervālu, kas savukārt ietekmē lietotāja saskarnes atjaunināšanu</translation>
     </message>
     <message>
         <source>Disk IO read mode:</source>
-        <translation>Diska Ievades/Izvades lasīšana:</translation>
+        <translation>Diska I/O lasīšanas režīms:</translation>
     </message>
     <message>
         <source>Disable OS cache</source>
-        <translation>Atslēgt OS kešatmiņu</translation>
+        <translation>Atspējot OS kešatmiņu</translation>
     </message>
     <message>
         <source>Disk IO write mode:</source>
-        <translation>Diska Ievades/Izvades rakstīšana:</translation>
+        <translation>Diska I/O rakstīšanas režīms:</translation>
     </message>
     <message>
         <source>Use piece extent affinity:</source>
-        <translation>Izmantot līdzīgu daļiņu grupēšanu:</translation>
+        <translation>Izmantot gabalu apgabala afinitāti:</translation>
     </message>
     <message>
         <source>Max concurrent HTTP announces:</source>
-        <translation>Atļautais kopējais HTTP trakeru skaits:</translation>
+        <translation>Maks. vienlaicīgie HTTP paziņojumi:</translation>
     </message>
     <message>
         <source>Enable OS cache</source>
-        <translation>Izmantot OS kešatmiņu</translation>
+        <translation>Iespējot OS kešatmiņu</translation>
     </message>
     <message>
         <source>Refresh interval:</source>
@@ -1745,11 +1746,11 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Excluded file names</source>
-        <translation>Neiekļaujamo failu nosaukumi</translation>
+        <translation>Izslēgtie datņu nosaukumi</translation>
     </message>
     <message>
         <source>Support internationalized domain name (IDN):</source>
-        <translation>Atbalsts starptautisko domēnu vārdiem (IDN):</translation>
+        <translation>Atbalstīt internacionalizētus domēnu nosaukumus (IDN):</translation>
     </message>
     <message>
         <source>Whitelist for filtering HTTP Host header values.
@@ -1757,11 +1758,11 @@ In order to defend against DNS rebinding attack,
 you should put in domain names used by WebUI server.
 
 Use ';' to split multiple entries. Can use wildcard '*'.</source>
-        <translation>HTTP hostu galvenes filtra baltais saraksts.
-Lai aizsargātu pret DNS atkārtotas atsaukšanas uzbrukumiem,
-šeit jāievada domēnu vārdi, kurus izmanto WebUI serveris.
+        <translation>HTTP galvenes „Host” vērtību filtrēšanas atļauto saraksts.
+Lai aizsargātos pret DNS atkārtotas piesaistes uzbrukumu,
+ievadiet domēna nosaukumus, ko izmanto WebUI serveris.
 
-Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</translation>
+Vairākus ierakstus atdaliet ar „;”. Var izmantot aizstājējzīmi „*”.</translation>
     </message>
     <message>
         <source>HTTPS certificate should not be empty</source>
@@ -1769,7 +1770,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Specify reverse proxy IPs (or subnets, e.g. 0.0.0.0/24) in order to use forwarded client address (X-Forwarded-For header). Use ';' to split multiple entries.</source>
-        <translation>Norādiet apgriezto starpniekserveru IP adreses (vai apakštīklus, piem. 0.0.0.0/24), lai izmantotu klienta pārsūtīto adresi (X-Forwarded-For atribūts), izmantojiet ";", lai atdalītu ierakstus.</translation>
+        <translation>Norādiet reversā starpniekservera IP adreses (vai apakštīklus, piem., 0.0.0.0/24), lai izmantotu pārsūtīto klienta adresi (galveni X-Forwarded-For). Vairākus ierakstus atdaliet ar „;”.</translation>
     </message>
     <message>
         <source>HTTPS key should not be empty</source>
@@ -1777,31 +1778,31 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Run external program</source>
-        <translation>Palaist programmu</translation>
+        <translation>Palaist ārēju programmu</translation>
     </message>
     <message>
         <source>Files checked</source>
-        <translation>Faili pārbaudīti</translation>
+        <translation>Datnes pārbaudītas</translation>
     </message>
     <message>
         <source>Enable port forwarding for embedded tracker:</source>
-        <translation>Ieslēgt porta pāradresāciju iebūvētajam trakerim:</translation>
+        <translation>Iespējot portu pāradresāciju iebūvētajam trakerim:</translation>
     </message>
     <message>
         <source>If checked, hostname lookups are done via the proxy.</source>
-        <translation>Ja atzīmēts, arī datoru nosaukumu noteikšanai izmantos starpniekserveri.</translation>
+        <translation>Ja atzīmēts, resursdatoru nosaukumi tiek noteikti caur starpniekserveri.</translation>
     </message>
     <message>
         <source>Metadata received</source>
-        <translation>Metadati ielādēti</translation>
+        <translation>Saņemti metadati</translation>
     </message>
     <message>
         <source>Torrent stop condition:</source>
-        <translation>Torrenta apstādināšanas nosacījumi:</translation>
+        <translation>Torenta apturēšanas nosacījums:</translation>
     </message>
     <message>
         <source>None</source>
-        <translation>Nevienu</translation>
+        <translation>Nav</translation>
     </message>
     <message>
         <source>Example: 172.17.32.0/24, fdff:ffff:c8::/40</source>
@@ -1813,15 +1814,15 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Resume data storage type (requires restart):</source>
-        <translation>Atsākšanas datu krātuves veids (nepieciešams restarts):</translation>
+        <translation>Atsākšanas datu krātuves tips (jāpārstartē):</translation>
     </message>
     <message>
         <source>Fastresume files</source>
-        <translation>Ātri-atsākt failus</translation>
+        <translation>Ātrās atsākšanas datnes</translation>
     </message>
     <message>
         <source>Backup the log file after:</source>
-        <translation>Izveidot reģistra kopiju ik pēc:</translation>
+        <translation>Izveidot žurnāla datnes rezerves kopiju pēc:</translation>
     </message>
     <message>
         <source>days</source>
@@ -1829,15 +1830,15 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Behavior</source>
-        <translation>Uzvedība</translation>
+        <translation>Darbība</translation>
     </message>
     <message>
         <source>Delete backup logs older than:</source>
-        <translation>Dzēst reģistra kopijas vecākas par:</translation>
+        <translation>Dzēst žurnālu rezerves kopijas, kas vecākas par:</translation>
     </message>
     <message>
         <source>Use proxy for BitTorrent purposes</source>
-        <translation>Izmantot starpniekserveri tikai BiTtorrent savienojumiem</translation>
+        <translation>Izmantot starpniekserveri BitTorrent vajadzībām</translation>
     </message>
     <message>
         <source>years</source>
@@ -1853,83 +1854,83 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Remember Multi-Rename settings</source>
-        <translation type="unfinished" />
+        <translation>Atcerēties vairākpārdēvēšanas iestatījumus</translation>
     </message>
     <message>
         <source>Use proxy for general purposes</source>
-        <translation>Izmantot starpniekserveri visiem savienojumiem</translation>
+        <translation>Izmantot starpniekserveri vispārējām vajadzībām</translation>
     </message>
     <message>
         <source>Use proxy for RSS purposes</source>
-        <translation>Izmantot starpniekserveri RSS kanāliem</translation>
+        <translation>Izmantot starpniekserveri RSS vajadzībām</translation>
     </message>
     <message>
         <source>Socket send buffer size [0: system default]:</source>
-        <translation>Soketa sūtīšanas bufera izmērs [0: sistēmas noklusējums]:</translation>
+        <translation>Ligzdas sūtīšanas bufera izmērs [0: sistēmas noklusējums]:</translation>
     </message>
     <message>
         <source>Outgoing ports (Max) [0: disabled]:</source>
-        <translation>Izejošie porti (Maks.) [0: Atslēgts]:</translation>
+        <translation>Izejošie porti (maks.) [0: atspējots]:</translation>
     </message>
     <message>
         <source>Socket receive buffer size [0: system default]:</source>
-        <translation>Soketa saņemšanas bufera izmērs [0: sistēmas noklusējums]:</translation>
+        <translation>Ligzdas saņemšanas bufera izmērs [0: sistēmas noklusējums]:</translation>
     </message>
     <message>
         <source>Add to top of queue</source>
-        <translation>Novietot saraksta augšā</translation>
+        <translation>Pievienot rindas sākumā</translation>
     </message>
     <message>
         <source>Stop tracker timeout [0: disabled]:</source>
-        <translation>Atcelt trakeru noildzi [0: atslēgta]:</translation>
+        <translation>Trakera apturēšanas noildze [0: atspējota]:</translation>
     </message>
     <message>
         <source>Outgoing ports (Min) [0: disabled]:</source>
-        <translation>Izejošie porti (Min) [0: Atslēgts]:</translation>
+        <translation>Izejošie porti (min.) [0: atspējots]:</translation>
     </message>
     <message>
         <source>UPnP lease duration [0: permanent lease]:</source>
-        <translation>UPnP nomas ilgums [0: neierobežots]:</translation>
+        <translation>UPnP nomas ilgums [0: pastāvīga noma]:</translation>
     </message>
     <message>
         <source>Bdecode depth limit:</source>
-        <translation>Bdekodēšanas dziļuma ierobežojums:</translation>
+        <translation>Bdecode dziļuma ierobežojums:</translation>
     </message>
     <message>
         <source>Bdecode token limit:</source>
-        <translation>Bdekodēšanas tokenu ierobežojums:</translation>
+        <translation>Bdecode marķieru ierobežojums:</translation>
     </message>
     <message>
         <source>When total seeding time reaches</source>
-        <translation>Kad kopējais augšupielādes laiks sasniedz</translation>
+        <translation>Kad kopējais došanas laiks sasniedz</translation>
     </message>
     <message>
         <source>(None)</source>
-        <translation>(Nevienu)</translation>
+        <translation>(Nav)</translation>
     </message>
     <message>
         <source>Python executable path (may require restart):</source>
-        <translation>Python izpildāmā programma (var būt nepieciešama pārstartēšana):</translation>
+        <translation>Python izpildāmās datnes ceļš (var būt jāpārstartē):</translation>
     </message>
     <message>
         <source>Resets to default if empty</source>
-        <translation>Atiestata uz noklusēto, ja atstāts tukšs</translation>
+        <translation>Ja tukšs, atiestata uz noklusējumu</translation>
     </message>
     <message>
         <source>Perform hostname lookup via proxy</source>
-        <translation>Izmantot starpniekserveri datoru nosaukumu noteikšanai</translation>
+        <translation>Noteikt resursdatoru nosaukumus caur starpniekserveri</translation>
     </message>
     <message>
         <source>If &amp;quot;mixed mode&amp;quot; is enabled, I2P torrents are allowed to also get peers from other sources than the tracker, and connect to regular IPs, not providing any anonymization. This may be useful if the user is not interested in the anonymization of I2P, but still wants to be able to connect to I2P peers.</source>
-        <translation>Ja ir ieslēgts "Jauktais režīms", I2P torrentiem ir atļauts iegūt koplietotājus ne tikai caur trakeru saitēm, bet arī no citiem avotiem, nenodrošinot anonimitāti. Tas var būt noderīgi, ja lietotājam anonimitāte nav svarīgāka par nepieciešamību pēc vairāk I2P koplietotājiem.</translation>
+        <translation>Ja ir iespējots „jauktais režīms”, I2P torentiem atļauts iegūt dalībniekus arī no citiem avotiem, ne tikai no trakera, un savienoties ar parastām IP adresēm, nenodrošinot anonimizāciju. Tas var noderēt, ja lietotājam I2P anonimizācija nav svarīga, bet joprojām vajag savienoties ar I2P dalībniekiem.</translation>
     </message>
     <message>
         <source>DHT bootstrap nodes:</source>
-        <translation type="unfinished" />
+        <translation>DHT sāknēšanas mezgli:</translation>
     </message>
     <message>
         <source>When inactive seeding time reaches</source>
-        <translation>Kad neaktīvais augšupielādes laiks sasniedz</translation>
+        <translation>Kad neaktīvās došanas laiks sasniedz</translation>
     </message>
     <message>
         <source>Mixed mode</source>
@@ -1937,63 +1938,63 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>.torrent file size limit:</source>
-        <translation>.torrent faila atļautais izmērs:</translation>
+        <translation>.torrent datnes izmēra ierobežojums:</translation>
     </message>
     <message>
         <source>(Auto detect if empty)</source>
-        <translation>(Automātiski, ja tukšs)</translation>
+        <translation>(ja tukšs, nosaka automātiski)</translation>
     </message>
     <message>
         <source>Keep unselected files in ".unwanted" folder</source>
-        <translation>Uzglabāt neizvēlētos failus ".unwanted" mapē</translation>
+        <translation>Glabāt neatlasītās datnes mapē „.unwanted”</translation>
     </message>
     <message>
         <source>Enable Mark-of-the-Web (MOTW) for downloaded files (require macOS or Windows):</source>
-        <translation type="unfinished" />
+        <translation>Iespējot tīmekļa atzīmi (MOTW) lejupielādētajām datnēm (vajadzīga macOS vai Windows):</translation>
     </message>
     <message>
         <source> sec</source>
-        <translation>sek</translation>
+        <translation> s</translation>
     </message>
     <message>
         <source>I2P outbound quantity:</source>
-        <translation>I2P izejošais daudzums:</translation>
+        <translation>I2P izejošo tuneļu skaits:</translation>
     </message>
     <message>
         <source>I2P inbound quantity:</source>
-        <translation>I2P ienākošais daudzums:</translation>
+        <translation>I2P ienākošo tuneļu skaits:</translation>
     </message>
     <message>
         <source>Hashing threads:</source>
-        <translation>Plūsmu jaukšana</translation>
+        <translation>Jaukšanas pavedieni:</translation>
     </message>
     <message>
         <source>Physical memory (RAM) usage limit:</source>
-        <translation>Operētājatmiņas (RAM) patēriņa robeža:</translation>
+        <translation>Fiziskās atmiņas (RAM) lietojuma ierobežojums:</translation>
     </message>
     <message>
         <source>Use alternative WebUI</source>
-        <translation>Lietot citu Tālvadības paneļa saskarni</translation>
+        <translation>Izmantot alternatīvu WebUI</translation>
     </message>
     <message>
         <source>Disk cache expiry interval:</source>
-        <translation>Diska kešatmiņas derīguma intervāls</translation>
+        <translation>Diska kešatmiņas derīguma intervāls:</translation>
     </message>
     <message>
         <source>I2P outbound length:</source>
-        <translation>I2P izejošais garums:</translation>
+        <translation>I2P izejošo tuneļu garums:</translation>
     </message>
     <message>
         <source>I2P (Experimental)</source>
-        <translation>l2P (eksperimentāls)</translation>
+        <translation>I2P (eksperimentāls)</translation>
     </message>
     <message>
         <source>Disk IO type (requires restart):</source>
-        <translation>Diska Ievades/Izvades tips (nepieciešama pārstartēšana):</translation>
+        <translation>Diska I/O tips (jāpārstartē):</translation>
     </message>
     <message>
         <source>The alternative WebUI files location cannot be blank.</source>
-        <translation>Saskarnes failu atrašanās vieta nevar tikt atstāta tukša.</translation>
+        <translation>Alternatīvā WebUI datņu atrašanās vieta nevar būt tukša.</translation>
     </message>
     <message>
         <source>Disk cache:</source>
@@ -2001,35 +2002,35 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Write-through</source>
-        <translation>Pārrakstīšana</translation>
+        <translation>Tiešā ierakstīšana</translation>
     </message>
     <message>
         <source>WebUI</source>
-        <translation>Tālvadības panelis</translation>
+        <translation>WebUI</translation>
     </message>
     <message>
         <source>The WebUI password must be at least 6 characters long.</source>
-        <translation>Tālvadības paneļa parolei jāsatur vismaz 6 rakstzīmes.</translation>
+        <translation>WebUI parolei jābūt vismaz 6 rakstzīmes garai.</translation>
     </message>
     <message>
         <source>Coalesce reads &amp;amp; writes:</source>
-        <translation type="unfinished" />
+        <translation>Apvienot lasīšanu un rakstīšanu:</translation>
     </message>
     <message>
         <source>I2P inbound length:</source>
-        <translation type="unfinished" />
+        <translation>I2P ienākošo tuneļu garums:</translation>
     </message>
     <message>
         <source>The WebUI username must be at least 3 characters long.</source>
-        <translation>Tālvadības paneļa lietotājvārdam jāsatur vismaz 3 rakstzīmes.</translation>
+        <translation>WebUI lietotājvārdam jābūt vismaz 3 rakstzīmes garam.</translation>
     </message>
     <message>
         <source>Same host request delay:</source>
-        <translation>Tā paša resursdatora pieprasījuma aizkave:</translation>
+        <translation>Tā paša resursdatora pieprasījumu aizture:</translation>
     </message>
     <message>
         <source>Customize application instance name:</source>
-        <translation type="unfinished" />
+        <translation>Pielāgot lietotnes instances nosaukumu:</translation>
     </message>
     <message>
         <source>Color scheme:</source>
@@ -2041,19 +2042,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Confirm when deleting torrents</source>
-        <translation>Apstiprināt Torrentu dzēšanu</translation>
+        <translation>Apstiprināt torentu dzēšanu</translation>
     </message>
     <message>
         <source>Ignore SSL errors:</source>
-        <translation>Neņemt vērā SSL kļūdas:</translation>
+        <translation>Ignorēt SSL kļūdas:</translation>
     </message>
     <message>
         <source>Dark</source>
-        <translation>Tumšs</translation>
+        <translation>Tumša</translation>
     </message>
     <message>
         <source>Delete files permanently</source>
-        <translation>Neatgriezeniski dzēst failus</translation>
+        <translation>Neatgriezeniski dzēst datnes</translation>
     </message>
     <message>
         <source>Auto</source>
@@ -2061,35 +2062,35 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Use alternating row colors</source>
-        <translation>Iekrāsot katru otro rindiņu</translation>
+        <translation>Izmantot mainīgas rindu krāsas</translation>
     </message>
     <message>
         <source>Display full announce URL in the Tracker column</source>
-        <translation type="unfinished" />
+        <translation>Rādīt pilnu paziņošanas URL kolonnā „Trakeris”</translation>
     </message>
     <message>
         <source>URL:</source>
-        <translation>Adrese:</translation>
+        <translation>URL:</translation>
     </message>
     <message>
         <source>The announce port must be between 0 and 65535.</source>
-        <translation type="unfinished" />
+        <translation>Paziņošanas portam jābūt no 0 līdz 65535.</translation>
     </message>
     <message>
         <source>Light</source>
-        <translation>Gaišs</translation>
+        <translation>Gaiša</translation>
     </message>
     <message>
         <source>Automatically append these trackers to new downloads:</source>
-        <translation type="unfinished" />
+        <translation>Automātiski pievienot šos trakerus jaunām lejupielādēm:</translation>
     </message>
     <message>
         <source>Downloading torrents:</source>
-        <translation>Lejupielādējot torrentus:</translation>
+        <translation>Lejupielādējamie torenti:</translation>
     </message>
     <message>
         <source>Start / stop torrent</source>
-        <translation>Palaist / apstādināt torrentu</translation>
+        <translation>Sākt/apturēt torentu</translation>
     </message>
     <message>
         <source>Send test email</source>
@@ -2097,11 +2098,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Completed torrents:</source>
-        <translation>Pabeigtajiem torentiem:</translation>
+        <translation>Pabeigtie torenti:</translation>
     </message>
     <message>
         <source>Enable cookie Secure flag (requires HTTPS or localhost connection)</source>
-        <translation>Iespējot sīkdatņu Secure parametru (nepieciešams HTTPS vai localhost savienojums)</translation>
+        <translation>Iespējot sīkdatnes karogu Secure (jāizmanto HTTPS vai localhost savienojums)</translation>
     </message>
     <message>
         <source>Action on double-click</source>
@@ -2109,15 +2110,15 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Save statistics interval:</source>
-        <translation type="unfinished" />
+        <translation>Statistikas saglabāšanas intervāls:</translation>
     </message>
     <message>
         <source>Shows a confirmation dialog upon torrent deletion</source>
-        <translation>Dzēšot torrentu, tiks parādīts apstiprinājuma logs</translation>
+        <translation>Dzēšot torentu, rāda apstiprinājuma dialoglodziņu</translation>
     </message>
     <message>
         <source>Run on torrent finished:</source>
-        <translation>Palaist, kad torrents pabeigts:</translation>
+        <translation>Palaist, kad torents pabeigts:</translation>
     </message>
     <message>
         <source>Automatically append trackers from URL to new downloads:</source>
@@ -2125,31 +2126,31 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Torrent content removing mode:</source>
-        <translation type="unfinished" />
+        <translation>Torenta satura noņemšanas režīms:</translation>
     </message>
     <message>
         <source>Move files to trash (if possible)</source>
-        <translation>Pārvietot failus uz atkritni (ja iespējams)</translation>
+        <translation>Pārvietot datnes uz atkritni (ja iespējams)</translation>
     </message>
     <message>
         <source>Stop torrent</source>
-        <translation>Apstādināt torrentu</translation>
+        <translation>Apturēt torentu</translation>
     </message>
     <message>
         <source>Use Category paths in Manual Mode</source>
-        <translation>Izmantot Kategoriju vietas manuālajā režīmā</translation>
+        <translation>Manuālajā režīmā izmantot kategoriju vietas</translation>
     </message>
     <message>
         <source>List of alternative WebUI</source>
-        <translation type="unfinished" />
+        <translation>Alternatīvo WebUI saraksts</translation>
     </message>
     <message>
         <source>Run on torrent added:</source>
-        <translation>Palaist, kad torrents pievienots:</translation>
+        <translation>Palaist, kad torents pievienots:</translation>
     </message>
     <message>
         <source>Port reported to trackers (requires restart) [0: listening port]:</source>
-        <translation type="unfinished" />
+        <translation>Trakeriem paziņotais ports (jāpārstartē) [0: klausīšanās ports]:</translation>
     </message>
     <message>
         <source>User interface language:</source>
@@ -2157,19 +2158,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Merge trackers to existing torrent</source>
-        <translation>Apvienot torrentu trakeru saites</translation>
+        <translation>Apvienot trakerus esošajā torentā</translation>
     </message>
     <message>
         <source>Confirm torrent recheck:</source>
-        <translation type="unfinished" />
+        <translation>Apstiprināt torenta atkārtotu pārbaudi:</translation>
     </message>
     <message>
         <source>Custom WebUI settings</source>
-        <translation type="unfinished" />
+        <translation>Pielāgoti WebUI iestatījumi</translation>
     </message>
     <message>
         <source>Following settings are WebUI only</source>
-        <translation type="unfinished" />
+        <translation>Šie iestatījumi attiecas tikai uz WebUI</translation>
     </message>
     <message>
         <source>Simple pread/pwrite</source>
@@ -2177,7 +2178,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Resolve relative Save Path against appropriate Category path instead of Default one</source>
-        <translation>Noklusētās saglabāšanas vietas vietā izmantot attiecīgās Kategorijas saglabāšanas vietu</translation>
+        <translation>Relatīvu saglabāšanas vietu atrisināt pret attiecīgās kategorijas vietu, nevis pret noklusējuma vietu</translation>
     </message>
     <message>
         <source>No action</source>
@@ -2185,7 +2186,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Auto hide zero status filters</source>
-        <translation>Automātiski slēpt nulles statusa filtrus</translation>
+        <translation>Automātiski slēpt statusa filtrus ar nulles vērtību</translation>
     </message>
     <message>
         <source>Interface</source>
@@ -2193,227 +2194,227 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Log Files</source>
-        <translation type="unfinished" />
+        <translation>Žurnāla datnes</translation>
     </message>
     <message>
         <source>Note: The password is saved unencrypted</source>
-        <translation type="unfinished" />
+        <translation>Piezīme: parole tiek saglabāta nešifrēta</translation>
     </message>
     <message>
         <source>Internal hostname resolver cache expiry interval</source>
-        <translation type="unfinished" />
+        <translation>Iekšējā resursdatoru nosaukumu atrisinātāja kešatmiņas derīguma intervāls</translation>
     </message>
     <message>
         <source>sec</source>
-        <translation>sek</translation>
+        <translation>s</translation>
     </message>
     <message>
         <source>Rotate API key</source>
-        <translation type="unfinished" />
+        <translation>Mainīt API atslēgu</translation>
     </message>
     <message>
         <source>Generate a key</source>
-        <translation type="unfinished" />
+        <translation>Ģenerēt atslēgu</translation>
     </message>
     <message>
         <source>When adding a duplicate torrent</source>
-        <translation type="unfinished" />
+        <translation>Pievienojot torenta dublikātu</translation>
     </message>
     <message>
         <source>Delete API key</source>
-        <translation type="unfinished" />
+        <translation>Dzēst API atslēgu</translation>
     </message>
     <message>
         <source>%M: Comment</source>
-        <translation type="unfinished" />
+        <translation>%M: komentārs</translation>
     </message>
     <message>
         <source>Generate API key</source>
-        <translation type="unfinished" />
+        <translation>Ģenerēt API atslēgu</translation>
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished" />
+        <translation>Nokopēts</translation>
     </message>
     <message>
         <source>User</source>
-        <translation type="unfinished" />
+        <translation>Lietotājs</translation>
     </message>
     <message>
         <source>Reset filter selection</source>
-        <translation type="unfinished" />
+        <translation>Atiestatīt filtra atlasi</translation>
     </message>
     <message>
         <source>API Key</source>
-        <translation type="unfinished" />
+        <translation>API atslēga</translation>
     </message>
     <message>
         <source>Copy API key</source>
-        <translation type="unfinished" />
+        <translation>Kopēt API atslēgu</translation>
     </message>
     <message>
         <source>Differentiated Services Code Point (DSCP) for connections to peers</source>
-        <translation type="unfinished" />
+        <translation>Diferencēto pakalpojumu koda punkts (DSCP) savienojumiem ar dalībniekiem</translation>
     </message>
     <message>
         <source>no encryption used when sending emails</source>
-        <translation type="unfinished" />
+        <translation>sūtot e-pasta ziņojumus, šifrēšana netiek izmantota</translation>
     </message>
     <message>
         <source>SMTPS</source>
-        <translation type="unfinished" />
+        <translation>SMTPS</translation>
     </message>
     <message>
         <source>(alternative choice if supported)</source>
-        <translation type="unfinished" />
+        <translation>(alternatīva izvēle, ja atbalstīts)</translation>
     </message>
     <message>
         <source>use SMTPS encryption when sending emails</source>
-        <translation type="unfinished" />
+        <translation>sūtot e-pasta ziņojumus, izmantot SMTPS šifrēšanu</translation>
     </message>
     <message>
         <source>Compact</source>
-        <translation type="unfinished" />
+        <translation>Kompakts</translation>
     </message>
     <message>
         <source>Display density:</source>
-        <translation type="unfinished" />
+        <translation>Attēlojuma blīvums:</translation>
     </message>
     <message>
         <source>SMTP encryption:</source>
-        <translation type="unfinished" />
+        <translation>SMTP šifrēšana:</translation>
     </message>
     <message>
         <source>Default port</source>
-        <translation type="unfinished" />
+        <translation>Noklusējuma ports</translation>
     </message>
     <message>
         <source>STARTTLS</source>
-        <translation type="unfinished" />
+        <translation>STARTTLS</translation>
     </message>
     <message>
         <source>Enable optimized table rendering</source>
-        <translation type="unfinished" />
+        <translation>Iespējot optimizētu tabulu renderēšanu</translation>
     </message>
     <message>
         <source>Select the encryption type used when sending SMTP emails</source>
-        <translation type="unfinished" />
+        <translation>Atlasiet šifrēšanas tipu, ko izmantot, sūtot SMTP e-pasta ziņojumus</translation>
     </message>
     <message>
         <source>It appends the text to the window title to help distinguish qBittorrent instances</source>
-        <translation type="unfinished" />
+        <translation>Pievieno tekstu loga virsrakstam, lai palīdzētu atšķirt qBittorrent instances</translation>
     </message>
     <message>
         <source>(last choice if no other option)</source>
-        <translation type="unfinished" />
+        <translation>(pēdējā izvēle, ja nav citu iespēju)</translation>
     </message>
     <message>
         <source>Date format:</source>
-        <translation type="unfinished" />
+        <translation>Datuma formāts:</translation>
     </message>
     <message>
         <source>Browser default</source>
-        <translation type="unfinished" />
+        <translation>Pārlūka noklusējums</translation>
     </message>
     <message>
         <source>Resolve peer host names:</source>
-        <translation type="unfinished" />
+        <translation>Noteikt dalībnieku resursdatoru nosaukumus:</translation>
     </message>
     <message>
         <source>Pread/pwrite</source>
-        <translation type="unfinished" />
+        <translation>Pread/pwrite</translation>
     </message>
     <message>
         <source>use STARTTLS encryption when sending emails</source>
-        <translation type="unfinished" />
+        <translation>sūtot e-pasta ziņojumus, izmantot STARTTLS šifrēšanu</translation>
     </message>
     <message>
         <source>The WebUI username must not contain a colon.</source>
-        <translation type="unfinished" />
+        <translation>WebUI lietotājvārdā nedrīkst būt kols.</translation>
     </message>
     <message>
         <source>Localization</source>
-        <translation type="unfinished" />
+        <translation>Lokalizācija</translation>
     </message>
     <message>
         <source>(best choice if supported)</source>
-        <translation type="unfinished" />
+        <translation>(labākā izvēle, ja atbalstīts)</translation>
     </message>
     <message>
         <source>Provide the sending email address.</source>
-        <translation type="unfinished" />
+        <translation>Norādiet sūtītāja e-pasta adresi.</translation>
     </message>
     <message>
         <source>Enable I2P Peer Exchange (I2P PeX) to find more peers (requires restart)</source>
-        <translation type="unfinished" />
+        <translation>Iespējot I2P dalībnieku apmaiņu (I2P PeX), lai atrastu vairāk dalībnieku (jāpārstartē)</translation>
     </message>
     <message>
         <source>Status bar</source>
-        <translation type="unfinished" />
+        <translation>Statusa josla</translation>
     </message>
     <message>
         <source>Notification</source>
-        <translation type="unfinished" />
+        <translation>Paziņojums</translation>
     </message>
     <message>
         <source>Could not contact qBittorrent.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās sazināties ar qBittorrent.</translation>
     </message>
     <message>
         <source>Separate multiple emails with a semicolon.</source>
-        <translation type="unfinished" />
+        <translation>Vairākus e-pasta ziņojumus atdaliet ar semikolu.</translation>
     </message>
     <message>
         <source>Allow multiple connections from the same Peer ID:</source>
-        <translation type="unfinished" />
+        <translation>Atļaut vairākus savienojumus no viena dalībnieka ID:</translation>
     </message>
     <message>
         <source>Sessions count limit:</source>
-        <translation type="unfinished" />
+        <translation>Sesiju skaita ierobežojums:</translation>
     </message>
     <message>
         <source>I2P outbound length variance:</source>
-        <translation type="unfinished" />
+        <translation>I2P izejošo tuneļu garuma novirze:</translation>
     </message>
     <message>
         <source>Transfer List</source>
-        <translation>Torrentu saraksts</translation>
+        <translation>Pārsūtīšanu saraksts</translation>
     </message>
     <message>
         <source>Start BitTorrent session in paused state:</source>
-        <translation type="unfinished" />
+        <translation>Sākt BitTorrent sesiju pauzētā stāvoklī:</translation>
     </message>
     <message>
         <source>Store backup in:</source>
-        <translation type="unfinished" />
+        <translation>Glabāt rezerves kopiju mapē:</translation>
     </message>
     <message>
         <source>Save search tabs</source>
-        <translation type="unfinished" />
+        <translation>Saglabāt meklēšanas cilnes</translation>
     </message>
     <message>
         <source>Store backup .torrent file</source>
-        <translation type="unfinished" />
+        <translation>Glabāt .torrent datnes rezerves kopiju</translation>
     </message>
     <message>
         <source>Note: b@y.com &amp; c@z.com will both see each other's email addresses, whereas a@x.com will not see them nor be seen.</source>
-        <translation type="unfinished" />
+        <translation>Piezīme: b@y.com un c@z.com redzēs abu šo adresātu e-pasta adreses, bet a@x.com tās neredzēs, un arī a@x.com adrese netiks rādīta pārējiem.</translation>
     </message>
     <message>
         <source>Display torrent content and some options</source>
-        <translation>Parādīt torenta saturu un dažas opcijas</translation>
+        <translation>Rādīt torenta saturu un dažas opcijas</translation>
     </message>
     <message>
         <source>Separate multiple email addresses within each email with a comma.</source>
-        <translation type="unfinished" />
+        <translation>Vairākas e-pasta adreses viena ziņojuma ietvaros atdaliet ar komatu.</translation>
     </message>
     <message>
         <source>Provide the recipient email address or addresses.</source>
-        <translation type="unfinished" />
+        <translation>Norādiet saņēmēja e-pasta adresi vai adreses.</translation>
     </message>
     <message>
         <source>Show external IP</source>
-        <translation type="unfinished" />
+        <translation>Rādīt ārējo IP adresi</translation>
     </message>
     <message>
         <source>Search</source>
@@ -2421,7 +2422,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>BitTorrent session shutdown timeout [-1: unlimited]:</source>
-        <translation type="unfinished" />
+        <translation>BitTorrent sesijas izslēgšanas noildze [-1: neierobežota]:</translation>
     </message>
     <message>
         <source>Example:</source>
@@ -2429,63 +2430,63 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Provide the SMTP server address for sending email notifications.</source>
-        <translation type="unfinished" />
+        <translation>Norādiet SMTP servera adresi e-pasta paziņojumu sūtīšanai.</translation>
     </message>
     <message>
         <source>smtp.example.com:465 - connect to server smtp.example.com on port 465</source>
-        <translation type="unfinished" />
+        <translation>smtp.example.com:465 — savienoties ar serveri smtp.example.com portā 465</translation>
     </message>
     <message>
         <source>Maximum outstanding block requests from a peer:</source>
-        <translation type="unfinished" />
+        <translation>Maksimālais neapstrādāto bloku pieprasījumu skaits no dalībnieka:</translation>
     </message>
     <message>
         <source>Also save search results</source>
-        <translation type="unfinished" />
+        <translation>Saglabāt arī meklēšanas rezultātus</translation>
     </message>
     <message>
         <source>I2P inbound length variance:</source>
-        <translation type="unfinished" />
+        <translation>I2P ienākošo tuneļu garuma novirze:</translation>
     </message>
     <message>
         <source>To manually specify the server port, add a colon and then the port number to the end.</source>
-        <translation type="unfinished" />
+        <translation>Lai manuāli norādītu servera portu, beigās pievienojiet kolu un porta numuru.</translation>
     </message>
     <message>
         <source>Remove backup when removing torrent</source>
-        <translation type="unfinished" />
+        <translation>Noņemot torentu, noņemt arī rezerves kopiju</translation>
     </message>
     <message>
         <source>When torrent finished move backup to:</source>
-        <translation type="unfinished" />
+        <translation>Kad torents pabeigts, pārvietot rezerves kopiju uz:</translation>
     </message>
     <message>
         <source>STUN server for WebTorrent NAT traversal:</source>
-        <translation type="unfinished" />
+        <translation>STUN serveris WebTorrent NAT šķērsošanai:</translation>
     </message>
     <message>
         <source>The server address can be entered either as a DNS name or an IP address (DNS name recommended).</source>
-        <translation type="unfinished" />
+        <translation>Servera adresi var ievadīt kā DNS nosaukumu vai kā IP adresi (ieteicams DNS nosaukums).</translation>
     </message>
     <message>
         <source>Allow outgoing connections when seeding:</source>
-        <translation type="unfinished" />
+        <translation>Atļaut izejošos savienojumus došanas laikā:</translation>
     </message>
     <message>
         <source>a@x.com;b@y.com,c@z.com - send two emails: the first to just a@x.com, the second to both b@y.com and c@z.com</source>
-        <translation type="unfinished" />
+        <translation>a@x.com;b@y.com,c@z.com — nosūta divus e-pasta ziņojumus: pirmo tikai uz a@x.com, otro gan uz b@y.com, gan uz c@z.com</translation>
     </message>
     <message>
         <source>Confirm removal of tracker from all torrents:</source>
-        <translation type="unfinished" />
+        <translation>Apstiprināt trakera noņemšanu no visiem torentiem:</translation>
     </message>
     <message>
         <source>Any of the above</source>
-        <translation type="unfinished" />
+        <translation>Jebkurš no iepriekšminētajiem</translation>
     </message>
     <message>
         <source>All the above</source>
-        <translation type="unfinished" />
+        <translation>Visi iepriekšminētie</translation>
     </message>
     <message>
         <source>Also when addition is cancelled</source>
@@ -2493,19 +2494,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation>.torrent faili tiks izdzēsti arī pie pievienošanas atcelšanas.</translation>
+        <translation>Dzēst arī .torrent datnes, kuru pievienošana tika atcelta</translation>
     </message>
     <message>
         <source>Use another path for incomplete torrents:</source>
-        <translation>Izmantot citu vietu nepabeigtiem torrentiem:</translation>
+        <translation>Izmantot citu vietu nepabeigtiem torentiem:</translation>
     </message>
     <message>
         <source>Confirm removal of all tags:</source>
-        <translation type="unfinished" />
+        <translation>Apstiprināt visu birku noņemšanu:</translation>
     </message>
     <message>
         <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation type="unfinished" />
+        <translation>Mēģināts nosūtīt testa e-pastu.\nLai pārliecinātos, ka tas izdevās, pārbaudiet iesūtni.\nKļūdas skatiet izpildes žurnālā.</translation>
     </message>
 </context>
 <context>
@@ -2545,54 +2546,54 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Downloaded</source>
         <comment>i.e: total data downloaded</comment>
-        <translation>Lejupielādēti</translation>
+        <translation>Lejupielādēts</translation>
     </message>
     <message>
         <source>Uploaded</source>
         <comment>i.e: total data uploaded</comment>
-        <translation>Augšupielādēti</translation>
+        <translation>Augšupielādēts</translation>
     </message>
     <message>
         <source>Relevance</source>
         <comment>i.e: How relevant this peer is to us. How many pieces it has that we don't.</comment>
-        <translation>Koplietotāja progress</translation>
+        <translation>Atbilstība</translation>
     </message>
     <message>
         <source>Files</source>
         <comment>i.e. files that are being downloaded right now</comment>
-        <translation>Faili</translation>
+        <translation>Datnes</translation>
     </message>
     <message>
         <source>Ban peer permanently</source>
-        <translation>Nobloķēt koplietotāju</translation>
+        <translation>Neatgriezeniski bloķēt dalībnieku</translation>
     </message>
     <message>
         <source>Are you sure you want to permanently ban the selected peers?</source>
-        <translation>Vai esat pārliecināts, ka vēlāties nobloķēt atlasītos koplietotājus?</translation>
+        <translation>Vai tiešām neatgriezeniski bloķēt atlasītos dalībniekus?</translation>
     </message>
     <message>
         <source>Copy IP:port</source>
-        <translation>Kopēt IP un portu</translation>
+        <translation>Kopēt IP:portu</translation>
     </message>
     <message>
         <source>Country/Region</source>
-        <translation>Valsts/Apgabals</translation>
+        <translation>Valsts/reģions</translation>
     </message>
     <message>
         <source>Add peers...</source>
-        <translation>Pievienot koplietotājus...</translation>
+        <translation>Pievienot dalībniekus...</translation>
     </message>
     <message>
         <source>Peer ID Client</source>
-        <translation>Koplietotāja klienta ID</translation>
+        <translation>Klients pēc dalībnieka ID</translation>
     </message>
     <message>
         <source>IP/Address</source>
-        <translation>IP/Adrese</translation>
+        <translation>IP/adrese</translation>
     </message>
     <message>
         <source>Contribution</source>
-        <translation type="unfinished" />
+        <translation>Ieguldījums</translation>
     </message>
 </context>
 <context>
@@ -2600,7 +2601,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Normal</source>
         <comment>Normal (priority)</comment>
-        <translation>Normāla</translation>
+        <translation>Parasta</translation>
     </message>
     <message>
         <source>High</source>
@@ -2610,7 +2611,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Maximum</source>
         <comment>Maximum (priority)</comment>
-        <translation>Augstākā</translation>
+        <translation>Maksimālā</translation>
     </message>
     <message>
         <source>Mixed</source>
@@ -2633,7 +2634,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Peers</source>
-        <translation>Koplietotāji</translation>
+        <translation>Dalībnieki</translation>
     </message>
     <message>
         <source>HTTP Sources</source>
@@ -2648,24 +2649,24 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <name>PropertiesWidget</name>
     <message>
         <source>Downloaded:</source>
-        <translation>Lejupielādēti:</translation>
+        <translation>Lejupielādēts:</translation>
     </message>
     <message>
         <source>Transfer</source>
-        <translation>Koplietošanas dati</translation>
+        <translation>Pārsūtīšana</translation>
     </message>
     <message>
         <source>Time Active:</source>
         <extracomment>Time (duration) the torrent is active (not paused)</extracomment>
-        <translation>Aktīvs jau:</translation>
+        <translation>Aktīvs:</translation>
     </message>
     <message>
         <source>ETA:</source>
-        <translation>Aptuvenais ielādes laiks:</translation>
+        <translation>Atlikušais laiks:</translation>
     </message>
     <message>
         <source>Uploaded:</source>
-        <translation>Augšupielādēti:</translation>
+        <translation>Augšupielādēts:</translation>
     </message>
     <message>
         <source>Seeds:</source>
@@ -2681,19 +2682,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Peers:</source>
-        <translation>Ņēmēji:</translation>
+        <translation>Dalībnieki:</translation>
     </message>
     <message>
         <source>Download Limit:</source>
-        <translation>Lejupielādes robeža:</translation>
+        <translation>Lejupielādes ierobežojums:</translation>
     </message>
     <message>
         <source>Upload Limit:</source>
-        <translation>Augšupielādes robeža:</translation>
+        <translation>Augšupielādes ierobežojums:</translation>
     </message>
     <message>
         <source>Wasted:</source>
-        <translation>Izmesti:</translation>
+        <translation>Izšķiests:</translation>
     </message>
     <message>
         <source>Connections:</source>
@@ -2709,15 +2710,15 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Share Ratio:</source>
-        <translation>Koplietošanas reitings:</translation>
+        <translation>Došanas attiecība:</translation>
     </message>
     <message>
         <source>Reannounce In:</source>
-        <translation>Kontakts ar trakeri pēc:</translation>
+        <translation>Atkārtots paziņojums pēc:</translation>
     </message>
     <message>
         <source>Last Seen Complete:</source>
-        <translation>Pēdējo reizi koplietots</translation>
+        <translation>Pēdējoreiz redzēts pilns:</translation>
     </message>
     <message>
         <source>Total Size:</source>
@@ -2725,11 +2726,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Pieces:</source>
-        <translation>Daļiņas</translation>
+        <translation>Gabali:</translation>
     </message>
     <message>
         <source>Created By:</source>
-        <translation>Izveidots ar:</translation>
+        <translation>Izveidoja:</translation>
     </message>
     <message>
         <source>Added On:</source>
@@ -2754,7 +2755,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>%1 x %2 (have %3)</source>
         <comment>(torrent pieces) eg 152 x 4MB (have 25)</comment>
-        <translation>%1 x %2 (ielādētas %3)</translation>
+        <translation>%1 x %2 (ir %3)</translation>
     </message>
     <message>
         <source>%1 (%2 this session)</source>
@@ -2763,7 +2764,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>%1 (%2 max)</source>
         <comment>%1 and %2 are numbers, e.g. 3 (10 max)</comment>
-        <translation>%1 (%2 atļauti)</translation>
+        <translation>%1 (maks. %2)</translation>
     </message>
     <message>
         <source>%1 (%2 total)</source>
@@ -2773,7 +2774,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>%1 (%2 avg.)</source>
         <comment>%1 and %2 are speed rates, e.g. 200KiB/s (100KiB/s avg.)</comment>
-        <translation>%1 (%2 vidējais)</translation>
+        <translation>%1 (vidēji %2)</translation>
     </message>
     <message>
         <source>Priority</source>
@@ -2781,7 +2782,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Filter files...</source>
-        <translation>Meklēt failos...</translation>
+        <translation>Filtrēt datnes...</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -2789,19 +2790,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>%1 (seeded for %2)</source>
-        <translation>%1 (augšupielādē jau %2)</translation>
+        <translation>%1 (dots %2)</translation>
     </message>
     <message>
         <source>Info Hash v2:</source>
-        <translation>Jaucējkods v2:</translation>
+        <translation>Informācijas jaucējvērtība v2:</translation>
     </message>
     <message>
         <source>Info Hash v1:</source>
-        <translation>Jaucējkods v1:</translation>
+        <translation>Informācijas jaucējvērtība v1:</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>Nav zināms</translation>
+        <translation>—</translation>
     </message>
     <message>
         <source>Progress:</source>
@@ -2809,35 +2810,35 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Use regular expressions</source>
-        <translation>Lietot Regulārās izteiksmes</translation>
+        <translation>Izmantot regulārās izteiksmes</translation>
     </message>
     <message>
         <source>Filename</source>
-        <translation>Faila nosaukums</translation>
+        <translation>Datnes nosaukums</translation>
     </message>
     <message>
         <source>Filename + Extension</source>
-        <translation>Faila nosaukums + Galotne</translation>
+        <translation>Datnes nosaukums + paplašinājums</translation>
     </message>
     <message>
         <source>Enumerate Files</source>
-        <translation>Sanumurēt failus</translation>
+        <translation>Numurēt datnes</translation>
     </message>
     <message>
         <source>Rename failed: file or folder already exists</source>
-        <translation>Pārdēvēšana neizdevās: tāds fails vai mape jau pastāv</translation>
+        <translation>Pārdēvēšana neizdevās: šāda datne vai mape jau pastāv</translation>
     </message>
     <message>
         <source>Toggle Selection</source>
-        <translation type="unfinished" />
+        <translation>Pārslēgt atlasi</translation>
     </message>
     <message>
         <source>Replacement Input</source>
-        <translation type="unfinished" />
+        <translation>Aizstājējteksts</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation>Aizvietot</translation>
+        <translation>Aizstāt</translation>
     </message>
     <message>
         <source>Extension</source>
@@ -2845,11 +2846,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Replace All</source>
-        <translation>Aizvietot visus</translation>
+        <translation>Aizstāt visus</translation>
     </message>
     <message>
         <source>Include files</source>
-        <translation>Iekļaut failus</translation>
+        <translation>Iekļaut datnes</translation>
     </message>
     <message>
         <source>Include folders</source>
@@ -2857,31 +2858,31 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Search Files</source>
-        <translation>Meklēt failus</translation>
+        <translation>Meklēt datnes</translation>
     </message>
     <message>
         <source>Case sensitive</source>
-        <translation>Reģistrjūtīgs</translation>
+        <translation>Reģistrjutīgs</translation>
     </message>
     <message>
         <source>Match all occurrences</source>
-        <translation type="unfinished" />
+        <translation>Atrast visas atbilstības</translation>
     </message>
     <message>
         <source>Copy web seed URL</source>
-        <translation>Kopēt tīmekļa devēja adresi</translation>
+        <translation>Kopēt tīmekļa devēja URL</translation>
     </message>
     <message>
         <source>Replace option</source>
-        <translation type="unfinished" />
+        <translation>Aizstāšanas opcija</translation>
     </message>
     <message>
         <source>Edit web seed URL...</source>
-        <translation>Rediģēt tīmekļa sēklas URL...</translation>
+        <translation>Rediģēt tīmekļa devēja URL...</translation>
     </message>
     <message>
         <source>Web seed URL:</source>
-        <translation>Tīmekļa devēja adrese:</translation>
+        <translation>Tīmekļa devēja URL:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -2889,7 +2890,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Ratio / Time Active (in months), indicates how popular the torrent is</source>
-        <translation>Attiecība / Aktīvais laiks (mēnešos), norāda, cik populārs ir torrents</translation>
+        <translation>Attiecība / aktīvais laiks (mēnešos) — rāda, cik populārs ir torents</translation>
     </message>
     <message>
         <source>Popularity:</source>
@@ -2897,7 +2898,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Apply to which filename part</source>
-        <translation type="unfinished" />
+        <translation>Kurai datnes nosaukuma daļai lietot</translation>
     </message>
     <message>
         <source>No</source>
@@ -2909,11 +2910,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Web seed editing</source>
-        <translation>Tīmekļa devēja labošana</translation>
+        <translation>Tīmekļa devēja rediģēšana</translation>
     </message>
     <message>
         <source>Add web seeds...</source>
-        <translation>Pievienot tīmekļa devējus…</translation>
+        <translation>Pievienot tīmekļa devējus...</translation>
     </message>
     <message>
         <source>Private:</source>
@@ -2925,7 +2926,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Copy path</source>
-        <translation type="unfinished" />
+        <translation>Kopēt ceļu</translation>
     </message>
     <message>
         <source>Download</source>
@@ -2933,22 +2934,22 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Copy download URL</source>
-        <translation type="unfinished" />
+        <translation>Kopēt lejupielādes URL</translation>
     </message>
 </context>
 <context>
     <name>ScanFoldersModel</name>
     <message>
         <source>Monitored Folder</source>
-        <translation>Uzraudzītā mape</translation>
+        <translation>Uzraugāmā mape</translation>
     </message>
     <message>
         <source>Override Save Location</source>
-        <translation>Ignorēt saglabāšanas vietu</translation>
+        <translation>Aizstāt saglabāšanas vietu</translation>
     </message>
     <message>
         <source>Monitored folder</source>
-        <translation>Uzraudzītā mape</translation>
+        <translation>Uzraugāmā mape</translation>
     </message>
     <message>
         <source>Default save location</source>
@@ -2956,7 +2957,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Other...</source>
-        <translation>Citā...</translation>
+        <translation>Cita...</translation>
     </message>
     <message>
         <source>Type folder here</source>
@@ -2978,11 +2979,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Cache statistics</source>
-        <translation>Kešatmiņa:</translation>
+        <translation>Kešatmiņas statistika</translation>
     </message>
     <message>
         <source>Read cache hits:</source>
-        <translation>Veiksmīga piekļuve buferim:</translation>
+        <translation>Lasīšanas kešatmiņas trāpījumi:</translation>
     </message>
     <message>
         <source>Average time in queue:</source>
@@ -2990,23 +2991,23 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Connected peers:</source>
-        <translation>Pievienotie koplietotāji:</translation>
+        <translation>Savienotie dalībnieki:</translation>
     </message>
     <message>
         <source>All-time share ratio:</source>
-        <translation>Kopējais koplietošanas reitings:</translation>
+        <translation>Kopējā došanas attiecība:</translation>
     </message>
     <message>
         <source>All-time download:</source>
-        <translation>Kopējais lejupielādes daudzums:</translation>
+        <translation>Kopējā lejupielāde:</translation>
     </message>
     <message>
         <source>Session waste:</source>
-        <translation>Izmesti šajā sesijā:</translation>
+        <translation>Sesijas zudumi:</translation>
     </message>
     <message>
         <source>All-time upload:</source>
-        <translation>Kopējais augšupielādes daudzums:</translation>
+        <translation>Kopējā augšupielāde:</translation>
     </message>
     <message>
         <source>Total buffer size:</source>
@@ -3018,15 +3019,15 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Queued I/O jobs:</source>
-        <translation>I/O darbības rindā:</translation>
+        <translation>Rindā gaidošie I/O darbi:</translation>
     </message>
     <message>
         <source>Write cache overload:</source>
-        <translation>Kešatmiņas rakstīšanas noslodze:</translation>
+        <translation>Rakstīšanas kešatmiņas pārslodze:</translation>
     </message>
     <message>
         <source>Read cache overload:</source>
-        <translation>Kešatmiņas lasīšanas noslodze:</translation>
+        <translation>Lasīšanas kešatmiņas pārslodze:</translation>
     </message>
     <message>
         <source>Total queued size:</source>
@@ -3034,26 +3035,26 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Tracker statistics</source>
-        <translation type="unfinished" />
+        <translation>Trakeru statistika</translation>
     </message>
     <message>
         <source>Queued tracker announces:</source>
-        <translation type="unfinished" />
+        <translation>Rindā gaidošie paziņojumi trakeriem:</translation>
     </message>
     <message>
         <source>Request latency:</source>
-        <translation type="unfinished" />
+        <translation>Pieprasījuma latentums:</translation>
     </message>
     <message>
         <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-        <translation type="unfinished" />
+        <translation>Laiks no pieprasījuma saņemšanas no dalībnieka līdz brīdim, kad atbilde tiek sūtīta atpakaļ caur ligzdu</translation>
     </message>
 </context>
 <context>
     <name>StatusBar</name>
     <message>
         <source>DHT: %1 nodes</source>
-        <translation>DHT: %1 serveri</translation>
+        <translation>DHT: %1 mezgli</translation>
     </message>
 </context>
 <context>
@@ -3069,7 +3070,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Seeding (0)</source>
-        <translation>Augšupielādē (0)</translation>
+        <translation>Dod (0)</translation>
     </message>
     <message>
         <source>Completed (0)</source>
@@ -3085,7 +3086,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Errored (0)</source>
-        <translation>Kļūdaini (0)</translation>
+        <translation>Ar kļūdām (0)</translation>
     </message>
     <message>
         <source>All (%1)</source>
@@ -3097,7 +3098,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Seeding (%1)</source>
-        <translation>Augšupielādē (%1)</translation>
+        <translation>Dod (%1)</translation>
     </message>
     <message>
         <source>Completed (%1)</source>
@@ -3113,19 +3114,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Errored (%1)</source>
-        <translation>Kļūdaini (%1)</translation>
+        <translation>Ar kļūdām (%1)</translation>
     </message>
     <message>
         <source>Stalled Uploading (%1)</source>
-        <translation>Apstājušās Augšupielādes (%1)</translation>
+        <translation>Apstājusies augšupielāde (%1)</translation>
     </message>
     <message>
         <source>Stalled Downloading (%1)</source>
-        <translation>Apstājušās Lejupielādes (%1)</translation>
+        <translation>Apstājusies lejupielāde (%1)</translation>
     </message>
     <message>
         <source>Stalled Downloading (0)</source>
-        <translation>Apstājušās Lejupielādes (0)</translation>
+        <translation>Apstājusies lejupielāde (0)</translation>
     </message>
     <message>
         <source>Stalled (0)</source>
@@ -3133,7 +3134,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Stalled Uploading (0)</source>
-        <translation>Apstājušās Augšupielādes (0)</translation>
+        <translation>Apstājusies augšupielāde (0)</translation>
     </message>
     <message>
         <source>Stalled (%1)</source>
@@ -3157,35 +3158,35 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Running (0)</source>
-        <translation type="unfinished" />
+        <translation>Darbojas (0)</translation>
     </message>
     <message>
         <source>Stopped (0)</source>
-        <translation>Apstādināti (0)</translation>
+        <translation>Apturēti (0)</translation>
     </message>
     <message>
         <source>Stopped (%1)</source>
-        <translation>Apstādināti (%1)</translation>
+        <translation>Apturēti (%1)</translation>
     </message>
     <message>
         <source>Running (%1)</source>
-        <translation type="unfinished" />
+        <translation>Darbojas (%1)</translation>
     </message>
     <message>
         <source>Remove torrents</source>
-        <translation>Dzēst torrentus</translation>
+        <translation>Noņemt torentus</translation>
     </message>
     <message>
         <source>Start torrents</source>
-        <translation>Palaistie torrenti</translation>
+        <translation>Sākt torentus</translation>
     </message>
     <message>
         <source>Stop torrents</source>
-        <translation>Apstādinātie torrenti</translation>
+        <translation>Apturēt torentus</translation>
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Piespiedu kārtā sākt torentus</translation>
     </message>
 </context>
 <context>
@@ -3216,7 +3217,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Peers</source>
         <comment>i.e. partial sources (often untranslated)</comment>
-        <translation>Ņēmēji</translation>
+        <translation>Dalībnieki</translation>
     </message>
     <message>
         <source>Down Speed</source>
@@ -3231,12 +3232,12 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Ratio</source>
         <comment>Share ratio</comment>
-        <translation>Reitings</translation>
+        <translation>Attiecība</translation>
     </message>
     <message>
         <source>ETA</source>
         <comment>i.e: Estimated Time of Arrival / Time left</comment>
-        <translation>Apt. Ielādes laiks</translation>
+        <translation>Atlikušais laiks</translation>
     </message>
     <message>
         <source>Category</source>
@@ -3244,7 +3245,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Tags</source>
-        <translation>Atzīmes</translation>
+        <translation>Birkas</translation>
     </message>
     <message>
         <source>Added On</source>
@@ -3263,32 +3264,32 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Down Limit</source>
         <comment>i.e: Download limit</comment>
-        <translation>Lejupielādes robeža</translation>
+        <translation>Lejupielādes ierobežojums</translation>
     </message>
     <message>
         <source>Up Limit</source>
         <comment>i.e: Upload limit</comment>
-        <translation>Augšupielādes robeža</translation>
+        <translation>Augšupielādes ierobežojums</translation>
     </message>
     <message>
         <source>Downloaded</source>
         <comment>Amount of data downloaded (e.g. in MB)</comment>
-        <translation>Lejupielādēti</translation>
+        <translation>Lejupielādēts</translation>
     </message>
     <message>
         <source>Uploaded</source>
         <comment>Amount of data uploaded (e.g. in MB)</comment>
-        <translation>Augšupielādēti</translation>
+        <translation>Augšupielādēts</translation>
     </message>
     <message>
         <source>Remaining</source>
         <comment>Amount of data left to download (e.g. in MB)</comment>
-        <translation>Atlikuši</translation>
+        <translation>Atlicis</translation>
     </message>
     <message>
         <source>Time Active</source>
         <comment>Time (duration) the torrent is active (not paused)</comment>
-        <translation>Aktīvs jau</translation>
+        <translation>Aktīvs</translation>
     </message>
     <message>
         <source>Save path</source>
@@ -3298,17 +3299,17 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Completed</source>
         <comment>Amount of data completed (e.g. in MB)</comment>
-        <translation>Pabeigti</translation>
+        <translation>Pabeigts</translation>
     </message>
     <message>
         <source>Ratio Limit</source>
         <comment>Upload share ratio limit</comment>
-        <translation>Reitinga robeža</translation>
+        <translation>Attiecības ierobežojums</translation>
     </message>
     <message>
         <source>Last Seen Complete</source>
         <comment>Indicates the time when the torrent was last seen complete/whole</comment>
-        <translation>Pēdējo reizi koplietots</translation>
+        <translation>Pēdējoreiz redzēts pilns</translation>
     </message>
     <message>
         <source>Last Activity</source>
@@ -3326,7 +3327,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Reannounce In</source>
-        <translation>Kontakts ar trakeri pēc</translation>
+        <translation>Atkārtots paziņojums pēc</translation>
     </message>
     <message>
         <source>Private</source>
@@ -3334,19 +3335,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Progress</source>
-        <translation>Pabeigti</translation>
+        <translation>Progress</translation>
     </message>
     <message>
         <source>Info Hash v2</source>
-        <translation>Jaucējkods v2</translation>
+        <translation>Informācijas jaucējvērtība v2</translation>
     </message>
     <message>
         <source>Info Hash v1</source>
-        <translation>Jaucējkods v1</translation>
+        <translation>Informācijas jaucējvērtība v1</translation>
     </message>
     <message>
         <source>Incomplete Save Path</source>
-        <translation>Saglabāšanas vieta nepabeigtajam</translation>
+        <translation>Nepabeigtā saglabāšanas vieta</translation>
     </message>
     <message>
         <source>Popularity</source>
@@ -3354,19 +3355,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Status Icon</source>
-        <translation type="unfinished" />
+        <translation>Statusa ikona</translation>
     </message>
     <message>
         <source>Session Uploaded</source>
-        <translation type="unfinished" />
+        <translation>Augšupielādēts sesijā</translation>
     </message>
     <message>
         <source>Session Downloaded</source>
-        <translation type="unfinished" />
+        <translation>Lejupielādēts sesijā</translation>
     </message>
     <message>
         <source>Created On</source>
-        <translation type="unfinished" />
+        <translation>Izveidots</translation>
     </message>
 </context>
 <context>
@@ -3377,7 +3378,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Peers</source>
-        <translation>Koplietotāji</translation>
+        <translation>Dalībnieki</translation>
     </message>
     <message>
         <source>Message</source>
@@ -3385,7 +3386,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Tracker URL:</source>
-        <translation>Trakera adrese:</translation>
+        <translation>Trakera URL:</translation>
     </message>
     <message>
         <source>Updating...</source>
@@ -3393,19 +3394,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Working</source>
-        <translation>Strādā</translation>
+        <translation>Darbojas</translation>
     </message>
     <message>
         <source>Disabled</source>
-        <translation>Atslēgts</translation>
+        <translation>Atspējots</translation>
     </message>
     <message>
         <source>Not contacted yet</source>
-        <translation>Vēl nav savienots</translation>
+        <translation>Vēl nav sazināts</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>Nav zināms</translation>
+        <translation>—</translation>
     </message>
     <message>
         <source>Seeds</source>
@@ -3413,15 +3414,15 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Not working</source>
-        <translation>Nestrādā</translation>
+        <translation>Nedarbojas</translation>
     </message>
     <message>
         <source>Copy tracker URL</source>
-        <translation>Kopēt trakera adresi</translation>
+        <translation>Kopēt trakera URL</translation>
     </message>
     <message>
         <source>Edit tracker URL...</source>
-        <translation>Rediģēt trakeri adresi...</translation>
+        <translation>Rediģēt trakera URL...</translation>
     </message>
     <message>
         <source>Tracker editing</source>
@@ -3437,7 +3438,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Remaining</source>
-        <translation>Atlikuši</translation>
+        <translation>Atlicis</translation>
     </message>
     <message>
         <source>Availability</source>
@@ -3445,7 +3446,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Tier</source>
-        <translation>Grupa</translation>
+        <translation>Līmenis</translation>
     </message>
     <message>
         <source>Download Priority</source>
@@ -3465,7 +3466,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Times Downloaded</source>
-        <translation>Lejupielādes skaits</translation>
+        <translation>Lejupielāžu skaits</translation>
     </message>
     <message>
         <source>Add trackers...</source>
@@ -3473,27 +3474,27 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Renamed</source>
-        <translation>Pārdēvēti</translation>
+        <translation>Pārdēvētais</translation>
     </message>
     <message>
         <source>Original</source>
-        <translation>Oriģinālais</translation>
+        <translation>Sākotnējais</translation>
     </message>
     <message>
         <source>URL/Announce Endpoint</source>
-        <translation type="unfinished" />
+        <translation>URL/paziņošanas galapunkts</translation>
     </message>
     <message>
         <source>BT Protocol</source>
-        <translation>BT Protokols</translation>
+        <translation>BT protokols</translation>
     </message>
     <message>
         <source>Next Announce</source>
-        <translation type="unfinished" />
+        <translation>Nākamais paziņojums</translation>
     </message>
     <message>
         <source>Tier:</source>
-        <translation type="unfinished" />
+        <translation>Līmenis:</translation>
     </message>
     <message>
         <source>Tracker error</source>
@@ -3505,22 +3506,22 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Force reannounce to selected tracker(s)</source>
-        <translation type="unfinished" />
+        <translation>Piespiedu kārtā atkārtoti paziņot atlasītajiem trakeriem</translation>
     </message>
     <message>
         <source>Min Announce</source>
-        <translation type="unfinished" />
+        <translation>Min. paziņojums</translation>
     </message>
     <message>
         <source>Force reannounce to all trackers</source>
-        <translation>Piespiedu datu atjaunināšana ar visiem trakeriem</translation>
+        <translation>Piespiedu kārtā atkārtoti paziņot visiem trakeriem</translation>
     </message>
 </context>
 <context>
     <name>TrackersAdditionDialog</name>
     <message>
         <source>List of trackers to add (one per line):</source>
-        <translation>Saraksts ar trakeriem, kurus pievienot (katrā rindā pa vienam):</translation>
+        <translation>Pievienojamo trakeru saraksts (pa vienam katrā rindā):</translation>
     </message>
     <message>
         <source>Add trackers</source>
@@ -3544,27 +3545,27 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>[F] Seeding</source>
-        <translation>[P] Augšupielādēšana</translation>
+        <translation>[F] Dod</translation>
     </message>
     <message>
         <source>Seeding</source>
-        <translation>Augšupielādē</translation>
+        <translation>Dod</translation>
     </message>
     <message>
         <source>Queued</source>
-        <translation>Ierindots</translation>
+        <translation>Rindā</translation>
     </message>
     <message>
         <source>Errored</source>
-        <translation>Kļūdaini</translation>
+        <translation>Kļūda</translation>
     </message>
     <message>
         <source>[F] Downloading</source>
-        <translation>[P] Lejupielādē</translation>
+        <translation>[F] Lejupielādē</translation>
     </message>
     <message>
         <source>Downloading metadata</source>
-        <translation>Lejupielādējam metadatus</translation>
+        <translation>Lejupielādē metadatus</translation>
     </message>
     <message>
         <source>Checking</source>
@@ -3572,11 +3573,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Missing Files</source>
-        <translation>Trūkst faili</translation>
+        <translation>Trūkst datņu</translation>
     </message>
     <message>
         <source>Queued for checking</source>
-        <translation>Ierindots pārbaudei</translation>
+        <translation>Rindā pārbaudei</translation>
     </message>
     <message>
         <source>Downloading</source>
@@ -3584,7 +3585,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Checking resume data</source>
-        <translation>Pārbaudām atsākšanas datus</translation>
+        <translation>Pārbauda atsākšanas datus</translation>
     </message>
     <message>
         <source>Stalled</source>
@@ -3592,19 +3593,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>%1 (seeded for %2)</source>
-        <translation>%1 (augšupielādē jau %2)</translation>
+        <translation>%1 (dots %2)</translation>
     </message>
     <message>
         <source>[F] Downloading metadata</source>
-        <translation>[P] Lejupielādē metadatus</translation>
+        <translation>[F] Lejupielādē metadatus</translation>
     </message>
     <message>
         <source>Stopped</source>
-        <translation>pabeigts</translation>
+        <translation>Apturēts</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>Nav zināms</translation>
+        <translation>—</translation>
     </message>
 </context>
 <context>
@@ -3619,7 +3620,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Tags</source>
-        <translation>Atzīmes</translation>
+        <translation>Birkas</translation>
     </message>
     <message>
         <source>Trackers</source>
@@ -3627,7 +3628,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Collapse/expand</source>
-        <translation>Samazināt/Paplašināt</translation>
+        <translation>Sakļaut/izvērst</translation>
     </message>
     <message>
         <source>Collapse/expand category</source>
@@ -3638,11 +3639,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <name>TransferListWidget</name>
     <message>
         <source>Torrent Download Speed Limiting</source>
-        <translation>Torrenta lejupielādes ātruma ierobežošana</translation>
+        <translation>Torenta lejupielādes ātruma ierobežošana</translation>
     </message>
     <message>
         <source>Torrent Upload Speed Limiting</source>
-        <translation>Torrenta augšupielādes ātruma ierobežošana</translation>
+        <translation>Torenta augšupielādes ātruma ierobežošana</translation>
     </message>
     <message>
         <source>Rename</source>
@@ -3650,7 +3651,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Limit share ratio...</source>
-        <translation>Ierobežot koplietošanas reitingu...</translation>
+        <translation>Ierobežot došanas attiecību...</translation>
     </message>
     <message>
         <source>Limit upload rate...</source>
@@ -3663,34 +3664,34 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>Move up</source>
         <comment>i.e. move up in the queue</comment>
-        <translation>Novietot augstāk sarakstā</translation>
+        <translation>Pārvietot augšup</translation>
     </message>
     <message>
         <source>Move down</source>
         <comment>i.e. Move down in the queue</comment>
-        <translation>Novietot zemāk sarakstā</translation>
+        <translation>Pārvietot lejup</translation>
     </message>
     <message>
         <source>Move to top</source>
         <comment>i.e. Move to top of the queue</comment>
-        <translation>Novietot saraksta augšā</translation>
+        <translation>Pārvietot uz sākumu</translation>
     </message>
     <message>
         <source>Move to bottom</source>
         <comment>i.e. Move to bottom of the queue</comment>
-        <translation>Novietot saraksta apakšā</translation>
+        <translation>Pārvietot uz beigām</translation>
     </message>
     <message>
         <source>Set location...</source>
-        <translation>Nomainīt failu atrašanās vietu...</translation>
+        <translation>Iestatīt vietu...</translation>
     </message>
     <message>
         <source>Download first and last pieces first</source>
-        <translation>Vispirms ielādēt pirmās un pēdējās daļiņas</translation>
+        <translation>Vispirms lejupielādēt pirmo un pēdējo gabalu</translation>
     </message>
     <message>
         <source>Automatic Torrent Management</source>
-        <translation>Automātiska torrentu pārvaldība</translation>
+        <translation>Automātiska torentu pārvaldība</translation>
     </message>
     <message>
         <source>Category</source>
@@ -3699,7 +3700,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>New...</source>
         <comment>New category...</comment>
-        <translation>Jaunu...</translation>
+        <translation>Jauna...</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -3708,11 +3709,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Force recheck</source>
-        <translation>Piespiedu pārbaude</translation>
+        <translation>Piespiedu atkārtota pārbaude</translation>
     </message>
     <message>
         <source>Super seeding mode</source>
-        <translation>Super-augšupielādēšanas režīms</translation>
+        <translation>Superdošanas režīms</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -3728,23 +3729,23 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Set location</source>
-        <translation>Nomainīt saglabāšanas vietu</translation>
+        <translation>Iestatīt vietu</translation>
     </message>
     <message>
         <source>Force reannounce</source>
-        <translation>Piespiedu datu atjaunināšana ar trakeriem</translation>
+        <translation>Piespiedu atkārtots paziņojums</translation>
     </message>
     <message>
         <source>Edit Category</source>
-        <translation>Labot kategoriju</translation>
+        <translation>Rediģēt kategoriju</translation>
     </message>
     <message>
         <source>Comma-separated tags:</source>
-        <translation>Atdalīt atzīmes ar komatu:</translation>
+        <translation>Ar komatiem atdalītas birkas:</translation>
     </message>
     <message>
         <source>Tags</source>
-        <translation>Atzīmes</translation>
+        <translation>Birkas</translation>
     </message>
     <message>
         <source>Magnet link</source>
@@ -3768,31 +3769,31 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Add...</source>
-        <translation>Pievienot birku...</translation>
+        <translation>Pievienot...</translation>
     </message>
     <message>
         <source>Info hash v1</source>
-        <translation>Jaucējkods v1</translation>
+        <translation>Informācijas jaucējvērtība v1</translation>
     </message>
     <message>
         <source>Info hash v2</source>
-        <translation>Jaucējkods v2</translation>
+        <translation>Informācijas jaucējvērtība v2</translation>
     </message>
     <message>
         <source>Torrent ID</source>
-        <translation>Torrenta ID</translation>
+        <translation>Torenta ID</translation>
     </message>
     <message>
         <source>Export .torrent</source>
-        <translation>Eksportēt .torentu</translation>
+        <translation>Eksportēt .torrent</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Dzēst</translation>
+        <translation>Noņemt</translation>
     </message>
     <message>
         <source>Rename Files...</source>
-        <translation>Pārdēvēt failus...</translation>
+        <translation>Pārdēvēt datnes...</translation>
     </message>
     <message>
         <source>Renaming</source>
@@ -3804,23 +3805,23 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Force Start</source>
-        <translation type="unfinished" />
+        <translation>Piespiedu sākšana</translation>
     </message>
     <message>
         <source>Location:</source>
-        <translation type="unfinished" />
+        <translation>Vieta:</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Pārtraukt</translation>
+        <translation>Apturēt</translation>
     </message>
     <message>
         <source>Automatic mode means that various torrent properties(eg save path) will be decided by the associated category</source>
-        <translation>Automātiskais režīms nozīmē, ka torrenta īpašības (piem. saglabāšanas vieta), tiks piešķirta atbilstoši izvēlētajai kategorijai.</translation>
+        <translation>Automātiskais režīms nozīmē, ka dažādas torenta īpašības (piem., saglabāšanas vietu) noteiks piesaistītā kategorija</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation>Palaist</translation>
+        <translation>Sākt</translation>
     </message>
     <message>
         <source>New name:</source>
@@ -3832,34 +3833,34 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Content Path</source>
-        <translation type="unfinished" />
+        <translation>Satura ceļš</translation>
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation>Noņemt visas atzīmes no atlasītajiem torrentiem?</translation>
+        <translation>Noņemt visas birkas no atlasītajiem torentiem?</translation>
     </message>
 </context>
 <context>
     <name>UpDownRatioDialog</name>
     <message>
         <source>Torrent Upload/Download Ratio Limiting</source>
-        <translation>Torrenta augšupielādes/lejupielādes reitinga ierobežošana</translation>
+        <translation>Torenta augšupielādes/lejupielādes attiecības ierobežošana</translation>
     </message>
     <message>
         <source>Use global share limit</source>
-        <translation>Lietot galvenos uzstādījumus</translation>
+        <translation>Izmantot globālo došanas ierobežojumu</translation>
     </message>
     <message>
         <source>Set no share limit</source>
-        <translation>Neierobežot</translation>
+        <translation>Bez došanas ierobežojuma</translation>
     </message>
     <message>
         <source>Set share limit to</source>
-        <translation>Ierobežot</translation>
+        <translation>Iestatīt došanas ierobežojumu</translation>
     </message>
     <message>
         <source>ratio</source>
-        <translation>reitings</translation>
+        <translation>attiecība</translation>
     </message>
     <message>
         <source>total minutes</source>
@@ -3875,39 +3876,39 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Remove torrent</source>
-        <translation>Dzēst torrentu</translation>
+        <translation>Noņemt torentu</translation>
     </message>
     <message>
         <source>Remove torrent and its content</source>
-        <translation type="unfinished" />
+        <translation>Noņemt torentu un tā saturu</translation>
     </message>
     <message>
         <source>Stop torrent</source>
-        <translation>Apstādināt torrentu</translation>
+        <translation>Apturēt torentu</translation>
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation>Ieslēgt torrentu super-augšupielādi</translation>
+        <translation>Iespējot torentam superdošanu</translation>
     </message>
     <message>
         <source>Action when the limit is reached</source>
-        <translation type="unfinished" />
+        <translation>Darbība, kad sasniegts ierobežojums</translation>
     </message>
     <message>
         <source>Mode</source>
-        <translation type="unfinished" />
+        <translation>Režīms</translation>
     </message>
     <message>
         <source>Default (Match any limit)</source>
-        <translation type="unfinished" />
+        <translation>Noklusējums (atbilst jebkuram ierobežojumam)</translation>
     </message>
     <message>
         <source>Match all the limits</source>
-        <translation type="unfinished" />
+        <translation>Atbilst visiem ierobežojumiem</translation>
     </message>
     <message>
         <source>Match any limit</source>
-        <translation type="unfinished" />
+        <translation>Atbilst jebkuram ierobežojumam</translation>
     </message>
 </context>
 <context>
@@ -3917,11 +3918,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <name>confirmDeletionDlg</name>
     <message>
         <source>Remove torrent(s)</source>
-        <translation>Dzēst torrentu(s)</translation>
+        <translation>Noņemt torentu(-us)</translation>
     </message>
     <message>
         <source>Also remove the content files</source>
-        <translation>Arī noņemt satura failus</translation>
+        <translation>Noņemt arī satura datnes</translation>
     </message>
     <message>
         <source>Remove tracker</source>
@@ -3932,7 +3933,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <name>downloadFromURL</name>
     <message>
         <source>Download from URLs</source>
-        <translation>Lejupielādēt no saitēm</translation>
+        <translation>Lejupielādēt no URL</translation>
     </message>
 </context>
 <context>
@@ -3980,12 +3981,12 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>%1h %2m</source>
         <comment>e.g: 3hours 5minutes</comment>
-        <translation>%1st %2m</translation>
+        <translation>%1 h %2 min</translation>
     </message>
     <message>
         <source>%1d %2h</source>
         <comment>e.g: 2days 10hours</comment>
-        <translation>%1d %2st</translation>
+        <translation>%1 d %2 h</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -3995,16 +3996,16 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <message>
         <source>&lt; 1m</source>
         <comment>&lt; 1 minute</comment>
-        <translation>&lt; 1m</translation>
+        <translation>&lt; 1 min</translation>
     </message>
     <message>
         <source>%1m</source>
         <comment>e.g: 10minutes</comment>
-        <translation>%1m</translation>
+        <translation>%1 min</translation>
     </message>
     <message>
         <source>%1y %2d</source>
-        <translation>%1g %2d</translation>
+        <translation>%1 g. %2 d</translation>
     </message>
 </context>
 <context>
@@ -4022,11 +4023,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Plugin path:</source>
-        <translation>Spraudņa vieta:</translation>
+        <translation>Spraudņa ceļš:</translation>
     </message>
     <message>
         <source>URL or local directory</source>
-        <translation>Interneta adrese vai vieta datorā</translation>
+        <translation>URL vai lokāla mape</translation>
     </message>
     <message>
         <source>Install plugin</source>
@@ -4034,7 +4035,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Ok</source>
-        <translation>Apstiprināt</translation>
+        <translation>Labi</translation>
     </message>
 </context>
 <context>
@@ -4053,7 +4054,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Stop</source>
-        <translation>Pārtraukt</translation>
+        <translation>Apturēt</translation>
     </message>
     <message>
         <source>Search</source>
@@ -4069,19 +4070,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Search in:</source>
-        <translation>Meklēt:</translation>
+        <translation>Meklēt vietā:</translation>
     </message>
     <message>
         <source>Filter</source>
-        <translation>Meklēt rezultātos</translation>
+        <translation>Filtrs</translation>
     </message>
     <message>
         <source>Torrent names only</source>
-        <translation>Tikai torrentu nosaukumos</translation>
+        <translation>Tikai torentu nosaukumos</translation>
     </message>
     <message>
         <source>Only enabled</source>
-        <translation>Ieslēgtie spraudņi</translation>
+        <translation>Tikai iespējotie</translation>
     </message>
     <message>
         <source>out of</source>
@@ -4093,11 +4094,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Warning</source>
-        <translation>Uzmanību</translation>
+        <translation>Brīdinājums</translation>
     </message>
     <message>
         <source>Increase window width to display additional filters</source>
-        <translation>Paplašināt loga platumu, lai redzētu vairāk filtrus</translation>
+        <translation>Palieliniet loga platumu, lai parādītu papildu filtrus</translation>
     </message>
     <message>
         <source>to</source>
@@ -4109,35 +4110,35 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>showing</source>
-        <translation>parādīti</translation>
+        <translation>rāda</translation>
     </message>
     <message>
         <source>Click the "Search plugins..." button at the bottom right of the window to install some.</source>
-        <translation>Spiediet uz "Meklētāju spraudņi..." pogas loga apakšā, lai uzinstalētu spraudņus.</translation>
+        <translation>Lai tos instalētu, noklikšķiniet uz pogas „Meklētāju spraudņi...” loga apakšējā labajā stūrī.</translation>
     </message>
     <message>
         <source>There aren't any search plugins installed.</source>
-        <translation>Nav instalēts neviens meklēšanas spraudnis.</translation>
+        <translation>Nav instalēts neviens meklētāja spraudnis.</translation>
     </message>
     <message>
         <source>Select category</source>
-        <translation type="unfinished" />
+        <translation>Atlasiet kategoriju</translation>
     </message>
     <message>
         <source>Min size prefix</source>
-        <translation type="unfinished" />
+        <translation>Min. izmēra prefikss</translation>
     </message>
     <message>
         <source>Start a search above.</source>
-        <translation type="unfinished" />
+        <translation>Sāciet meklēšanu augstāk.</translation>
     </message>
     <message>
         <source>Max size prefix</source>
-        <translation type="unfinished" />
+        <translation>Maks. izmēra prefikss</translation>
     </message>
     <message>
         <source>Select plugins</source>
-        <translation type="unfinished" />
+        <translation>Atlasīt spraudņus</translation>
     </message>
 </context>
 <context>
@@ -4152,7 +4153,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>You can get new search engine plugins here:</source>
-        <translation>Jaunus meklētāja spraudņus varat dabūt šeit:</translation>
+        <translation>Jaunus meklētāju spraudņus var iegūt šeit:</translation>
     </message>
     <message>
         <source>Close</source>
@@ -4160,19 +4161,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Installed search plugins:</source>
-        <translation>Ieinstalētie meklētāju spraudņi:</translation>
+        <translation>Instalētie meklētāju spraudņi:</translation>
     </message>
     <message>
         <source>Enabled</source>
-        <translation>Ieslēgts</translation>
+        <translation>Iespējots</translation>
     </message>
     <message>
         <source>Warning: Be sure to comply with your country's copyright laws when downloading torrents from any of these search engines.</source>
-        <translation>Uzmanību: Pārliecinieties, ka ievērojat jūsu valsts autortiesību likumus, pirms lejupielādējat šajos meklētājos atrastos torrentus.</translation>
+        <translation>Brīdinājums: lejupielādējot torentus no jebkura no šiem meklētājiem, noteikti ievērojiet savas valsts autortiesību likumus.</translation>
     </message>
     <message>
         <source>Check for updates</source>
-        <translation>Meklēt atjauninājumus</translation>
+        <translation>Pārbaudīt atjauninājumus</translation>
     </message>
     <message>
         <source>Search plugins</source>
@@ -4203,11 +4204,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Engine URL</source>
-        <translation>Dzinēja URL</translation>
+        <translation>Meklētāja URL</translation>
     </message>
     <message>
         <source>Engine</source>
-        <translation>Dzinējs</translation>
+        <translation>Meklētājs</translation>
     </message>
 </context>
 <context>
@@ -4218,11 +4219,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Url</source>
-        <translation>Adrese</translation>
+        <translation>URL</translation>
     </message>
     <message>
         <source>Enabled</source>
-        <translation>Ieslēgts</translation>
+        <translation>Iespējots</translation>
     </message>
     <message>
         <source>Version</source>
@@ -4245,62 +4246,62 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Add Peers</source>
-        <translation>Koplietotāju pievienošana</translation>
+        <translation>Pievienot dalībniekus</translation>
     </message>
     <message>
         <source>List of peers to add (one IP per line):</source>
-        <translation>Saraksts ar jaunajiem koplietotājiem (katrā rindā pa vienam):</translation>
+        <translation>Pievienojamo dalībnieku saraksts (viena IP adrese katrā rindā):</translation>
     </message>
     <message>
         <source>Ok</source>
-        <translation>Apstiprināt</translation>
+        <translation>Labi</translation>
     </message>
     <message>
         <source>Format: IPv4:port / [IPv6]:port</source>
-        <translation>Paraugs: IPv4:ports / [IPv6]:ports</translation>
+        <translation>Formāts: IPv4:ports / [IPv6]:ports</translation>
     </message>
 </context>
 <context>
     <name>TagFilterWidget</name>
     <message>
         <source>New Tag</source>
-        <translation>Jauna atzīme</translation>
+        <translation>Jauna birka</translation>
     </message>
     <message>
         <source>Add tag...</source>
-        <translation>Pievienot atzīmi...</translation>
+        <translation>Pievienot birku...</translation>
     </message>
     <message>
         <source>Tag:</source>
-        <translation>Atzīme:</translation>
+        <translation>Birka:</translation>
     </message>
     <message>
         <source>Remove unused tags</source>
-        <translation>Dzēst neizmantotās atzīmes</translation>
+        <translation>Noņemt neizmantotās birkas</translation>
     </message>
     <message>
         <source>Invalid tag name</source>
-        <translation>Nederīgs Atzīmes nosaukums</translation>
+        <translation>Nederīgs birkas nosaukums</translation>
     </message>
     <message>
         <source>Remove tag</source>
-        <translation>Dzēst atzīmi</translation>
+        <translation>Noņemt birku</translation>
     </message>
     <message>
         <source>Remove torrents</source>
-        <translation>Dzēst torrentus</translation>
+        <translation>Noņemt torentus</translation>
     </message>
     <message>
         <source>Start torrents</source>
-        <translation>Palaist torrentus</translation>
+        <translation>Sākt torentus</translation>
     </message>
     <message>
         <source>Stop torrents</source>
-        <translation>Apstādināt torrentus</translation>
+        <translation>Apturēt torentus</translation>
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Piespiedu kārtā sākt torentus</translation>
     </message>
 </context>
 <context>
@@ -4311,14 +4312,14 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Untagged</source>
-        <translation>Bez atzīmes</translation>
+        <translation>Bez birkas</translation>
     </message>
 </context>
 <context>
     <name>AboutDialog</name>
     <message>
         <source>Bug Tracker:</source>
-        <translation>Par kļūmēm:</translation>
+        <translation>Kļūdu izsekotājs:</translation>
     </message>
     <message>
         <source>About</source>
@@ -4350,7 +4351,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>An advanced BitTorrent client programmed in C++, based on Qt toolkit and libtorrent-rasterbar.</source>
-        <translation>Moderns BitTorrent klients programmēts C++ valodā, veidots uz Qt toolkit un libtorrent-rasterbar bāzes.</translation>
+        <translation>Moderns BitTorrent klients, kas rakstīts C++ valodā un balstīts uz Qt rīkkopu un libtorrent-rasterbar.</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -4369,20 +4370,16 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
         <translation>Tulkotāji</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">Šī qBittorrent versija tika uzbūvēta, izmantojot šīs bibliotēkas:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
-        <translation>Nacionalitāte:</translation>
+        <translation>Valsts:</translation>
     </message>
     <message>
         <source>Software Used</source>
-        <translation>Programmatūra</translation>
+        <translation>Izmantotā programmatūra</translation>
     </message>
     <message>
         <source>The free IP to Country Lite database by DB-IP is used for resolving the countries of peers. The database is licensed under the Creative Commons Attribution 4.0 International License</source>
-        <translation>Bezmaksas "Valsts pēc IP" kompaktā datubāze (IP to Country Lite) no DB-IP tiek izmantota, lai pēc IP adresēm noteiktu un parādītu jums koplietotāju valstis. Datubāze ir licencēta zem Attiecinājums 4.0 Starptautisks (CC BY 4.0)</translation>
+        <translation>Dalībnieku valstu noteikšanai tiek izmantota bezmaksas DB-IP datubāze „IP to Country Lite”. Datubāze ir licencēta saskaņā ar Creative Commons Attiecinājums 4.0 Starptautisko licenci</translation>
     </message>
     <message>
         <source>Authors</source>
@@ -4402,7 +4399,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent izmanto šīs bibliotēkas:</translation>
     </message>
 </context>
 <context>
@@ -4436,19 +4433,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Description page URL</source>
-        <translation>Apraksta lapas adresi</translation>
+        <translation>Apraksta lappuses URL</translation>
     </message>
     <message>
         <source>Open description page</source>
-        <translation>Atvērt torrenta apraksta lapu</translation>
+        <translation>Atvērt apraksta lappusi</translation>
     </message>
     <message>
         <source>Download link</source>
-        <translation>Lejupielādes adresi</translation>
+        <translation>Lejupielādes saiti</translation>
     </message>
     <message>
         <source>Search has finished</source>
-        <translation>Meklēšana pabeigta.</translation>
+        <translation>Meklēšana pabeigta</translation>
     </message>
     <message>
         <source>An error occurred during search...</source>
@@ -4472,15 +4469,15 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Refresh tab</source>
-        <translation type="unfinished" />
+        <translation>Atsvaidzināt cilni</translation>
     </message>
     <message>
         <source>Stop search</source>
-        <translation type="unfinished" />
+        <translation>Apturēt meklēšanu</translation>
     </message>
     <message>
         <source>Use as search text</source>
-        <translation type="unfinished" />
+        <translation>Izmantot kā meklēšanas tekstu</translation>
     </message>
     <message>
         <source>Open download window</source>
@@ -4488,23 +4485,23 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Blocked opening search result description page URL. Only http:// and https:// links can be opened.</source>
-        <translation type="unfinished" />
+        <translation>Bloķēta meklēšanas rezultāta apraksta lappuses URL atvēršana. Atvērt var tikai http:// un https:// saites.</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
+        <translation>Pievienot %1 torentus</translation>
     </message>
     <message>
         <source>Search results are no longer available</source>
-        <translation type="unfinished" />
+        <translation>Meklēšanas rezultāti vairs nav pieejami</translation>
     </message>
     <message>
         <source>Open separate download windows</source>
-        <translation type="unfinished" />
+        <translation>Atvērt atsevišķus lejupielādes logus</translation>
     </message>
     <message>
         <source>Open shared download window</source>
-        <translation type="unfinished" />
+        <translation>Atvērt kopīgu lejupielādes logu</translation>
     </message>
 </context>
 <context>
@@ -4522,19 +4519,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     <name>RSSWidget</name>
     <message>
         <source>Date: </source>
-        <translation>Datums:</translation>
+        <translation>Datums: </translation>
     </message>
     <message>
         <source>Please choose a new name for this RSS feed</source>
-        <translation>Lūdzu izvēlēties jaunu nosaukumu šim RSS kanālam</translation>
+        <translation>Izvēlieties šai RSS barotnei jaunu nosaukumu</translation>
     </message>
     <message>
         <source>Please choose a folder name</source>
-        <translation>Lūdzu, izvēlēties mapes nosaukumu</translation>
+        <translation>Izvēlieties mapes nosaukumu</translation>
     </message>
     <message>
         <source>New feed name:</source>
-        <translation>Jaunais kanāla nosaukums:</translation>
+        <translation>Jaunais barotnes nosaukums:</translation>
     </message>
     <message>
         <source>Update all</source>
@@ -4550,23 +4547,23 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Mark items read</source>
-        <translation>Atzīmēt visus kā skatītus</translation>
+        <translation>Atzīmēt vienumus kā lasītus</translation>
     </message>
     <message>
         <source>Update all feeds</source>
-        <translation>Atsvaidzināt visus kanālus</translation>
+        <translation>Atsvaidzināt visas barotnes</translation>
     </message>
     <message>
         <source>Copy feed URL</source>
-        <translation>Kopēt kanāla adresi</translation>
+        <translation>Kopēt barotnes URL</translation>
     </message>
     <message>
         <source>Torrents: (double-click to download)</source>
-        <translation>Torrenti: (dubultklikšķis, lai lejupielādētu)</translation>
+        <translation>Torenti (lai lejupielādētu, veiciet dubultklikšķi):</translation>
     </message>
     <message>
         <source>Open news URL</source>
-        <translation>Atvērt ieraksta adresi</translation>
+        <translation>Atvērt ziņas URL</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -4574,7 +4571,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Feed URL:</source>
-        <translation>Kanāla adrese:</translation>
+        <translation>Barotnes URL:</translation>
     </message>
     <message>
         <source>New folder...</source>
@@ -4582,7 +4579,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>New subscription</source>
-        <translation>Pievienot kanālu</translation>
+        <translation>Jauns abonements</translation>
     </message>
     <message>
         <source>Update</source>
@@ -4594,110 +4591,110 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Please type a RSS feed URL</source>
-        <translation>Lūdzu ievadiet RSS kanāla adresi</translation>
+        <translation>Ievadiet RSS barotnes URL</translation>
     </message>
     <message>
         <source>Fetching of RSS feeds is disabled now! You can enable it in application settings.</source>
-        <translation>RSS kanālu lasīšana ir atslēgta! Jūs to varat ieslēgt programmas iestatījumos.</translation>
+        <translation>RSS barotņu ielāde pašlaik ir atspējota! To var iespējot lietotnes iestatījumos.</translation>
     </message>
     <message>
         <source>Deletion confirmation</source>
-        <translation>Dzēšanas apstiprināšana</translation>
+        <translation>Dzēšanas apstiprinājums</translation>
     </message>
     <message>
         <source>Are you sure you want to delete the selected RSS feeds?</source>
-        <translation>Vai esat pārliecināts, ka vēlaties izdzēst atlasītos RSS kanālus?</translation>
+        <translation>Vai tiešām dzēst atlasītās RSS barotnes?</translation>
     </message>
     <message>
         <source>New subscription...</source>
-        <translation>Pievienot kanālu...</translation>
+        <translation>Jauns abonements...</translation>
     </message>
     <message>
         <source>Download torrent</source>
-        <translation>Lejupielādēt torrentu</translation>
+        <translation>Lejupielādēt torentu</translation>
     </message>
     <message>
         <source>Edit feed URL...</source>
-        <translation>Rediģēt kanāla adresi...</translation>
+        <translation>Rediģēt barotnes URL...</translation>
     </message>
     <message>
         <source>Unable to update URL</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās atjaunināt URL</translation>
     </message>
     <message>
         <source>URL is unchanged</source>
-        <translation type="unfinished" />
+        <translation>URL nav mainīts</translation>
     </message>
     <message>
         <source>URL cannot be empty</source>
-        <translation type="unfinished" />
+        <translation>URL nevar būt tukšs</translation>
     </message>
     <message>
         <source>Open link</source>
-        <translation type="unfinished" />
+        <translation>Atvērt saiti</translation>
     </message>
     <message>
         <source>Author: </source>
-        <translation>Autors:</translation>
+        <translation>Autors: </translation>
     </message>
     <message>
         <source>Blocked opening RSS article URL. Only http:// and https:// links can be opened.</source>
-        <translation type="unfinished" />
+        <translation>Bloķēta RSS raksta URL atvēršana. Atvērt var tikai http:// un https:// saites.</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
+        <translation>Pievienot %1 torentus</translation>
     </message>
     <message>
         <source>Open shared download window</source>
-        <translation type="unfinished" />
+        <translation>Atvērt kopīgu lejupielādes logu</translation>
     </message>
     <message>
         <source>Open separate download windows</source>
-        <translation type="unfinished" />
+        <translation>Atvērt atsevišķus lejupielādes logus</translation>
     </message>
 </context>
 <context>
     <name>AutomatedRssDownloader</name>
     <message>
         <source>Download Rules</source>
-        <translation>Lejupielādes filtri</translation>
+        <translation>Lejupielādes noteikumi</translation>
     </message>
     <message>
         <source>Matching RSS Articles</source>
-        <translation>Filtra iegūtie rezultāti</translation>
+        <translation>Atbilstošie RSS raksti</translation>
     </message>
     <message>
         <source>* to match zero or more of any characters</source>
-        <translation>* lai aizstātu vairākus jebkurus simbolus</translation>
+        <translation>* — atbilst nullei vai vairāk jebkādām rakstzīmēm</translation>
     </message>
     <message>
         <source> will match all articles.</source>
-        <translation>meklēs visos ierakstos.</translation>
+        <translation> atbildīs visiem rakstiem.</translation>
     </message>
     <message>
         <source>Episode filter rules: </source>
-        <translation>Epizožu filtrs:</translation>
+        <translation>Epizožu filtra noteikumi: </translation>
     </message>
     <message>
         <source>Auto downloading of RSS torrents is disabled now! You can enable it in application settings.</source>
-        <translation>RSS automātiskais lejupielādētājs ir atslēgts! Jūs to varat ieslēgt programmas iestatījumos.</translation>
+        <translation>RSS torentu automātiskā lejupielāde pašlaik ir atspējota! To var iespējot lietotnes iestatījumos.</translation>
     </message>
     <message>
         <source>Rule Definition</source>
-        <translation>Filtra konfigurācija</translation>
+        <translation>Noteikuma definīcija</translation>
     </message>
     <message>
         <source>Save to:</source>
-        <translation>Saglabāt šeit:</translation>
+        <translation>Saglabāt vietā:</translation>
     </message>
     <message>
         <source>Use Regular Expressions</source>
-        <translation>Lietot regulāras izteiksmes (regex)</translation>
+        <translation>Izmantot regulārās izteiksmes</translation>
     </message>
     <message>
         <source>New rule name</source>
-        <translation>Jaunā filtra nosaukums</translation>
+        <translation>Jaunā noteikuma nosaukums</translation>
     </message>
     <message>
         <source>Filter must end with semicolon</source>
@@ -4705,11 +4702,11 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>? to match any single character</source>
-        <translation>? lai aizstātu vienu jebkuru simbolu</translation>
+        <translation>? — atbilst jebkurai vienai rakstzīmei</translation>
     </message>
     <message>
         <source>Matches articles based on episode filter.</source>
-        <translation>Meklē rezultātus pēc epizožu filtra.</translation>
+        <translation>Atlasa rakstus pēc epizožu filtra.</translation>
     </message>
     <message>
         <source>Assign Category:</source>
@@ -4717,43 +4714,43 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Regex mode: use Perl-compatible regular expressions</source>
-        <translation>Regex režīms: lietot Perl valodas regulārās izteiksmes</translation>
+        <translation>Regulāro izteiksmju režīms: izmantot ar Perl saderīgas regulārās izteiksmes</translation>
     </message>
     <message>
         <source>| is used as OR operator</source>
-        <translation>| tiek lietots kā  OR operators</translation>
+        <translation>| darbojas kā OR operators</translation>
     </message>
     <message>
         <source>Clear downloaded episodes</source>
-        <translation>Noņemt jau lejupielādētās epizodes</translation>
+        <translation>Notīrīt lejupielādētās epizodes</translation>
     </message>
     <message>
         <source>Whitespaces count as AND operators (all words, any order)</source>
-        <translation>Atstarpes skaitās kā AND operatori (visi vārdi, jebkurā secībā)</translation>
+        <translation>Atstarpes darbojas kā AND operatori (visi vārdi, jebkurā secībā)</translation>
     </message>
     <message>
         <source>An expression with an empty %1 clause (e.g. %2)</source>
-        <translation>Izteiksme ar tukšu klauzulu %1 (piemēram %2)</translation>
+        <translation>Izteiksme ar tukšu %1 klauzulu (piem., %2)</translation>
     </message>
     <message>
         <source>Example: </source>
-        <translation>Piemērs:</translation>
+        <translation>Piemērs: </translation>
     </message>
     <message>
         <source>Add new rule...</source>
-        <translation>Pievienot jaunu filtru...</translation>
+        <translation>Pievienot jaunu noteikumu...</translation>
     </message>
     <message>
         <source>Are you sure you want to clear the list of downloaded episodes for the selected rule?</source>
-        <translation>Vai esat pārliecināts, ka vēlaties no saraksta nodzēst jau lejupielādētās epizodes?</translation>
+        <translation>Vai tiešām notīrīt atlasītā noteikuma lejupielādēto epizožu sarakstu?</translation>
     </message>
     <message>
         <source>Must Contain:</source>
-        <translation>Iekļaut:</translation>
+        <translation>Jāsatur:</translation>
     </message>
     <message>
         <source>Infinite range: &lt;b&gt;1x25-;&lt;/b&gt; matches episodes 25 and upward of season one, and all episodes of later seasons</source>
-        <translation>Parametrs &lt;b&gt;1x25-;&lt;/b&gt; atlasīs visas turpmākās epizodes un sezonas, sākot ar 1. sezonas 25. epizodi</translation>
+        <translation>Bezgalīgs diapazons: &lt;b&gt;1x25-;&lt;/b&gt; atlasa pirmās sezonas epizodes no 25. uz priekšu un visas vēlāko sezonu epizodes</translation>
     </message>
     <message>
         <source>Save to a Different Directory</source>
@@ -4761,35 +4758,35 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Must Not Contain:</source>
-        <translation>Neiekļaut:</translation>
+        <translation>Nedrīkst saturēt:</translation>
     </message>
     <message>
         <source>Single number: &lt;b&gt;1x25;&lt;/b&gt; matches episode 25 of season one</source>
-        <translation>Parametrs &lt;b&gt;1x25;&lt;/b&gt; atlasīs tikai 1. sezonas 25. epizodi</translation>
+        <translation>Viens numurs: &lt;b&gt;1x25;&lt;/b&gt; atlasa pirmās sezonas 25. epizodi</translation>
     </message>
     <message>
         <source>Three range types for episodes are supported: </source>
-        <translation>Filtram ir atļauti 3 parametru veidi:</translation>
+        <translation>Atbalstīti trīs epizožu diapazonu veidi: </translation>
     </message>
     <message>
         <source>Are you sure you want to remove the selected download rules?</source>
-        <translation>Vai esat pārliecināts, ka vēlāties dzēst atlasītos lejupielādes filtrus?</translation>
+        <translation>Vai tiešām noņemt atlasītos lejupielādes noteikumus?</translation>
     </message>
     <message>
         <source>Use global settings</source>
-        <translation>Lietot galvenos iestatījumus</translation>
+        <translation>Izmantot globālos iestatījumus</translation>
     </message>
     <message>
         <source>Normal range: &lt;b&gt;1x25-40;&lt;/b&gt; matches episodes 25 through 40 of season one</source>
-        <translation>Parametrs &lt;b&gt;1x25-40;&lt;/b&gt; atlasīs tikai 1. sezonas epizodes, sākot no 25. līdz 40.</translation>
+        <translation>Parasts diapazons: &lt;b&gt;1x25-40;&lt;/b&gt; atlasa pirmās sezonas 25.–40. epizodi</translation>
     </message>
     <message>
         <source>Please type the new rule name</source>
-        <translation>Lūdzu ievadiet jauno filtra nosaukumu</translation>
+        <translation>Ievadiet jauno noteikuma nosaukumu</translation>
     </message>
     <message>
         <source>Rule renaming</source>
-        <translation>Filtra pārdēvēšana</translation>
+        <translation>Noteikuma pārdēvēšana</translation>
     </message>
     <message>
         <source>Always</source>
@@ -4797,19 +4794,19 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Episode number is a mandatory positive value</source>
-        <translation>Epizodes numurs nedrīkst būt 0</translation>
+        <translation>Epizodes numurs ir obligāts, un tam jābūt pozitīvam</translation>
     </message>
     <message>
         <source> will match 2, 5, 8 through 15, 30 and onward episodes of season one</source>
-        <translation>filtrs atlasīs 2., 5., 8. - 15., 30. un turpmākās pirmās sezonas epizodes</translation>
+        <translation> atlasīs pirmās sezonas 2., 5., 8.–15. un no 30. epizodes uz priekšu</translation>
     </message>
     <message>
         <source>Rule deletion confirmation</source>
-        <translation>Filtra dzēšanas apstiprināšana</translation>
+        <translation>Noteikuma dzēšanas apstiprinājums</translation>
     </message>
     <message>
         <source>Last Match: %1 days ago</source>
-        <translation>Pēdējie rezultāti: pirms %1 dienām</translation>
+        <translation>Pēdējā atbilsme: pirms %1 dienām</translation>
     </message>
     <message>
         <source>Episode Filter:</source>
@@ -4821,7 +4818,7 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Season number is a mandatory non-zero value</source>
-        <translation>Sezonas numurs nedrīkst būt 0</translation>
+        <translation>Sezonas numurs ir obligāts, un tas nedrīkst būt nulle</translation>
     </message>
     <message>
         <source>Never</source>
@@ -4829,61 +4826,61 @@ Izmantojiet ';' lai atdalītu vairākus vārdus. Varat izmantot vietturi '*'.</t
     </message>
     <message>
         <source>Apply Rule to Feeds:</source>
-        <translation>Pielāgot filtru šiem kanāliem:</translation>
+        <translation>Lietot noteikumu barotnēm:</translation>
     </message>
     <message>
         <source> days</source>
-        <translation>dienām</translation>
+        <translation> dienas</translation>
     </message>
     <message>
         <source>Use Smart Episode Filter</source>
-        <translation>Lietot Viedo Epizožu filtru</translation>
+        <translation>Izmantot viedo epizožu filtru</translation>
     </message>
     <message>
         <source>If word order is important use * instead of whitespace.</source>
-        <translation>Ja vārdu secība ir svarīga, lietojiet * simbolu.</translation>
+        <translation>Ja vārdu secība ir svarīga, atstarpes vietā izmantojiet *.</translation>
     </message>
     <message>
         <source>Please type the name of the new download rule.</source>
-        <translation>Lūdzu ievadiet jaunā filtra nosaukumu.</translation>
+        <translation>Ievadiet jaunā lejupielādes noteikuma nosaukumu.</translation>
     </message>
     <message>
         <source>Wildcard mode: you can use</source>
-        <translation>Aizstājējzīmju režīms: jūs varat lietot</translation>
+        <translation>Aizstājējzīmju režīms: var izmantot</translation>
     </message>
     <message>
         <source> will exclude all articles.</source>
-        <translation>izlaidīs visus ierakstus.</translation>
+        <translation> izslēgs visus rakstus.</translation>
     </message>
     <message>
         <source>Delete rule</source>
-        <translation>Dzēst filtru</translation>
+        <translation>Dzēst noteikumu</translation>
     </message>
     <message>
         <source>Ignore Subsequent Matches for (0 to Disable)</source>
-        <translation>Ignorēt filtra rezultātus uz (0 atslēgt)</translation>
+        <translation>Ignorēt turpmākās atbilsmes (0 — atspējot)</translation>
     </message>
     <message>
         <source>Rename rule...</source>
-        <translation>Pārdēvēt filtru...</translation>
+        <translation>Pārdēvēt noteikumu...</translation>
     </message>
     <message>
         <source>Last Match: Unknown</source>
-        <translation>Pēdējie rezultāti: nav atrasti</translation>
+        <translation>Pēdējā atbilsme: nezināma</translation>
     </message>
     <message>
         <source>Clear downloaded episodes...</source>
-        <translation>Noņemt jau lejupielādētās epizodes...</translation>
+        <translation>Notīrīt lejupielādētās epizodes...</translation>
     </message>
     <message>
         <source>Smart Episode Filter will check the episode number to prevent downloading of duplicates.
 Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also support - as a separator)</source>
-        <translation>Viedais epizožu filtrs pārbaudīs epizožu nummurus, lai novērstu duplikātu lejupielādi.
-Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā atdalitāju "." vietā varat izmantot arī "-")</translation>
+        <translation>Viedais epizožu filtrs pārbaudīs epizodes numuru, lai nelejupielādētu dublikātus.
+Atbalstītie formāti: S01E01, 1x1, 2017.12.31 un 31.12.2017 (datuma formātos par atdalītāju var izmantot arī -)</translation>
     </message>
     <message>
         <source>Torrent content layout:</source>
-        <translation>Torrenta satura izkārtojums:</translation>
+        <translation>Torenta satura izkārtojums:</translation>
     </message>
     <message>
         <source>Create subfolder</source>
@@ -4891,7 +4888,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Original</source>
-        <translation>Oriģinālais</translation>
+        <translation>Sākotnējais</translation>
     </message>
     <message>
         <source>Don't create subfolder</source>
@@ -4899,46 +4896,46 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Add Tags:</source>
-        <translation>Pievienot atzīmes:</translation>
+        <translation>Pievienot birkas:</translation>
     </message>
     <message>
         <source>Remove rule</source>
-        <translation type="unfinished" />
+        <translation>Noņemt noteikumu</translation>
     </message>
     <message>
         <source>Add rule</source>
-        <translation type="unfinished" />
+        <translation>Pievienot noteikumu</translation>
     </message>
     <message>
         <source>Add Stopped:</source>
-        <translation type="unfinished" />
+        <translation>Pievienot apturētu:</translation>
     </message>
     <message>
         <source>Rule cloning</source>
-        <translation type="unfinished" />
+        <translation>Noteikuma klonēšana</translation>
     </message>
     <message>
         <source>Clear downloaded episodes confirmation</source>
-        <translation type="unfinished" />
+        <translation>Lejupielādēto epizožu notīrīšanas apstiprinājums</translation>
     </message>
     <message>
         <source>Clone rule...</source>
-        <translation type="unfinished" />
+        <translation>Klonēt noteikumu...</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished" />
+        <translation>Eksportēt</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation>Pievienot</translation>
+        <translation>Importēt</translation>
     </message>
 </context>
 <context>
     <name>TrackerFiltersList</name>
     <message>
         <source>Remove torrents</source>
-        <translation>Dzēst torrentus</translation>
+        <translation>Noņemt torentus</translation>
     </message>
     <message>
         <source>All</source>
@@ -4950,7 +4947,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Start torrents</source>
-        <translation>Palaist torrentus</translation>
+        <translation>Sākt torentus</translation>
     </message>
     <message>
         <source>Remove tracker</source>
@@ -4958,7 +4955,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Stop torrents</source>
-        <translation>Apstādināt torrentus</translation>
+        <translation>Apturēt torentus</translation>
     </message>
     <message>
         <source>Tracker error</source>
@@ -4966,26 +4963,26 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Warning</source>
-        <translation>Uzmanību</translation>
+        <translation>Brīdinājums</translation>
     </message>
     <message>
         <source>Other error</source>
-        <translation type="unfinished" />
+        <translation>Cita kļūda</translation>
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Piespiedu kārtā sākt torentus</translation>
     </message>
 </context>
 <context>
     <name>FeedListWidget</name>
     <message>
         <source>RSS feeds</source>
-        <translation>RSS kanāli</translation>
+        <translation>RSS barotnes</translation>
     </message>
     <message>
         <source>Unread</source>
-        <translation>Neskatīti</translation>
+        <translation>Nelasīti</translation>
     </message>
 </context>
 <context>
@@ -4996,7 +4993,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Blocked</source>
-        <translation type="unfinished" />
+        <translation>Bloķēts</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -5008,7 +5005,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>showing</source>
-        <translation>parādīti</translation>
+        <translation>rāda</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -5016,7 +5013,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Select All</source>
-        <translation>Izvēlēties visus</translation>
+        <translation>Atlasīt visu</translation>
     </message>
     <message>
         <source>ID</source>
@@ -5024,7 +5021,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Log Type</source>
-        <translation type="unfinished" />
+        <translation>Žurnāla tips</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -5032,7 +5029,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Warning</source>
-        <translation>Uzmanību</translation>
+        <translation>Brīdinājums</translation>
     </message>
     <message>
         <source>Information Messages</source>
@@ -5040,15 +5037,15 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Warning Messages</source>
-        <translation>Brīdinājumu ziņojumi</translation>
+        <translation>Brīdinājumi</translation>
     </message>
     <message>
         <source>Filter logs</source>
-        <translation type="unfinished" />
+        <translation>Filtrēt žurnālus</translation>
     </message>
     <message>
         <source>Blocked IPs</source>
-        <translation>Bloķētās IP</translation>
+        <translation>Bloķētās IP adreses</translation>
     </message>
     <message>
         <source>out of</source>
@@ -5056,15 +5053,15 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Status</source>
-        <translation>Stāvoklis</translation>
+        <translation>Statuss</translation>
     </message>
     <message>
         <source>Timestamp</source>
-        <translation type="unfinished" />
+        <translation>Laikspiedols</translation>
     </message>
     <message>
         <source>Clear All</source>
-        <translation>Nodzēst visu</translation>
+        <translation>Notīrīt visu</translation>
     </message>
     <message>
         <source>Message</source>
@@ -5072,7 +5069,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Log Levels:</source>
-        <translation type="unfinished" />
+        <translation>Žurnāla līmeņi:</translation>
     </message>
     <message>
         <source>Reason</source>
@@ -5088,7 +5085,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Banned</source>
-        <translation type="unfinished" />
+        <translation>Aizliegts</translation>
     </message>
     <message>
         <source>Normal Messages</source>
@@ -5104,7 +5101,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Normal</source>
-        <translation>Normāla</translation>
+        <translation>Parasta</translation>
     </message>
     <message>
         <source>items</source>
@@ -5120,21 +5117,21 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Choose a log level...</source>
-        <translation>Atlasiet žurnāla uzskaites detalizētību…</translation>
+        <translation>Izvēlieties žurnāla līmeni...</translation>
     </message>
 </context>
 <context>
     <name>TrackersFilterWidget</name>
     <message>
         <source>Are you sure you want to remove tracker %1 from all torrents?</source>
-        <translation type="unfinished" />
+        <translation>Vai tiešām noņemt trakeri %1 no visiem torentiem?</translation>
     </message>
 </context>
 <context>
     <name>Category</name>
     <message>
         <source>Unable to edit category</source>
-        <translation>Neizdevās labot kategoriju</translation>
+        <translation>Neizdevās rediģēt kategoriju</translation>
     </message>
     <message>
         <source>OK</source>
@@ -5146,11 +5143,11 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Unable to set category</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās iestatīt kategoriju</translation>
     </message>
     <message>
         <source>Save path for incomplete torrents:</source>
-        <translation>Saglabāšanas vieta nepabeigtiem torrentiem:</translation>
+        <translation>Nepabeigto torentu saglabāšanas vieta:</translation>
     </message>
     <message>
         <source>Default</source>
@@ -5178,19 +5175,19 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Path:</source>
-        <translation>Vieta:</translation>
+        <translation>Ceļš:</translation>
     </message>
     <message>
         <source>Use another path for incomplete torrents:</source>
-        <translation>Izmantot citu vietu nepabeigtiem torrentiem:</translation>
+        <translation>Izmantot citu vietu nepabeigtiem torentiem:</translation>
     </message>
     <message>
         <source>Category does not exist</source>
-        <translation type="unfinished" />
+        <translation>Kategorija nepastāv</translation>
     </message>
     <message>
         <source>Torrent share limits</source>
-        <translation>Torrenta dalīšanas ierobežojumi</translation>
+        <translation>Torenta došanas ierobežojumi</translation>
     </message>
 </context>
 <context>
@@ -5201,7 +5198,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Manage Cookies</source>
-        <translation>Pārvaldīt Sīkfailus</translation>
+        <translation>Pārvaldīt sīkdatnes</translation>
     </message>
     <message>
         <source>Add Cookie</source>
@@ -5209,11 +5206,11 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Remove</source>
-        <translation>Dzēst</translation>
+        <translation>Noņemt</translation>
     </message>
     <message>
         <source>Expiration Date</source>
-        <translation>Derīguma termiņš</translation>
+        <translation>Derīguma beigu datums</translation>
     </message>
     <message>
         <source>Value</source>
@@ -5232,22 +5229,22 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     <name>confirmAutoTMMDialog</name>
     <message>
         <source>Enable automatic torrent management</source>
-        <translation>Ieslēgt Automātisko torrentu pārvaldību</translation>
+        <translation>Iespējot automātisku torentu pārvaldību</translation>
     </message>
     <message>
         <source>Are you sure you want to enable Automatic Torrent Management for the selected torrent(s)? They may be relocated.</source>
-        <translation>Vai esat drošs, ka vēlaties ieslēgt Automātisko torrentu pārvaldību priekš atlasītājiem torrentiem? Attiecīgi Auto uzstādījumiem, to saturs var tikt pārvietots.</translation>
+        <translation>Vai tiešām iespējot automātisku torentu pārvaldību atlasītajiem torentiem? Tos var pārvietot.</translation>
     </message>
 </context>
 <context>
     <name>confirmRecheckDialog</name>
     <message>
         <source>Are you sure you want to recheck the selected torrent(s)?</source>
-        <translation>Vai esat pārliecināts, ka vēlāties pārbaudīt izvēlētos torrentus?</translation>
+        <translation>Vai tiešām atkārtoti pārbaudīt atlasītos torentus?</translation>
     </message>
     <message>
         <source>Recheck confirmation</source>
-        <translation>Pārbaudes apstiprināšana</translation>
+        <translation>Atkārtotas pārbaudes apstiprinājums</translation>
     </message>
 </context>
 <context>
@@ -5261,7 +5258,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     <name>Login</name>
     <message>
         <source>qBittorrent WebUI</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent WebUI</translation>
     </message>
     <message>
         <source>Password</source>
@@ -5269,7 +5266,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>JavaScript Required! You must enable JavaScript for the WebUI to work properly</source>
-        <translation>Nepieciešams JavaScript! Jums ir jāieslēdz JavaScript, lai Tālvadības panelis strādātu pareizi</translation>
+        <translation>Vajadzīgs JavaScript! Lai WebUI darbotos pareizi, jāiespējo JavaScript</translation>
     </message>
     <message>
         <source>Login</source>
@@ -5277,11 +5274,11 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Server response:</source>
-        <translation type="unfinished" />
+        <translation>Servera atbilde:</translation>
     </message>
     <message>
         <source>Unable to log in, server is probably unreachable.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās pierakstīties, serveris, iespējams, nav sasniedzams.</translation>
     </message>
     <message>
         <source>Username</source>
@@ -5300,43 +5297,43 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Source</source>
-        <translation type="unfinished" />
+        <translation>Avots</translation>
     </message>
     <message>
         <source>Queued</source>
-        <translation>Ierindots</translation>
+        <translation>Rindā</translation>
     </message>
     <message>
         <source>Unable to create torrent.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās izveidot torentu.</translation>
     </message>
     <message>
         <source>Unable to export torrent file</source>
-        <translation>Neizdevās izgūt .torrent datni</translation>
+        <translation>Neizdevās eksportēt torenta datni</translation>
     </message>
     <message>
         <source>Create New Torrent</source>
-        <translation type="unfinished" />
+        <translation>Izveidot jaunu torentu</translation>
     </message>
     <message>
         <source>Comments:</source>
-        <translation>Komentārs:</translation>
+        <translation>Komentāri:</translation>
     </message>
     <message>
         <source>Download Torrent</source>
-        <translation type="unfinished" />
+        <translation>Lejupielādēt torentu</translation>
     </message>
     <message>
         <source>Status Icon</source>
-        <translation type="unfinished" />
+        <translation>Statusa ikona</translation>
     </message>
     <message>
         <source>Web seed URLs:</source>
-        <translation>Tīmekļa devēju adreses:</translation>
+        <translation>Tīmekļa devēju URL:</translation>
     </message>
     <message>
         <source>Failed</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās</translation>
     </message>
     <message>
         <source>Comment</source>
@@ -5344,7 +5341,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Finished</source>
-        <translation type="unfinished" />
+        <translation>Pabeigts</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -5352,23 +5349,23 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Error Message</source>
-        <translation type="unfinished" />
+        <translation>Kļūdas ziņojums</translation>
     </message>
     <message>
         <source>Status</source>
-        <translation>Stāvoklis</translation>
+        <translation>Statuss</translation>
     </message>
     <message>
         <source>Select file/folder to share:</source>
-        <translation type="unfinished" />
+        <translation>Atlasiet koplietojamo datni/mapi:</translation>
     </message>
     <message>
         <source>Piece Size</source>
-        <translation type="unfinished" />
+        <translation>Gabala izmērs</translation>
     </message>
     <message>
         <source>Progress</source>
-        <translation>Pabeigti</translation>
+        <translation>Progress</translation>
     </message>
     <message>
         <source>Completed On</source>
@@ -5380,51 +5377,51 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Unable to load torrent creation tasks</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās ielādēt torentu izveides uzdevumus</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>Nav zināms</translation>
+        <translation>—</translation>
     </message>
     <message>
         <source>Tracker URLs:</source>
-        <translation>Trakeru adreses:</translation>
+        <translation>Trakeru URL:</translation>
     </message>
     <message>
         <source>Are you sure you want to delete selected tasks?</source>
-        <translation type="unfinished" />
+        <translation>Vai tiešām dzēst atlasītos uzdevumus?</translation>
     </message>
     <message>
         <source>Path:</source>
-        <translation>Vieta:</translation>
+        <translation>Ceļš:</translation>
     </message>
     <message>
         <source>Create Torrent</source>
-        <translation>Izveidot torrentu</translation>
+        <translation>Izveidot torentu</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation>Automātiski</translation>
+        <translation>Automātisks</translation>
     </message>
     <message>
         <source>Started On</source>
-        <translation type="unfinished" />
+        <translation>Sākts</translation>
     </message>
     <message>
         <source>Web Seeds</source>
-        <translation type="unfinished" />
+        <translation>Tīmekļa devēji</translation>
     </message>
     <message>
         <source>Format</source>
-        <translation type="unfinished" />
+        <translation>Formāts</translation>
     </message>
     <message>
         <source>Torrent format:</source>
-        <translation>Torrenta formāts:</translation>
+        <translation>Torenta formāts:</translation>
     </message>
     <message>
         <source>Source Path</source>
-        <translation type="unfinished" />
+        <translation>Avota ceļš</translation>
     </message>
     <message>
         <source>Added On</source>
@@ -5432,11 +5429,11 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Running</source>
-        <translation type="unfinished" />
+        <translation>Darbojas</translation>
     </message>
     <message>
         <source>Torrent Creator</source>
-        <translation>Torrentu veidotājs</translation>
+        <translation>Torentu veidotājs</translation>
     </message>
     <message>
         <source>Source:</source>
@@ -5448,19 +5445,19 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Piece size:</source>
-        <translation>Daļiņas izmērs:</translation>
+        <translation>Gabala izmērs:</translation>
     </message>
     <message>
         <source>Fields</source>
-        <translation>Laukumi</translation>
+        <translation>Lauki</translation>
     </message>
     <message>
         <source>Remove Task</source>
-        <translation type="unfinished" />
+        <translation>Noņemt uzdevumu</translation>
     </message>
     <message>
         <source>Export Torrent</source>
-        <translation>Izgūt torrentu</translation>
+        <translation>Eksportēt torentu</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -5468,27 +5465,27 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Ignore dotfiles</source>
-        <translation type="unfinished" />
+        <translation>Ignorēt punktdatnes</translation>
     </message>
     <message>
         <source>Align to piece boundary for files larger than:</source>
-        <translation>Pielāgot daļiņu robežas failiem, kuri lielāki par:</translation>
+        <translation>Līdzināt pie gabala robežas datnēm, kas lielākas par:</translation>
     </message>
     <message>
         <source>Private torrent (Won't distribute on DHT network)</source>
-        <translation>Privāts torrents (netiks koplietots DHT tīklā)</translation>
+        <translation>Privāts torents (netiks izplatīts DHT tīklā)</translation>
     </message>
     <message>
         <source>Ignore Dotfiles</source>
-        <translation type="unfinished" />
+        <translation>Ignorēt punktdatnes</translation>
     </message>
     <message>
         <source>Start seeding immediately</source>
-        <translation>Sākt koplietošanu uzreiz pēc torrenta izveides</translation>
+        <translation>Sākt došanu nekavējoties</translation>
     </message>
     <message>
         <source>Optimize alignment</source>
-        <translation>Optimizēt izvietojumu</translation>
+        <translation>Optimizēt līdzināšanu</translation>
     </message>
     <message>
         <source>No</source>
@@ -5496,7 +5493,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-        <translation type="unfinished" />
+        <translation>Ja atzīmēts, datņu nosaukumi, kas sākas ar punktu „.”, netiks pievienoti izveidotajam torentam.</translation>
     </message>
 </context>
 <context>
@@ -5507,58 +5504,58 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Add torrent links</source>
-        <translation>Pievienot torrentu saites</translation>
+        <translation>Pievienot torentu saites</translation>
     </message>
     <message>
         <source>One link per line (HTTP links, Magnet links and info-hashes are supported)</source>
-        <translation>Katrā rindā pa vienai saitei (Ir atbalstītas HTTP saites, Magnētsaites un Jaucējkodi)</translation>
+        <translation>Viena saite katrā rindā (atbalstītas HTTP saites, magnētsaites un informācijas jaucējvērtības)</translation>
     </message>
     <message>
         <source>URLs</source>
-        <translation type="unfinished" />
+        <translation>URL</translation>
     </message>
     <message>
         <source>Add Torrent Links</source>
-        <translation>Pievienot torrentu saites</translation>
+        <translation>Pievienot torentu saites</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
+        <translation>Pievienot %1 torentus</translation>
     </message>
     <message>
         <source>Open separate dialog for each torrent</source>
-        <translation type="unfinished" />
+        <translation>Atvērt atsevišķu dialoglodziņu katram torentam</translation>
     </message>
     <message>
         <source>Add Torrents</source>
-        <translation type="unfinished" />
+        <translation>Pievienot torentus</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished" />
+        <translation>Turpināt</translation>
     </message>
     <message>
         <source>All torrents will use a single options dialog. Check below to configure each one separately.</source>
-        <translation type="unfinished" />
+        <translation>Visiem torentiem tiks izmantots viens opciju dialoglodziņš. Lai katru konfigurētu atsevišķi, atzīmējiet zemāk.</translation>
     </message>
 </context>
 <context>
     <name>SpeedLimit</name>
     <message>
         <source>Limit:</source>
-        <translation type="unfinished" />
+        <translation>Ierobežojums:</translation>
     </message>
     <message>
         <source>Speed limit</source>
-        <translation type="unfinished" />
+        <translation>Ātruma ierobežojums</translation>
     </message>
     <message>
         <source>Upload limit:</source>
-        <translation>Augšupielādes robeža:</translation>
+        <translation>Augšupielādes ierobežojums:</translation>
     </message>
     <message>
         <source>Download limit:</source>
-        <translation>Lejupielādes robeža:</translation>
+        <translation>Lejupielādes ierobežojums:</translation>
     </message>
     <message>
         <source>KiB/s</source>
@@ -5566,27 +5563,27 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Upload speed</source>
-        <translation type="unfinished" />
+        <translation>Augšupielādes ātrums</translation>
     </message>
     <message>
         <source>Download speed</source>
-        <translation type="unfinished" />
+        <translation>Lejupielādes ātrums</translation>
     </message>
     <message>
         <source>Speed limits</source>
-        <translation>Ātrumu ierobežojumi</translation>
+        <translation>Ātruma ierobežojumi</translation>
     </message>
     <message>
         <source>Alternative download speed</source>
-        <translation type="unfinished" />
+        <translation>Alternatīvais lejupielādes ātrums</translation>
     </message>
     <message>
         <source>Alternative upload speed</source>
-        <translation type="unfinished" />
+        <translation>Alternatīvais augšupielādes ātrums</translation>
     </message>
     <message>
         <source>Apply</source>
-        <translation>Apstiprināt</translation>
+        <translation>Lietot</translation>
     </message>
     <message>
         <source>Upload:</source>
@@ -5594,7 +5591,7 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Alternative speed limits</source>
-        <translation>Alternatīvie atļautie ātrumi</translation>
+        <translation>Alternatīvie ātruma ierobežojumi</translation>
     </message>
     <message>
         <source>Download:</source>
@@ -5602,64 +5599,64 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Failed to set speed limits</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās iestatīt ātruma ierobežojumus</translation>
     </message>
 </context>
 <context>
     <name>ListWidget</name>
     <message>
         <source>Resize All</source>
-        <translation type="unfinished" />
+        <translation>Mainīt visu platumu</translation>
     </message>
     <message>
         <source>Resize</source>
-        <translation type="unfinished" />
+        <translation>Mainīt platumu</translation>
     </message>
 </context>
 <context>
     <name>confirmRotateAPIKeyDialog</name>
     <message>
         <source>Generate an API key? This key can be used to interact with qBittorrent's API.</source>
-        <translation type="unfinished" />
+        <translation>Ģenerēt API atslēgu? Ar šo atslēgu var mijiedarboties ar qBittorrent API.</translation>
     </message>
     <message>
         <source>Delete this API key? The current key will immediately stop working.</source>
-        <translation type="unfinished" />
+        <translation>Dzēst šo API atslēgu? Pašreizējā atslēga uzreiz pārstās darboties.</translation>
     </message>
     <message>
         <source>Rotate this API key? The current key will immediately stop working and a new key will be generated.</source>
-        <translation type="unfinished" />
+        <translation>Mainīt šo API atslēgu? Pašreizējā atslēga uzreiz pārstās darboties, un tiks ģenerēta jauna atslēga.</translation>
     </message>
 </context>
 <context>
     <name>RSSCloneRule</name>
     <message>
         <source>Clone</source>
-        <translation type="unfinished" />
+        <translation>Klonēt</translation>
     </message>
     <message>
         <source>Alert</source>
-        <translation type="unfinished" />
+        <translation>Brīdinājums</translation>
     </message>
     <message>
         <source>The cloned rule will be set as disabled and the downloaded episodes history will be cleared.</source>
-        <translation type="unfinished" />
+        <translation>Klonētais noteikums tiks atspējots, un lejupielādēto epizožu vēsture tiks notīrīta.</translation>
     </message>
     <message>
         <source>The rule name is unchanged. You must type a new rule name for the clone.</source>
-        <translation type="unfinished" />
+        <translation>Noteikuma nosaukums nav mainīts. Klonam jāievada jauns noteikuma nosaukums.</translation>
     </message>
     <message>
         <source>Please type the name for the clone of the download rule.</source>
-        <translation type="unfinished" />
+        <translation>Ievadiet lejupielādes noteikuma klona nosaukumu.</translation>
     </message>
     <message>
         <source>The rule name cannot be empty.</source>
-        <translation type="unfinished" />
+        <translation>Noteikuma nosaukums nevar būt tukšs.</translation>
     </message>
     <message>
         <source>Unable to clone the selected rule.</source>
-        <translation type="unfinished" />
+        <translation>Neizdevās klonēt atlasīto noteikumu.</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -5678,55 +5675,55 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation>Ieslēgt torrentu super-augšupielādi</translation>
+        <translation>Iespējot torentam superdošanu</translation>
     </message>
     <message>
         <source>Inactive seeding time:</source>
-        <translation>Neaktīvais augšupielādes laiks:</translation>
+        <translation>Neaktīvās došanas laiks:</translation>
     </message>
     <message>
         <source>Match all the limits</source>
-        <translation type="unfinished" />
+        <translation>Atbilst visiem ierobežojumiem</translation>
     </message>
     <message>
         <source>Ratio:</source>
-        <translation>L/A Attiecība:</translation>
+        <translation>Attiecība:</translation>
     </message>
     <message>
         <source>Match any limit</source>
-        <translation type="unfinished" />
+        <translation>Atbilst jebkuram ierobežojumam</translation>
     </message>
     <message>
         <source>Remove torrent and its content</source>
-        <translation type="unfinished" />
+        <translation>Noņemt torentu un tā saturu</translation>
     </message>
     <message>
         <source>Share limit values cannot be empty or invalid.</source>
-        <translation type="unfinished" />
+        <translation>Došanas ierobežojumu vērtības nevar būt tukšas vai nederīgas.</translation>
     </message>
     <message>
         <source>Action when the limit is reached:</source>
-        <translation>Darbība, kad limits ir sasniegts:</translation>
+        <translation>Darbība, kad sasniegts ierobežojums:</translation>
     </message>
     <message>
         <source>From category (%1)</source>
-        <translation type="unfinished" />
+        <translation>No kategorijas (%1)</translation>
     </message>
     <message>
         <source>Set to</source>
-        <translation>Uzstādīt</translation>
+        <translation>Iestatīt uz</translation>
     </message>
     <message>
         <source>From category</source>
-        <translation type="unfinished" />
+        <translation>No kategorijas</translation>
     </message>
     <message>
         <source>Default (%1)</source>
-        <translation type="unfinished" />
+        <translation>Noklusējums (%1)</translation>
     </message>
     <message>
         <source>Seeding time:</source>
-        <translation>Augšupielādes laiks:</translation>
+        <translation>Došanas laiks:</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -5734,26 +5731,26 @@ Atbalsta formātus: S01E01, 1x1, 2017.12.31 un 31.12.2017 (Datumu formātos kā 
     </message>
     <message>
         <source>Stop torrent</source>
-        <translation>Apstādināt torrentu</translation>
+        <translation>Apturēt torentu</translation>
     </message>
     <message>
         <source>Mode:</source>
-        <translation type="unfinished" />
+        <translation>Režīms:</translation>
     </message>
     <message>
         <source>Remove torrent</source>
-        <translation>Dzēst torrentu</translation>
+        <translation>Noņemt torentu</translation>
     </message>
 </context>
 <context>
     <name>TorrentContent</name>
     <message>
         <source>Unavailable until all selected files are downloaded</source>
-        <translation type="unfinished" />
+        <translation>Nav pieejams, kamēr nav lejupielādētas visas atlasītās datnes</translation>
     </message>
     <message>
         <source>Not available for folders</source>
-        <translation type="unfinished" />
+        <translation>Nav pieejams mapēm</translation>
     </message>
 </context>
 </TS>

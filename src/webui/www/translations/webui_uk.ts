@@ -4370,10 +4370,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>Перекладачі</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent було збудовано з наступними бібліотеками:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Країна:</translation>
     </message>

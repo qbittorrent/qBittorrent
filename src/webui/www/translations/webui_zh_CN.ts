@@ -498,7 +498,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Are you sure you want to remove %1 from the transfer list?</source>
-        <translation>您确定要从传输列表中删除 “%1” 吗？</translation>
+        <translation>您确定要从传输列表中删除 %1 吗？</translation>
     </message>
     <message>
         <source>Unable to set Auto Torrent Management for the selected torrents.</source>
@@ -4370,10 +4370,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>译者</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent 的构建使用了以下库：</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>国籍：</translation>
     </message>
@@ -4403,7 +4399,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent 正使用下列库：</translation>
     </message>
 </context>
 <context>
@@ -5128,7 +5124,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>TrackersFilterWidget</name>
     <message>
         <source>Are you sure you want to remove tracker %1 from all torrents?</source>
-        <translation>你确定要从所有 Torrent 删除 Tracker "%1"吗？</translation>
+        <translation>你确定要从所有 Torrent 删除 Tracker %1 吗？</translation>
     </message>
 </context>
 <context>

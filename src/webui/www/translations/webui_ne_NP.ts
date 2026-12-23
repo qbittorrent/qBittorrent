@@ -4369,10 +4369,6 @@ DNS रिबाइन्डिङ आक्रमणबाट बचाउन�
         <translation>अनुवादकहरू</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent निम्नानुसारका लाइब्रेरीहरूको प्रयोगद्वारा बनाइएको हो:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>राष्ट्रियता:</translation>
     </message>

@@ -1410,7 +1410,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Always announce to all tiers:</source>
-        <translation>Заўсёды абвяшчаць ўсе трэкеры:</translation>
+        <translation>Заўсёды анансаваць на ўсе ўзроўні:</translation>
     </message>
     <message>
         <source>Embedded tracker port:</source>
@@ -2199,7 +2199,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Note: The password is saved unencrypted</source>
-        <translation>Заўвага: пароль будзе захаваны ў незашыфраваным выглядзе</translation>
+        <translation>Звярніце ўвагу. Пароль будзе захаваны ў незашыфраваным выглядзе</translation>
     </message>
     <message>
         <source>Internal hostname resolver cache expiry interval</source>
@@ -2303,7 +2303,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>It appends the text to the window title to help distinguish qBittorrent instances</source>
-        <translation>Дадае тэкст да загалоўка акна, каб было лягчэй адрозніваць асобнікі qBittorrent</translation>
+        <translation>Дадае тэкст да загалоўка акна, каб было лягчэй адрозніваць экзэмпляры qBittorrent</translation>
     </message>
     <message>
         <source>(last choice if no other option)</source>
@@ -2331,7 +2331,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>The WebUI username must not contain a colon.</source>
-        <translation>Імя карыстальніка вэб-інтэрфейсу не павінна змяшчаць двукос'я.</translation>
+        <translation>Імя карыстальніка вэб-інтэрфейсу не павінна змяшчаць двукроп'е.</translation>
     </message>
     <message>
         <source>Localization</source>
@@ -2363,7 +2363,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Separate multiple emails with a semicolon.</source>
-        <translation>Аддзяляйце некалькі лістоў кропкай з коскай.</translation>
+        <translation>Раздзяляйце некалькі лістоў кропкай з коскай.</translation>
     </message>
     <message>
         <source>Allow multiple connections from the same Peer ID:</source>
@@ -2399,7 +2399,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Note: b@y.com &amp; c@z.com will both see each other's email addresses, whereas a@x.com will not see them nor be seen.</source>
-        <translation>Заўвага: b@y.com і c@z.com убачаць адрасы адзін аднаго, а a@x.com іх не ўбачыць і сам не будзе бачны.</translation>
+        <translation>Звярніце ўвагу. Уладальнікі b@y.com і c@z.com убачаць адрасы адзін аднаго, а a@x.com іх не ўбачыць і сам не будзе бачны.</translation>
     </message>
     <message>
         <source>Display torrent content and some options</source>
@@ -2407,7 +2407,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Separate multiple email addresses within each email with a comma.</source>
-        <translation>Аддзяляйце некалькі адрасаў унутры кожнага ліста коскай.</translation>
+        <translation>Раздзяляйце некалькі адрасоў унутры кожнага ліста коскай.</translation>
     </message>
     <message>
         <source>Provide the recipient email address or addresses.</source>
@@ -2451,7 +2451,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>To manually specify the server port, add a colon and then the port number to the end.</source>
-        <translation>Каб уручную пазначыць порт сервера, дадайце ў канец двукос'е і нумар порта.</translation>
+        <translation>Каб уручную пазначыць порт сервера, дадайце ў канец двукроп'е і нумар порта.</translation>
     </message>
     <message>
         <source>Remove backup when removing torrent</source>
@@ -2475,7 +2475,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>a@x.com;b@y.com,c@z.com - send two emails: the first to just a@x.com, the second to both b@y.com and c@z.com</source>
-        <translation>a@x.com;b@y.com,c@z.com — адправіць два лісты: першы толькі да a@x.com, другі да абодвух b@y.com і c@z.com</translation>
+        <translation>a@x.com;b@y.com,c@z.com — адправіць два лісты: першы толькі на a@x.com, другі на b@y.com і на c@z.com</translation>
     </message>
     <message>
         <source>Confirm removal of tracker from all torrents:</source>
@@ -3495,7 +3495,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Tier:</source>
-        <translation>Ровень</translation>
+        <translation>Узровень:</translation>
     </message>
     <message>
         <source>Tracker error</source>
@@ -4371,10 +4371,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>Перакладчыкі</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent сабраны з выкарыстаннем наступных бібліятэк:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Краіна:</translation>
     </message>
@@ -5022,7 +5018,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>ID</source>
-        <translation>Ідэнтыфікатар</translation>
+        <translation>ID</translation>
     </message>
     <message>
         <source>Log Type</source>
@@ -5136,7 +5132,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     <name>Category</name>
     <message>
         <source>Unable to edit category</source>
-        <translation>Не атрымалася змяніць катэгорыю</translation>
+        <translation>Не ўдалося змяніць катэгорыю</translation>
     </message>
     <message>
         <source>OK</source>
@@ -5144,7 +5140,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Unable to create category</source>
-        <translation>Не атрымалася стварыць катэгорыю</translation>
+        <translation>Не ўдалося стварыць катэгорыю</translation>
     </message>
     <message>
         <source>Unable to set category</source>
@@ -5641,7 +5637,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Alert</source>
-        <translation>Абвестка</translation>
+        <translation>Папярэджанне</translation>
     </message>
     <message>
         <source>The cloned rule will be set as disabled and the downloaded episodes history will be cleared.</source>

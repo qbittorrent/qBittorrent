@@ -2402,7 +2402,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Display torrent content and some options</source>
-        <translation>Отображать содержимое торрента и дополнительные настройки</translation>
+        <translation>Отображать содержимое торрента и дополнительные настройки</translation>
     </message>
     <message>
         <source>Separate multiple email addresses within each email with a comma.</source>
@@ -4370,10 +4370,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>Перевод</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">Эта сборка qBittorrent использует следующие библиотеки:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Страна:</translation>
     </message>
@@ -4403,7 +4399,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent использует следующие библиотеки:</translation>
     </message>
 </context>
 <context>

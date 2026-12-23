@@ -4370,10 +4370,6 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         <translation>Tradutores</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">O qBittorrent foi construído com as seguintes bibliotecas:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nacionalidade:</translation>
     </message>

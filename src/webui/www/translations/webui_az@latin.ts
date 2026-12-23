@@ -4369,10 +4369,6 @@ serveri tərəfindən istifadə olunan domen adını göstərməlisiniz.
         <translation>Tərcüməçilər</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent aşağıdakı kitabxanalar ilə hazılandı:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Milliyət:</translation>
     </message>

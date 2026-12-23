@@ -4370,10 +4370,6 @@ Sử dụng ';' để chia nhiều mục nhập. Có thể sử dụng ký tự 
         <translation>Người dịch</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent được xây dựng với các thư viện sau:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Quốc tịch:</translation>
     </message>
@@ -4403,7 +4399,7 @@ Sử dụng ';' để chia nhiều mục nhập. Có thể sử dụng ký tự 
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent sử dụng các thư viện sau:</translation>
     </message>
 </context>
 <context>

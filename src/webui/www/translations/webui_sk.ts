@@ -4370,10 +4370,6 @@ Použite ';' pre oddelenie viacerých položiek. Môžete použiť masku '*'.</t
         <translation>Prekladatelia</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent bol vytvorený s následujúcimi knižnicami:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Národonosť:</translation>
     </message>

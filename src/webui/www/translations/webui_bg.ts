@@ -197,7 +197,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Seed mode</source>
-        <translation type="unfinished" />
+        <translation>Режим на сийдване:</translation>
     </message>
     <message>
         <source>Download</source>
@@ -2049,7 +2049,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Delete files permanently</source>
-        <translation type="unfinished" />
+        <translation>Изтрий файловете перманентно</translation>
     </message>
     <message>
         <source>Auto</source>
@@ -2125,7 +2125,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Move files to trash (if possible)</source>
-        <translation type="unfinished" />
+        <translation>Премести файловете в кошчето (ако е възможно)</translation>
     </message>
     <message>
         <source>Stop torrent</source>
@@ -2249,7 +2249,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Differentiated Services Code Point (DSCP) for connections to peers</source>
-        <translation type="unfinished" />
+        <translation>Код на диференцирани услуги (DSCP) за връзки с партньори</translation>
     </message>
     <message>
         <source>no encryption used when sending emails</source>
@@ -2297,7 +2297,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>It appends the text to the window title to help distinguish qBittorrent instances</source>
-        <translation type="unfinished" />
+        <translation>Той добавя текста към заглавието на прозореца, за да улесни разграничаването на различните инстанции на qBittorrent</translation>
     </message>
     <message>
         <source>(last choice if no other option)</source>
@@ -4363,10 +4363,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     <message>
         <source>Translators</source>
         <translation>Преводачи</translation>
-    </message>
-    <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">За qBittorrent са ползвани следните библиотеки:</translation>
     </message>
     <message>
         <source>Nationality:</source>

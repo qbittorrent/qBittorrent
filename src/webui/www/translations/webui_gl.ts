@@ -4369,10 +4369,6 @@ Usar «;» para dividir entradas múltiples. Pode usar o comodín «*».</transl
         <translation>Tradutores</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent construiuse coas seguintes bibliotecas:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nacionalidade:</translation>
     </message>

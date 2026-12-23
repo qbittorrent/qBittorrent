@@ -4370,10 +4370,6 @@ Gebruik ';' om meerdere items te splitsen. Jokerteken '*' kan gebruikt worden.</
         <translation>Vertalers</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent werd gebouwd met de volgende bibliotheken:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nationaliteit:</translation>
     </message>
@@ -4403,7 +4399,7 @@ Gebruik ';' om meerdere items te splitsen. Jokerteken '*' kan gebruikt worden.</
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent maakt gebruik van de volgende bibliotheken:</translation>
     </message>
 </context>
 <context>

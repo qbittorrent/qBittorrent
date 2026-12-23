@@ -4369,10 +4369,6 @@ Erabili ';' sarrera ugari banantzeko. '*' ordez-hizkia erabili daiteke.</transla
         <translation>Itzultzaileak</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent hurrengo liburutegiekin eraiki da:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Herritartasuna:</translation>
     </message>

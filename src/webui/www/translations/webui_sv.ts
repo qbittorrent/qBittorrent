@@ -48,11 +48,11 @@
     </message>
     <message>
         <source>Metadata received</source>
-        <translation>Mottagna metadata</translation>
+        <translation>Metadata har tagits emot</translation>
     </message>
     <message>
         <source>Files checked</source>
-        <translation>Kontrollerade filer</translation>
+        <translation>Filerna har kontrollerats</translation>
     </message>
     <message>
         <source>Stop condition:</source>
@@ -68,7 +68,7 @@
     </message>
     <message>
         <source>Download in sequential order</source>
-        <translation>Hämta i sekventiell ordning</translation>
+        <translation>Hämta delarna i turordning</translation>
     </message>
     <message>
         <source>Save at</source>
@@ -116,7 +116,7 @@
     </message>
     <message>
         <source>Save files to location:</source>
-        <translation>Spara filer till platsen:</translation>
+        <translation>Spara filerna här:</translation>
     </message>
     <message>
         <source>Set as default category</source>
@@ -132,7 +132,7 @@
     </message>
     <message>
         <source>Use another path for incomplete torrent</source>
-        <translation>Använd en annan sökväg för ofullständig torrent</translation>
+        <translation>Använd en annan sökväg tills torrenten har hämtats färdigt</translation>
     </message>
     <message>
         <source>Date:</source>
@@ -194,7 +194,7 @@
         <source>If set, qBittorrent will assume that all files are present for this torrent and that they all match the hashes in the torrent file. The use case for this mode is if a torrent is created and seeded, or if the user already knows that all the files are complete, this is a way to perform only basic file checks and skip initial hash checks.
 The piece hash will be checked when it is requested for the first time by a peer. If a hash check fails, all files in this torrent will be rechecked.</source>
         <translation>Om detta är aktiverat antar qBittorrent att alla filer för torrenten finns och att deras hashvärden stämmer överens med dem i torrentfilen. Läget kan användas när en torrent skapas och distribueras, eller när användaren redan vet att alla filer är fullständiga. Då utförs endast grundläggande filkontroller och de inledande hashkontrollerna hoppas över.
-Varje datadels hashvärde kontrolleras när en jämlike begär delen för första gången. Om en hashkontroll misslyckas kontrolleras alla filer i torrenten på nytt.</translation>
+Varje datadels hashvärde kontrolleras när en motpart begär delen för första gången. Om en hashkontroll misslyckas kontrolleras alla filer i torrenten på nytt.</translation>
     </message>
     <message>
         <source>Seed mode</source>
@@ -264,7 +264,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation>Tvinga start av torrenter</translation>
+        <translation>Tvångsstarta torrenter</translation>
     </message>
 </context>
 <context>
@@ -275,43 +275,43 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Global upload rate limit must be greater than 0 or disabled.</source>
-        <translation>Global gräns för sändningshastighet måste vara större än 0 eller inaktiverad.</translation>
+        <translation>Den globala gränsen för sändningshastighet måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Global download rate limit must be greater than 0 or disabled.</source>
-        <translation>Global hämtningshastighetsgräns måste vara större än 0 eller inaktiverad.</translation>
+        <translation>Den globala gränsen för hämtningshastighet måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Alternative upload rate limit must be greater than 0 or disabled.</source>
-        <translation>Alternativ gräns för sändningshastighet måste vara större än 0 eller inaktiverad.</translation>
+        <translation>Den alternativa gränsen för sändningshastighet måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Alternative download rate limit must be greater than 0 or disabled.</source>
-        <translation>Alternativ hämtningshastighetsgräns måste vara större än 0 eller inaktiverad.</translation>
+        <translation>Den alternativa gränsen för hämtningshastighet måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Maximum active downloads must be greater than -1.</source>
-        <translation>Högst antal aktiva hämtningar måste vara större än -1.</translation>
+        <translation>Det högsta antalet aktiva hämtningar måste vara större än -1.</translation>
     </message>
     <message>
         <source>Maximum active uploads must be greater than -1.</source>
-        <translation>Högst antal aktiva sändningar måste vara större än -1.</translation>
+        <translation>Det högsta antalet aktiva sändningar måste vara större än -1.</translation>
     </message>
     <message>
         <source>Maximum active torrents must be greater than -1.</source>
-        <translation>Högst antal aktiva torrenter måste vara större än -1.</translation>
+        <translation>Det högsta antalet aktiva torrenter måste vara större än -1.</translation>
     </message>
     <message>
         <source>Maximum number of connections limit must be greater than 0 or disabled.</source>
-        <translation>Högst antal anslutningar måste vara större än 0 eller inaktiverat.</translation>
+        <translation>Gränsen för antalet anslutningar måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Maximum number of connections per torrent limit must be greater than 0 or disabled.</source>
-        <translation>Högst antal anslutningar per torrent måste vara större än 0 eller inaktiverat.</translation>
+        <translation>Gränsen för antalet anslutningar per torrent måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Maximum number of upload slots per torrent limit must be greater than 0 or disabled.</source>
-        <translation>Högst antal sändningsplatser per torrent måste vara större än 0 eller inaktiverat.</translation>
+        <translation>Gränsen för antalet sändningsplatser per torrent måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -386,7 +386,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Global number of upload slots limit must be greater than 0 or disabled.</source>
-        <translation>Det globala högsta antalet sändningsplatser måste vara större än 0 eller gränsen vara inaktiverad.</translation>
+        <translation>Den globala gränsen för antalet sändningsplatser måste vara större än 0 eller vara avstängd.</translation>
     </message>
     <message>
         <source>Invalid category name:\nPlease do not use any special characters in the category name.</source>
@@ -410,7 +410,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Saving Management</source>
-        <translation>Sparhantering</translation>
+        <translation>Hantering av lagring</translation>
     </message>
     <message>
         <source>Download rate threshold must be greater than 0.</source>
@@ -422,11 +422,11 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Register to handle magnet links...</source>
-        <translation>Registrera för att hantera magnetlänkar...</translation>
+        <translation>Registrera qBittorrent som hanterare av magnetlänkar...</translation>
     </message>
     <message>
         <source>Unable to add peers. Please ensure you are adhering to the IP:port format.</source>
-        <translation>Det går inte att lägga till jämlikar. Se till att du följer formatet IP:port.</translation>
+        <translation>Det går inte att lägga till motparter. Se till att du följer formatet IP:port.</translation>
     </message>
     <message>
         <source>Name cannot be empty</source>
@@ -458,7 +458,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>%1 has been shutdown</source>
-        <translation>%1 har stängts</translation>
+        <translation>%1 har avslutats</translation>
     </message>
     <message>
         <source>JavaScript Required! You must enable JavaScript for the WebUI to work properly</source>
@@ -466,11 +466,11 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>External IP: N/A</source>
-        <translation>Extern IP: inte tillgängligt</translation>
+        <translation>Extern IP-adress: inte tillgänglig</translation>
     </message>
     <message>
         <source>Reverse proxy setup examples</source>
-        <translation>Exempel på omvänd proxyinställning</translation>
+        <translation>Exempel på konfiguration av en omvänd proxyserver</translation>
     </message>
     <message>
         <source>Remember choice</source>
@@ -490,7 +490,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>External IP: %1%2</source>
-        <translation>Extern IP: %1%2</translation>
+        <translation>Extern IP-adress: %1%2</translation>
     </message>
     <message>
         <source>Edit web seed</source>
@@ -538,7 +538,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Seeding time limit must not have a negative value.</source>
-        <translation>Gräns för distributionstid får inte ha ett negativt värde.</translation>
+        <translation>Gränsen för distributionstid får inte vara negativ.</translation>
     </message>
     <message>
         <source>Share ratio limit must not have a negative value.</source>
@@ -546,7 +546,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Peer turnover interval must be greater than or equal to 0.</source>
-        <translation>Frånkopplingsintervallet vid byte av jämlikar måste vara större än eller lika med 0.</translation>
+        <translation>Frånkopplingsintervallet vid byte av motparter måste vara större än eller lika med 0.</translation>
     </message>
     <message>
         <source>Unable to parse response.</source>
@@ -558,7 +558,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Peer turnover must be between 0 and 100.</source>
-        <translation>Procentandelen som kopplas från vid byte av jämlikar måste vara mellan 0 och 100.</translation>
+        <translation>Procentandelen som kopplas från vid byte av motparter måste vara mellan 0 och 100.</translation>
     </message>
     <message>
         <source>Outstanding memory when checking torrents must be greater than 0 and less than 1024.</source>
@@ -566,15 +566,15 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Unable to load program preferences, qBittorrent is probably unreachable.</source>
-        <translation>Det gick inte att läsa in programinställningarna, qBittorrent går förmodligen inte att nå.</translation>
+        <translation>Det gick inte att läsa in programinställningarna. Det går förmodligen inte att nå qBittorrent.</translation>
     </message>
     <message>
         <source>Peer turnover cutoff must be between 0 and 100.</source>
-        <translation>Tröskeln i procent för byte av jämlikar måste vara mellan 0 och 100.</translation>
+        <translation>Tröskeln i procent för byte av motparter måste vara mellan 0 och 100.</translation>
     </message>
     <message>
         <source>Peer DSCP must be between 0 and 255.</source>
-        <translation>DSCP för jämlikar måste vara mellan 0 och 255.</translation>
+        <translation>DSCP för motparter måste vara mellan 0 och 255.</translation>
     </message>
     <message>
         <source>Unable to add torrents.</source>
@@ -582,7 +582,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Unable to save preferences, qBittorrent is probably unreachable.</source>
-        <translation>Det gick inte att spara inställningarna, qBittorrent är förmodligen inte nåbart.</translation>
+        <translation>Det gick inte att spara inställningarna. Det går förmodligen inte att nå qBittorrent.</translation>
     </message>
     <message>
         <source>Error:</source>
@@ -598,7 +598,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Unable to force start torrents.</source>
-        <translation>Det gick inte att tvinga start av torrenter.</translation>
+        <translation>Det gick inte att tvångsstarta torrenterna.</translation>
     </message>
     <message>
         <source>Invalid path to Python executable. Path contains unnecessary leading and trailing quotes.</source>
@@ -621,7 +621,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>File</source>
-        <translation>Fil</translation>
+        <translation>Arkiv</translation>
     </message>
     <message>
         <source>Help</source>
@@ -693,7 +693,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Filter torrent list...</source>
-        <translation>Filtrera torrentlista...</translation>
+        <translation>Filtrera torrentlistan...</translation>
     </message>
     <message>
         <source>Search</source>
@@ -781,7 +781,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Filters Sidebar</source>
-        <translation>Filtersidofält</translation>
+        <translation>Sidofält för filter</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -857,7 +857,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Filter feed items...</source>
-        <translation>Filtrera flödesobjekt...</translation>
+        <translation>Filtrera flödesposter...</translation>
     </message>
     <message>
         <source>Info Hash v1</source>
@@ -968,7 +968,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Bypass authentication for clients in whitelisted IP subnets</source>
-        <translation>Kringgå autentisering för klienter i vitlistade IP-delnät</translation>
+        <translation>Hoppa över autentisering för klienter i tillåtna IP-delnät</translation>
     </message>
     <message>
         <source>Update my dynamic domain name</source>
@@ -980,7 +980,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Append .!qB extension to incomplete files</source>
-        <translation>Lägg till ändelsen .!qB till ofullständiga filer</translation>
+        <translation>Lägg till filändelsen .!qB på ofullständiga filer</translation>
     </message>
     <message>
         <source>Automatically add torrents from:</source>
@@ -1016,7 +1016,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Use UPnP / NAT-PMP port forwarding from my router</source>
-        <translation>Använd UPnP / NAT-PMP-portvidarebefordran från min router</translation>
+        <translation>Använd UPnP/NAT-PMP för portvidarebefordran i routern</translation>
     </message>
     <message>
         <source>Connections Limits</source>
@@ -1024,19 +1024,19 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Maximum number of connections per torrent:</source>
-        <translation>Högst antal anslutningar per torrent:</translation>
+        <translation>Högsta antal anslutningar per torrent:</translation>
     </message>
     <message>
         <source>Global maximum number of connections:</source>
-        <translation>Högst antal anslutningar globalt:</translation>
+        <translation>Högsta antal anslutningar totalt:</translation>
     </message>
     <message>
         <source>Maximum number of upload slots per torrent:</source>
-        <translation>Högst antal sändningsplatser per torrent:</translation>
+        <translation>Högsta antal sändningsplatser per torrent:</translation>
     </message>
     <message>
         <source>Global maximum number of upload slots:</source>
-        <translation>Högst antal sändningsplatser globalt:</translation>
+        <translation>Högsta antal sändningsplatser totalt:</translation>
     </message>
     <message>
         <source>Proxy Server</source>
@@ -1068,15 +1068,15 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Use proxy for peer connections</source>
-        <translation>Använd proxy för jämlikeanslutningar</translation>
+        <translation>Använd proxy för anslutningar till motparter</translation>
     </message>
     <message>
         <source>Filter path (.dat, .p2p, .p2b):</source>
-        <translation>Filtersökväg (.dat, .p2p, .p2b):</translation>
+        <translation>Sökväg till filterfilen (.dat, .p2p, .p2b):</translation>
     </message>
     <message>
         <source>Manually banned IP addresses...</source>
-        <translation>Manuellt förbjudna IP-adresser...</translation>
+        <translation>Manuellt spärrade IP-adresser...</translation>
     </message>
     <message>
         <source>Apply to trackers</source>
@@ -1134,7 +1134,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Apply rate limit to µTP protocol</source>
-        <translation>Tillämpa hastighetsgräns för µTP-protokoll</translation>
+        <translation>Tillämpa hastighetsgränsen på µTP-trafik</translation>
     </message>
     <message>
         <source>Privacy</source>
@@ -1142,15 +1142,15 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Enable DHT (decentralized network) to find more peers</source>
-        <translation>Aktivera DHT (decentraliserat nätverk) för att hitta fler jämlikar</translation>
+        <translation>Aktivera DHT (decentraliserat nätverk) för att hitta fler motparter</translation>
     </message>
     <message>
         <source>Enable Peer Exchange (PeX) to find more peers</source>
-        <translation>Aktivera jämlikeutbyte (PeX) för att hitta fler jämlikar</translation>
+        <translation>Aktivera utbyte av motparter (PeX) för att hitta fler motparter</translation>
     </message>
     <message>
         <source>Enable Local Peer Discovery to find more peers</source>
-        <translation>Aktivera upptäckt av lokala jämlikar för att hitta fler jämlikar</translation>
+        <translation>Aktivera upptäckt av lokala motparter för att hitta fler motparter</translation>
     </message>
     <message>
         <source>Encryption mode:</source>
@@ -1170,15 +1170,15 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Maximum active downloads:</source>
-        <translation>Högst antal aktiva hämtningar:</translation>
+        <translation>Högsta antal aktiva hämtningar:</translation>
     </message>
     <message>
         <source>Maximum active uploads:</source>
-        <translation>Högst antal aktiva sändningar:</translation>
+        <translation>Högsta antal aktiva sändningar:</translation>
     </message>
     <message>
         <source>Maximum active torrents:</source>
-        <translation>Högst antal aktiva torrenter:</translation>
+        <translation>Högsta antal aktiva torrenter:</translation>
     </message>
     <message>
         <source>Do not count slow torrents in these limits</source>
@@ -1306,7 +1306,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Apply rate limit to peers on LAN</source>
-        <translation>Tillämpa hastighetsgräns för LAN-jämlikar</translation>
+        <translation>Tillämpa hastighetsgränsen på motparter i det lokala nätverket</translation>
     </message>
     <message>
         <source>0 means unlimited</source>
@@ -1374,11 +1374,11 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Socket backlog size:</source>
-        <translation>Storlek på socket-kön:</translation>
+        <translation>Köstorlek för väntande anslutningar:</translation>
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation>Aktivera superdistribution för torrent</translation>
+        <translation>Aktivera superdistribution för torrenten</translation>
     </message>
     <message>
         <source>Prefer TCP</source>
@@ -1402,7 +1402,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>File pool size:</source>
-        <translation>Filpoolstorlek:</translation>
+        <translation>Filpoolens storlek:</translation>
     </message>
     <message>
         <source>Any interface</source>
@@ -1422,7 +1422,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Remove torrent and its files</source>
-        <translation>Ta bort torrent och dess filer</translation>
+        <translation>Ta bort torrenten och dess filer</translation>
     </message>
     <message>
         <source>qBittorrent Section</source>
@@ -1446,7 +1446,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Send upload piece suggestions:</source>
-        <translation>Skicka förslag på sändningsdelar:</translation>
+        <translation>Föreslå vilka delar motparter kan begära:</translation>
     </message>
     <message>
         <source>Enable embedded tracker:</source>
@@ -1458,7 +1458,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Asynchronous I/O threads:</source>
-        <translation>Asynkrona in/ut-trådar:</translation>
+        <translation>Trådar för asynkron I/O:</translation>
     </message>
     <message>
         <source>Send buffer watermark:</source>
@@ -1466,7 +1466,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Peer proportional (throttles TCP)</source>
-        <translation>Proportionellt mot antalet jämlikar (stryper TCP)</translation>
+        <translation>Proportionellt mot antalet motparter (stryper TCP)</translation>
     </message>
     <message>
         <source>Fixed slots</source>
@@ -1494,7 +1494,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Round-robin</source>
-        <translation>Round Robin</translation>
+        <translation>Turordning</translation>
     </message>
     <message>
         <source>Upload slots behavior:</source>
@@ -1522,15 +1522,15 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Resolve peer countries:</source>
-        <translation>Slå upp jämlikarnas länder:</translation>
+        <translation>Slå upp motparternas länder:</translation>
     </message>
     <message>
         <source>ban for:</source>
-        <translation>förbjud i:</translation>
+        <translation>Spärrtid:</translation>
     </message>
     <message>
         <source>Ban client after consecutive failures:</source>
-        <translation>Förbjud klient efter upprepade misslyckanden:</translation>
+        <translation>Antal misslyckade inloggningsförsök i rad innan klienten spärras:</translation>
     </message>
     <message>
         <source>Header: value pairs, one per line</source>
@@ -1550,7 +1550,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Peer turnover threshold percentage:</source>
-        <translation>Tröskel i procent för byte av jämlikar:</translation>
+        <translation>Tröskel i procent för byte av motparter:</translation>
     </message>
     <message>
         <source>RSS Torrent Auto Downloader</source>
@@ -1582,11 +1582,11 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Peer turnover disconnect percentage:</source>
-        <translation>Procentandel som kopplas från vid byte av jämlikar:</translation>
+        <translation>Procentandel som kopplas från vid byte av motparter:</translation>
     </message>
     <message>
         <source>Maximum number of articles per feed:</source>
-        <translation>Högst antal artiklar per flöde:</translation>
+        <translation>Högsta antal artiklar per flöde:</translation>
     </message>
     <message>
         <source> min</source>
@@ -1594,7 +1594,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Peer turnover disconnect interval:</source>
-        <translation>Frånkopplingsintervall vid byte av jämlikar:</translation>
+        <translation>Frånkopplingsintervall vid byte av motparter:</translation>
     </message>
     <message>
         <source>Optional IP address to bind to:</source>
@@ -1602,7 +1602,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Disallow connection to peers on privileged ports:</source>
-        <translation>Tillåt inte anslutning till jämlikar på privilegierade portar:</translation>
+        <translation>Tillåt inte anslutning till motparter på privilegierade portar:</translation>
     </message>
     <message>
         <source>Enable auto downloading of RSS torrents</source>
@@ -1618,7 +1618,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Peer connection protocol:</source>
-        <translation>Jämlikeanslutningsprotokoll:</translation>
+        <translation>Protokoll för anslutningar till motparter:</translation>
     </message>
     <message>
         <source>Torrent content layout:</source>
@@ -1670,7 +1670,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>IP address reported to trackers (requires restart):</source>
-        <translation>IP-adress rapporterad till spårare (kräver omstart):</translation>
+        <translation>IP-adress som rapporteras till spårare (kräver omstart):</translation>
     </message>
     <message>
         <source>Set to 0 to let your system pick an unused port</source>
@@ -1682,7 +1682,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Disk queue size:</source>
-        <translation>Diskköstorlek:</translation>
+        <translation>Diskköns storlek:</translation>
     </message>
     <message>
         <source>Log performance warnings</source>
@@ -1690,11 +1690,11 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Maximum outstanding requests to a single peer:</source>
-        <translation>Högst antal utestående förfrågningar till en enskild jämlike:</translation>
+        <translation>Högsta antal utestående förfrågningar till en enskild motpart:</translation>
     </message>
     <message>
         <source>Max active checking torrents:</source>
-        <translation>Max aktiva torrentkontroller:</translation>
+        <translation>Högsta antal samtidiga torrentkontroller:</translation>
     </message>
     <message>
         <source>Memory mapped files</source>
@@ -1710,7 +1710,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>It controls the internal state update interval which in turn will affect UI updates</source>
-        <translation>Den styr det interna tillståndsuppdateringsintervallet som i sin tur kommer att påverka användargränssnittsuppdateringar</translation>
+        <translation>Styr hur ofta det interna tillståndet uppdateras, vilket i sin tur påverkar hur ofta användargränssnittet uppdateras</translation>
     </message>
     <message>
         <source>Disk IO read mode:</source>
@@ -1730,7 +1730,7 @@ Varje datadels hashvärde kontrolleras när en jämlike begär delen för först
     </message>
     <message>
         <source>Max concurrent HTTP announces:</source>
-        <translation>Högst antal samtidiga HTTP-annonseringar:</translation>
+        <translation>Högsta antal samtidiga HTTP-annonseringar:</translation>
     </message>
     <message>
         <source>Enable OS cache</source>
@@ -1758,11 +1758,11 @@ In order to defend against DNS rebinding attack,
 you should put in domain names used by WebUI server.
 
 Use ';' to split multiple entries. Can use wildcard '*'.</source>
-        <translation>Vitlista för filtrering av värden i HTTP-headern Host.
-För att skydda mot DNS-återbindningsattacker bör du ange
-domännamnen som används av webbgränssnittets server.
+        <translation>Tillåtna värden för HTTP-headern Host.
+Ange domännamnen som webbgränssnittets server använder
+för att skydda mot DNS-återbindningsattacker.
 
-Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan användas.</translation>
+Avgränsa flera poster med semikolon (”;”). Jokertecknet ”*” kan användas.</translation>
     </message>
     <message>
         <source>HTTPS certificate should not be empty</source>
@@ -1782,7 +1782,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Files checked</source>
-        <translation>Kontrollerade filer</translation>
+        <translation>Filerna har kontrollerats</translation>
     </message>
     <message>
         <source>Enable port forwarding for embedded tracker:</source>
@@ -1790,15 +1790,15 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>If checked, hostname lookups are done via the proxy.</source>
-        <translation>Om markerat görs värdnamnsuppslag via proxyn.</translation>
+        <translation>När alternativet är aktiverat görs uppslag av värdnamn via proxyservern.</translation>
     </message>
     <message>
         <source>Metadata received</source>
-        <translation>Mottagna metadata</translation>
+        <translation>Metadata har tagits emot</translation>
     </message>
     <message>
         <source>Torrent stop condition:</source>
-        <translation>Torrentstoppvillkor:</translation>
+        <translation>Stoppvillkor för torrenten:</translation>
     </message>
     <message>
         <source>None</source>
@@ -1838,7 +1838,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Use proxy for BitTorrent purposes</source>
-        <translation>Använd proxy för BitTorrent-ändamål</translation>
+        <translation>Använd proxy för BitTorrent-trafik</translation>
     </message>
     <message>
         <source>years</source>
@@ -1858,11 +1858,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Use proxy for general purposes</source>
-        <translation>Använd proxy för allmänna ändamål</translation>
+        <translation>Använd proxy för övrig trafik</translation>
     </message>
     <message>
         <source>Use proxy for RSS purposes</source>
-        <translation>Använd proxy för RSS-ändamål</translation>
+        <translation>Använd proxy för RSS</translation>
     </message>
     <message>
         <source>Socket send buffer size [0: system default]:</source>
@@ -1882,7 +1882,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Stop tracker timeout [0: disabled]:</source>
-        <translation>Stopptidsgräns för spårare [0: inaktiverat]:</translation>
+        <translation>Tidsgräns för stoppmeddelanden till spårare [0: inaktiverat]:</translation>
     </message>
     <message>
         <source>Outgoing ports (Min) [0: disabled]:</source>
@@ -1902,7 +1902,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>When total seeding time reaches</source>
-        <translation>När totala distributionstiden når</translation>
+        <translation>När den totala distributionstiden når</translation>
     </message>
     <message>
         <source>(None)</source>
@@ -1918,11 +1918,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Perform hostname lookup via proxy</source>
-        <translation>Utför värdnamnsuppslagning via proxy</translation>
+        <translation>Slå upp värdnamn via proxyservern</translation>
     </message>
     <message>
         <source>If &amp;quot;mixed mode&amp;quot; is enabled, I2P torrents are allowed to also get peers from other sources than the tracker, and connect to regular IPs, not providing any anonymization. This may be useful if the user is not interested in the anonymization of I2P, but still wants to be able to connect to I2P peers.</source>
-        <translation>Om &amp;quot;blandat läge&amp;quot; är aktiverat, tillåts I2P-torrenter att även få jämlikar från andra källor än spåraren och ansluta till vanliga IP-adresser, utan att ge någon anonymisering. Detta kan vara användbart om användaren inte är intresserad av anonymisering av I2P, men ändå vill kunna ansluta till I2P-jämlikar.</translation>
+        <translation>När &amp;quot;blandat läge&amp;quot; är aktiverat kan I2P-torrenter hitta motparter även via andra källor än spåraren och ansluta till vanliga IP-adresser. Då ger I2P ingen anonymitet. Det här läget kan vara användbart om du vill ansluta till I2P-motparter utan att behöva I2P:s anonymitet.</translation>
     </message>
     <message>
         <source>DHT bootstrap nodes:</source>
@@ -1942,7 +1942,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>(Auto detect if empty)</source>
-        <translation>(Identifiera automatiskt om tomt)</translation>
+        <translation>(Identifieras automatiskt om fältet är tomt)</translation>
     </message>
     <message>
         <source>Keep unselected files in ".unwanted" folder</source>
@@ -1970,7 +1970,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Physical memory (RAM) usage limit:</source>
-        <translation>Användningsgräns för fysiskt minne (RAM):</translation>
+        <translation>Gräns för användning av fysiskt minne (RAM):</translation>
     </message>
     <message>
         <source>Use alternative WebUI</source>
@@ -1986,7 +1986,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>I2P (Experimental)</source>
-        <translation>I2P (experimentell)</translation>
+        <translation>I2P (experimentellt)</translation>
     </message>
     <message>
         <source>Disk IO type (requires restart):</source>
@@ -1994,7 +1994,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>The alternative WebUI files location cannot be blank.</source>
-        <translation>Den alternativa platsen för webbanvändargränssnittsfiler får inte vara tom.</translation>
+        <translation>Sökvägen till filerna för det alternativa webbgränssnittet får inte vara tom.</translation>
     </message>
     <message>
         <source>Disk cache:</source>
@@ -2010,11 +2010,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>The WebUI password must be at least 6 characters long.</source>
-        <translation>Lösenordet för webbanvändargränssnittet måste vara minst 6 tecken långt.</translation>
+        <translation>Lösenordet för webbgränssnittet måste vara minst 6 tecken långt.</translation>
     </message>
     <message>
         <source>Coalesce reads &amp;amp; writes:</source>
-        <translation>Slå samman läsningar &amp;amp; skrivningar:</translation>
+        <translation>Slå samman läsningar och skrivningar:</translation>
     </message>
     <message>
         <source>I2P inbound length:</source>
@@ -2022,7 +2022,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>The WebUI username must be at least 3 characters long.</source>
-        <translation>Användarnamnet för webbanvändargränssnittet måste vara minst 3 tecken långt.</translation>
+        <translation>Användarnamnet för webbgränssnittet måste vara minst 3 tecken långt.</translation>
     </message>
     <message>
         <source>Same host request delay:</source>
@@ -2062,11 +2062,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Use alternating row colors</source>
-        <translation>Använd alternerande radfärger</translation>
+        <translation>Använd växlande radfärger</translation>
     </message>
     <message>
         <source>Display full announce URL in the Tracker column</source>
-        <translation>Visa fullständig annonseringsadress i spårarskolumnen</translation>
+        <translation>Visa hela annonseringsadressen i kolumnen Spårare</translation>
     </message>
     <message>
         <source>URL:</source>
@@ -2082,7 +2082,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Automatically append these trackers to new downloads:</source>
-        <translation>Lägg automatiskt till dessa spårare till nya hämtningar:</translation>
+        <translation>Lägg automatiskt till följande spårare i nya hämtningar:</translation>
     </message>
     <message>
         <source>Downloading torrents:</source>
@@ -2090,7 +2090,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Start / stop torrent</source>
-        <translation>Starta / stoppa torrent</translation>
+        <translation>Starta eller stoppa torrenten</translation>
     </message>
     <message>
         <source>Send test email</source>
@@ -2134,7 +2134,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Stop torrent</source>
-        <translation>Stoppa torrent</translation>
+        <translation>Stoppa torrenten</translation>
     </message>
     <message>
         <source>Use Category paths in Manual Mode</source>
@@ -2154,11 +2154,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>User interface language:</source>
-        <translation>Språk för användargränssnitt:</translation>
+        <translation>Språk för användargränssnittet:</translation>
     </message>
     <message>
         <source>Merge trackers to existing torrent</source>
-        <translation>Slå samman spårare till befintlig torrent</translation>
+        <translation>Slå samman spårarna med den befintliga torrentens spårare</translation>
     </message>
     <message>
         <source>Confirm torrent recheck:</source>
@@ -2202,7 +2202,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Internal hostname resolver cache expiry interval</source>
-        <translation>Giltighetstid för den interna värdnamnsresolverns cache</translation>
+        <translation>Giltighetstid för den interna cachen för värdnamnsuppslag</translation>
     </message>
     <message>
         <source>sec</source>
@@ -2218,7 +2218,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>When adding a duplicate torrent</source>
-        <translation>När en duplicerad torrent läggs till</translation>
+        <translation>När en torrent läggs till på nytt</translation>
     </message>
     <message>
         <source>Delete API key</source>
@@ -2254,7 +2254,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Differentiated Services Code Point (DSCP) for connections to peers</source>
-        <translation>Differentierad tjänstekodpunkt (DSCP) för anslutningar till jämlikar</translation>
+        <translation>Differentierad tjänstekodpunkt (DSCP) för anslutningar till motparter</translation>
     </message>
     <message>
         <source>no encryption used when sending emails</source>
@@ -2298,11 +2298,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Select the encryption type used when sending SMTP emails</source>
-        <translation>Välj krypteringstyp som används när du skickar SMTP-e-postmeddelanden</translation>
+        <translation>Välj kryptering för e-post som skickas via SMTP</translation>
     </message>
     <message>
         <source>It appends the text to the window title to help distinguish qBittorrent instances</source>
-        <translation>Den lägger till texten i fönsterrubriken för att hjälpa till att skilja qBittorrent-instanser åt</translation>
+        <translation>Texten läggs till i fönstrets namn så att du kan skilja olika qBittorrent-instanser åt</translation>
     </message>
     <message>
         <source>(last choice if no other option)</source>
@@ -2318,7 +2318,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Resolve peer host names:</source>
-        <translation>Slå upp jämlikarnas värdnamn:</translation>
+        <translation>Slå upp motparternas värdnamn:</translation>
     </message>
     <message>
         <source>Pread/pwrite</source>
@@ -2346,7 +2346,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Enable I2P Peer Exchange (I2P PeX) to find more peers (requires restart)</source>
-        <translation>Aktivera utbyte av I2P-jämlikar (I2P PeX) för att hitta fler jämlikar (kräver omstart)</translation>
+        <translation>Aktivera utbyte av I2P-motparter (I2P PeX) för att hitta fler motparter (kräver omstart)</translation>
     </message>
     <message>
         <source>Status bar</source>
@@ -2362,11 +2362,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Separate multiple emails with a semicolon.</source>
-        <translation>Avgränsa separata e-postmeddelanden med semikolon.</translation>
+        <translation>Avgränsa separata utskick med semikolon.</translation>
     </message>
     <message>
         <source>Allow multiple connections from the same Peer ID:</source>
-        <translation>Tillåt flera anslutningar från samma jämlike-ID:</translation>
+        <translation>Tillåt flera anslutningar från samma motparts-ID:</translation>
     </message>
     <message>
         <source>Sessions count limit:</source>
@@ -2402,11 +2402,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Display torrent content and some options</source>
-        <translation>Visa torrentens innehåll och alternativ</translation>
+        <translation>Visa torrentens innehåll och vissa alternativ</translation>
     </message>
     <message>
         <source>Separate multiple email addresses within each email with a comma.</source>
-        <translation>Avgränsa flera e-postadresser i samma meddelande med kommatecken.</translation>
+        <translation>Avgränsa flera mottagare i samma meddelande med kommatecken.</translation>
     </message>
     <message>
         <source>Provide the recipient email address or addresses.</source>
@@ -2438,7 +2438,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Maximum outstanding block requests from a peer:</source>
-        <translation>Högsta antal utestående blockförfrågningar från en jämlike:</translation>
+        <translation>Högsta antal utestående blockförfrågningar från en motpart:</translation>
     </message>
     <message>
         <source>Also save search results</source>
@@ -2478,7 +2478,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Confirm removal of tracker from all torrents:</source>
-        <translation>Bekräfta borttagning aBekräfta borttagning av spårare från alla torrenterv spårare från alla torrenter</translation>
+        <translation>Bekräfta borttagning av spårare från alla torrenter:</translation>
     </message>
     <message>
         <source>Any of the above</source>
@@ -2486,15 +2486,15 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>All the above</source>
-        <translation>Allt ovanstående</translation>
+        <translation>Alla ovanstående</translation>
     </message>
     <message>
         <source>Also when addition is cancelled</source>
-        <translation>Även när tilläggning avbryts</translation>
+        <translation>Även om du avbryter innan torrenten läggs till</translation>
     </message>
     <message>
         <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation>Ta också bort .torrentfiler vars tillägg avbröts</translation>
+        <translation>Ta även bort .torrent-filer om du avbryter innan torrenterna läggs till</translation>
     </message>
     <message>
         <source>Use another path for incomplete torrents:</source>
@@ -2506,7 +2506,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation>Försökte skicka test-e-post.\nKontrollera din inkorg för att bekräfta att det lyckades.\nKontrollera körningsloggen för fel.</translation>
+        <translation>Ett försök gjordes att skicka ett testmeddelande.\nKontrollera om meddelandet kom fram till din inkorg.\nEventuella fel visas i körningsloggen.</translation>
     </message>
 </context>
 <context>
@@ -2565,11 +2565,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Ban peer permanently</source>
-        <translation>Förbjud jämliken permanent</translation>
+        <translation>Spärra motparten permanent</translation>
     </message>
     <message>
         <source>Are you sure you want to permanently ban the selected peers?</source>
-        <translation>Är du säker på att du vill permanent förbjuda de valda jämlikarna?</translation>
+        <translation>Vill du spärra de valda motparterna permanent?</translation>
     </message>
     <message>
         <source>Copy IP:port</source>
@@ -2581,11 +2581,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Add peers...</source>
-        <translation>Lägg till jämlikar...</translation>
+        <translation>Lägg till motparter...</translation>
     </message>
     <message>
         <source>Peer ID Client</source>
-        <translation>Klient enligt jämlike-ID</translation>
+        <translation>Klient enligt motparts-ID</translation>
     </message>
     <message>
         <source>IP/Address</source>
@@ -2634,7 +2634,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Peers</source>
-        <translation>Jämlikar</translation>
+        <translation>Motparter</translation>
     </message>
     <message>
         <source>HTTP Sources</source>
@@ -2658,7 +2658,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <message>
         <source>Time Active:</source>
         <extracomment>Time (duration) the torrent is active (not paused)</extracomment>
-        <translation>Tid aktiv:</translation>
+        <translation>Aktiv tid:</translation>
     </message>
     <message>
         <source>ETA:</source>
@@ -2682,7 +2682,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Peers:</source>
-        <translation>Jämlikar:</translation>
+        <translation>Motparter:</translation>
     </message>
     <message>
         <source>Download Limit:</source>
@@ -2755,7 +2755,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <message>
         <source>%1 x %2 (have %3)</source>
         <comment>(torrent pieces) eg 152 x 4MB (have 25)</comment>
-        <translation>%1 x %2 (har %3)</translation>
+        <translation>%1 × %2 (har %3)</translation>
     </message>
     <message>
         <source>%1 (%2 this session)</source>
@@ -2764,7 +2764,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <message>
         <source>%1 (%2 max)</source>
         <comment>%1 and %2 are numbers, e.g. 3 (10 max)</comment>
-        <translation>%1 (%2 max)</translation>
+        <translation>%1 (högst %2)</translation>
     </message>
     <message>
         <source>%1 (%2 total)</source>
@@ -2774,7 +2774,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <message>
         <source>%1 (%2 avg.)</source>
         <comment>%1 and %2 are speed rates, e.g. 200KiB/s (100KiB/s avg.)</comment>
-        <translation>%1 (%2 genomsnitt)</translation>
+        <translation>%1 (%2 i genomsnitt)</translation>
     </message>
     <message>
         <source>Priority</source>
@@ -2790,7 +2790,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>%1 (seeded for %2)</source>
-        <translation>%1 (distribuerad i %2)</translation>
+        <translation>%1 (varav %2 i distribution)</translation>
     </message>
     <message>
         <source>Info Hash v2:</source>
@@ -2826,15 +2826,15 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Rename failed: file or folder already exists</source>
-        <translation>Det gick inte att byta namn: fil eller mapp finns redan</translation>
+        <translation>Det gick inte att byta namn. Det finns redan en fil eller mapp med det namnet.</translation>
     </message>
     <message>
         <source>Toggle Selection</source>
-        <translation>Växla val</translation>
+        <translation>Växla markering</translation>
     </message>
     <message>
         <source>Replacement Input</source>
-        <translation>Ersättningsinmatning</translation>
+        <translation>Ersättningstext</translation>
     </message>
     <message>
         <source>Replace</source>
@@ -2890,7 +2890,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Ratio / Time Active (in months), indicates how popular the torrent is</source>
-        <translation>Kvot / aktiv tid (i månader), indikerar hur populär torrenten är</translation>
+        <translation>Delningskvot / aktiv tid (i månader) visar hur populär torrenten är</translation>
     </message>
     <message>
         <source>Popularity:</source>
@@ -2898,7 +2898,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Apply to which filename part</source>
-        <translation>Tillämpa på vilken filnamnsdel</translation>
+        <translation>Del av filnamnet som ska ändras</translation>
     </message>
     <message>
         <source>No</source>
@@ -2941,7 +2941,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <name>ScanFoldersModel</name>
     <message>
         <source>Monitored Folder</source>
-        <translation>Övervakad mapp</translation>
+        <translation>Bevakad mapp</translation>
     </message>
     <message>
         <source>Override Save Location</source>
@@ -2949,7 +2949,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Monitored folder</source>
-        <translation>Övervakad mapp</translation>
+        <translation>Bevakad mapp</translation>
     </message>
     <message>
         <source>Default save location</source>
@@ -2991,7 +2991,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Connected peers:</source>
-        <translation>Anslutna jämlikar:</translation>
+        <translation>Anslutna motparter:</translation>
     </message>
     <message>
         <source>All-time share ratio:</source>
@@ -3039,7 +3039,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Queued tracker announces:</source>
-        <translation>Köade spårarannonseringar:</translation>
+        <translation>Köade annonseringsmeddelanden till spårare:</translation>
     </message>
     <message>
         <source>Request latency:</source>
@@ -3047,7 +3047,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>The time it takes from receiving a request from a peer until we're sending the response back on the socket</source>
-        <translation>Tiden från att en förfrågan tas emot från en jämlike tills svaret skickas tillbaka via socketen</translation>
+        <translation>Tiden från att en begäran tas emot från en motpart tills svaret skickas tillbaka via anslutningen</translation>
     </message>
 </context>
 <context>
@@ -3186,7 +3186,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation>Tvinga start av torrenter</translation>
+        <translation>Tvångsstarta torrenter</translation>
     </message>
 </context>
 <context>
@@ -3217,7 +3217,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <message>
         <source>Peers</source>
         <comment>i.e. partial sources (often untranslated)</comment>
-        <translation>Jämlikar</translation>
+        <translation>Motparter</translation>
     </message>
     <message>
         <source>Down Speed</source>
@@ -3289,7 +3289,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <message>
         <source>Time Active</source>
         <comment>Time (duration) the torrent is active (not paused)</comment>
-        <translation>Tid aktiv</translation>
+        <translation>Aktiv tid</translation>
     </message>
     <message>
         <source>Save path</source>
@@ -3378,7 +3378,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Peers</source>
-        <translation>Jämlikar</translation>
+        <translation>Motparter</translation>
     </message>
     <message>
         <source>Message</source>
@@ -3418,11 +3418,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Copy tracker URL</source>
-        <translation>Kopiera URL för spårare</translation>
+        <translation>Kopiera spåraradressen</translation>
     </message>
     <message>
         <source>Edit tracker URL...</source>
-        <translation>Ändra spårar-URL...</translation>
+        <translation>Redigera spåraradressen...</translation>
     </message>
     <message>
         <source>Tracker editing</source>
@@ -3593,7 +3593,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>%1 (seeded for %2)</source>
-        <translation>%1 (distribuerad i %2)</translation>
+        <translation>%1 (varav %2 i distribution)</translation>
     </message>
     <message>
         <source>[F] Downloading metadata</source>
@@ -3721,7 +3721,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Download in sequential order</source>
-        <translation>Hämta i sekventiell ordning</translation>
+        <translation>Hämta delarna i turordning</translation>
     </message>
     <message>
         <source>New Category</source>
@@ -3852,11 +3852,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Set no share limit</source>
-        <translation>Ange ingen delningsgräns</translation>
+        <translation>Ingen delningsgräns</translation>
     </message>
     <message>
         <source>Set share limit to</source>
-        <translation>Ställ in delningsgräns till</translation>
+        <translation>Ange delningsgräns till</translation>
     </message>
     <message>
         <source>ratio</source>
@@ -3868,7 +3868,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>inactive minutes</source>
-        <translation>minuter inaktiv</translation>
+        <translation>minuter av inaktivitet</translation>
     </message>
     <message>
         <source>Default</source>
@@ -3884,15 +3884,15 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Stop torrent</source>
-        <translation>Stoppa torrent</translation>
+        <translation>Stoppa torrenten</translation>
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation>Aktivera superdistribution för torrent</translation>
+        <translation>Aktivera superdistribution för torrenten</translation>
     </message>
     <message>
         <source>Action when the limit is reached</source>
-        <translation>Åtgärd när gränsen är nådd</translation>
+        <translation>Åtgärd när gränsen nås</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -3900,7 +3900,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Default (Match any limit)</source>
-        <translation>Standard (matcha valfri gräns)</translation>
+        <translation>Standard (minst en gräns måste uppnås)</translation>
     </message>
     <message>
         <source>Match all the limits</source>
@@ -4012,7 +4012,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     <name>TorrentsController</name>
     <message>
         <source>Save path is empty</source>
-        <translation>Sparsökväg är tom</translation>
+        <translation>Sparsökvägen är tom</translation>
     </message>
 </context>
 <context>
@@ -4023,7 +4023,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Plugin path:</source>
-        <translation>Insticksmodulsökväg:</translation>
+        <translation>Sökväg till insticksmodulen:</translation>
     </message>
     <message>
         <source>URL or local directory</source>
@@ -4153,7 +4153,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>You can get new search engine plugins here:</source>
-        <translation>Du kan skaffa nya sökmotorinsticksmoduler här:</translation>
+        <translation>Här kan du hämta nya insticksmoduler för sökmotorer:</translation>
     </message>
     <message>
         <source>Close</source>
@@ -4246,11 +4246,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Add Peers</source>
-        <translation>Lägg till jämlikar</translation>
+        <translation>Lägg till motparter</translation>
     </message>
     <message>
         <source>List of peers to add (one IP per line):</source>
-        <translation>Lista över jämlikar att lägga till (en IP per rad):</translation>
+        <translation>Motparter att lägga till (en IP-adress per rad):</translation>
     </message>
     <message>
         <source>Ok</source>
@@ -4301,7 +4301,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation>Tvinga start av torrenter</translation>
+        <translation>Tvångsstarta torrenter</translation>
     </message>
 </context>
 <context>
@@ -4370,10 +4370,6 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
         <translation>Översättare</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent byggdes med följande bibliotek:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nationalitet:</translation>
     </message>
@@ -4383,7 +4379,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>The free IP to Country Lite database by DB-IP is used for resolving the countries of peers. The database is licensed under the Creative Commons Attribution 4.0 International License</source>
-        <translation>Den kostnadsfria databasen IP to Country Lite från DB-IP används för att fastställa vilka länder jämlikarna finns i. Databasen är licensierad enligt Creative Commons Erkännande 4.0 Internationell.</translation>
+        <translation>Den kostnadsfria databasen IP to Country Lite från DB-IP används för att fastställa vilka länder motparterna finns i. Databasen är licensierad enligt Creative Commons Erkännande 4.0 Internationell.</translation>
     </message>
     <message>
         <source>Authors</source>
@@ -4403,7 +4399,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>qBittorrent is using the following libraries:</source>
-        <translation type="unfinished" />
+        <translation>qBittorrent använder följande bibliotek:</translation>
     </message>
 </context>
 <context>
@@ -4489,7 +4485,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Blocked opening search result description page URL. Only http:// and https:// links can be opened.</source>
-        <translation>Öppning av beskrivningssidans URL för sökresultatet blockerades. Endast http://- och https://-länkar kan öppnas.</translation>
+        <translation>Sökresultatets beskrivningssida blockerades. Endast länkar som börjar med http:// eller https:// får öppnas.</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
@@ -4567,7 +4563,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Open news URL</source>
-        <translation>Öppna nyhets-URL</translation>
+        <translation>Öppna länken till artikeln</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -4595,7 +4591,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Please type a RSS feed URL</source>
-        <translation>Ange en RSS-flödes-URL</translation>
+        <translation>Ange adressen till ett RSS-flöde</translation>
     </message>
     <message>
         <source>Fetching of RSS feeds is disabled now! You can enable it in application settings.</source>
@@ -4603,7 +4599,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Deletion confirmation</source>
-        <translation>Bekräftelse på borttagning</translation>
+        <translation>Bekräfta borttagning</translation>
     </message>
     <message>
         <source>Are you sure you want to delete the selected RSS feeds?</source>
@@ -4627,11 +4623,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>URL is unchanged</source>
-        <translation>URL är oförändrad</translation>
+        <translation>Adressen är oförändrad</translation>
     </message>
     <message>
         <source>URL cannot be empty</source>
-        <translation>URL får inte vara tom</translation>
+        <translation>Adressen får inte vara tom</translation>
     </message>
     <message>
         <source>Open link</source>
@@ -4639,11 +4635,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Author: </source>
-        <translation>Upphovsman: </translation>
+        <translation>Författare: </translation>
     </message>
     <message>
         <source>Blocked opening RSS article URL. Only http:// and https:// links can be opened.</source>
-        <translation>Öppning av RSS-artikelns URL blockerades. Endast http://- och https://-länkar kan öppnas.</translation>
+        <translation>RSS-artikelns adress blockerades. Endast länkar som börjar med http:// eller https:// får öppnas.</translation>
     </message>
     <message>
         <source>Add %1 torrents</source>
@@ -4678,7 +4674,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Episode filter rules: </source>
-        <translation>Regler för avsnittsfilter: </translation>
+        <translation>Regler för avsnittsfiltret: </translation>
     </message>
     <message>
         <source>Auto downloading of RSS torrents is disabled now! You can enable it in application settings.</source>
@@ -4722,11 +4718,11 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>| is used as OR operator</source>
-        <translation>| används som OR-operatör</translation>
+        <translation>| används som ELLER-operator</translation>
     </message>
     <message>
         <source>Clear downloaded episodes</source>
-        <translation>Rensa hämtade avsnitt</translation>
+        <translation>Rensa historiken över hämtade avsnitt</translation>
     </message>
     <message>
         <source>Whitespaces count as AND operators (all words, any order)</source>
@@ -4758,7 +4754,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Save to a Different Directory</source>
-        <translation>Spara till en annan mapp</translation>
+        <translation>Spara i en annan mapp</translation>
     </message>
     <message>
         <source>Must Not Contain:</source>
@@ -4774,7 +4770,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Are you sure you want to remove the selected download rules?</source>
-        <translation>Är du säker på att du vill ta bort de valda hämtningsreglerna?</translation>
+        <translation>Är du säker på att du vill ta bort de markerade hämtningsreglerna?</translation>
     </message>
     <message>
         <source>Use global settings</source>
@@ -4802,7 +4798,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source> will match 2, 5, 8 through 15, 30 and onward episodes of season one</source>
-        <translation> kommer att matcha avsnitten 2, 5, 8 till 15, 30 och framåt av säsong ett</translation>
+        <translation> matchar avsnitt 2, 5, 8 till 15 samt avsnitt 30 och framåt i säsong ett</translation>
     </message>
     <message>
         <source>Rule deletion confirmation</source>
@@ -4810,7 +4806,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Last Match: %1 days ago</source>
-        <translation>Senaste matchning: %1 dagar sedan</translation>
+        <translation>Senaste matchning: för %1 dagar sedan</translation>
     </message>
     <message>
         <source>Episode Filter:</source>
@@ -4874,7 +4870,7 @@ Använd ”;” för att avgränsa flera poster. Jokertecknet ”*” kan använ
     </message>
     <message>
         <source>Clear downloaded episodes...</source>
-        <translation>Rensa hämtade avsnitt...</translation>
+        <translation>Rensa historiken över hämtade avsnitt...</translation>
     </message>
     <message>
         <source>Smart Episode Filter will check the episode number to prevent downloading of duplicates.
@@ -4916,11 +4912,11 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Rule cloning</source>
-        <translation>Regelkloning</translation>
+        <translation>Klona regel</translation>
     </message>
     <message>
         <source>Clear downloaded episodes confirmation</source>
-        <translation>Bekräftelse på att rensa hämtade avsnitt</translation>
+        <translation>Bekräfta rensning av historiken över hämtade avsnitt</translation>
     </message>
     <message>
         <source>Clone rule...</source>
@@ -4975,7 +4971,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation>Tvinga start av torrenter</translation>
+        <translation>Tvångsstarta torrenter</translation>
     </message>
 </context>
 <context>
@@ -5089,7 +5085,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Banned</source>
-        <translation>Förbjuden</translation>
+        <translation>Spärrad</translation>
     </message>
     <message>
         <source>Normal Messages</source>
@@ -5143,7 +5139,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Unable to create category</source>
-        <translation>Det går inte att skapa kategori</translation>
+        <translation>Det går inte att skapa kategorin</translation>
     </message>
     <message>
         <source>Unable to set category</source>
@@ -5191,7 +5187,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Torrent share limits</source>
-        <translation>Torrentdelningsgränser</translation>
+        <translation>Delningsgränser för torrenter</translation>
     </message>
 </context>
 <context>
@@ -5244,7 +5240,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     <name>confirmRecheckDialog</name>
     <message>
         <source>Are you sure you want to recheck the selected torrent(s)?</source>
-        <translation>Är du säker på att du vill kontrollera den valda torrenten/de valda torrenterna igen?</translation>
+        <translation>Vill du kontrollera de markerade torrenterna igen?</translation>
     </message>
     <message>
         <source>Recheck confirmation</source>
@@ -5282,7 +5278,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Unable to log in, server is probably unreachable.</source>
-        <translation>Det går inte att logga in, servern går förmodligen inte att nå.</translation>
+        <translation>Det gick inte att logga in. Servern går förmodligen inte att nå.</translation>
     </message>
     <message>
         <source>Username</source>
@@ -5361,7 +5357,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Select file/folder to share:</source>
-        <translation>Välj fil/mapp att dela:</translation>
+        <translation>Välj en fil eller mapp att dela:</translation>
     </message>
     <message>
         <source>Piece Size</source>
@@ -5381,7 +5377,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Unable to load torrent creation tasks</source>
-        <translation>Det går inte att läsa in åtgärder för skapande av torrent</translation>
+        <translation>Det gick inte att läsa in jobben för att skapa torrenter</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -5393,7 +5389,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Are you sure you want to delete selected tasks?</source>
-        <translation>Är du säker på att du vill ta bort valda åtgärder?</translation>
+        <translation>Vill du ta bort de markerade jobben?</translation>
     </message>
     <message>
         <source>Path:</source>
@@ -5457,7 +5453,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Remove Task</source>
-        <translation>Ta bort åtgärd</translation>
+        <translation>Ta bort jobb</translation>
     </message>
     <message>
         <source>Export Torrent</source>
@@ -5473,7 +5469,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Align to piece boundary for files larger than:</source>
-        <translation>Justera till delgränsen för filer större än:</translation>
+        <translation>Justera till delgränser för filer större än:</translation>
     </message>
     <message>
         <source>Private torrent (Won't distribute on DHT network)</source>
@@ -5489,7 +5485,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Optimize alignment</source>
-        <translation>Optimera justering</translation>
+        <translation>Optimera filjustering</translation>
     </message>
     <message>
         <source>No</source>
@@ -5497,7 +5493,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>If checked, filenames starting with a period punctuation mark `.` will not be added to the created torrent.</source>
-        <translation>Om detta är markerat läggs filer vars namn börjar med en punkt `.` inte till i den skapade torrenten.</translation>
+        <translation>Om alternativet är markerat utelämnas filer vars namn börjar med en punkt (`.`).</translation>
     </message>
 </context>
 <context>
@@ -5540,7 +5536,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>All torrents will use a single options dialog. Check below to configure each one separately.</source>
-        <translation>Alla torrenter använder samma alternativdialog. Markera rutan nedan för att ställa in varje torrent separat.</translation>
+        <translation>Som standard visas inställningarna för alla torrenter i samma dialogruta. Markera rutan nedan om du vill ställa in varje torrent för sig.</translation>
     </message>
 </context>
 <context>
@@ -5610,18 +5606,18 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     <name>ListWidget</name>
     <message>
         <source>Resize All</source>
-        <translation>Storleksändra alla</translation>
+        <translation>Ändra storlek på alla</translation>
     </message>
     <message>
         <source>Resize</source>
-        <translation>Storleksändra</translation>
+        <translation>Ändra storlek</translation>
     </message>
 </context>
 <context>
     <name>confirmRotateAPIKeyDialog</name>
     <message>
         <source>Generate an API key? This key can be used to interact with qBittorrent's API.</source>
-        <translation>Generera en API-nyckel? Denna nyckel kan användas för att interagera med qBittorrents API.</translation>
+        <translation>Vill du generera en API-nyckel? Med nyckeln kan du använda qBittorrents API.</translation>
     </message>
     <message>
         <source>Delete this API key? The current key will immediately stop working.</source>
@@ -5629,7 +5625,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Rotate this API key? The current key will immediately stop working and a new key will be generated.</source>
-        <translation>Rotera denna API-nyckel? Den aktuella nyckeln kommer omedelbart att sluta fungera och en ny nyckel kommer att genereras.</translation>
+        <translation>Vill du rotera den här API-nyckeln? Den nuvarande nyckeln slutar omedelbart att fungera och en ny nyckel genereras.</translation>
     </message>
 </context>
 <context>
@@ -5644,15 +5640,15 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>The cloned rule will be set as disabled and the downloaded episodes history will be cleared.</source>
-        <translation>Den klonade regeln inaktiveras och historiken över hämtade avsnitt rensas.</translation>
+        <translation>Kopian av regeln inaktiveras och får en tom historik över hämtade avsnitt.</translation>
     </message>
     <message>
         <source>The rule name is unchanged. You must type a new rule name for the clone.</source>
-        <translation>Regelnamnet är oförändrat. Du måste skriva ett nytt regelnamn för klonen.</translation>
+        <translation>Regelnamnet är oförändrat. Ange ett annat namn för kopian.</translation>
     </message>
     <message>
         <source>Please type the name for the clone of the download rule.</source>
-        <translation>Skriv namnet på klonen av hämtningsregeln.</translation>
+        <translation>Ange ett namn för kopian av hämtningsregeln.</translation>
     </message>
     <message>
         <source>The rule name cannot be empty.</source>
@@ -5679,7 +5675,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Enable super seeding for torrent</source>
-        <translation>Aktivera superdistribution för torrent</translation>
+        <translation>Aktivera superdistribution för torrenten</translation>
     </message>
     <message>
         <source>Inactive seeding time:</source>
@@ -5707,7 +5703,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Action when the limit is reached:</source>
-        <translation>Åtgärd när gränsen är nådd:</translation>
+        <translation>Åtgärd när gränsen nås:</translation>
     </message>
     <message>
         <source>From category (%1)</source>
@@ -5735,7 +5731,7 @@ Stöder formaten: S01E01, 1x1, 2017.12.31 och 31.12.2017 (datumformaten stöder 
     </message>
     <message>
         <source>Stop torrent</source>
-        <translation>Stoppa torrent</translation>
+        <translation>Stoppa torrenten</translation>
     </message>
     <message>
         <source>Mode:</source>

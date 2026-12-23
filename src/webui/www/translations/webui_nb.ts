@@ -4369,10 +4369,6 @@ Bruk ";" for å splitte flerfoldige oppføringer. Jokertegnet "*" kan brukes.</t
         <translation>Oversettere</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent ble bygd med følgende biblioteker:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nasjonalitet:</translation>
     </message>

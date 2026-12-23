@@ -4369,10 +4369,6 @@ Guna ';' untuk asingkan masukan berbilang. Boleh guna kad liar '*'.</translation
         <translation>Penterjemah</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation type="vanished">qBittorrent telah dibina dengan pustaka berikut:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Kerakyatan:</translation>
     </message>
