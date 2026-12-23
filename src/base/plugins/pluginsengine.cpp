@@ -28,7 +28,7 @@
 
 #include "pluginsengine.h"
 
-#include <QDir>
+#include <QDirListing>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMetaEnum>
@@ -395,10 +395,11 @@ void PluginsEngine::uninstallPluginImpl()
 
 void PluginsEngine::loadPlugins()
 {
-    const QDir pluginsDir {pluginsPath().data()};
-    for (const QString &file : pluginsDir.entryList({u"*.lua"_s}))
+    const QDirListing::IteratorFlags flags = QDirListing::IteratorFlag::FilesOnly | QDirListing::IteratorFlag::ResolveSymlinks;
+    const QDirListing listing {pluginsPath().data(), {u"*.lua"_s}, flags};
+    for (const QDirListing::DirEntry &entry : listing)
     {
-        if (auto result = loadPlugin(Path(pluginsDir.absoluteFilePath(file))))
+        if (auto result = loadPlugin(Path(entry.absoluteFilePath())))
         {
             PluginEntry &pluginEntry = result.value();
             const QString pluginID = pluginEntry.id;
@@ -407,7 +408,7 @@ void PluginsEngine::loadPlugins()
         }
         else
         {
-            LogMsg(tr("Couldn't load plugin. File: %1. Reason: %2").arg(file, result.error()), Log::WARNING);
+            LogMsg(tr("Couldn't load plugin. File: %1. Reason: %2").arg(entry.fileName(), result.error()), Log::WARNING);
         }
     }
 

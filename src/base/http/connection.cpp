@@ -172,7 +172,8 @@ void Http::Connection::abort(const ResponseStatus &responseStatus)
 
 bool Http::Connection::hasExpired(const qint64 timeout) const
 {
-    return (m_socket->bytesAvailable() == 0)
+    return !m_isProcessingRequest
+        && (m_socket->bytesAvailable() == 0)
         && (m_socket->bytesToWrite() == 0)
         && m_idleTimer.hasExpired(timeout);
 }
