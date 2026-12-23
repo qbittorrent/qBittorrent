@@ -4,11 +4,16 @@ Unreleased - sledgehammer999 <sledgehammer999@qbittorrent.org> - v5.3.2
     - BUGFIX: Suppress the misleading Qt translation warning for English (pederbe) #25453
     - BUGFIX: Fix crash when exiting after downloads complete (droplet-gag-saint) #25459
     - BUGFIX: Query torrent and files progress with the same granularity (glassez) #25474
+    - BUGFIX: Avoid separate event loop in RaisedMessageBox static methods (glassez) #25547
+    - BUGFIX: Fix crash when merging trackers to removed torrent (savef) #25556
+    - BUGFIX: Don't expire connections mid-request (zichen0116) #25563
+    - WEBUI: Open Transfers if the saved tab is hidden (ThanhNguyxn07) #25559
     - PLUGINS: Expose TorrentOperatingMode to Lua (glassez) #25418
     - PLUGINS: Make ShareLimitsMode fields writable by Lua plugins (glassez) #25419
     - PLUGINS: Fix Lua functions cannot be called with some argument types (glassez) #25430
     - PLUGINS: Expose Tag to Lua (glassez) #25431
     - WINDOWS: NSIS: Revise "start qBittorrent on Windows startup" (Chocobo1) #25342
+    - WINDOWS: NSIS: Prevent finish page re-entrancy hang (matheusmonteiro15) #25584
     - MACOS: Fix deletion checkbox alignment (tirlarim) #25274
 
 Tue Nov 24th 2026 - sledgehammer999 <sledgehammer999@qbittorrent.org> - v5.3.1
