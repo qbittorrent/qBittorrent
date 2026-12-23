@@ -173,7 +173,7 @@ window.qBittorrent.PiecesBar ??= (() => {
         constructor(pieces = [], styles = {}) {
             super({
                 downloadingColor: "#0c8e40",
-                haveColor: "#336aff",
+                haveColor: "#1e90ff",
                 ...styles
             });
             this.#pieces = Array.isArray(pieces) ? pieces : [];

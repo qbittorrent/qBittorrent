@@ -2,8 +2,8 @@
 
 /* Default rules */
 :root {
-    --color-accent-blue: #336aff;
-    --color-background-blue: #336aff;
+    --color-accent-blue: #1e90ff;
+    --color-background-blue: #1e90ff;
     --color-background-default: #f5f5f5;
     --color-background-hover: #efefef;
     --color-background-popup: #ffffff;
@@ -14,7 +14,7 @@
     --color-background-shell-hover: #efefef;
     --color-background-subsurface: #fafafa;
     --color-background-surface: #ffffff;
-    --color-border-blue: #0e49ec;
+    --color-border-blue: #1e90ff;
     --color-border-control: #e5e5e5;
     --color-border-control-hover: #c7cdd4;
     --color-border-default: #e5e5e5;
@@ -29,7 +29,7 @@
         hue-rotate(108deg) brightness(104%) contrast(104%);
     --color-scrollbar-thumb: rgb(115 115 115 / 32%);
     --color-scrollbar-thumb-hover: rgb(115 115 115 / 55%);
-    --color-text-blue: #0e49ec;
+    --color-text-blue: #1e90ff;
     --color-text-default: #404040;
     --color-text-disabled: #a3a3a3;
     --color-text-green: #107037;
@@ -67,7 +67,7 @@
         --color-tracker-disabled: #737373;
         --color-tracker-not-contacted: #c65001;
         --color-tracker-not-working: #cb2005;
-        --color-tracker-updating: #0e49ec;
+        --color-tracker-updating: #1e90ff;
         --color-tracker-working: #107037;
     }
 
@@ -76,8 +76,8 @@
     }
 
     &.dark {
-        --color-accent-blue: #6c93ff;
-        --color-background-blue: #336aff;
+        --color-accent-blue: #1e90ff;
+        --color-background-blue: #1e90ff;
         --color-background-default: #1c1c1c;
         --color-background-hover: #2a2a2a;
         --color-background-popup: #222222;
@@ -88,7 +88,7 @@
         --color-background-shell-hover: #1f1f1f;
         --color-background-subsurface: #181818;
         --color-background-surface: #222222;
-        --color-border-blue: #6c93ff;
+        --color-border-blue: #1e90ff;
         --color-border-control: rgb(255 255 255 / 14%);
         --color-border-control-hover: rgb(255 255 255 / 24%);
         --color-border-default: rgb(255 255 255 / 12%);
@@ -493,6 +493,184 @@ hr {
 #urls {
     height: 100%;
     width: 90%;
+}
+
+#downloadPage {
+    border-color: #d4d4d4;
+    border-radius: 20px;
+    box-shadow: 0 12px 20px rgb(0 0 0 / 8%);
+}
+
+#downloadPage .mochaOverlay {
+    border-radius: 20px;
+}
+
+#downloadPage .mochaTitlebar,
+#downloadPage .mochaControls {
+    display: none;
+}
+
+#downloadPage .mochaContentWrapper,
+#downloadPage .mochaContent,
+#downloadPage .mochaIframe {
+    background-color: var(--color-background-default);
+    height: 100% !important;
+}
+
+html:has(body.downloadPage),
+body.downloadPage,
+body.downloadPage:not(:has(#desktop)) {
+    background-color: var(--color-background-default);
+    box-sizing: border-box;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.downloadDialog {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 4px;
+}
+
+.downloadDialogHeader {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 12px 16px;
+}
+
+.downloadDialogHeading {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.downloadDialogHeading h2 {
+    color: var(--color-text-strong);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.downloadDialogHeading p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 22px;
+    margin: 0;
+    padding: 0;
+}
+
+.downloadDialogClose {
+    background-color: var(--color-background-surface);
+    border: 0.5px solid var(--color-border-default);
+    border-radius: 24px;
+    box-shadow: none;
+    flex: 0 0 auto;
+    height: 36px;
+    padding: 0;
+    position: relative;
+    width: 44px;
+}
+
+.downloadDialogClose::before,
+.downloadDialogClose::after {
+    background-color: var(--color-text-strong);
+    border-radius: 1px;
+    content: "";
+    height: 1.5px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    width: 12px;
+}
+
+.downloadDialogClose::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.downloadDialogClose::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.downloadDialogForm {
+    background-color: var(--color-background-surface);
+    border-radius: var(--radius-xl);
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    padding: 20px;
+}
+
+.downloadDialogOption {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    min-height: 36px;
+}
+
+.downloadDialogOption label {
+    color: var(--color-text-default);
+    font-size: 14px;
+    line-height: 24px;
+}
+
+.downloadDialogForm textarea,
+.downloadDialogForm #urls {
+    background-color: var(--color-background-surface);
+    border: 1px solid #edf2f0;
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    font-size: 14px;
+    height: auto;
+    line-height: 20px;
+    min-height: 0;
+    padding: 8px 12px;
+    resize: none;
+    width: 100%;
+}
+
+.downloadDialogForm textarea:focus-visible,
+.downloadDialogForm #urls:focus-visible {
+    border-color: var(--color-accent-blue);
+    box-shadow: 0 0 0 3px rgb(30 144 255 / 24%);
+}
+
+.downloadDialogFooter {
+    display: flex;
+    gap: 16px;
+    padding: 16px 20px;
+}
+
+.downloadDialogFooter button {
+    border-radius: 8px;
+    flex: 1 1 0;
+    height: 36px;
+}
+
+.downloadDialogFooter #cancelButton {
+    background-color: #ffffff;
+    border: 1px solid #ebebeb;
+    box-shadow: 0 1px 2px rgb(10 13 20 / 3%);
+    color: #404040;
+}
+
+.downloadDialogFooter #submitButton {
+    background-color: #020617;
+    border-color: #020617;
+    color: #ffffff;
 }
 
 #trackersUrls {
@@ -1181,15 +1359,19 @@ td.noWrap {
 }
 
 #preferencesPage .PrefTab {
-    padding: 4px 12px 12px;
+    padding: 0 4px 32px;
 }
 
 #preferencesPage fieldset.settings {
     background-color: var(--color-background-primary);
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-xl);
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     padding: 4px;
+}
+
+#preferencesPage fieldset.settings:last-child {
+    margin-bottom: 0;
 }
 
 #preferencesPage fieldset.settings > legend {
