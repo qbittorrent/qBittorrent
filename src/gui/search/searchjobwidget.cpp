@@ -408,6 +408,9 @@ void SearchJobWidget::setStatus(const Status value)
 void SearchJobWidget::downloadTorrent(const QModelIndex &rowIndex, const AddTorrentOption option)
 {
     const QPersistentModelIndex sourceIndex = m_proxyModel->mapToSource(rowIndex);
+    if (!sourceIndex.isValid())
+        return;
+
     const SearchResult &result = m_searchResults.at(sourceIndex.row());
     const auto addTorrent = [this, sourceIndex, option](const QString &source) -> void
     {
