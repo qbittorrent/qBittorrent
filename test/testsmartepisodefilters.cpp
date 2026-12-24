@@ -68,10 +68,10 @@ private slots:
         // and the "Title - 01" pattern must still be among the defaults
         QVERIFY(defaultFilters.contains(u"\\s-\\s(\\d{2,3})"_s));
 
-        const QRegularExpression regex(RSS::computeSmartFilterRegex(defaultFilters)
+        const QRegularExpression regex {RSS::computeSmartFilterRegex(defaultFilters)
                 , QRegularExpression::CaseInsensitiveOption
                         | QRegularExpression::ExtendedPatternSyntaxOption
-                        | QRegularExpression::UseUnicodePropertiesOption);
+                        | QRegularExpression::UseUnicodePropertiesOption};
 
         QVERIFY(regex.match(u"Title - 01"_s).hasMatch());
         QVERIFY(regex.match(u"Title - 001"_s).hasMatch());
