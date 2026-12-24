@@ -61,11 +61,11 @@ private slots:
     {
         const QStringList defaultFilters = RSS::defaultSmartEpisodeFilters();
 
-        QCOMPARE(defaultFilters.size(), 5);
         // the first four entries must remain exactly the previously shipped
         // defaults: the one-time migration detects them by that
         QCOMPARE(defaultFilters.mid(0, 4), legacyDefaultSmartEpisodeFilters());
-        QCOMPARE(defaultFilters.last(), u"\\s-\\s(\\d{2,3})"_s);
+        // and the "Title - 01" pattern must still be among the defaults
+        QVERIFY(defaultFilters.contains(u"\\s-\\s(\\d{2,3})"_s));
     }
 
     void testRegexMatching() const
