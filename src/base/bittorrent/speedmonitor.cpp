@@ -29,23 +29,26 @@
 
 #include "speedmonitor.h"
 
-SpeedMonitor::SpeedMonitor()
-    : m_speedSamples(MAX_SAMPLES)
+namespace
 {
+    // The interval between samples isn't constant (it depends on the session refresh interval and
+    // torrent activity), so the averaging window is limited by time instead of the number of samples
+    const std::chrono::seconds AVERAGING_WINDOW {45};
 }
 
 void SpeedMonitor::addSample(const SpeedSample &sample)
 {
-    if (m_speedSamples.full())
-        m_sum -= m_speedSamples.front();
+    const auto now = std::chrono::steady_clock::now();
+    while (!m_speedSamples.isEmpty() && ((now - m_speedSamples.head().time) > AVERAGING_WINDOW))
+        m_sum -= m_speedSamples.dequeue().speed;
 
-    m_speedSamples.push_back(sample);
+    m_speedSamples.enqueue({.speed = sample, .time = now});
     m_sum += sample;
 }
 
 SpeedSampleAvg SpeedMonitor::average() const
 {
-    if (m_speedSamples.empty())
+    if (m_speedSamples.isEmpty())
         return {};
 
     const qreal k = qreal(1.) / m_speedSamples.size();
