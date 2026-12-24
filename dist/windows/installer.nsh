@@ -1,16 +1,27 @@
 Var uninstallerPath
 
+!include "shutdown.nsh"
+
 Section "-hidden"
-    ;Search if qBittorrent is already installed.
-    FindFirst $0 $1 "$uninstallerPath\uninst.exe"
-    FindClose $0
-    StrCmp $1 "" done
+    ; Page callbacks are skipped during silent installation.
+    Call check_instance
+    StrCmp $uninstallerPath "" done
 
     ;Run the uninstaller of the previous install.
     DetailPrint $(inst_unist)
-    ExecWait '"$uninstallerPath\uninst.exe" /S _?=$uninstallerPath'
+    ClearErrors
+    ExecWait '"$uninstallerPath\uninst.exe" /S _?=$uninstallerPath' $0
+    ${If} ${Errors}
+    ${OrIf} $0 != 0
+        SetErrorLevel 1603 # WinError.h: `ERROR_INSTALL_FAILURE`
+        Abort
+    ${EndIf}
     Delete "$uninstallerPath\uninst.exe"
     RMDir "$uninstallerPath"
+
+    ; The destination may have become busy while the uninstaller ran.
+    StrCpy $uninstallerPath ""
+    Call check_instance
 
     done:
 SectionEnd
@@ -21,10 +32,12 @@ Section $(inst_qbt_req) ;"qBittorrent (required)"
 
     ; Set output path to the installation directory.
     SetOutPath $INSTDIR
-    ; Put files there
+    ; A late lock must not turn into a silently skipped file.
+    AllowSkipFiles off
     File "${QBT_DIST_DIR}\qbittorrent.exe"
     File "qt.conf"
     File /nonfatal /r /x "${QBT_DIST_DIR}\qbittorrent.exe" "${QBT_DIST_DIR}\*.*"
+    AllowSkipFiles on
 
     ; Write the installation path into the registry
     WriteRegStr HKLM "Software\qBittorrent" "InstallLocation" "$INSTDIR"
@@ -134,24 +147,6 @@ Function .onInit
     Quit
 
     done:
-FunctionEnd
-
-Function check_instance
-    check:
-    FindProcDLL::FindProc "qbittorrent.exe"
-    StrCmp $R0 "0" notFound
-    StrCmp $R0 "1" 0 otherError
-
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION $(inst_warning) /SD IDCANCEL IDRETRY check
-    SetErrorLevel 15618 # WinError.h: `ERROR_PACKAGES_IN_USE`
-    Abort
-
-    otherError:
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(inst_findproc_other_error) $R0" /SD IDCANCEL IDRETRY check
-    SetErrorLevel 1603 # WinError.h: `ERROR_INSTALL_FAILURE`
-    Abort
-
-    notFound:
 FunctionEnd
 
 Function PageFinishRun
