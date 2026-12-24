@@ -28,8 +28,6 @@
 
 #include "smartepisodefiltersutils.h"
 
-using namespace RSS;
-
 QString RSS::computeSmartFilterRegex(const QStringList &filters)
 {
     return u"(?:_|\\b)(?:%1)(?:_|\\b)"_s.arg(filters.join(u"|"));
