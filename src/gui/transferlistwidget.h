@@ -75,7 +75,7 @@ public slots:
     void startVisibleTorrents();
     void forceStartVisibleTorrents();
     void stopSelectedTorrents();
-    void pauseWhenMetadataReceivedSelectedTorrents();
+    void stopWhenMetadataReceivedSelectedTorrents();
     void stopVisibleTorrents();
     void softDeleteSelectedTorrents();
     void permDeleteSelectedTorrents();
