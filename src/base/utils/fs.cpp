@@ -59,6 +59,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QRegularExpression>
+#include <QSet>
 #include <QStorageInfo>
 
 #include "base/path.h"
@@ -107,6 +108,69 @@ namespace
 
         return false;
     }
+
+    // Check if it is an unwanted file, i.e. a system cache file or a temporary one
+    bool isUnwantedFile(const QString &fileName)
+    {
+        const QStringList unwantedFiles =
+        {
+            // Windows
+            u"Thumbs.db"_s,
+            u"desktop.ini"_s,
+            // Linux
+            u".directory"_s,
+            // Mac OS
+            u".DS_Store"_s
+        };
+
+        // temp files on linux usually end with '~', e.g. `filename~`
+        return fileName.endsWith(u'~') || unwantedFiles.contains(fileName, Qt::CaseInsensitive);
+    }
+
+    // Moving a link leaves its target in place
+    bool isLink(const QFileInfo &fileInfo)
+    {
+        return fileInfo.isSymLink() || fileInfo.isJunction();
+    }
+
+    // Check if the folder contains nothing but the given files and exclusive subfolders.
+    // `folder`, `files` and `exclusiveFolders` are relative to `basePath`.
+    bool isExclusiveFolder(const Path &basePath, const Path &folder
+            , const QSet<Path> &files, const QSet<Path> &exclusiveFolders)
+    {
+        const Path folderPath = basePath / folder;
+        const QFileInfo folderInfo {folderPath.data()};
+        if (!folderInfo.isDir() || isLink(folderInfo) || !folderInfo.isReadable())
+            return false;
+
+        QDirIterator iter {folderPath.data(), (QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot)};
+        while (iter.hasNext())
+        {
+            const QFileInfo entry = iter.nextFileInfo();
+            const QString name = entry.fileName().normalized(QString::NormalizationForm_C);
+
+            if (entry.isDir() && !isLink(entry))
+            {
+                if (!exclusiveFolders.contains(folder / Path(name)))
+                    return false;
+                continue;
+            }
+
+            if (files.contains(folder / Path(name)))
+                continue;
+
+            // macOS keeps extended attributes of `name` in `._name` if the file system doesn't support them.
+            // It is moved/removed along with the file it belongs to.
+            const QString ownerName = name.startsWith(u"._") ? name.sliced(2) : name;
+            if (!isUnwantedFile(ownerName) && !files.contains(folder / Path(ownerName))
+                    && !exclusiveFolders.contains(folder / Path(ownerName)))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
 
 /**
@@ -122,17 +186,6 @@ bool Utils::Fs::smartRemoveEmptyFolderTree(const Path &path)
 {
     if (!path.exists())
         return true;
-
-    const QStringList deleteFilesList =
-    {
-        // Windows
-        u"Thumbs.db"_s,
-        u"desktop.ini"_s,
-        // Linux
-        u".directory"_s,
-        // Mac OS
-        u".DS_Store"_s
-    };
 
     // travel from the deepest folder and remove anything unwanted on the way out.
     QStringList dirList(path.data() + u'/');  // get all subdirectory paths
@@ -152,13 +205,7 @@ bool Utils::Fs::smartRemoveEmptyFolderTree(const Path &path)
 
         const QStringList tmpFileList = dir.entryList(QDir::Files | QDir::Hidden);
 
-        // deleteFilesList contains unwanted files, usually created by the OS
-        // temp files on linux usually end with '~', e.g. `filename~`
-        const bool hasOtherFiles = std::ranges::any_of(tmpFileList, [&deleteFilesList](const QString &f)
-        {
-            return (!f.endsWith(u'~') && !deleteFilesList.contains(f, Qt::CaseInsensitive));
-        });
-        if (hasOtherFiles)
+        if (!std::ranges::all_of(tmpFileList, isUnwantedFile))
             continue;
 
         for (const QString &f : tmpFileList)
@@ -169,6 +216,52 @@ bool Utils::Fs::smartRemoveEmptyFolderTree(const Path &path)
     }
 
     return path.exists();
+}
+
+/**
+ * Returns the topmost folders that contain nothing but the given files, so that
+ * each of them can be processed as a whole without affecting any unrelated files.
+ * Some of the given files can be missing, but every returned folder has at least one.
+ * The "useless" files mentioned above aren't considered as unrelated.
+ *
+ * Both `fileNames` and the returned folders are relative to `basePath`.
+ */
+PathList Utils::Fs::findExclusiveFolders(const Path &basePath, const PathList &fileNames)
+{
+    QSet<Path> files;
+    QSet<Path> parentFolders;
+    for (const Path &fileName : fileNames)
+    {
+        // The same name can be represented differently by the caller and by the file system
+        const Path file {fileName.data().normalized(QString::NormalizationForm_C)};
+        files.insert(file);
+        for (Path folder = file.parentPath(); !folder.isEmpty() && !parentFolders.contains(folder); folder = folder.parentPath())
+            parentFolders.insert(folder);
+    }
+
+    // sort descending by directory depth since the result for a folder depends on its subfolders
+    PathList sortedFolders = parentFolders.values();
+    std::ranges::sort(sortedFolders, [](const Path &l, const Path &r) { return l.data().count(u'/') > r.data().count(u'/'); });
+
+    QSet<Path> exclusiveFolders;
+    for (const Path &folder : asConst(sortedFolders))
+    {
+        if (isExclusiveFolder(basePath, folder, files, exclusiveFolders))
+            exclusiveFolders.insert(folder);
+    }
+
+    QSet<Path> topmostFolders;
+    for (const Path &file : asConst(files))
+    {
+        Path topmostFolder;
+        for (Path folder = file.parentPath(); exclusiveFolders.contains(folder); folder = folder.parentPath())
+            topmostFolder = folder;
+
+        // skip the folders that have none of the given files
+        if (!topmostFolder.isEmpty() && !topmostFolders.contains(topmostFolder) && (basePath / file).exists())
+            topmostFolders.insert(topmostFolder);
+    }
+    return topmostFolders.values();
 }
 
 /**
