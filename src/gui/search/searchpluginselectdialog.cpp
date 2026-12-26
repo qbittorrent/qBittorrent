@@ -376,36 +376,39 @@ void SearchPluginSelectDialog::on_installButton_clicked()
 
 void SearchPluginSelectDialog::askForPluginUrl()
 {
-    bool ok = false;
-    QString clipTxt = qApp->clipboard()->text();
-    auto defaultUrl = u"http://"_s;
-    if (Net::DownloadManager::hasSupportedScheme(clipTxt) && clipTxt.endsWith(u".py"))
-      defaultUrl = clipTxt;
-    QString url = AutoExpandableDialog::getText(
-                this, tr("New search engine plugin URL"),
-                tr("URL:"), QLineEdit::Normal, defaultUrl, &ok
-                );
-
-    while (ok && !url.isEmpty() && !url.endsWith(u".py"))
+    const auto isPluginURLValid = [](const QStringView url) -> bool
     {
-        QMessageBox::warning(this, tr("Invalid link"), tr("The link doesn't seem to point to a search engine plugin."));
-        url = AutoExpandableDialog::getText(
-                    this, tr("New search engine plugin URL"),
-                    tr("URL:"), QLineEdit::Normal, url, &ok
-                    );
-    }
+        return Net::DownloadManager::hasSupportedScheme(url) && url.endsWith(u".py");
+    };
 
-    if (ok && !url.isEmpty())
+    QString url = u"https://"_s;
+    if (const QString clipTxt = qApp->clipboard()->text(); isPluginURLValid(clipTxt))
+        url = clipTxt;
+
+    while (true)
     {
-        startAsyncOp();
-        m_pluginManager->installPlugin(url);
+        bool ok = false;
+        url = AutoExpandableDialog::getText(this, tr("Install search engine plugin")
+            , tr("Install from URL:"), QLineEdit::Normal, url, &ok);
+
+        if (!ok || url.isEmpty())
+            break;
+
+        if (isPluginURLValid(url))
+        {
+            startAsyncOp();
+            m_pluginManager->installPlugin(url);
+            break;
+        }
+
+        QMessageBox::warning(this, tr("Invalid URL"), tr("The URL doesn't seem to point to a search engine plugin."));
     }
 }
 
 void SearchPluginSelectDialog::askForLocalPlugin()
 {
     const QStringList pathsList = QFileDialog::getOpenFileNames(
-                nullptr, tr("Select search plugins"), QDir::homePath(),
+                this, tr("Select search plugins"), QDir::homePath(),
                 (tr("qBittorrent search plugin") + u" (*.py)"));
     for (const QString &path : pathsList)
     {
