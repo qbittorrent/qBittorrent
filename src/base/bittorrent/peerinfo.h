@@ -31,6 +31,7 @@
 #include <libtorrent/peer_info.hpp>
 
 #include <QCoreApplication>
+#include <QString>
 
 class QBitArray;
 
@@ -61,6 +62,8 @@ namespace BitTorrent
         bool isConnecting() const;
         bool isOnParole() const;
         bool isSeed() const;
+
+        bool isShadowBanned() const;
 
         bool optimisticUnchoke() const;
         bool isSnubbed() const;
