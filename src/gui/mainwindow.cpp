@@ -29,7 +29,6 @@
 
 #include "mainwindow.h"
 
-#include <QScopedValueRollback>
 #include <QtProcessorDetection>
 #include <QtSystemDetection>
 
@@ -1056,11 +1055,6 @@ TransferListWidget *MainWindow::transferListWidget() const
 
 bool MainWindow::unlockUI()
 {
-    if (m_unlockDlgShowing)
-        return false;
-
-    const QScopedValueRollback guard(m_unlockDlgShowing, true);
-
     bool ok = false;
     const QString password = AutoExpandableDialog::getText(this, tr("UI lock password")
         , tr("Please type the UI lock password:"), QLineEdit::Password, {}, &ok);
