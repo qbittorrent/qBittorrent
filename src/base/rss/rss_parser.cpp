@@ -596,7 +596,7 @@ void RSS::Private::Parser::parse(const QByteArray &feedData)
         m_result.error = tr("Invalid RSS feed.");
     }
 
-        // articles were appended; reverse to restore original feed order
+    // articles were appended; reverse to restore original feed order
     std::reverse(m_result.articles.begin(), m_result.articles.end());
 
     emit finished(m_result);
