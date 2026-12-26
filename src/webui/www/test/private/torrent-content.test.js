@@ -37,8 +37,8 @@ import "../../private/scripts/misc.js";
 import "../../private/scripts/dynamicTable.js";
 import "../../private/scripts/torrent-content.js";
 
-const { TorrentFilesTable } = window.qBittorrent.DynamicTable;
-const { FilePriority, TriState } = window.qBittorrent.FileTree;
+const { BulkRenameTorrentFilesTable, TorrentFilesTable } = window.qBittorrent.DynamicTable;
+const { FileNode, FilePriority, FolderNode, TriState } = window.qBittorrent.FileTree;
 
 const tableId = "torrentFilesTableDiv";
 const headerId = "torrentFilesTableFixedHeaderDiv";
@@ -105,4 +105,43 @@ test("Test changing file priorities updates every parent folder", () => {
     expect(getNodeByPath(table, "root/a")).toMatchObject({ priority: Ignored, checked: Unchecked, remaining: 0 });
     for (const path of ["root/b/c", "root/b", "root"])
         expect(getNodeByPath(table, path)).toMatchObject({ priority: Mixed, checked: Partial, remaining: 0, progress: 100 });
+});
+
+test("Test clearing the files table", () => {
+    const table = window.qBittorrent.TorrentContent.init(tableId, TorrentFilesTable);
+    window.qBittorrent.TorrentContent.updateData(createFiles("root/1", "root/2"));
+    expect(table.table.style.height).not.toBe("0px");
+
+    table.clear();
+
+    expect(table.table.style.height).toBe("0px");
+    expect(() => table.setSortedColumn("size")).not.toThrow();
+});
+
+test("Test files table doesn't reuse rows from before it was cleared", () => {
+    const createTree = (...names) => {
+        const root = new FolderNode();
+        for (const [i, name] of names.entries()) {
+            const file = new FileNode();
+            file.rowId = i;
+            file.name = name;
+            file.original = name;
+            file.root = root;
+            root.addChild(file);
+        }
+        return root;
+    };
+
+    const table = new BulkRenameTorrentFilesTable();
+    table.setup(tableId, headerId, null);
+    table.setSortedColumn("original");
+
+    const getDisplayedNames = () => table.getFilteredAndSortedRows().map(row => table.getNode(row.rowId).original);
+
+    table.populateTable(createTree("a", "b"));
+    expect(getDisplayedNames()).toEqual(["a", "b"]);
+
+    table.clear();
+    table.populateTable(createTree("b", "a"));
+    expect(getDisplayedNames()).toEqual(["a", "b"]);
 });

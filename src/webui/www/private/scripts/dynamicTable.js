@@ -2396,8 +2396,11 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         clear() {
-            super.clear();
+            this.fileTree = new window.qBittorrent.FileTree.FileTree();
+            // a new set of files can have the same signature as the previous one
+            this.prevRowsString = null;
             this.collapseState.clear();
+            super.clear();
         }
 
         expandFolder(id) {
