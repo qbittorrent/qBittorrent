@@ -35,11 +35,12 @@
 #include <QLabel>
 #include <QNetworkInterface>
 #include <QRegularExpression>
+#include <QTextDocumentFragment>
+
 #ifdef Q_OS_MACOS
 #include <QScrollBar>
 #include <QStyledItemDelegate>
 #endif
-#include <QTextDocumentFragment>
 
 #include <libtorrent/version.hpp>
 
@@ -81,7 +82,7 @@ namespace
         }
 
     private:
-        QTableWidget *const m_table;
+        QTableWidget *const m_table = nullptr;
     };
 #endif
 
