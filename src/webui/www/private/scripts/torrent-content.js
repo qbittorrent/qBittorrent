@@ -117,7 +117,6 @@ window.qBittorrent.TorrentContent ??= (() => {
         const rows = getAllChildren(id, fileId);
 
         setFilePriority(rows.rowIds, rows.fileIds, priority);
-        updateParentFolder(id);
     };
 
     const fileComboboxChanged = (e) => {
@@ -129,7 +128,6 @@ window.qBittorrent.TorrentContent ??= (() => {
         const rows = getAllChildren(id, fileId);
 
         setFilePriority(rows.rowIds, rows.fileIds, priority);
-        updateParentFolder(id);
     };
 
     const createDownloadCheckbox = (id, fileId, checked) => {
@@ -210,11 +208,6 @@ window.qBittorrent.TorrentContent ??= (() => {
         combobox.value = priority;
     };
 
-    const getComboboxPriority = (id) => {
-        const node = torrentFilesTable.getNode(id.toString());
-        return normalizePriority(node.priority);
-    };
-
     const switchGlobalCheckboxState = (e) => {
         e.stopPropagation();
 
@@ -263,16 +256,18 @@ window.qBittorrent.TorrentContent ??= (() => {
         if (onFilePriorityChanged)
             onFilePriorityChanged(fileIds, priority);
 
-        const nodes = ids.map((id) => {
+        for (const id of ids) {
             const node = torrentFilesTable.getNode(id.toString());
             node.priority = priority;
             node.checked = triStateFromPriority(priority);
-            return node;
-        });
+        }
 
         // must update all nodes above before recalculating
-        for (const node of nodes)
-            node.calculateRemaining();
+        torrentFilesTable.calculateRemaining();
+        // derives the state of each folder from its children
+        torrentFilesTable.getRoot().calculateSize();
+        torrentFilesTable.updateHeaderCheckbox();
+        torrentFilesTable.updateTable(true);
     };
 
     const updateData = (files) => {
@@ -385,68 +380,6 @@ window.qBittorrent.TorrentContent ??= (() => {
         }
 
         setFilePriority([...uniqueRowIds.keys()], [...uniqueFileIds.keys()], priority);
-        for (const id of rowIds)
-            updateParentFolder(id);
-    };
-
-    const updateParentFolder = (id) => {
-        const updateComplete = () => {
-            // we've finished recursing
-            torrentFilesTable.updateHeaderCheckbox();
-            torrentFilesTable.calculateRemaining();
-            torrentFilesTable.updateTable(true);
-        };
-
-        const node = torrentFilesTable.getNode(id);
-        const parent = node.parent;
-        if (parent === torrentFilesTable.getRoot()) {
-            updateComplete();
-            return;
-        }
-
-        const siblings = parent.children;
-
-        let checkedCount = 0;
-        let uncheckedCount = 0;
-        let indeterminateCount = 0;
-        let desiredComboboxPriority = null;
-        for (const sibling of siblings) {
-            switch (sibling.checked) {
-                case TriState.Checked:
-                    ++checkedCount;
-                    break;
-                case TriState.Unchecked:
-                    ++uncheckedCount;
-                    break;
-                case TriState.Partial:
-                    ++indeterminateCount;
-                    break;
-            }
-
-            if (desiredComboboxPriority === null)
-                desiredComboboxPriority = getComboboxPriority(sibling.rowId);
-            else if (desiredComboboxPriority !== getComboboxPriority(sibling.rowId))
-                desiredComboboxPriority = FilePriority.Mixed;
-        }
-
-        const currentCheckboxState = parent.checked;
-        let desiredCheckboxState = TriState.Unchecked;
-        if ((indeterminateCount > 0) || ((checkedCount > 0) && (uncheckedCount > 0)))
-            desiredCheckboxState = TriState.Partial;
-        else if (checkedCount > 0)
-            desiredCheckboxState = TriState.Checked;
-
-        const currentComboboxPriority = getComboboxPriority(parent.rowId);
-        if ((currentCheckboxState !== desiredCheckboxState) || (currentComboboxPriority !== desiredComboboxPriority)) {
-            const node = torrentFilesTable.getNode(parent.rowId.toString());
-            node.priority = desiredComboboxPriority;
-            node.checked = desiredCheckboxState;
-
-            updateParentFolder(parent.rowId);
-        }
-        else {
-            updateComplete();
-        }
     };
 
     const init = (tableId, tableClass, onFilePriorityChangedHandler = undefined, onFileRenameHandler = undefined) => {
