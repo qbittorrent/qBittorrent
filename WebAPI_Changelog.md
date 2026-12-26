@@ -27,6 +27,8 @@
   * Changing the WebUI password via `app/setPreferences` now terminates all other cookie-based sessions \
     The session that initiates the password change remains active. \
     API-key-based sessions are unaffected.
+* [#24069](https://github.com/qbittorrent/qBittorrent/pull/24069)
+  * `transfer/banPeers` endpoint `peers` parameter now supports IP ranges (CIDR notation or start-end format)
 
 ## 2.16.2
 
