@@ -29,6 +29,7 @@
 
 #include "mainwindow.h"
 
+#include <QScopedValueRollback>
 #include <QtProcessorDetection>
 #include <QtSystemDetection>
 
@@ -1057,6 +1058,8 @@ bool MainWindow::unlockUI()
 {
     if (m_unlockDlgShowing)
         return false;
+
+    const QScopedValueRollback guard(m_unlockDlgShowing, true);
 
     bool ok = false;
     const QString password = AutoExpandableDialog::getText(this, tr("UI lock password")
