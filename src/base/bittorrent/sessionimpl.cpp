@@ -1482,9 +1482,11 @@ void SessionImpl::prepareStartup()
 
     if (context->currentStorageType == ResumeDataStorageType::SQLite)
     {
-        m_resumeDataStorage = new DBResumeDataStorage(dbPath, this);
+        auto *dbStorage = new DBResumeDataStorage(dbPath, this);
+        m_resumeDataStorage = dbStorage;
 
-        if (!dbStorageExists)
+        // A new database holds no torrents yet, whether or not a file was there before
+        if (dbStorage->isNewlyCreated())
         {
             const Path dataPath = specialFolderLocation(SpecialFolder::Data) / Path(u"BT_backup"_s);
             context->startupStorage = new BencodeResumeDataStorage(dataPath, this);
