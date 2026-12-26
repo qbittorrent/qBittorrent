@@ -138,7 +138,6 @@ private:
     void manageTorrentContent();
     void exportTorrent();
     void confirmRemoveAllTagsForSelection();
-    TagSet askTagsForSelection(const QString &dialogTitle);
     void applyToSelectedTorrents(const std::function<void (BitTorrent::Torrent *const)> &fn);
     QList<BitTorrent::Torrent *> getVisibleTorrents() const;
     int visibleColumnsCount() const;

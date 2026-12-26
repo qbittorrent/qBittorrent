@@ -70,5 +70,5 @@ private:
     void openAddTrackersDialog();
     void displayColumnHeaderMenu();
 
-    TrackerListModel *m_model;
+    TrackerListModel *m_model = nullptr;
 };

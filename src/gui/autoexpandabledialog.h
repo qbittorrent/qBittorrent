@@ -28,6 +28,8 @@
 
 #pragma once
 
+#include <functional>
+
 #include <QDialog>
 #include <QLineEdit>
 
@@ -44,16 +46,31 @@ class AutoExpandableDialog final : public QDialog
     Q_DISABLE_COPY_MOVE(AutoExpandableDialog)
 
 public:
-    explicit AutoExpandableDialog(QWidget *parent);
+    using ResultHandler = std::function<bool (QString)>;
+
+    explicit AutoExpandableDialog(QWidget *parent, const QString &title, const QString &label
+        , ResultHandler onAccept = &defaultResultHandler, bool excludeExtension = false);
     ~AutoExpandableDialog();
 
-    static QString getText(QWidget *parent, const QString &title, const QString &label,
-                           QLineEdit::EchoMode mode = QLineEdit::Normal, const QString &text = {},
-                            bool *ok = nullptr, bool excludeExtension = false, Qt::InputMethodHints inputMethodHints = Qt::ImhNone);
+    QString text() const;
+    void setText(const QString &text);
 
-protected:
-    void showEvent(QShowEvent *e) override;
+    void setEchoMode(QLineEdit::EchoMode mode);
+    void setInputMethodHints(Qt::InputMethodHints hints);
+
+    static bool defaultResultHandler(const QString &);
+
+    // Deprecated: avoid this helper. Use the constructor directly.
+    static QString getText(QWidget *parent, const QString &title, const QString &label
+        , QLineEdit::EchoMode mode = QLineEdit::Normal, const QString &text = {}
+        , bool *ok = nullptr, bool excludeExtension = false, Qt::InputMethodHints inputMethodHints = Qt::ImhNone);
 
 private:
+    void showEvent(QShowEvent *e) override;
+
+    void focusText();
+
+    ResultHandler m_onAccept = &defaultResultHandler;
+    bool m_excludeExtension = false;
     Ui::AutoExpandableDialog *m_ui = nullptr;
 };

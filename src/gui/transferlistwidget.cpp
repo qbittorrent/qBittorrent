@@ -39,6 +39,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QMimeData>
+#include <QPersistentModelIndex>
 #include <QRegularExpression>
 #include <QSet>
 #include <QShortcut>
@@ -782,9 +783,36 @@ void TransferListWidget::askNewCategoryForSelection()
 
 void TransferListWidget::askAddTagsForSelection()
 {
-    const TagSet tags = askTagsForSelection(tr("Add tags"));
-    for (const Tag &tag : tags)
-        addSelectionTag(tag);
+    auto onAccept = [this](QString input) -> bool
+    {
+        input = input.trimmed();
+        if (input.isEmpty())
+            return true;
+
+        TagSet tags;
+
+        const QStringList tagStrings = input.split(u',', Qt::SkipEmptyParts);
+        for (const QString &tagStr : tagStrings)
+        {
+            const Tag tag {tagStr};
+            if (!tag.isValid())
+            {
+                QMessageBox::warning(this, tr("Invalid tag"), tr("Tag name: '%1' is invalid.").arg(tagStr));
+                return false;
+            }
+
+            tags.insert(tag);
+        }
+
+        for (const Tag &tag : asConst(tags))
+            addSelectionTag(tag);
+
+        return true;
+    };
+
+    auto *dialog = new AutoExpandableDialog(this, tr("Add tags"), tr("Comma-separated tags:"), std::move(onAccept));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->open();
 }
 
 void TransferListWidget::editTorrentTrackers()
@@ -901,38 +929,6 @@ void TransferListWidget::confirmRemoveAllTagsForSelection()
         clearSelectionTags();
 }
 
-TagSet TransferListWidget::askTagsForSelection(const QString &dialogTitle)
-{
-    TagSet tags;
-    bool invalid = true;
-    while (invalid)
-    {
-        bool ok = false;
-        invalid = false;
-        const QString tagsInput = AutoExpandableDialog::getText(
-            this, dialogTitle, tr("Comma-separated tags:"), QLineEdit::Normal, {}, &ok).trimmed();
-        if (!ok || tagsInput.isEmpty())
-            return {};
-
-        const QStringList tagStrings = tagsInput.split(u',', Qt::SkipEmptyParts);
-        tags.clear();
-        for (const QString &tagStr : tagStrings)
-        {
-            const Tag tag {tagStr};
-            if (!tag.isValid())
-            {
-                QMessageBox::warning(this, tr("Invalid tag"), tr("Tag name: '%1' is invalid").arg(tag.toString()));
-                invalid = true;
-            }
-
-            if (!invalid)
-                tags.insert(tag);
-        }
-    }
-
-    return tags;
-}
-
 void TransferListWidget::applyToSelectedTorrents(const std::function<void (BitTorrent::Torrent *const)> &fn)
 {
     // Changing the data may affect the layout of the sort/filter model, which in turn may invalidate
@@ -953,20 +949,29 @@ void TransferListWidget::renameSelectedTorrent()
     if ((selectedIndexes.size() != 1) || !selectedIndexes.first().isValid())
         return;
 
-    const QModelIndex mi = m_listModel->index(mapToSource(selectedIndexes.first()).row(), TransferListModel::TR_NAME);
-    BitTorrent::Torrent *const torrent = m_listModel->torrentHandle(mi);
+    const QPersistentModelIndex mi = m_listModel->index(mapToSource(selectedIndexes.first()).row(), TransferListModel::TR_NAME);
+    const BitTorrent::Torrent *torrent = m_listModel->torrentHandle(mi);
     if (!torrent)
         return;
 
     // Ask for a new Name
-    bool ok = false;
-    QString name = AutoExpandableDialog::getText(this, tr("Rename"), tr("New name:"), QLineEdit::Normal, torrent->name(), &ok);
-    if (ok && !name.isEmpty())
+    auto onAccept = [this, mi](QString name) -> bool
     {
-        name.replace(QRegularExpression(u"\r?\n|\r"_s), u" "_s);
-        // Rename the torrent
-        m_listModel->setData(mi, name, Qt::DisplayRole);
-    }
+        if (!mi.isValid())
+            return true;
+
+        if (!name.isEmpty())
+        {
+            name.replace(QRegularExpression(u"\r?\n|\r"_s), u" "_s);
+            // Rename the torrent
+            m_listModel->setData(mi, name, Qt::DisplayRole);
+        }
+        return true;
+    };
+    auto *dialog = new AutoExpandableDialog(this, tr("Rename"), tr("New name:"), std::move(onAccept));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setText(torrent->name());
+    dialog->open();
 }
 
 void TransferListWidget::setSelectionCategory(const QString &category)

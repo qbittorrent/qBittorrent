@@ -385,27 +385,26 @@ void SearchPluginSelectDialog::askForPluginUrl()
     if (const QString clipTxt = qApp->clipboard()->text(); isPluginURLValid(clipTxt))
         url = clipTxt;
 
-    bool invalid = true;
-    while (invalid)
+    auto onAccept = [this, isPluginURLValid](const QString &url) -> bool
     {
-        bool ok = false;
-        url = AutoExpandableDialog::getText(this, tr("Install search engine plugin")
-            , tr("Install from URL:"), QLineEdit::Normal, url, &ok);
+        if (url.isEmpty())
+            return true;
 
-        if (!ok || url.isEmpty())
-            break;
-
-        invalid = !isPluginURLValid(url);
-        if (!invalid)
+        if (isPluginURLValid(url))
         {
             startAsyncOp();
             m_pluginManager->installPlugin(url);
+            return true;
         }
-        else
-        {
-            QMessageBox::warning(this, tr("Invalid URL"), tr("The URL doesn't seem to point to a search engine plugin."));
-        }
-    }
+
+        QMessageBox::warning(this, tr("Invalid URL"), tr("The URL doesn't seem to point to a search engine plugin."));
+        return false;
+    };
+
+    auto *dialog = new AutoExpandableDialog(this, tr("Install search engine plugin"), tr("Install from URL:"), std::move(onAccept));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setText(url);
+    dialog->open();
 }
 
 void SearchPluginSelectDialog::askForLocalPlugin()
