@@ -51,6 +51,9 @@ public:
     bool isEnabled() const override;
     void setEnabled(bool enabled) override;
 
+    QString NATPMPGateway() const override;
+    void setNATPMPGateway(const QString &gateway) override;
+
     void setPorts(const QString &profile, QSet<quint16> ports) override;
     void removePorts(const QString &profile) override;
 
@@ -59,6 +62,7 @@ private:
     void stop();
 
     CachedSettingValue<bool> m_storeActive;
+    CachedSettingValue<QString> m_storeNATPMPGateway;
 
     BitTorrent::SessionImpl *const m_provider = nullptr;
     QHash<QString, QSet<quint16>> m_portProfiles;
