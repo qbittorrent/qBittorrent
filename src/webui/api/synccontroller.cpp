@@ -415,6 +415,15 @@ namespace
     }
 }
 
+SyncController::SyncController(IApplication *app, QObject *parent)
+    : APIController(app, parent)
+{
+    registerActions({
+        {u"maindata"_s, makeActionDescriptor(this, &SyncController::maindataAction)},
+        {u"torrentPeers"_s, makeActionDescriptor(this, &SyncController::torrentPeersAction)},
+    });
+}
+
 void SyncController::updateFreeDiskSpace(const qint64 freeDiskSpace)
 {
     m_freeDiskSpace = freeDiskSpace;
@@ -490,7 +499,7 @@ void SyncController::updateFreeDiskSpace(const qint64 freeDiskSpace)
 //  - "free_space_on_disk": Free space on the default save path
 // GET param:
 //   - rid (int): last response id
-void SyncController::maindataAction()
+APIResultVariant SyncController::maindataAction(const APIParams &params)
 {
     if (m_maindataAcceptedID < 0)
     {
@@ -521,7 +530,7 @@ void SyncController::maindataAction()
         connect(btSession, &BitTorrent::Session::trackerEntryStatusesUpdated, this, &SyncController::onTorrentTrackerEntryStatusesUpdated);
     }
 
-    const int acceptedID = params()[u"rid"_s].toInt();
+    const int acceptedID = params[u"rid"_s].toInt();
     bool fullUpdate = true;
     if ((acceptedID > 0) && (m_maindataLastSentID > 0))
     {
@@ -539,8 +548,10 @@ void SyncController::maindataAction()
     }
 
     const int id = (m_maindataLastSentID % 1000000) + 1;  // cycle between 1 and 1000000
-    setResult(generateMaindataSyncData(id, fullUpdate));
+    const QJsonObject syncData = generateMaindataSyncData(id, fullUpdate);
     m_maindataLastSentID = id;
+
+    return makeAPIResult(syncData);
 }
 
 void SyncController::makeMaindataSnapshot()
@@ -803,12 +814,12 @@ QJsonObject SyncController::generateMaindataSyncData(const int id, const bool fu
 // GET param:
 //   - hash (string): torrent hash (ID)
 //   - rid (int): last response id
-void SyncController::torrentPeersAction()
+APIResultVariant SyncController::torrentPeersAction(const APIParams &params)
 {
-    const auto id = BitTorrent::TorrentID::fromString(params()[u"hash"_s]);
+    const auto id = BitTorrent::TorrentID::fromString(params[u"hash"_s]);
     const BitTorrent::Torrent *torrent = BitTorrent::Session::instance()->getTorrent(id);
     if (!torrent)
-        throw APIError(APIErrorType::NotFound);
+        return nonstd::unexpected(APIError(APIErrorType::NotFound));
 
     QVariantMap data;
     QVariantHash peers;
@@ -898,8 +909,8 @@ void SyncController::torrentPeersAction()
     }
     data[u"peers"_s] = peers;
 
-    const int acceptedResponseId = params()[u"rid"_s].toInt();
-    setResult(generateSyncData(acceptedResponseId, data, m_lastAcceptedPeersResponse, m_lastPeersResponse));
+    const int acceptedResponseId = params[u"rid"_s].toInt();
+    return makeAPIResult(generateSyncData(acceptedResponseId, data, m_lastAcceptedPeersResponse, m_lastPeersResponse));
 }
 
 void SyncController::onCategoryAdded(const QString &categoryName)

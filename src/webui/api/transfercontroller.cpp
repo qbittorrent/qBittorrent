@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2018  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2018-2026  Vladimir Golovnev <glassez@yandex.ru>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -35,9 +35,10 @@
 #include "base/bittorrent/peerinfo.h"
 #include "base/bittorrent/session.h"
 #include "base/bittorrent/sessionstatus.h"
-#include "base/global.h"
 #include "base/utils/string.h"
 #include "apierror.h"
+
+using namespace Qt::StringLiterals;
 
 const QString KEY_TRANSFER_DLSPEED = u"dl_info_speed"_s;
 const QString KEY_TRANSFER_DLDATA = u"dl_info_data"_s;
@@ -54,6 +55,27 @@ const QString KEY_TRANSFER_DL_LIMIT = u"dl_limit"_s;
 const QString KEY_TRANSFER_ALT_UP_LIMIT = u"alt_up_limit"_s;
 const QString KEY_TRANSFER_ALT_DL_LIMIT = u"alt_dl_limit"_s;
 
+TransferController::TransferController(IApplication *app, QObject *parent)
+    : APIController(app, parent)
+{
+    registerActions({
+        {u"info"_s, makeActionDescriptor(this, &TransferController::infoAction)},
+        {u"speedLimitsMode"_s, makeActionDescriptor(this, &TransferController::speedLimitsModeAction)},
+        {u"setSpeedLimitsMode"_s, makeActionDescriptor(this, &TransferController::setSpeedLimitsModeAction, {u"mode"_s})},
+        {u"toggleSpeedLimitsMode"_s, makeActionDescriptor(this, &TransferController::toggleSpeedLimitsModeAction)},
+        {u"uploadLimit"_s, makeActionDescriptor(this, &TransferController::uploadLimitAction)},
+        {u"downloadLimit"_s, makeActionDescriptor(this, &TransferController::downloadLimitAction)},
+        {u"setUploadLimit"_s, makeActionDescriptor(this, &TransferController::setUploadLimitAction, {u"limit"_s})},
+        {u"setDownloadLimit"_s, makeActionDescriptor(this, &TransferController::setDownloadLimitAction, {u"limit"_s})},
+        {u"getSpeedLimits"_s, makeActionDescriptor(this, &TransferController::getSpeedLimitsAction)},
+        {u"setSpeedLimits"_s, makeActionDescriptor(this, &TransferController::setSpeedLimitsAction, {
+                KEY_TRANSFER_UP_LIMIT, KEY_TRANSFER_DL_LIMIT, KEY_TRANSFER_ALT_UP_LIMIT, KEY_TRANSFER_ALT_DL_LIMIT})},
+        {u"banPeers"_s, makeActionDescriptor(this, &TransferController::banPeersAction, {u"peers"_s})},
+        {u"pauseSession"_s, makeActionDescriptor(this, &TransferController::pauseSessionAction)},
+        {u"resumeSession"_s, makeActionDescriptor(this, &TransferController::resumeSessionAction)},
+    });
+}
+
 // Returns the global transfer information in JSON format.
 // The return value is a JSON-formatted dictionary.
 // The dictionary keys are:
@@ -67,7 +89,7 @@ const QString KEY_TRANSFER_ALT_DL_LIMIT = u"alt_dl_limit"_s;
 //   - "last_external_address_v6": external IPv6 address
 //   - "dht_nodes": DHT nodes connected to
 //   - "connection_status": Connection status
-void TransferController::infoAction()
+APIResultVariant TransferController::infoAction(const APIParams &)
 {
     const auto *btSession = BitTorrent::Session::instance();
     const BitTorrent::SessionStatus &sessionStatus = btSession->status();
@@ -88,42 +110,40 @@ void TransferController::infoAction()
     else
         dict[KEY_TRANSFER_CONNECTION_STATUS] = sessionStatus.hasIncomingConnections ? u"connected"_s : u"firewalled"_s;
 
-    setResult(dict);
+    return makeAPIResult(dict);
 }
 
-void TransferController::uploadLimitAction()
+APIResultVariant TransferController::uploadLimitAction(const APIParams &)
 {
-    setResult(QString::number(BitTorrent::Session::instance()->uploadSpeedLimit()));
+    return makeAPIResult(QString::number(BitTorrent::Session::instance()->uploadSpeedLimit()));
 }
 
-void TransferController::downloadLimitAction()
+APIResultVariant TransferController::downloadLimitAction(const APIParams &)
 {
-    setResult(QString::number(BitTorrent::Session::instance()->downloadSpeedLimit()));
+    return makeAPIResult(QString::number(BitTorrent::Session::instance()->downloadSpeedLimit()));
 }
 
-void TransferController::setUploadLimitAction()
+APIResultVariant TransferController::setUploadLimitAction(const APIParams &params)
 {
-    requireParams({u"limit"_s});
-    qlonglong limit = params()[u"limit"_s].toLongLong();
+    qlonglong limit = params[u"limit"_s].toLongLong();
     if (limit == 0) limit = -1;
 
     BitTorrent::Session::instance()->setUploadSpeedLimit(limit);
 
-    setResult(QString());
+    return makeAPIResult(QString());
 }
 
-void TransferController::setDownloadLimitAction()
+APIResultVariant TransferController::setDownloadLimitAction(const APIParams &params)
 {
-    requireParams({u"limit"_s});
-    qlonglong limit = params()[u"limit"_s].toLongLong();
+    qlonglong limit = params[u"limit"_s].toLongLong();
     if (limit == 0) limit = -1;
 
     BitTorrent::Session::instance()->setDownloadSpeedLimit(limit);
 
-    setResult(QString());
+    return makeAPIResult(QString());
 }
 
-void TransferController::getSpeedLimitsAction()
+APIResultVariant TransferController::getSpeedLimitsAction(const APIParams &)
 {
     const auto *session = BitTorrent::Session::instance();
 
@@ -134,53 +154,49 @@ void TransferController::getSpeedLimitsAction()
         {KEY_TRANSFER_ALT_DL_LIMIT, session->altGlobalDownloadSpeedLimit()}
     };
 
-    setResult(dict);
+    return makeAPIResult(dict);
 }
 
-void TransferController::setSpeedLimitsAction()
+APIResultVariant TransferController::setSpeedLimitsAction(const APIParams &params)
 {
-    requireParams({KEY_TRANSFER_UP_LIMIT, KEY_TRANSFER_DL_LIMIT, KEY_TRANSFER_ALT_UP_LIMIT, KEY_TRANSFER_ALT_DL_LIMIT});
-
     BitTorrent::Session *const session = BitTorrent::Session::instance();
 
-    session->setGlobalUploadSpeedLimit(params().value(KEY_TRANSFER_UP_LIMIT).toInt());
-    session->setGlobalDownloadSpeedLimit(params().value(KEY_TRANSFER_DL_LIMIT).toInt());
-    session->setAltGlobalUploadSpeedLimit(params().value(KEY_TRANSFER_ALT_UP_LIMIT).toInt());
-    session->setAltGlobalDownloadSpeedLimit(params().value(KEY_TRANSFER_ALT_DL_LIMIT).toInt());
+    session->setGlobalUploadSpeedLimit(params.value(KEY_TRANSFER_UP_LIMIT).toInt());
+    session->setGlobalDownloadSpeedLimit(params.value(KEY_TRANSFER_DL_LIMIT).toInt());
+    session->setAltGlobalUploadSpeedLimit(params.value(KEY_TRANSFER_ALT_UP_LIMIT).toInt());
+    session->setAltGlobalDownloadSpeedLimit(params.value(KEY_TRANSFER_ALT_DL_LIMIT).toInt());
+
+    return {};
 }
 
-void TransferController::toggleSpeedLimitsModeAction()
+APIResultVariant TransferController::toggleSpeedLimitsModeAction(const APIParams &)
 {
     BitTorrent::Session *const session = BitTorrent::Session::instance();
     session->setAltGlobalSpeedLimitEnabled(!session->isAltGlobalSpeedLimitEnabled());
 
-    setResult(QString());
+    return makeAPIResult(QString());
 }
 
-void TransferController::speedLimitsModeAction()
+APIResultVariant TransferController::speedLimitsModeAction(const APIParams &)
 {
-    setResult(QString::number(BitTorrent::Session::instance()->isAltGlobalSpeedLimitEnabled()));
+    return makeAPIResult(QString::number(BitTorrent::Session::instance()->isAltGlobalSpeedLimitEnabled()));
 }
 
-void TransferController::setSpeedLimitsModeAction()
+APIResultVariant TransferController::setSpeedLimitsModeAction(const APIParams &params)
 {
-    requireParams({u"mode"_s});
-
-    const std::optional<int> mode = Utils::String::parseInt(params().value(u"mode"_s));
+    const std::optional<int> mode = Utils::String::parseInt(params.value(u"mode"_s));
     if (!mode)
-        throw APIError(APIErrorType::BadParams, tr("'mode': invalid argument"));
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("'mode': invalid argument")));
 
     // Any non-zero values are considered as alternative mode
     BitTorrent::Session::instance()->setAltGlobalSpeedLimitEnabled(mode != 0);
 
-    setResult(QString());
+    return makeAPIResult(QString());
 }
 
-void TransferController::banPeersAction()
+APIResultVariant TransferController::banPeersAction(const APIParams &params)
 {
-    requireParams({u"peers"_s});
-
-    const QStringList peers = params()[u"peers"_s].split(u'|');
+    const QStringList peers = params[u"peers"_s].split(u'|');
     for (const QString &peer : peers)
     {
         const BitTorrent::PeerAddress addr = BitTorrent::PeerAddress::parse(peer.trimmed());
@@ -188,15 +204,17 @@ void TransferController::banPeersAction()
             BitTorrent::Session::instance()->banIP(addr.ip.toString());
     }
 
-    setResult(QString());
+    return makeAPIResult(QString());
 }
 
-void TransferController::pauseSessionAction()
+APIResultVariant TransferController::pauseSessionAction(const APIParams &)
 {
     BitTorrent::Session::instance()->pause();
+    return {};
 }
 
-void TransferController::resumeSessionAction()
+APIResultVariant TransferController::resumeSessionAction(const APIParams &)
 {
     BitTorrent::Session::instance()->resume();
+    return {};
 }

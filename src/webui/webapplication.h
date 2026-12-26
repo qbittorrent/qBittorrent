@@ -53,6 +53,7 @@
 #include "base/path.h"
 #include "base/utils/net.h"
 #include "base/utils/version.h"
+#include "api/apiresult.h"
 #include "api/isessionmanager.h"
 
 using namespace std::chrono_literals;
@@ -65,6 +66,7 @@ class QNetworkCookie;
 class APIController;
 class AuthController;
 class ClientDataStorage;
+class HTTPError;
 class SearchJobManager;
 class WebSession;
 
@@ -101,12 +103,15 @@ private:
     void sessionEnd() override;
 
     void processAPIRequest(const QString &endpoint, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
+    void processAPIResult(const nonstd::expected<std::variant<RegularAPIResult, StreamFileAPIResult>, APIError> &apiResult
+            , const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
     void configure();
 
     void declarePublicAPI(const QString &apiPath);
 
     void sendFile(const Path &path, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
     void sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
+    void sendHTTPError(const HTTPError &error, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
 
     void translateDocument(QString &data) const;
 

@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2024  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2024-2026  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2018  Thomas Piccirello <thomas@piccirello.com>
  *
  * This program is free software; you can redistribute it and/or
@@ -48,20 +48,19 @@ class SearchController : public APIController
 public:
     SearchController(SearchJobManager *searchJobManager, IApplication *app, QObject *parent = nullptr);
 
-private slots:
-    void startAction();
-    void stopAction();
-    void statusAction();
-    void resultsAction();
-    void deleteAction();
-    void downloadTorrentAction();
-    void pluginsAction();
-    void installPluginAction();
-    void uninstallPluginAction();
-    void enablePluginAction();
-    void updatePluginsAction();
-
 private:
+    APIResultVariant startAction(const APIParams &params);
+    APIResultVariant stopAction(const APIParams &params);
+    APIResultVariant statusAction(const APIParams &params);
+    APIResultVariant resultsAction(const APIParams &params);
+    APIResultVariant deleteAction(const APIParams &params);
+    APIResultVariant downloadTorrentAction(const APIParams &params);
+    APIResultVariant pluginsAction(const APIParams &params);
+    APIResultVariant installPluginAction(const APIParams &params);
+    APIResultVariant uninstallPluginAction(const APIParams &params);
+    APIResultVariant enablePluginAction(const APIParams &params);
+    APIResultVariant updatePluginsAction(const APIParams &params);
+
     void checkForUpdatesFinished(const QHash<QString, SearchPluginVersion> &updateInfo);
     void checkForUpdatesFailed(const QString &reason);
     QJsonObject getResults(const QList<SearchResult> &searchResults, bool isSearchActive, int totalResults) const;

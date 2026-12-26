@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2018  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2018-2026  Vladimir Golovnev <glassez@yandex.ru>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,37 +30,37 @@
 
 #include <QString>
 
-#include "base/global.h"
 #include "apierror.h"
 #include "isessionmanager.h"
+
+using namespace Qt::StringLiterals;
 
 AuthController::AuthController(ISessionManager *sessionManager, IApplication *app, QObject *parent)
     : APIController(app, parent)
     , m_sessionManager {sessionManager}
 {
+    registerActions({
+        {u"login"_s, makeActionDescriptor(this, &AuthController::loginAction)},
+        {u"logout"_s, makeActionDescriptor(this, &AuthController::logoutAction)},
+    });
 }
 
-void AuthController::loginAction()
+APIResultVariant AuthController::loginAction(const APIParams &params)
 {
     if (m_sessionManager->session())
-    {
-        setStatus(APIStatus::Ok);
-        return;
-    }
+        return {};
 
-    if (m_sessionManager->validateCredentials(params()[u"username"_s], params()[u"password"_s]))
+    if (m_sessionManager->validateCredentials(params[u"username"_s], params[u"password"_s]))
     {
         m_sessionManager->sessionStart();
-        setStatus(APIStatus::Ok);
+        return {};
     }
-    else
-    {
-        throw APIError(APIErrorType::Unauthorized);
-    }
+
+    return nonstd::unexpected(APIError(APIErrorType::Unauthorized));
 }
 
-void AuthController::logoutAction()
+APIResultVariant AuthController::logoutAction(const APIParams &)
 {
     m_sessionManager->sessionEnd();
-    setResult(QString());
+    return makeAPIResult(QString());
 }

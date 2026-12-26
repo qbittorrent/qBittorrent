@@ -28,15 +28,9 @@
 
 #include "apicontroller.h"
 
-#include <utility>
+#include <functional>
 
-#include <QHash>
-#include <QJsonDocument>
-#include <QList>
-#include <QMetaObject>
-#include <QScopeGuard>
-
-#include "apierror.h"
+#include "base/utils/dict.h"
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -45,76 +39,42 @@ APIController::APIController(IApplication *app, QObject *parent)
 {
 }
 
-APIResult APIController::run(const QString &action, const StringMap &params, const DataList &data)
+APIResultVariant APIController::run(const QString &action, const APIParams &params)
 {
-    m_params = params;
-    m_data = data;
-    [[maybe_unused]] const auto inputsGuard = qScopeGuard([this]
+    const std::optional<ActionDescriptor> actionDescr = Utils::Dict::get(m_actions, action);
+    if (actionDescr)
     {
-        m_params = {};
-        m_data = {};
-    });
+        if (const auto checkResult = checkRequiredParams(*actionDescr, params); !checkResult)
+        {
+            return nonstd::unexpected(APIError(APIErrorType::BadParams
+                    , tr("Missing required parameters: %1").arg(checkResult.error().join(u", "))));
+        }
 
-    const QByteArray methodName = action.toLatin1() + "Action";
-    if (!QMetaObject::invokeMethod(this, methodName.constData()))
-        throw APIError(APIErrorType::NotFound, tr("Endpoint does not exist"));
+        return std::invoke(actionDescr->method, params);
+    }
 
-    return std::exchange(m_result, {});
+    return nonstd::unexpected(APIError(APIErrorType::NotFound, tr("Endpoint does not exist")));
 }
 
-const StringMap &APIController::params() const
+void APIController::registerActions(QHash<QString, ActionDescriptor> actions)
 {
-    return m_params;
+    Q_ASSERT(m_actions.isEmpty());
+    m_actions = std::move(actions);
 }
 
-const DataList &APIController::data() const
-{
-    return m_data;
-}
-
-void APIController::requireParams(const QList<QString> &requiredParams) const
+nonstd::expected<void, QStringList> APIController::checkRequiredParams(const ActionDescriptor &actionDescr, const APIParams &params)
 {
     QStringList missingParams;
-    missingParams.reserve(requiredParams.size());
+    missingParams.reserve(actionDescr.requiredParams.size());
 
-    for (const QString &requiredParam : requiredParams)
+    for (const QString &requiredParam : actionDescr.requiredParams)
     {
-        if (!params().contains(requiredParam))
+        if (!params.contains(requiredParam))
             missingParams.append(requiredParam);
     }
 
     if (!missingParams.isEmpty())
-        throw APIError(APIErrorType::BadParams, tr("Missing required parameters: %1").arg(missingParams.join(u", ")));
-}
+        return nonstd::unexpected(missingParams);
 
-void APIController::setResult(const QString &result)
-{
-    m_result = RegularAPIResult {.data = result};
-}
-
-void APIController::setResult(const QJsonArray &result)
-{
-    m_result = RegularAPIResult {.data = QJsonDocument(result)};
-}
-
-void APIController::setResult(const QJsonObject &result)
-{
-    m_result = RegularAPIResult {.data = QJsonDocument(result)};
-}
-
-void APIController::setResult(const QByteArray &result, const QString &mimeType, const QString &filename)
-{
-    m_result = RegularAPIResult {.data = result, .mimeType = mimeType, .filename = filename};
-}
-
-void APIController::setResult(const Path &filePath)
-{
-    m_result = StreamFileAPIResult {.filePath = filePath};
-}
-
-void APIController::setStatus(const APIStatus status)
-{
-    Q_ASSERT(std::holds_alternative<RegularAPIResult>(m_result));
-
-    std::get<RegularAPIResult>(m_result).status = status;
+    return {};
 }

@@ -28,35 +28,18 @@
 
 #pragma once
 
-#include <variant>
+#include <concepts>
+#include <functional>
 
-#include <QtContainerFwd>
+#include <QHash>
 #include <QObject>
 #include <QString>
-#include <QVariant>
+#include <QStringList>
 
+#include "base/3rdparty/expected.hpp"
 #include "base/applicationcomponent.h"
-#include "base/http/request.h"
-#include "base/path.h"
-#include "apistatus.h"
-
-using DataList = QList<Http::UploadedFile>;
-using StringMap = QHash<QString, QString>;
-
-struct RegularAPIResult
-{
-    QVariant data {};
-    QString mimeType {};
-    QString filename {};
-    APIStatus status = APIStatus::Ok;
-};
-
-struct StreamFileAPIResult
-{
-    Path filePath;
-};
-
-using APIResult = std::variant<RegularAPIResult, StreamFileAPIResult>;
+#include "apiparams.h"
+#include "apiresult.h"
 
 class APIController : public ApplicationComponent<QObject>
 {
@@ -66,23 +49,27 @@ class APIController : public ApplicationComponent<QObject>
 public:
     explicit APIController(IApplication *app, QObject *parent = nullptr);
 
-    APIResult run(const QString &action, const StringMap &params, const DataList &data = {});
+    APIResultVariant run(const QString &action, const APIParams &params);
 
 protected:
-    const StringMap &params() const;
-    const DataList &data() const;
-    void requireParams(const QList<QString> &requiredParams) const;
+    using ActionMethod = std::function<APIResultVariant (const APIParams &)>;
 
-    void setResult(const QString &result);
-    void setResult(const QJsonArray &result);
-    void setResult(const QJsonObject &result);
-    void setResult(const QByteArray &result, const QString &mimeType = {}, const QString &filename = {});
-    void setResult(const Path &filePath);
+    struct ActionDescriptor
+    {
+        ActionMethod method;
+        QStringList requiredParams;
+    };
 
-    void setStatus(APIStatus status);
+    template <typename T> requires std::derived_from<T, APIController>
+    static ActionDescriptor makeActionDescriptor(T *controller, APIResultVariant (T::* method)(const APIParams &), const QStringList &requiredParams = {})
+    {
+        return {.method = std::bind_front(method, controller), .requiredParams = requiredParams};
+    }
+
+    void registerActions(QHash<QString, ActionDescriptor> actions);
 
 private:
-    StringMap m_params;
-    DataList m_data;
-    APIResult m_result;
+    nonstd::expected<void, QStringList> checkRequiredParams(const ActionDescriptor &actionDescr, const APIParams &params);
+
+    QHash<QString, ActionDescriptor> m_actions;
 };
