@@ -315,6 +315,10 @@ public:
     bool isUpdateCheckEnabled() const;
     void setUpdateCheckEnabled(bool enabled);
 #endif
+#ifdef Q_OS_WIN
+    bool isTaskbarProgressEnabled() const;
+    void setTaskbarProgressEnabled(bool enabled);
+#endif
 #ifdef Q_OS_MACOS
     bool isSpeedInDockEnabled() const;
     void setSpeedInDockEnabled(bool enabled);

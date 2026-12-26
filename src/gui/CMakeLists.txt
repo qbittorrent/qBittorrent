@@ -333,5 +333,10 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
         powermanagement/inhibitorwindows.cpp
         programupdater.h
         programupdater.cpp
+        windowstaskbar.h
+        windowstaskbar.cpp
+    )
+    target_link_libraries(qbt_gui PRIVATE
+        ole32
     )
 endif()
