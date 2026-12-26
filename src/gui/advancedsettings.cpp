@@ -35,6 +35,10 @@
 #include <QLabel>
 #include <QNetworkInterface>
 #include <QRegularExpression>
+#ifdef Q_OS_MACOS
+#include <QScrollBar>
+#include <QStyledItemDelegate>
+#endif
 #include <QTextDocumentFragment>
 
 #include <libtorrent/version.hpp>
@@ -50,6 +54,37 @@
 
 namespace
 {
+#ifdef Q_OS_MACOS
+    class ValueDelegate final : public QStyledItemDelegate
+    {
+    public:
+        explicit ValueDelegate(QTableWidget *table)
+            : QStyledItemDelegate(table)
+            , m_table(table)
+        {
+        }
+
+        void updateEditorGeometry(QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &index) const override
+        {
+            QStyleOptionViewItem opt = option;
+            const QScrollBar *scrollBar = m_table->verticalScrollBar();
+            // During a resize, scrollbar visibility can lag behind the updated scroll range.
+            if (scrollBar->maximum() > scrollBar->minimum())
+            {
+                // Keep controls such as spin box arrows clear of the overlay scrollbar.
+                const int overlap = scrollBar->style()->pixelMetric(QStyle::PM_ScrollView_ScrollBarOverlap, nullptr, scrollBar);
+                const QRect rect = option.rect.adjusted(0, 0, -overlap, 0);
+                opt.rect = QStyle::visualRect(option.direction, option.rect, rect);
+            }
+
+            QStyledItemDelegate::updateEditorGeometry(editor, opt, index);
+        }
+
+    private:
+        QTableWidget *const m_table;
+    };
+#endif
+
     QString makeLink(const QStringView url, const QStringView linkLabel)
     {
          return u"<a href=\"%1\">%2</a>"_s.arg(url, linkLabel);
@@ -229,6 +264,9 @@ AdvancedSettings::AdvancedSettings(IGUIApplication *app, QWidget *parent)
 {
     // column
     setColumnCount(COL_COUNT);
+#ifdef Q_OS_MACOS
+    setItemDelegateForColumn(VALUE, new ValueDelegate(this));
+#endif
     const QStringList header = {tr("Setting"), tr("Value", "Value set for this setting")};
     setHorizontalHeaderLabels(header);
     // row
