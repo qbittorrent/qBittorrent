@@ -61,7 +61,6 @@
 #include "base/utils/string.h"
 #include "api/apierror.h"
 #include "api/appcontroller.h"
-#include "api/authcontroller.h"
 #include "api/clientdatacontroller.h"
 #include "api/logcontroller.h"
 #include "api/rsscontroller.h"
@@ -186,13 +185,10 @@ WebApplication::WebApplication(IApplication *app, QObject *parent)
     : ApplicationComponent(app, parent)
     , m_cacheID {QString::number(Utils::Random::rand(), 36)}
     , m_trRegex {u"QBT_TR_(HTML|JS)\\((([^\\)]|\\)(?!QBT_TR))+)\\)QBT_TR\\[CONTEXT=([a-zA-Z_][a-zA-Z0-9_]*)\\]"_s}
-    , m_authController {new AuthController(this, app, this)}
     , m_torrentCreationManager {new BitTorrent::TorrentCreationManager(app, this)}
     , m_searchJobManager {new SearchJobManager(this)}
     , m_clientDataStorage {new ClientDataStorage(this)}
 {
-    declarePublicAPI(u"auth/login"_s);
-
     configure();
     connect(Preferences::instance(), &Preferences::changed, this, &WebApplication::configure);
 }
@@ -219,9 +215,9 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
         : INDEX_HTML;
 
     Path localPath = m_rootFolder
-            / Path(session() ? PRIVATE_FOLDER : PUBLIC_FOLDER)
+            / Path(m_currentSession ? PRIVATE_FOLDER : PUBLIC_FOLDER)
             / Path(path);
-    if (!localPath.exists() && session())
+    if (!localPath.exists() && m_currentSession)
     {
         // try to send public file if there is no private one
         localPath = m_rootFolder / Path(PUBLIC_FOLDER) / Path(path);
@@ -305,11 +301,6 @@ void WebApplication::translateDocument(QString &data) const
     }
 }
 
-ISession *WebApplication::session()
-{
-    return m_currentSession;
-}
-
 const Http::Request &WebApplication::request() const
 {
     return m_request;
@@ -347,24 +338,23 @@ void WebApplication::setPasswordHash(const QByteArray &passwordHash)
 
 void WebApplication::processAPIRequest(const QString &endpoint, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
 {
+    if (!m_currentSession && (endpoint != u"auth/login"))
+        throw ForbiddenHTTPError();
+
     const auto [scope, action] = parseAPIEndpoint(endpoint);
     if (scope.isEmpty())
         throw NotFoundHTTPError();
 
-    // Check public/private scope
-    if (!session() && !isPublicAPI(scope, action))
-        throw ForbiddenHTTPError();
+    const bool isAuthRequest = (scope == u"auth");
 
     // Find matching API
     APIController *controller = nullptr;
-    if (m_currentSession)
-        controller = m_currentSession->getAPIController(scope);
-
-    if (!controller)
+    if (!isAuthRequest)
     {
-        if (scope == u"auth")
-            controller = m_authController;
-        else
+        Q_ASSERT(m_currentSession);
+
+        controller = m_currentSession->getAPIController(scope);
+        if (!controller)
             throw NotFoundHTTPError();
     }
 
@@ -399,6 +389,12 @@ void WebApplication::processAPIRequest(const QString &endpoint, const Http::Head
         params = m_request.posts;
     }
 
+    if (isAuthRequest)
+    {
+        processAuthRequest(action, params, commonHeaders, responseWriter);
+        return;
+    }
+
     try
     {
         const APIResult apiResult = controller->run(action, params, request().files);
@@ -410,18 +406,6 @@ void WebApplication::processAPIRequest(const QString &endpoint, const Http::Head
         }
 
         Http::Response response {.headers = commonHeaders};
-
-        if (m_cookieBasedSessionStateChange == SessionStateChange::Start)
-        {
-            setSessionCookie(response.headers);
-        }
-        else if (m_cookieBasedSessionStateChange == SessionStateChange::End)
-        {
-            QNetworkCookie cookie {m_sessionCookieName.toLatin1()};
-            cookie.setPath(u"/"_s);
-            cookie.setExpirationDate(QDateTime::currentDateTime().addDays(-1));
-            response.headers.insert(Http::HEADER_SET_COOKIE, QString::fromLatin1(cookie.toRawForm()));
-        }
 
         const auto result = std::get<RegularAPIResult>(apiResult);
         if (result.data.isNull())
@@ -484,6 +468,53 @@ void WebApplication::processAPIRequest(const QString &endpoint, const Http::Head
             break;
         }
     }
+}
+
+void WebApplication::processAuthRequest(const QString &action, const QHash<QString, QString> &params
+        , const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
+{
+    if (action == u"login")
+    {
+        if (m_currentSession)
+        {
+            responseWriter.setResponse({.status = {.code = 200}, .headers = commonHeaders});
+            return;
+        }
+
+        if (!validateCredentials(params[u"username"_s], params[u"password"_s]))
+            throw UnauthorizedHTTPError();
+
+        createSession(generateSid(), WebSessionType::CookieBased);
+        Http::Response response {.status = {.code = 200}, .headers = commonHeaders};
+        setSessionCookie(response.headers);
+        responseWriter.setResponse(response);
+
+        return;
+    }
+
+    if (action == u"logout")
+    {
+        Q_ASSERT(m_currentSession);
+
+        // TODO: Should return 204.
+        Http::Response response {.status = {.code = 200}, .headers = commonHeaders};
+
+        if (m_currentSession->type() == WebSessionType::CookieBased)
+        {
+            QNetworkCookie cookie {m_sessionCookieName.toLatin1()};
+            cookie.setPath(u"/"_s);
+            cookie.setExpirationDate(QDateTime::currentDateTime().addDays(-1));
+            response.headers.insert(Http::HEADER_SET_COOKIE, QString::fromLatin1(cookie.toRawForm()));
+        }
+
+        delete m_sessions.take(m_currentSession->id());
+        m_currentSession = nullptr;
+
+        responseWriter.setResponse(response);
+        return;
+    }
+
+    throw NotFoundHTTPError(tr("Endpoint does not exist"));
 }
 
 void WebApplication::configure()
@@ -637,11 +668,6 @@ void WebApplication::configure()
         m_apiKey = apiKey;
 }
 
-void WebApplication::declarePublicAPI(const QString &apiPath)
-{
-    m_publicAPIs << apiPath;
-}
-
 void WebApplication::sendFile(const Path &path, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
 {
     const QDateTime lastModified = Utils::Fs::lastModified(path);
@@ -717,7 +743,6 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
 
     m_request = request;
     m_env = env;
-    m_cookieBasedSessionStateChange = SessionStateChange::None;
 
     const QString authHeader = m_request.headers.value(Http::HEADER_AUTHORIZATION);
     const auto [authScheme, authData] = parseAuthorizationHeader(authHeader);
@@ -852,7 +877,7 @@ void WebApplication::cookieSessionInitialize(const QString &authScheme, const QS
     {
         if (!isAuthNeeded())
         {
-            sessionStart();
+            createSession(generateSid(), WebSessionType::CookieBased);
         }
         else if (authScheme.compare(BASIC_AUTH, Qt::CaseInsensitive) == 0)
         {
@@ -863,7 +888,7 @@ void WebApplication::cookieSessionInitialize(const QString &authScheme, const QS
             if (!validateBasicAuth(authData))
                 throw UnauthorizedHTTPError();
 
-            sessionStart();
+            createSession(generateSid(), WebSessionType::CookieBased);
         }
     }
 }
@@ -888,7 +913,7 @@ void WebApplication::apiKeySessionInitialize(const QString &apiKey)
         }
         else
         {
-            sessionStartImpl(apiKey, WebSessionType::APIKeyBased);
+            createSession(apiKey, WebSessionType::APIKeyBased);
         }
     }
 }
@@ -945,17 +970,7 @@ void WebApplication::logAuthBypassMiss()
     markClientDiagnosticLogged(m_loggedAuthBypassMisses, m_clientAddress);
 }
 
-bool WebApplication::isPublicAPI(const QString &scope, const QString &action) const
-{
-    return m_publicAPIs.contains(u"%1/%2"_s.arg(scope, action));
-}
-
-void WebApplication::sessionStart()
-{
-    sessionStartImpl(generateSid(), WebSessionType::CookieBased);
-}
-
-void WebApplication::sessionStartImpl(const QString &sessionId, const WebSessionType sessionType)
+void WebApplication::createSession(const QString &sessionId, const WebSessionType sessionType)
 {
     Q_ASSERT(!m_currentSession);
 
@@ -987,8 +1002,6 @@ void WebApplication::sessionStartImpl(const QString &sessionId, const WebSession
 
     m_currentSession = WebSession::create(sessionType, sessionId);
     m_sessions[m_currentSession->id()] = m_currentSession;
-    if (sessionType == WebSessionType::CookieBased)
-        m_cookieBasedSessionStateChange = SessionStateChange::Start;
 
     m_currentSession->registerAPIController(u"app"_s, [app = app(), parent = m_currentSession] { return new AppController(app, parent); });
     m_currentSession->registerAPIController(u"log"_s, [app = app(), parent = m_currentSession] { return new LogController(app, parent); });
@@ -1018,16 +1031,6 @@ void WebApplication::sessionStartImpl(const QString &sessionId, const WebSession
         connect(btSession, &BitTorrent::Session::freeDiskSpaceChecked, syncController, &SyncController::updateFreeDiskSpace);
         return syncController;
     });
-}
-
-void WebApplication::sessionEnd()
-{
-    Q_ASSERT(m_currentSession);
-
-    if (m_currentSession->type() == WebSessionType::CookieBased)
-        m_cookieBasedSessionStateChange = SessionStateChange::End;
-    delete m_sessions.take(m_currentSession->id());
-    m_currentSession = nullptr;
 }
 
 bool WebApplication::isOriginTrustworthy() const

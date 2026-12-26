@@ -53,7 +53,6 @@
 #include "base/path.h"
 #include "base/utils/net.h"
 #include "base/utils/version.h"
-#include "api/isessionmanager.h"
 
 using namespace std::chrono_literals;
 using namespace Qt::Literals::StringLiterals;
@@ -63,7 +62,6 @@ inline const Utils::Version<3, 2> API_VERSION {2, 17, 0};
 class QNetworkCookie;
 
 class APIController;
-class AuthController;
 class ClientDataStorage;
 class SearchJobManager;
 class WebSession;
@@ -76,7 +74,7 @@ namespace BitTorrent
 }
 
 class WebApplication final : public ApplicationComponent<QObject>
-        , public Http::IRequestHandler, public ISessionManager
+        , public Http::IRequestHandler
 {
     Q_OBJECT
     Q_DISABLE_COPY_MOVE(WebApplication)
@@ -95,15 +93,12 @@ public:
 
 private:
     QString clientId() const;
-    ISession *session() override;
-    void sessionStart() override;
-    void sessionStartImpl(const QString &sessionId, WebSessionType sessionType);
-    void sessionEnd() override;
+    void createSession(const QString &sessionId, WebSessionType sessionType);
 
     void processAPIRequest(const QString &endpoint, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
+    void processAuthRequest(const QString &action, const QHash<QString, QString> &params
+            , const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
     void configure();
-
-    void declarePublicAPI(const QString &apiPath);
 
     void sendFile(const Path &path, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
     void sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter);
@@ -118,7 +113,6 @@ private:
     bool isAuthNeeded();
     void logUntrustedReverseProxy();
     void logAuthBypassMiss();
-    bool isPublicAPI(const QString &scope, const QString &action) const;
 
     bool isOriginTrustworthy() const;
     QString requestTargetOrigin(const Http::Request &request) const;
@@ -126,7 +120,7 @@ private:
     bool canRestartSessionViaBasicAuth() const;
     bool validateHostHeader() const;
 
-    bool validateCredentials(QStringView username, QStringView password) const override;
+    bool validateCredentials(QStringView username, QStringView password) const;
     bool validateBasicAuth(QStringView credentials) const;
     bool isBanned() const;
     int failedAttemptsCount() const;
@@ -144,16 +138,6 @@ private:
     Http::Environment m_env;
     const QString m_cacheID;
 
-    enum class SessionStateChange
-    {
-        None,
-        Start,
-        End
-    };
-
-    SessionStateChange m_cookieBasedSessionStateChange = SessionStateChange::None;
-
-    QSet<QString> m_publicAPIs;
     const QHash<std::pair<QString, QString>, QString> m_allowedMethod =
     {
         // <<controller name, action name>, HTTP method>
@@ -259,7 +243,6 @@ private:
     QTranslator m_translator;
     bool m_translationFileLoaded = false;
 
-    AuthController *m_authController = nullptr;
     bool m_isLocalAuthEnabled = false;
     bool m_isAuthSubnetWhitelistEnabled = false;
     QList<Utils::Net::Subnet> m_authSubnetWhitelist;

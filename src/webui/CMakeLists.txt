@@ -4,7 +4,6 @@ add_library(qbt_webui STATIC
     api/apierror.h
     api/apistatus.h
     api/appcontroller.h
-    api/authcontroller.h
     api/clientdatacontroller.h
     api/isessionmanager.h
     api/logcontroller.h
@@ -27,7 +26,6 @@ add_library(qbt_webui STATIC
     api/apicontroller.cpp
     api/apierror.cpp
     api/appcontroller.cpp
-    api/authcontroller.cpp
     api/clientdatacontroller.cpp
     api/logcontroller.cpp
     api/rsscontroller.cpp
