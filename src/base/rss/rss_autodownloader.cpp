@@ -56,6 +56,7 @@
 #include "rss_feed.h"
 #include "rss_folder.h"
 #include "rss_session.h"
+#include "smartepisodefiltersutils.h"
 
 struct ProcessingJob
 {
@@ -96,11 +97,6 @@ namespace
 using namespace RSS;
 
 QPointer<AutoDownloader> AutoDownloader::m_instance = nullptr;
-
-QString computeSmartFilterRegex(const QStringList &filters)
-{
-    return u"(?:_|\\b)(?:%1)(?:_|\\b)"_s.arg(filters.join(u"|"));
-}
 
 AutoDownloader::AutoDownloader(IApplication *app)
     : ApplicationComponent(app)
@@ -333,16 +329,7 @@ QStringList AutoDownloader::smartEpisodeFilters() const
 {
     const QVariant filter = m_storeSmartEpisodeFilter.get();
     if (filter.isNull())
-    {
-        const QStringList defaultFilters =
-        {
-            u"s(\\d+)e(\\d+)"_s,                       // Format 1: s01e01
-            u"(\\d+)x(\\d+)"_s,                        // Format 2: 01x01
-            u"(\\d{4}[.\\-]\\d{1,2}[.\\-]\\d{1,2})"_s, // Format 3: 2017.01.01
-            u"(\\d{1,2}[.\\-]\\d{1,2}[.\\-]\\d{4})"_s  // Format 4: 01.01.2017
-        };
-        return defaultFilters;
-    }
+        return defaultSmartEpisodeFilters();
     return filter.toStringList();
 }
 
