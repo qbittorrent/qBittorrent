@@ -12,11 +12,15 @@
         "use strict";
 
         window.addEventListener("DOMContentLoaded", (event) => {
+            const closeDialog = () => {
+                window.parent.qBittorrent.Client.closeFrameWindow(window);
+            };
+
             window.addEventListener("keydown", (event) => {
                 switch (event.key) {
                     case "Escape":
                         event.preventDefault();
-                        window.parent.qBittorrent.Client.closeFrameWindow(window);
+                        closeDialog();
                         break;
                 }
             });
@@ -36,6 +40,9 @@
             separateDialogCheckbox.addEventListener("change", (e) => {
                 clientData.set({ add_torrent_separate_dialog_per_torrent: e.target.checked }).catch(console.error);
             });
+
+            document.getElementById("closeButton").addEventListener("click", closeDialog);
+            document.getElementById("cancelButton").addEventListener("click", closeDialog);
 
             document.getElementById("submitButton").addEventListener("click", (e) => {
                 e.preventDefault();
@@ -60,7 +67,7 @@
                             alert("QBT_TR_JS(Unable to add torrents.)QBT_TR[CONTEXT=HttpServer]");
                         })
                         .finally(() => {
-                            window.parent.qBittorrent.Client.closeFrameWindow(window);
+                            closeDialog();
                         });
                     return;
                 }
@@ -75,26 +82,33 @@
                     window.parent.qBittorrent.Client.createAddTorrentWindow(title, urls.join("\n"), undefined, { shared: true });
                 }
 
-                window.parent.qBittorrent.Client.closeFrameWindow(window);
+                closeDialog();
             });
         });
     </script>
 </head>
 
-<body>
+<body class="downloadPage">
     <iframe id="download_frame" name="download_frame" class="invisible" title="" src="about:blank"></iframe>
-    <div style="text-align: center;">
-        <br>
-        <h2 class="vcenter">QBT_TR_HTML(Add torrent links)QBT_TR[CONTEXT=DownloadFromURLDialog]</h2>
-        <textarea id="urls" name="urls" rows="10" required style="width: 80%;" aria-label="QBT_TR_HTML(URLs)QBT_TR[CONTEXT=DownloadFromURLDialog]"></textarea>
-        <p><i>QBT_TR_HTML(One link per line (HTTP links, Magnet links and info-hashes are supported))QBT_TR[CONTEXT=DownloadFromURLDialog]</i></p>
-        <div style="margin-top: 8px;">
-            <input type="checkbox" id="separateDialogPerTorrent">
-            <label for="separateDialogPerTorrent">QBT_TR_HTML(Open separate dialog for each torrent)QBT_TR[CONTEXT=DownloadFromURLDialog]</label>
+    <div class="downloadDialog">
+        <header class="downloadDialogHeader">
+            <div class="downloadDialogHeading">
+                <h2>QBT_TR_HTML(Add torrent links)QBT_TR[CONTEXT=DownloadFromURLDialog]</h2>
+                <p>QBT_TR_HTML(One link per line (HTTP links, Magnet links and info-hashes are supported))QBT_TR[CONTEXT=DownloadFromURLDialog]</p>
+            </div>
+            <button type="button" id="closeButton" class="downloadDialogClose" aria-label="QBT_TR_HTML(Cancel)QBT_TR[CONTEXT=MainWindow]"></button>
+        </header>
+        <div class="downloadDialogForm">
+            <div class="downloadDialogOption">
+                <input type="checkbox" id="separateDialogPerTorrent">
+                <label for="separateDialogPerTorrent">QBT_TR_HTML(Open separate dialog for each torrent)QBT_TR[CONTEXT=DownloadFromURLDialog]</label>
+            </div>
+            <textarea id="urls" name="urls" required aria-label="QBT_TR_HTML(URLs)QBT_TR[CONTEXT=DownloadFromURLDialog]"></textarea>
         </div>
-        <div id="submitbutton" style="margin-top: 12px; text-align: center;">
+        <footer class="downloadDialogFooter">
+            <button type="button" id="cancelButton">QBT_TR_HTML(Cancel)QBT_TR[CONTEXT=MainWindow]</button>
             <button type="submit" id="submitButton">QBT_TR_HTML(Continue)QBT_TR[CONTEXT=DownloadFromURLDialog]</button>
-        </div>
+        </footer>
     </div>
 </body>
 

@@ -23,46 +23,91 @@ Required by:
 }
 
 .tab-menu {
-    display: flex;
-    font-size: 11px;
+    align-items: center;
+    background-color: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    font-size: 13px;
+    gap: 4px;
     list-style-type: none;
+    max-width: 100%;
     overflow-x: auto;
-    padding: 0;
+    padding: 2px;
+}
+
+#mainWindowTabs .tab-menu {
+    border: 0;
 }
 
 .tab-menu li {
     cursor: pointer;
     flex: 0 0 auto;
-    float: left;
-}
-
-.tab-menu .selected img,
-.tab-menu li:hover img {
-    filter: var(--color-icon-hover);
+    float: none;
 }
 
 .tab-menu li a {
     align-items: center;
-    background-color: var(--color-background-default);
-    border-radius: 3px 3px 0 0;
-    color: var(--color-text-default);
+    background-color: transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
     display: flex;
-    gap: 5px;
-    margin-left: 6px;
-    padding: 5px 7px 3px;
+    font-weight: 400;
+    gap: 6px;
+    margin-left: 0;
+    padding: 4px 10px;
     text-align: center;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        box-shadow var(--transition-fast);
+    white-space: nowrap;
+}
+
+.mochaToolbar .tab-menu {
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    gap: 4px;
+    padding: 0;
+}
+
+.mochaToolbar .tab-menu li a {
+    border-radius: 7px;
+    font-size: 13px;
+    gap: 5px;
+    height: 32px;
+    padding: 4px 8px;
+}
+
+.mochaToolbar .tab-menu li a img {
+    display: none;
+}
+
+.tab-menu li a img {
+    height: 16px;
+    opacity: 0.85;
+    transition: opacity var(--transition-fast);
+    width: 16px;
 }
 
 .tab-menu li:first-child a {
-    margin-left: 4px;
+    margin-left: 0;
 }
 
 .tab-menu li:hover a {
     background-color: var(--color-background-hover);
-    color: var(--color-text-white);
+    color: var(--color-text-strong);
+}
+
+.tab-menu li:hover img,
+.tab-menu li.selected img {
+    opacity: 1;
 }
 
 .tab-menu li.selected a {
-    background-color: var(--color-background-blue);
-    color: var(--color-text-white);
+    background-color: var(--color-background-surface);
+    box-shadow: var(--shadow-control);
+    color: var(--color-text-strong);
+    font-weight: 500;
 }

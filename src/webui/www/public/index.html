@@ -23,28 +23,32 @@
     <noscript id="noscript">
         <h1>QBT_TR_HTML(JavaScript Required! You must enable JavaScript for the WebUI to work properly)QBT_TR[CONTEXT=Login]</h1>
     </noscript>
-    <div id="main">
-        <h1>QBT_TR_HTML(qBittorrent WebUI)QBT_TR[CONTEXT=Login]</h1>
-        <div id="logo" class="col">
-            <img src="images/qbittorrent-tray.svg" alt="qBittorrent logo">
+    <main id="main">
+        <div class="login-plate">
+            <header class="login-header">
+                <div id="logo" class="col">
+                    <img src="images/qbittorrent-tray.svg" alt="qBittorrent logo">
+                </div>
+                <h1>QBT_TR_HTML(qBittorrent WebUI)QBT_TR[CONTEXT=Login]</h1>
+            </header>
+            <div id="formplace" class="col">
+                <form id="loginform">
+                    <div class="row">
+                        <label for="username">QBT_TR_HTML(Username)QBT_TR[CONTEXT=Login]</label>
+                        <input type="text" class="login-input" id="username" name="username" autocomplete="username" autocapitalize="none" autofocus required>
+                    </div>
+                    <div class="row">
+                        <label for="password">QBT_TR_HTML(Password)QBT_TR[CONTEXT=Login]</label>
+                        <input type="password" class="login-input" id="password" name="password" autocomplete="current-password" required>
+                    </div>
+                    <div class="row login-actions">
+                        <input type="submit" id="loginButton" value="QBT_TR_HTML(Login)QBT_TR[CONTEXT=Login]">
+                    </div>
+                </form>
+            </div>
+            <div id="error_msg" role="alert"></div>
         </div>
-        <div id="formplace" class="col">
-            <form id="loginform">
-                <div class="row">
-                    <label for="username">QBT_TR_HTML(Username)QBT_TR[CONTEXT=Login]</label><br>
-                    <input type="text" class="login-input" id="username" name="username" autocomplete="username" autocapitalize="none" autofocus required>
-                </div>
-                <div class="row">
-                    <label for="password">QBT_TR_HTML(Password)QBT_TR[CONTEXT=Login]</label><br>
-                    <input type="password" class="login-input" id="password" name="password" autocomplete="current-password" required>
-                </div>
-                <div class="row">
-                    <input type="submit" id="loginButton" value="QBT_TR_HTML(Login)QBT_TR[CONTEXT=Login]">
-                </div>
-            </form>
-        </div>
-        <div id="error_msg"></div>
-    </div>
+    </main>
 </body>
 
 </html>
