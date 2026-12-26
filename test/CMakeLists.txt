@@ -32,10 +32,18 @@ set(testFiles
     testutilsversion.cpp
 )
 
+set(guiTestFiles
+    testrssreaderfunctional.cpp
+)
+
 set(webUITestFiles
     testwebuirequestorigin.cpp
     testwebuitranslationutils.cpp
 )
+
+if (GUI)
+    list(APPEND testFiles ${guiTestFiles})
+endif()
 
 if (WEBUI)
     list(APPEND testFiles ${webUITestFiles})
@@ -46,11 +54,19 @@ foreach(testFile ${testFiles})
 
     add_executable("${testFilename}" "${testFile}")
     target_link_libraries("${testFilename}" PRIVATE Qt::Test qbt_base)
+    add_test(NAME "${testFilename}" COMMAND "${testFilename}")
+
+    if (testFile IN_LIST guiTestFiles)
+        target_link_libraries("${testFilename}" PRIVATE qbt_gui)
+        if (WEBUI)
+            target_link_libraries("${testFilename}" PRIVATE qbt_webui)
+        endif()
+        set_tests_properties("${testFilename}" PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    endif()
+
     if (testFile IN_LIST webUITestFiles)
         target_link_libraries("${testFilename}" PRIVATE qbt_webui)
     endif()
-
-    add_test(NAME "${testFilename}" COMMAND "${testFilename}")
 
     add_dependencies(check "${testFilename}")
 endforeach()
