@@ -371,7 +371,8 @@ void TorrentCreatorDialog::handleCreationSuccess(const BitTorrent::TorrentCreato
                 params.shareLimits = {
                     .ratioLimit = BitTorrent::NO_RATIO_LIMIT,
                     .seedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT,
-                    .inactiveSeedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT
+                    .inactiveSeedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT,
+                    .minSeedCountLimit = BitTorrent::NO_MIN_SEED_COUNT_LIMIT
                 };
             }
 
