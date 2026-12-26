@@ -905,7 +905,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
             <tbody>
                 <tr>
                     <td>
-                        <input type="checkbox" id="maxRatioCheckbox" onclick="qBittorrent.Preferences.updateMaxRatioTimeEnabled();">
+                        <input type="checkbox" id="maxRatioCheckbox">
                         <label id="maxRatioLabel" for="maxRatioCheckbox">QBT_TR_HTML(When ratio reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
@@ -914,7 +914,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                 </tr>
                 <tr>
                     <td>
-                        <input type="checkbox" id="maxSeedingTimeCheckbox" onclick="qBittorrent.Preferences.updateMaxRatioTimeEnabled();">
+                        <input type="checkbox" id="maxSeedingTimeCheckbox">
                         <label id="maxSeedingTimeLabel" for="maxSeedingTimeCheckbox">QBT_TR_HTML(When total seeding time reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
@@ -923,7 +923,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                 </tr>
                 <tr>
                     <td>
-                        <input type="checkbox" id="maxInactiveSeedingTimeCheckbox" onclick="qBittorrent.Preferences.updateMaxRatioTimeEnabled();">
+                        <input type="checkbox" id="maxInactiveSeedingTimeCheckbox">
                         <label id="maxInactiveSeedingTimeLabel" for="maxInactiveSeedingTimeCheckbox">QBT_TR_HTML(When inactive seeding time reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
@@ -932,7 +932,7 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                 </tr>
                 <tr>
                     <td>
-                        <input type="checkbox" id="minSeedCountCheckbox" onclick="qBittorrent.Preferences.updateMaxRatioTimeEnabled();">
+                        <input type="checkbox" id="minSeedCountCheckbox">
                         <label id="minSeedCountLabel" for="minSeedCountCheckbox">QBT_TR_HTML(When seed count reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
                     </td>
                     <td>
@@ -3705,6 +3705,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             });
 
             document.getElementById("deleteTorrentFileAfterCheckbox").addEventListener("change", (e) => { updateDeleteCancelledTorrentEnabled(); });
+            document.getElementById("maxRatioCheckbox").addEventListener("change", (e) => { updateMaxRatioTimeEnabled(); });
+            document.getElementById("maxSeedingTimeCheckbox").addEventListener("change", (e) => { updateMaxRatioTimeEnabled(); });
+            document.getElementById("maxInactiveSeedingTimeCheckbox").addEventListener("change", (e) => { updateMaxRatioTimeEnabled(); });
+            document.getElementById("minSeedCountCheckbox").addEventListener("change", (e) => { updateMaxRatioTimeEnabled(); });
 
             loadPreferences();
 
