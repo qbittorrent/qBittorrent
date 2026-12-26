@@ -108,7 +108,7 @@ UIThemeManager::UIThemeManager()
 #endif
 
     // Qt emits colorSchemeChanged before updating the application palette.
-    connect(QApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, &UIThemeManager::onColorSchemeChanged, Qt::QueuedConnection);
+    connect(QApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, &UIThemeManager::onColorSchemeChanged, (DesktopStyle::isEnabled() && !m_useCustomTheme) ? Qt::QueuedConnection : Qt::AutoConnection);
 
     if (m_useCustomTheme)
     {
@@ -135,7 +135,7 @@ UIThemeManager::UIThemeManager()
         applyPalette();
         applyStyleSheet();
     }
-    else
+    else if (DesktopStyle::isEnabled())
     {
         DesktopStyle::apply();
         qApp->installEventFilter(this);
@@ -223,11 +223,16 @@ void UIThemeManager::applyStyleSheet() const
 
 void UIThemeManager::onColorSchemeChanged()
 {
+    if (!DesktopStyle::isActive())
+        emit themeChanged();
+
     // workaround to refresh styled controls once color scheme is changed
     QApplication::setStyle(QApplication::style()->name());
-    if (m_themeSource && !m_useCustomTheme)
+    if (DesktopStyle::isActive())
+    {
         DesktopStyle::apply();
-    emit themeChanged();
+        emit themeChanged();
+    }
 }
 
 QIcon UIThemeManager::getIcon(const QString &iconId, [[maybe_unused]] const QString &fallback, const ColorMode colorMode) const

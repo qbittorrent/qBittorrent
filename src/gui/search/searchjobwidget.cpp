@@ -207,7 +207,7 @@ SearchJobWidget::SearchJobWidget(const QString &id, IGUIApplication *app, QWidge
     connect(m_lineEditSearchResultsFilter, &QWidget::customContextMenuRequested, this, &SearchJobWidget::showFilterContextMenu);
     connect(m_lineEditSearchResultsFilter, &LineEdit::textUpdated, this, &SearchJobWidget::filterSearchResults);
     m_ui->horizontalLayout->insertWidget(0, m_lineEditSearchResultsFilter);
-    if (!Preferences::instance()->useCustomUITheme())
+    if (DesktopStyle::isActive())
         wrapSearchFilters(m_ui->horizontalLayout, m_lineEditSearchResultsFilter);
 
     connect(m_ui->filterMode, &QComboBox::currentIndexChanged, this, &SearchJobWidget::updateNameFilter);

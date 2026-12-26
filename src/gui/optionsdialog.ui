@@ -224,6 +224,16 @@
                 </layout>
                </item>
                <item>
+                <widget class="QCheckBox" name="checkMaterialStyle">
+                 <property name="text">
+                  <string>Use Material style</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Custom UI themes take precedence over Material style.</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <widget class="QGroupBox" name="checkUseCustomTheme">
                  <property name="title">
                   <string>Use custom UI Theme</string>
@@ -3951,6 +3961,10 @@ Specify an IPv4 or IPv6 address. You can specify &quot;0.0.0.0&quot; for any IPv
                          <property name="toolTip">
                           <string>Copy API key</string>
                          </property>
+                         <property name="icon">
+                          <iconset>
+                           <normaloff>:/icons/edit-copy.svg</normaloff>:/icons/edit-copy.svg</iconset>
+                         </property>
                         </widget>
                        </item>
                        <item>
@@ -3958,12 +3972,20 @@ Specify an IPv4 or IPv6 address. You can specify &quot;0.0.0.0&quot; for any IPv
                          <property name="toolTip">
                           <string>Generate API key</string>
                          </property>
+                         <property name="icon">
+                          <iconset>
+                           <normaloff>:/icons/view-refresh.svg</normaloff>:/icons/view-refresh.svg</iconset>
+                         </property>
                         </widget>
                        </item>
                        <item>
                         <widget class="QPushButton" name="btnWebUIAPIKeyDelete">
                          <property name="toolTip">
                           <string>Delete API key</string>
+                         </property>
+                         <property name="icon">
+                          <iconset>
+                           <normaloff>:/icons/list-remove.svg</normaloff>:/icons/list-remove.svg</iconset>
                          </property>
                         </widget>
                        </item>

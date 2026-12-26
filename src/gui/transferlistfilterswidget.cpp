@@ -28,6 +28,7 @@
  */
 
 #include "transferlistfilterswidget.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QCheckBox>
 #include <QEnterEvent>
@@ -166,7 +167,7 @@ TransferListFiltersWidget::TransferListFiltersWidget(QWidget *parent, TransferLi
     auto *mainWidgetLayout = new QVBoxLayout(mainWidget);
     mainWidgetLayout->setContentsMargins(0, 2, 0, 0);
     mainWidgetLayout->setSpacing(2);
-    mainWidgetLayout->setAlignment(Qt::AlignTop);
+    mainWidgetLayout->setAlignment(DesktopStyle::isActive() ? Qt::Alignment(Qt::AlignTop) : (Qt::AlignLeft | Qt::AlignTop));
 
     {
         auto *statusFilterWidget = new StatusFilterWidget(this, transferList);
@@ -245,23 +246,28 @@ TransferListFiltersWidget::TransferListFiltersWidget(QWidget *parent, TransferLi
 
     auto *vLayout = new QVBoxLayout(this);
     vLayout->setContentsMargins(0, 0, 0, 0);
-    m_toggle = new QToolButton(this);
-    m_toggle->setObjectName(u"filtersSidebarToggle"_s);
-    m_toggle->setCheckable(true);
-    m_toggle->setFocusPolicy(Qt::StrongFocus);
-    m_toggle->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    vLayout->setSpacing(0);
-    vLayout->addWidget(m_toggle);
-    vLayout->addWidget(m_scroll);
+    if (DesktopStyle::isActive())
+    {
+        m_toggle = new QToolButton(this);
+        m_toggle->setObjectName(u"filtersSidebarToggle"_s);
+        m_toggle->setCheckable(true);
+        m_toggle->setFocusPolicy(Qt::StrongFocus);
+        m_toggle->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        vLayout->setSpacing(0);
+        vLayout->addWidget(m_toggle);
+        vLayout->addWidget(m_scroll);
 
-    m_labels = new Labels(this);
-    m_dismissLabels = new QShortcut(Qt::Key_Escape, this);
-    m_dismissLabels->setEnabled(false);
-    connect(m_dismissLabels, &QShortcut::activated, m_labels, &QWidget::hide);
-    m_labels->installEventFilter(this);
-    connect(m_scroll->verticalScrollBar(), &QScrollBar::valueChanged, m_labels, qOverload<>(&QWidget::update));
-    for (auto *section : findChildren<TransferListFiltersWidgetItem *>())
-        prepareSection(section);
+        m_labels = new Labels(this);
+        m_dismissLabels = new QShortcut(Qt::Key_Escape, this);
+        m_dismissLabels->setEnabled(false);
+        connect(m_dismissLabels, &QShortcut::activated, m_labels, &QWidget::hide);
+        m_labels->installEventFilter(this);
+        connect(m_scroll->verticalScrollBar(), &QScrollBar::valueChanged, m_labels, qOverload<>(&QWidget::update));
+        for (auto *section : findChildren<TransferListFiltersWidgetItem *>())
+            prepareSection(section);
+    }
+    else
+        vLayout->addWidget(m_scroll);
 
     const auto createTrackerStatusItem = [this, mainWidgetLayout, trackerStatusItemPos, pref]
     {
@@ -272,7 +278,8 @@ TransferListFiltersWidget::TransferListFiltersWidget(QWidget *parent, TransferLi
         connect(item, &TransferListFiltersWidgetItem::toggled, pref, &Preferences::setTrackerStatusFilterState);
         trackerStatusFilterWidget->toggleFilter(item->isChecked());
         mainWidgetLayout->insertWidget(trackerStatusItemPos, item);
-        prepareSection(item);
+        if (m_toggle)
+            prepareSection(item);
     };
 
     const auto removeTrackerStatusItem = [mainWidgetLayout, trackerStatusItemPos]
@@ -297,6 +304,9 @@ TransferListFiltersWidget::TransferListFiltersWidget(QWidget *parent, TransferLi
         else
             removeTrackerStatusItem();
     });
+
+    if (!m_toggle)
+        return;
 
     auto *settings = SettingsStorage::instance();
     m_autoCompact = !settings->hasKey(COMPACT_KEY);
@@ -323,7 +333,7 @@ TransferListFiltersWidget::~TransferListFiltersWidget()
 
 bool TransferListFiltersWidget::isCompact() const
 {
-    return m_toggle->isChecked();
+    return m_toggle && m_toggle->isChecked();
 }
 
 void TransferListFiltersWidget::prepareSection(TransferListFiltersWidgetItem *section)

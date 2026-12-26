@@ -28,6 +28,7 @@
  */
 
 #include "mainwindow.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QtProcessorDetection>
 #include <QtSystemDetection>
@@ -1413,14 +1414,19 @@ void MainWindow::showFiltersSidebar(const bool show)
         // according to the relative weight of the sizes.
         m_splitter->setStretchFactor(0, 0);
         m_splitter->setStretchFactor(1, 1);
-        const auto restoreWidth = [this](const bool compact)
+        if (DesktopStyle::isActive())
         {
-            const int width = compact ? m_transferListFiltersWidget->minimumWidth() : Preferences::instance()->getFiltersSidebarWidth();
-            m_splitter->setCollapsible(0, !compact);
-            m_splitter->setSizes({width, qMax(1, m_splitter->width() - width)});
-        };
-        connect(m_transferListFiltersWidget, &TransferListFiltersWidget::compactChanged, this, restoreWidth);
-        restoreWidth(m_transferListFiltersWidget->isCompact());
+            const auto restoreWidth = [this](const bool compact)
+            {
+                const int width = compact ? m_transferListFiltersWidget->minimumWidth() : Preferences::instance()->getFiltersSidebarWidth();
+                m_splitter->setCollapsible(0, !compact);
+                m_splitter->setSizes({width, qMax(1, m_splitter->width() - width)});
+            };
+            connect(m_transferListFiltersWidget, &TransferListFiltersWidget::compactChanged, this, restoreWidth);
+            restoreWidth(m_transferListFiltersWidget->isCompact());
+        }
+        else
+            m_splitter->setSizes({Preferences::instance()->getFiltersSidebarWidth()});
     }
     else if (!show && m_transferListFiltersWidget)
     {

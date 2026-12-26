@@ -27,6 +27,7 @@
  */
 
 #include "transferlistfilterswidgetitem.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QAbstractItemView>
 #include <QCheckBox>
@@ -131,9 +132,12 @@ TransferListFiltersWidgetItem::TransferListFiltersWidgetItem(const QString &capt
     , m_caption {new ArrowCheckBox(caption, this)}
     , m_filterWidget {filterWidget}
 {
-    m_originalDelegate = filterWidget->itemDelegate();
-    m_iconDelegate = new RailIconDelegate(filterWidget);
-    m_caption->setAccessibleName(caption);
+    if (DesktopStyle::isActive())
+    {
+        m_originalDelegate = filterWidget->itemDelegate();
+        m_iconDelegate = new RailIconDelegate(filterWidget);
+        m_caption->setAccessibleName(caption);
+    }
 
     QFont font;
     font.setBold(true);
@@ -143,7 +147,7 @@ TransferListFiltersWidgetItem::TransferListFiltersWidgetItem(const QString &capt
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 2, 0, 0);
     layout->setSpacing(2);
-    layout->setAlignment(Qt::AlignTop);
+    layout->setAlignment(DesktopStyle::isActive() ? Qt::Alignment(Qt::AlignTop) : (Qt::AlignLeft | Qt::AlignTop));
     layout->addWidget(m_caption);
     layout->addWidget(m_filterWidget);
 

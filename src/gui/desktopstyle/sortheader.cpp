@@ -6,8 +6,6 @@
 #include <QStyleOptionHeader>
 #include <QTreeView>
 
-#include "base/preferences.h"
-
 namespace
 {
     // Space for two hollow arrows and the gap after the label, in logical pixels.
@@ -93,7 +91,7 @@ namespace
 
 void DesktopStyle::installSortHeader(QTreeView *view)
 {
-    if (Preferences::instance()->useCustomUITheme())
+    if (!isActive())
         return;
 
     const QHeaderView *original = view->header();

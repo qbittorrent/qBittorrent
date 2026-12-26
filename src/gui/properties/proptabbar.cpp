@@ -27,6 +27,7 @@
  */
 
 #include "proptabbar.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QButtonGroup>
 #include <QFocusEvent>
@@ -35,7 +36,6 @@
 #include <QSpacerItem>
 
 #include "base/global.h"
-#include "base/preferences.h"
 #include "gui/uithememanager.h"
 
 namespace
@@ -70,7 +70,7 @@ PropTabBar::PropTabBar(QWidget *parent)
     : QHBoxLayout(parent)
 {
     setAlignment(Qt::AlignLeft | Qt::AlignCenter);
-    setSpacing(Preferences::instance()->useCustomUITheme() ? 3 : 0);
+    setSpacing(DesktopStyle::isActive() ? 0 : 3);
     m_btnGroup = new QButtonGroup(this);
     // General tab
     QPushButton *mainInfosButton = new PropTabButton(

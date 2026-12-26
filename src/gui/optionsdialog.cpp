@@ -29,6 +29,7 @@
  */
 
 #include "optionsdialog.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <algorithm>
 #include <chrono>
@@ -190,7 +191,7 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
 #endif
     m_ui->tabSelection->item(TAB_ADVANCED)->setIcon(UIThemeManager::instance()->getIcon(u"preferences-advanced"_s, u"preferences-other"_s));
 
-    if (Preferences::instance()->useCustomUITheme())
+    if (!DesktopStyle::isActive())
     {
         int maxHeight = -1;
         for (int i = 0; i < m_ui->tabSelection->count(); ++i)
@@ -282,6 +283,7 @@ void OptionsDialog::loadBehaviorTabOptions()
     initializeStyleCombo();
     initializeColorSchemeOptions();
 
+    m_ui->checkMaterialStyle->setChecked(DesktopStyle::isEnabled());
     m_ui->checkUseCustomTheme->setChecked(Preferences::instance()->useCustomUITheme());
     m_ui->customThemeFilePath->setSelectedPath(Preferences::instance()->customUIThemePath());
     m_ui->customThemeFilePath->setMode(FileSystemPathEdit::Mode::FileOpen);
@@ -416,6 +418,9 @@ void OptionsDialog::loadBehaviorTabOptions()
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     connect(m_ui->checkUseSystemIcon, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
 #endif
+    m_ui->checkMaterialStyle->setDisabled(m_ui->checkUseCustomTheme->isChecked());
+    connect(m_ui->checkUseCustomTheme, &QGroupBox::toggled, m_ui->checkMaterialStyle, &QWidget::setDisabled);
+    connect(m_ui->checkMaterialStyle, &QCheckBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkUseCustomTheme, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->customThemeFilePath, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
 
@@ -516,6 +521,7 @@ void OptionsDialog::saveBehaviorTabOptions() const
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     pref->useSystemIcons(m_ui->checkUseSystemIcon->isChecked());
 #endif
+    DesktopStyle::setEnabled(m_ui->checkMaterialStyle->isChecked());
     pref->setUseCustomUITheme(m_ui->checkUseCustomTheme->isChecked());
     pref->setCustomUIThemePath(m_ui->customThemeFilePath->selectedPath());
 
@@ -1511,9 +1517,12 @@ void OptionsDialog::loadWebUITabOptions()
 
     connect(m_ui->textWebUIUsername, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->textWebUIPassword, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
-    m_ui->btnWebUIAPIKeyCopy->setIcon(UIThemeManager::instance()->getIcon(u"edit-copy"_s));
-    m_ui->btnWebUIAPIKeyRotate->setIcon(UIThemeManager::instance()->getIcon(u"view-refresh"_s));
-    m_ui->btnWebUIAPIKeyDelete->setIcon(UIThemeManager::instance()->getIcon(u"list-remove"_s));
+    if (DesktopStyle::isActive())
+    {
+        m_ui->btnWebUIAPIKeyCopy->setIcon(UIThemeManager::instance()->getIcon(u"edit-copy"_s));
+        m_ui->btnWebUIAPIKeyRotate->setIcon(UIThemeManager::instance()->getIcon(u"view-refresh"_s));
+        m_ui->btnWebUIAPIKeyDelete->setIcon(UIThemeManager::instance()->getIcon(u"list-remove"_s));
+    }
     connect(m_ui->btnWebUIAPIKeyCopy, &QPushButton::clicked, this, &ThisType::onBtnWebUIAPIKeyCopyClicked);
     connect(m_ui->btnWebUIAPIKeyRotate, &QPushButton::clicked, this, &ThisType::onBtnWebUIAPIKeyRotateClicked);
     connect(m_ui->btnWebUIAPIKeyDelete, &QPushButton::clicked, this, &ThisType::onBtnWebUIAPIKeyDeleteClicked);

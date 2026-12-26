@@ -28,6 +28,7 @@
  */
 
 #include "progressbarpainter.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QApplication>
 #include <QColorSpace>
@@ -42,12 +43,10 @@
 #endif
 
 #include "base/global.h"
-#include "base/preferences.h"
 #include "gui/uithememanager.h"
 
 ProgressBarPainter::ProgressBarPainter(QObject *parent)
     : QObject(parent)
-    , m_useCustomTheme {Preferences::instance()->useCustomUITheme()}
 {
 #if (defined(Q_OS_WIN) || defined(Q_OS_MACOS))
     auto *fusionStyle = new QProxyStyle(u"fusion"_s);
@@ -61,7 +60,7 @@ ProgressBarPainter::ProgressBarPainter(QObject *parent)
 
 void ProgressBarPainter::paint(QPainter *painter, const QStyleOptionViewItem &option, const QString &text, const qreal progress, const QColor &color) const
 {
-    if (!m_useCustomTheme)
+    if (DesktopStyle::isActive())
     {
         painter->save();
         if (option.state.testFlag(QStyle::State_Selected))

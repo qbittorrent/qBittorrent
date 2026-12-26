@@ -7,7 +7,30 @@
 #include <QFontInfo>
 #include <QPalette>
 
+#include "base/settingsstorage.h"
+
 using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+    const QString MATERIAL_KEY = u"Appearance/MaterialStyle"_s;
+    bool active = false;
+}
+
+bool DesktopStyle::isActive()
+{
+    return active;
+}
+
+bool DesktopStyle::isEnabled()
+{
+    return SettingsStorage::instance()->loadValue<bool>(MATERIAL_KEY, false);
+}
+
+void DesktopStyle::setEnabled(const bool enabled)
+{
+    SettingsStorage::instance()->storeValue(MATERIAL_KEY, enabled);
+}
 
 void DesktopStyle::apply()
 {
@@ -15,6 +38,7 @@ void DesktopStyle::apply()
     if (!sheet.open(QIODevice::ReadOnly))
         return;
 
+    active = true;
     QString rules = QString::fromUtf8(sheet.readAll());
 
     const QFont font = qApp->font();

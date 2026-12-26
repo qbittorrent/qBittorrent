@@ -48,7 +48,6 @@ public:
 private:
     void applyUITheme();
 
-    const bool m_useCustomTheme;
     QColor m_chunkColor;
     // for painting progressbar with stylesheet option, a dummy progress bar is required
     QProgressBar m_dummyProgressBar;

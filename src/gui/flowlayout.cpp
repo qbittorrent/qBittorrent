@@ -28,6 +28,7 @@
  */
 
 #include "flowlayout.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QHash>
 #include <QWidget>
@@ -207,7 +208,7 @@ int FlowLayout::smartSpacing(const QStyle::PixelMetric pm) const
 
 void FlowLayout::applyItemsGeometry(const QHash<QLayoutItem *, QPoint> &items, const int lineHeight) const
 {
-    const auto direction = parentWidget() ? parentWidget()->layoutDirection() : Qt::LeftToRight;
+    const auto direction = (DesktopStyle::isActive() && parentWidget()) ? parentWidget()->layoutDirection() : Qt::LeftToRight;
     for (auto it = items.cbegin(); it != items.cend(); ++it)
     {
         QLayoutItem *item = it.key();

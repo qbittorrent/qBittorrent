@@ -28,6 +28,7 @@
  */
 
 #include "addnewtorrentdialog.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <algorithm>
 #include <functional>
@@ -221,7 +222,7 @@ AddNewTorrentDialog::AddNewTorrentDialog(const BitTorrent::TorrentDescriptor &to
     loadState();
 
     if (const QByteArray state = m_storeTreeHeaderState; state.isEmpty() || !m_ui->contentTreeView->header()->restoreState(state))
-        m_sizeInitialColumns = !Preferences::instance()->useCustomUITheme();
+        m_sizeInitialColumns = DesktopStyle::isActive();
     // Hide useless columns after loading the header state
     m_ui->contentTreeView->hideColumn(TorrentContentWidget::Progress);
     m_ui->contentTreeView->hideColumn(TorrentContentWidget::Remaining);

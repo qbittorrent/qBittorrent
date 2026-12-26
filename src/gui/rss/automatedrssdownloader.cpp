@@ -28,6 +28,7 @@
  */
 
 #include "automatedrssdownloader.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QtVersionChecks>
 #include <QCursor>
@@ -124,6 +125,9 @@ AutomatedRssDownloader::AutomatedRssDownloader(QWidget *parent)
         + u"<li>" + tr("Infinite range: <b>1x25-;</b> matches episodes 25 and upward of season one, and all episodes of later seasons") + u"</li>" + u"</ul></li></ul>";
     m_ui->lineEFilter->setToolTip(tip);
 
+    if (!DesktopStyle::isActive())
+        loadSettings();
+
     connect(RSS::AutoDownloader::instance(), &RSS::AutoDownloader::ruleAdded, this, &AutomatedRssDownloader::handleRuleAdded);
     connect(RSS::AutoDownloader::instance(), &RSS::AutoDownloader::ruleRenamed, this, &AutomatedRssDownloader::handleRuleRenamed);
     connect(RSS::AutoDownloader::instance(), &RSS::AutoDownloader::ruleChanged, this, &AutomatedRssDownloader::handleRuleChanged);
@@ -175,7 +179,8 @@ AutomatedRssDownloader::AutomatedRssDownloader(QWidget *parent)
 
     connect(RSS::AutoDownloader::instance(), &RSS::AutoDownloader::processingStateChanged
             , this, &AutomatedRssDownloader::handleProcessingStateChanged);
-    loadSettings();
+    if (DesktopStyle::isActive())
+        loadSettings();
 }
 
 AutomatedRssDownloader::~AutomatedRssDownloader()
@@ -196,7 +201,7 @@ void AutomatedRssDownloader::loadSettings()
 
     if (const QByteArray mainSplitterSize = m_storeMainSplitterState; !mainSplitterSize.isEmpty())
         m_ui->mainSplitter->restoreState(mainSplitterSize);
-    else
+    else if (DesktopStyle::isActive())
     {
         ensurePolished();
         const int listWidth = m_ui->ruleListLayoutWidget->minimumSizeHint().width();
