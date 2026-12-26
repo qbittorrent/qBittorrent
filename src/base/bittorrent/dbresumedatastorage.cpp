@@ -32,6 +32,12 @@
 #include <queue>
 #include <utility>
 
+#ifdef Q_OS_WIN
+#include <windows.h>
+#else
+#include <sys/mman.h>
+#endif
+
 #include <libtorrent/bdecode.hpp>
 #include <libtorrent/bencode.hpp>
 #include <libtorrent/entry.hpp>
@@ -45,6 +51,8 @@
 
 #include <QByteArray>
 #include <QDebug>
+#include <QFile>
+#include <QFileInfo>
 #include <QList>
 #include <QMutex>
 #include <QMutexLocker>
@@ -253,12 +261,55 @@ namespace BitTorrent
         QMutex m_jobsMutex;
         QWaitCondition m_waitCondition;
     };
+
+    // Loads the whole file into memory and keeps it mapped
+    class DBResumeDataStorage::FilePreloader
+    {
+        Q_DISABLE_COPY_MOVE(FilePreloader)
+
+    public:
+        explicit FilePreloader(const Path &path)
+            : m_file {path.data()}
+        {
+            if (!m_file.open(QIODevice::ReadOnly))
+                return;
+
+            const qint64 size = m_file.size();
+            uchar *data = m_file.map(0, size);
+            m_file.close();  // the mapping remains valid
+            if (!data)
+                return;
+
+            // The mapped data must not be accessed directly, it would crash if the file is truncated
+#ifdef Q_OS_WIN
+            WIN32_MEMORY_RANGE_ENTRY range {data, static_cast<SIZE_T>(size)};
+            ::PrefetchVirtualMemory(::GetCurrentProcess(), 1, &range, 0);
+#else
+#ifdef MADV_POPULATE_READ
+            if (::madvise(data, size, MADV_POPULATE_READ) == 0)
+                return;
+#endif
+            ::madvise(data, size, MADV_WILLNEED);
+#endif
+        }
+
+    private:
+        QFile m_file;  // owns the mapping
+    };
 }
 
 BitTorrent::DBResumeDataStorage::DBResumeDataStorage(const Path &dbPath, QObject *parent)
     : ResumeDataStorage(dbPath, parent)
 {
     const bool needCreateDB = !dbPath.exists();
+
+    // The pages of a fragmented database are scattered across the file, so reading them on demand
+    // results in mostly random reads, which is very slow on HDD. Load the whole file in advance instead.
+    // It must be done before the database is opened, since closing a file drops all POSIX locks
+    // the process holds on it, including those of SQLite.
+    const qint64 maxPreloadSize = 1024LL * 1024 * 1024;
+    if (!needCreateDB && (QFileInfo(dbPath.data()).size() <= maxPreloadSize))
+        m_filePreloader = std::make_unique<FilePreloader>(dbPath);
 
     auto db = QSqlDatabase::addDatabase(u"QSQLITE"_s, DB_CONNECTION_NAME);
     db.setDatabaseName(dbPath.data());
@@ -386,6 +437,8 @@ void BitTorrent::DBResumeDataStorage::doLoadAll() const
             onResumeDataLoaded(torrentID, parseQueryResultRow(query));
         }
     }
+
+    m_filePreloader.reset();
 
     emit const_cast<DBResumeDataStorage *>(this)->loadFinished();
 
