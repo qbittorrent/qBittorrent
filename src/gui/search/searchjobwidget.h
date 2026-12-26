@@ -119,12 +119,11 @@ private:
     void updateResultsCount();
     void setStatus(Status value);
     void downloadTorrent(const QModelIndex &rowIndex, AddTorrentOption option = AddTorrentOption::Default);
-    void addTorrentToSession(const QString &source, AddTorrentOption option = AddTorrentOption::Default);
     void fillFilterComboBoxes();
     QHeaderView *header() const;
     int visibleColumnsCount() const;
-    void setRowColor(int row, const QColor &color);
-    void setRowVisited(int row);
+    void setRowColor(int sourceRow, const QColor &color);
+    void setRowVisited(int sourceRow);
     void onUIThemeChanged();
 
     void downloadTorrents(AddTorrentOption option = AddTorrentOption::Default);
