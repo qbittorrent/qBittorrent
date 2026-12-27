@@ -41,6 +41,59 @@ window.qBittorrent.pathAutofill ??= (() => {
     };
 
     const MAX_SUGGESTIONS = 25;
+    const directoryCache = new Map();
+    const latestRequestIds = new WeakMap();
+
+    const splitPath = (partialPath) => {
+        const lastSlash = Math.max(partialPath.lastIndexOf("/"), partialPath.lastIndexOf("\\"));
+        if (lastSlash === -1)
+            return null;
+
+        return {
+            dirPath: partialPath.slice(0, lastSlash + 1),
+            prefix: partialPath.slice(lastSlash + 1)
+        };
+    };
+
+    const entryName = (entry) => {
+        const lastSlash = Math.max(entry.lastIndexOf("/"), entry.lastIndexOf("\\"));
+        return (lastSlash === -1) ? entry : entry.slice(lastSlash + 1);
+    };
+
+    const filterEntries = (entries, prefix) => {
+        if (prefix === "")
+            return entries;
+
+        const lowerPrefix = prefix.toLowerCase();
+        return entries.filter((entry) => entryName(entry).toLowerCase().startsWith(lowerPrefix));
+    };
+
+    const fetchDirectoryEntries = (dirPath, mode) => {
+        const cacheKey = `${mode}\0${dirPath}`;
+        const cached = directoryCache.get(cacheKey);
+        if (cached !== undefined)
+            return cached;
+
+        const url = `api/v2/app/getDirectoryContent?dirPath=${encodeURIComponent(dirPath)}&mode=${encodeURIComponent(mode)}`;
+        const request = fetch(url, {
+                method: "GET",
+                cache: "no-store"
+            })
+            .then((response) => {
+                if (!response.ok)
+                    return [];
+                return response.json();
+            })
+            .then((entries) => Array.isArray(entries) ? entries : [])
+            .catch((error) => {
+                if (directoryCache.get(cacheKey) === request)
+                    directoryCache.delete(cacheKey);
+                throw error;
+            });
+
+        directoryCache.set(cacheKey, request);
+        return request;
+    };
 
     const showInputSuggestions = (inputElement, names) => {
         const datalist = document.createElement("datalist");
@@ -65,31 +118,43 @@ window.qBittorrent.pathAutofill ??= (() => {
     };
 
     const showPathSuggestions = (element, mode) => {
-        const partialPath = element.value;
-        if (partialPath === "")
-            return;
+        const requestId = (latestRequestIds.get(element) ?? 0) + 1;
+        latestRequestIds.set(element, requestId);
 
-        fetch(`api/v2/app/getDirectoryContent?dirPath=${partialPath}&mode=${mode}`, {
-                method: "GET",
-                cache: "no-store"
+        const partialPath = element.value;
+        if (partialPath === "") {
+            showInputSuggestions(element, []);
+            return;
+        }
+
+        const parts = splitPath(partialPath);
+        if (parts === null) {
+            showInputSuggestions(element, []);
+            return;
+        }
+
+        fetchDirectoryEntries(parts.dirPath, mode)
+            .then((entries) => {
+                if (latestRequestIds.get(element) !== requestId)
+                    return;
+
+                showInputSuggestions(element, filterEntries(entries, parts.prefix));
             })
-            .then(response => response.json())
-            .then(filesList => { showInputSuggestions(element, filesList); })
-            .catch(error => {});
+            .catch(() => {});
     };
 
     const attachPathAutofill = () => {
-        const directoryInputs = document.querySelectorAll(".pathDirectory:not(.pathAutoFillInitialized)");
-        for (const input of directoryInputs) {
-            input.addEventListener("input", function(event) { showPathSuggestions(this, "dirs"); });
-            input.classList.add("pathAutoFillInitialized");
-        }
+        const attach = (selector, mode) => {
+            const inputs = document.querySelectorAll(`${selector}:not(.pathAutoFillInitialized)`);
+            for (const input of inputs) {
+                input.addEventListener("focus", (event) => { directoryCache.clear(); });
+                input.addEventListener("input", (event) => { showPathSuggestions(event.currentTarget, mode); });
+                input.classList.add("pathAutoFillInitialized");
+            }
+        };
 
-        const fileInputs = document.querySelectorAll(".pathFile:not(.pathAutoFillInitialized)");
-        for (const input of fileInputs) {
-            input.addEventListener("input", function(event) { showPathSuggestions(this, "all"); });
-            input.classList.add("pathAutoFillInitialized");
-        }
+        attach(".pathDirectory", "dirs");
+        attach(".pathFile", "all");
     };
 
     return exports();
