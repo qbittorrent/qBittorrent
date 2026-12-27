@@ -58,9 +58,9 @@ window.qBittorrent.PiecesBar ??= (() => {
         constructor(styles = {}) {
             super();
             this._styles = {
-                height: 12,
+                height: 14,
                 borderSize: 1,
-                borderColor: "var(--color-border-default)",
+                borderColor: "var(--color-border-surface, var(--color-border-default))",
                 ...styles
             };
 
@@ -73,6 +73,9 @@ window.qBittorrent.PiecesBar ??= (() => {
             this.attachShadow({ mode: "open" });
             this.shadowRoot.host.id = `piecesbar_${this.#id}`;
             this.shadowRoot.host.style.display = "block";
+            this.shadowRoot.host.style.backgroundColor = "var(--color-background-default)";
+            this.shadowRoot.host.style.borderRadius = "4px";
+            this.shadowRoot.host.style.overflow = "hidden";
             this.shadowRoot.host.style.height = `${this._styles.height}px`;
             this.shadowRoot.host.style.border = `${this._styles.borderSize}px solid ${this._styles.borderColor}`;
             this.shadowRoot.append(this._canvasEl);
@@ -169,8 +172,8 @@ window.qBittorrent.PiecesBar ??= (() => {
 
         constructor(pieces = [], styles = {}) {
             super({
-                downloadingColor: "hsl(110deg 94% 27%)",
-                haveColor: "hsl(210deg 55% 55%)",
+                downloadingColor: "#0c8e40",
+                haveColor: "#1e90ff",
                 ...styles
             });
             this.#pieces = Array.isArray(pieces) ? pieces : [];

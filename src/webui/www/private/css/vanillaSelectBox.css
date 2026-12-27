@@ -12,11 +12,15 @@ li[data-parent].open:not(.hidden-search) {
 
 .vsb-menu {
     background-clip: padding-box;
-    background-color: var(--color-background-default);
+    background-color: var(--color-background-surface);
     border: 1px solid var(--color-border-default);
+    border-radius: 10px;
+    box-shadow: var(--shadow-popover);
     cursor: pointer;
     display: block;
-    font-size: 11px;
+    font-size: 12px;
+    margin-top: 4px;
+    padding: 4px;
     position: absolute;
     visibility: hidden;
     z-index: 1000; /*Don't change*/
@@ -24,15 +28,15 @@ li[data-parent].open:not(.hidden-search) {
 
 .vsb-js-search-zone {
     min-height: 1.8em;
-    padding: 2px;
+    padding: 4px;
     position: absolute;
-    width: 80%;
+    width: 84%;
     z-index: 1001; /*Don't change*/
 }
 
 .vsb-js-search-zone input {
-    border-radius: 4px;
-    height: 25px !important;
+    border-radius: var(--radius-sm);
+    height: 26px !important;
     margin-left: 2px;
     width: 96%;
 }
@@ -55,15 +59,15 @@ li[data-parent].open:not(.hidden-search) {
 }
 
 li.disabled {
-    background-color: #999999;
+    background-color: var(--color-background-default);
     cursor: not-allowed;
-    opacity: 0.3;
+    opacity: 0.45;
 }
 
 li.overflow {
-    background-color: #999999;
+    background-color: var(--color-background-default);
     cursor: not-allowed;
-    opacity: 0.3;
+    opacity: 0.45;
 }
 
 li.short {
@@ -72,10 +76,12 @@ li.short {
 }
 
 .vsb-main button {
-    border: 1px solid var(--color-border-default);
-    border-radius: 4px;
-    min-width: 120px;
-    padding: 6px 12px;
+    background-color: var(--color-background-surface);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-md);
+    color: var(--color-text-strong);
+    min-width: 124px;
+    padding: 5px 12px;
     text-align: left;
     width: 100%;
     z-index: 1;
@@ -83,7 +89,7 @@ li.short {
 
 .vsb-main button.disabled {
     cursor: not-allowed;
-    opacity: 0.65;
+    opacity: 0.52;
 }
 
 .vsb-main .title {
@@ -96,13 +102,16 @@ li.short {
 }
 
 .vsb-menu li {
+    border-radius: var(--radius-sm);
+    color: var(--color-text-strong);
     font-size: 12px;
-    padding: 4px 26px;
+    padding: 5px 26px;
+    transition: background-color var(--transition-fast);
 }
 
 .vsb-menu li:hover {
     background-color: var(--color-background-hover);
-    color: var(--color-text-white);
+    color: var(--color-text-strong);
 }
 
 .vsb-menu li.grouped-option b {
@@ -131,12 +140,12 @@ li.short {
 }
 
 .vsb-menu li.grouped-option i {
-    border: 1px solid;
-    border-radius: 3px;
+    border: 1px solid var(--color-border-control-hover);
+    border-radius: 4px;
     display: inline-block;
     float: left;
     font-size: inherit;
-    font-weight: bold;
+    font-weight: 600;
     height: 11px;
     margin-left: 22px;
     margin-right: 2px;
@@ -161,9 +170,9 @@ li.short {
 }
 
 .vsb-menu :not(.multi) li.active::before {
-    border-bottom: 3px solid var(--color-border-blue);
+    border-bottom: 2.5px solid var(--color-accent-blue);
     border-radius: 2px;
-    border-right: 3px solid var(--color-border-blue);
+    border-right: 2.5px solid var(--color-accent-blue);
     content: "";
     display: inline-block;
     font-size: inherit;
@@ -178,20 +187,20 @@ li.short {
 }
 
 .vsb-menu .multi li.grouped-option:hover {
-    color: rgb(52 31 112);
-    font-weight: bold;
+    color: var(--color-text-strong);
+    font-weight: 600;
     text-decoration: underline;
 }
 
 .vsb-menu .multi li:not(.grouped-option)::before {
-    background: var(--color-background-popup);
-    border: 1px solid;
-    border-radius: 3px;
+    background: var(--color-background-surface);
+    border: 1px solid var(--color-border-control-hover);
+    border-radius: 4px;
     content: "";
     display: inline-block;
     float: left;
     font-size: inherit;
-    font-weight: bold;
+    font-weight: 600;
     margin-left: -22px;
     margin-right: 2px;
     margin-top: 0;
@@ -199,8 +208,8 @@ li.short {
 }
 
 .vsb-menu .multi li:not(.grouped-option).active::after {
-    border-bottom: 3px solid var(--color-border-blue);
-    border-right: 3px solid var(--color-border-blue);
+    border-bottom: 2.5px solid var(--color-accent-blue);
+    border-right: 2.5px solid var(--color-accent-blue);
     content: "";
     display: inline-block;
     float: left;
@@ -215,11 +224,10 @@ li.short {
 .caret {
     border-left: 4px solid transparent;
     border-right: 4px solid transparent;
-    border-top: 4px dashed;
-    border-top: 4px solid;
+    border-top: 4px solid var(--color-text-muted);
     display: inline-block;
     height: 0;
-    margin-left: 2px;
+    margin-left: 4px;
     vertical-align: middle;
     width: 0;
 }

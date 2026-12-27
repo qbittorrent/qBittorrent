@@ -39,8 +39,8 @@ window.qBittorrent.ProgressBar ??= (() => {
     class ProgressBar extends HTMLElement {
         static #progressBarUniqueId = 0;
         static #styles = {
-            height: 12,
-            darkbg: "var(--color-background-blue)",
+            height: 14,
+            darkbg: "var(--color-accent-blue, var(--color-background-blue))",
             darkfg: "var(--color-text-white)",
             lightbg: "var(--color-background-default)",
             lightfg: "var(--color-text-default)",
@@ -61,6 +61,9 @@ window.qBittorrent.ProgressBar ??= (() => {
             this.#dark.style.background = ProgressBar.#styles.darkbg;
             this.#dark.style.boxSizing = "content-box";
             this.#dark.style.color = ProgressBar.#styles.darkfg;
+            this.#dark.style.fontSize = "10.5px";
+            this.#dark.style.fontVariantNumeric = "tabular-nums";
+            this.#dark.style.fontWeight = "600";
             this.#dark.style.position = "absolute";
             this.#dark.style.textAlign = "center";
             this.#dark.style.left = "0";
@@ -72,6 +75,9 @@ window.qBittorrent.ProgressBar ??= (() => {
             this.#light.style.background = ProgressBar.#styles.lightbg;
             this.#light.style.boxSizing = "content-box";
             this.#light.style.color = ProgressBar.#styles.lightfg;
+            this.#light.style.fontSize = "10.5px";
+            this.#light.style.fontVariantNumeric = "tabular-nums";
+            this.#light.style.fontWeight = "600";
             this.#light.style.position = "absolute";
             this.#light.style.textAlign = "center";
             this.#light.style.left = "0";
@@ -81,7 +87,9 @@ window.qBittorrent.ProgressBar ??= (() => {
             this.attachShadow({ mode: "open" });
             this.shadowRoot.host.id = this.#id;
             this.shadowRoot.host.style.display = "block";
-            this.shadowRoot.host.style.border = "1px solid var(--color-border-default)";
+            this.shadowRoot.host.style.border = "1px solid var(--color-border-surface, var(--color-border-default))";
+            this.shadowRoot.host.style.borderRadius = "5px";
+            this.shadowRoot.host.style.overflow = "hidden";
             this.shadowRoot.host.style.boxSizing = "content-box";
             this.shadowRoot.host.style.height = `${ProgressBar.#styles.height}px`;
             this.shadowRoot.host.style.position = "relative";

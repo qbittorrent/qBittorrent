@@ -60,20 +60,25 @@
 
     #rssTorrentDetailsName {
         flex-shrink: 0;
-        font-weight: bold;
-        background-color: var(--color-background-blue);
-        padding: 0;
-        color: var(--color-text-white);
+        font-weight: 600;
+        background-color: var(--color-background-default);
+        border-bottom: 1px solid var(--color-border-divider, var(--color-border-default));
+        padding: 8px 12px;
+        color: var(--color-text-strong, var(--color-text-default));
     }
 
     #rssTorrentDetailsAuthor,
     #rssTorrentDetailsDate,
     #rssTorrentDetailsLink {
         flex-shrink: 1;
-        background-color: var(--color-background-default);
+        background-color: var(--color-background-surface, var(--color-background-popup));
+        padding: 4px 12px;
     }
 
     #rssDetailsView {
+        background-color: var(--color-background-surface, var(--color-background-popup));
+        border: 1px solid var(--color-border-default);
+        border-radius: 12px;
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -82,23 +87,25 @@
 
     #rssButtonBar {
         overflow: hidden;
-        height: 30px;
+        min-height: 34px;
+        padding-bottom: 6px;
     }
 
     #rssButtonBar button {
-        padding: 3px 6px;
+        padding: 4px 10px;
     }
 
     #rssButtonBar input {
-        background-color: var(--color-background-default);
+        background-color: var(--color-background-surface, var(--color-background-popup));
         background-image: url("../images/edit-find.svg");
-        background-position: 2px;
+        background-position: 8px center;
         background-repeat: no-repeat;
-        background-size: 1.5em;
-        border: 1px solid var(--color-border-default);
-        border-radius: 3px;
-        min-width: 170px;
-        padding: 2px 2px 2px 25px;
+        background-size: 14px;
+        border: 1px solid var(--color-border-control, var(--color-border-default));
+        border-radius: 8px;
+        height: 28px;
+        min-width: 180px;
+        padding: 2px 8px 2px 26px;
     }
 
     #rssButtonBar div {

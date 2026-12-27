@@ -73,6 +73,7 @@ window.qBittorrent.DynamicTable ??= (() => {
     const clientData = window.qBittorrent.ClientData ?? window.parent.qBittorrent.ClientData;
 
     class DynamicTable {
+        static #measureContext = null;
         #DynamicTableHeaderContextMenuClass = null;
 
         setup(dynamicTableDivId, dynamicTableFixedHeaderDivId, contextMenu) {
@@ -88,7 +89,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.fixedTableHeaderColgroup = document.createElement("colgroup");
             this.fixedTableHeader.closest("table").prepend(this.fixedTableHeaderColgroup);
             this.tableBody = this.table.querySelector("tbody");
-            this.rowHeight = (clientData.get("display_density") === "compact") ? 22 : 26;
+            this.rowHeight = (clientData.get("display_density") === "compact") ? 28 : 40;
             this.rows = new Map();
             this.cachedElements = [];
             this.selectedRows = [];
@@ -302,8 +303,9 @@ window.qBittorrent.DynamicTable ??= (() => {
             const onDrag = function(el, event) {
                 if (this.currentHeaderAction === "resize") {
                     let width = this.startWidth + (event.event.pageX - this.dragStartX);
-                    if (width < 16)
-                        width = 16;
+                    const minWidth = this.#getColumnMinWidth(this.resizeTh.columnName);
+                    if (width < minWidth)
+                        width = minWidth;
 
                     this.#setColumnWidth(this.resizeTh.columnName, width);
                 }
@@ -437,6 +439,38 @@ window.qBittorrent.DynamicTable ??= (() => {
             return longestTd.width + 10;
         }
 
+        #getColumnMinWidth(columnName) {
+            const column = this.columns[columnName];
+            if (!column || (column.width === undefined))
+                return 0;
+            if (column.staticWidth !== null)
+                return column.staticWidth;
+            if (!column.caption)
+                return 30;
+
+            const pos = this.getColumnPos(column.name);
+            const th = this.getRowCells(this.fixedTableHeader)[pos];
+            const style = th ? window.getComputedStyle(th) : null;
+            const fontSize = style?.fontSize || "13px";
+            const fontFamily = style?.fontFamily || "system-ui, sans-serif";
+            const fontWeight = style?.fontWeight || "400";
+            const font = `${fontWeight} ${fontSize} ${fontFamily}`;
+
+            DynamicTable.#measureContext ??= document.createElement("canvas").getContext("2d");
+            const context = DynamicTable.#measureContext;
+            if (!context)
+                return 30;
+
+            context.font = font;
+            const textWidth = context.measureText(column.caption).width;
+
+            const padLeft = Number.parseFloat(style?.paddingLeft) || 10;
+            const padRight = Number.parseFloat(style?.paddingRight) || 10;
+            const sortIconBuffer = 16;
+
+            return Math.max(30, Math.ceil(textWidth + padLeft + padRight + sortIconBuffer));
+        }
+
         #setColumnWidth(columnName, width) {
             const column = this.columns[columnName];
             column.width = width;
@@ -470,7 +504,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const sortedIconWidth = 20;
                 const headTextWidth = context.measureText(columnTitle).width + sortedIconWidth;
 
-                width = Math.max(headTextWidth, bodyTextWidth);
+                width = Math.max(headTextWidth, bodyTextWidth, this.#getColumnMinWidth(column.name));
             }
 
             this.#setColumnWidth(column.name, width);
@@ -657,11 +691,20 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         updateTableHeaders() {
             this.updateHeader(this.fixedTableHeader);
+            const ths = this.getRowCells(this.fixedTableHeader);
             const cols = this.colgroup.children;
             const headerCols = this.fixedTableHeaderColgroup.children;
             for (let i = 0; i < this.columns.length; ++i) {
-                const width = `${this.columns[i].width}px`;
-                const visible = this.columns[i].isVisible();
+                const column = this.columns[i];
+                if (column.width !== undefined) {
+                    const minWidth = this.#getColumnMinWidth(column.name);
+                    if (column.width < minWidth) {
+                        column.width = minWidth;
+                        ths[i].style.cssText = `width: ${column.width}px; ${column.style}`;
+                    }
+                }
+                const width = `${column.width}px`;
+                const visible = column.isVisible();
                 cols[i].style.width = width;
                 cols[i].classList.toggle("invisible", !visible);
                 headerCols[i].style.width = width;
@@ -1122,7 +1165,7 @@ window.qBittorrent.DynamicTable ??= (() => {
     class TorrentsTable extends DynamicTable {
         setupVirtualList() {
             super.setupVirtualList();
-            this.rowHeight = (clientData.get("display_density") === "compact") ? 18 : 22;
+            this.rowHeight = (clientData.get("display_density") === "compact") ? 30 : 48;
         }
 
         initColumns() {

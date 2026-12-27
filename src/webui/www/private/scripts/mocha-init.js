@@ -211,13 +211,14 @@ const initializeWindows = () => {
             title: "QBT_TR_JS(Download from URLs)QBT_TR[CONTEXT=downloadFromURL]",
             loadMethod: "iframe",
             contentURL: contentURL.toString(),
-            scrollbars: true,
+            scrollbars: false,
             maximizable: false,
-            closable: true,
+            closable: false,
+            headerHeight: 0,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: loadWindowWidth(id, 500),
-            height: loadWindowHeight(id, 350),
+            width: loadWindowWidth(id, 720),
+            height: loadWindowHeight(id, 448),
             onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(id);
             })

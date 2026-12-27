@@ -20,41 +20,54 @@ Required by:
 
 .mocha {
     background-color: var(--color-background-default);
-    border-radius: 5px;
-    box-shadow: rgb(51 51 51) 0 1px 5px;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-dialog);
     display: none;
     overflow: hidden;
 }
 
 .mochaOverlay {
     background-color: var(--color-background-default);
-    border-radius: 5px;
-    height: auto !important; /* also fixes out of block issue */
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    height: 100% !important; /* also fixes out of block issue */
     left: 0;
     position: absolute; /* This is also set in theme.js in order to make theme transitions smoother */
     top: 0;
+    width: 100%;
 }
 
 .mochaTitlebar {
+    align-items: center;
     background-color: var(--color-background-default);
-    border-radius: 5px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    display: flex;
+    flex-shrink: 0;
+    height: 52px !important;
+    justify-content: space-between;
     overflow: hidden;
+    padding: 8px 12px;
     width: 100%;
 }
 
 .mochaTitlebar h3 {
-    background-size: 16px !important; /* override mocha titlebar logo inline style */
-    font-size: 12px;
-    font-weight: bold;
-    line-height: 15px;
+    background-image: none !important; /* align with clean text-only modal header */
+    color: var(--color-text-strong);
+    flex: 1 1 auto;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
     overflow: hidden;
-    padding: 5px 10px 4px 12px;
+    padding: 0 56px 0 0 !important; /* override MochaUI inline icon padding */
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .mochaToolbarWrapper {
-    background-color: var(--color-background-popup);
+    background-color: var(--color-background-default);
+    flex-shrink: 0;
     height: auto !important;
     overflow: hidden;
     position: relative;
@@ -63,30 +76,37 @@ Required by:
 
 div.mochaToolbarWrapper.bottom {
     border: 0;
-    border-bottom: 1px solid var(--color-border-default);
+    border-bottom: 1px solid var(--color-border-divider);
 }
 
 .mochaToolbar {
-    border-top: 1px solid var(--color-border-default);
+    border-top: 0;
     height: auto !important;
-    padding-top: 4px;
+    padding: 0 12px 10px;
     width: 100%; /* For IE */
 }
 
 .mochaContentBorder {
-    border-bottom: 1px solid var(--color-border-default);
-    border-top: 1px solid var(--color-border-default);
+    border-bottom: 0;
+    border-top: 0;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
 }
 
 /* Has a fixed height and scrollbars if required. */
 .mochaContentWrapper {
     background-color: var(--color-background-popup);
-    font-size: 12px;
+    flex: 1 1 0;
+    font-size: 13px;
+    height: auto !important;
+    min-height: 0;
     overflow: auto;
 }
 
 .mochaContent {
-    padding: 10px 12px;
+    padding: 12px 14px;
 }
 
 .mocha .handle {
@@ -115,11 +135,15 @@ div.mochaToolbarWrapper.bottom {
 }
 
 .mochaControls {
-    height: 14px;
+    align-items: center;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 6px;
+    height: 34px;
     position: absolute;
-    right: 6px;
-    top: 6px;
-    width: 52px;
+    right: 12px;
+    top: 9px;
+    width: auto;
     z-index: 4;
 }
 
@@ -133,13 +157,25 @@ div.mochaToolbarWrapper.bottom {
 .mochaMinimizeButton,
 .mochaMaximizeButton,
 .mochaCloseButton {
+    background-color: var(--color-background-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: 9999px;
     cursor: pointer;
-    float: right;
-    height: 14px;
-    margin-left: 5px;
+    height: 32px;
+    margin-left: 0;
     position: relative;
-    width: 14px;
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+    width: 32px;
     z-index: 4;
+}
+
+.mochaMinimizeButton:hover,
+.mochaMaximizeButton:hover,
+.mochaCloseButton:hover {
+    background-color: var(--color-background-hover);
+    border-color: var(--color-border-control-hover);
 }
 
 .mochaMaximizeButton::before,
@@ -147,20 +183,29 @@ div.mochaToolbarWrapper.bottom {
 .mochaMinimizeButton::before,
 .mochaCloseButton::before,
 .mochaCloseButton::after {
-    background-color: var(--color-text-default);
+    background-color: var(--color-text-strong);
     border-radius: 1px;
     content: "";
-    height: 2px;
+    height: 1.5px;
     left: 50%;
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 9px;
+    transition: background-color var(--transition-fast);
+    width: 12px;
+}
+
+.mochaMinimizeButton:hover::before,
+.mochaMaximizeButton:hover::before,
+.mochaMaximizeButton:hover::after,
+.mochaCloseButton:hover::before,
+.mochaCloseButton:hover::after {
+    background-color: var(--color-text-strong);
 }
 
 .mochaMaximizeButton::after {
-    height: 9px;
-    width: 2px;
+    height: 10px;
+    width: 1.5px;
 }
 
 .mochaCloseButton::before {
@@ -180,7 +225,7 @@ div.mochaToolbarWrapper.bottom {
     bottom: 7px;
     display: none;
     height: 16px;
-    left: 6px;
+    left: 10px;
     position: absolute;
     width: 16px;
 }
@@ -190,7 +235,7 @@ div.mochaToolbarWrapper.bottom {
     background-size: 16px;
     bottom: 7px;
     height: 16px;
-    left: 6px;
+    left: 10px;
     position: absolute;
     width: 16px;
 }
@@ -216,7 +261,8 @@ div.mochaToolbarWrapper.bottom {
 ---------------------------------------------------------------- */
 
 #modalOverlay {
-    background: hsl(0deg 0% 0% / 30%);
+    backdrop-filter: blur(2px);
+    background: var(--color-background-scrim);
     display: none;
     left: 0;
     opacity: 0;
