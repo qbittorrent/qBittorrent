@@ -1201,11 +1201,6 @@
    <header>gui/torrentcontentwidget.h</header>
   </customwidget>
  </customwidgets>
- <tabstops>
-  <tabstop>filesList</tabstop>
-  <tabstop>selectAllButton</tabstop>
-  <tabstop>selectNoneButton</tabstop>
- </tabstops>
  <resources/>
  <connections/>
 </ui>
