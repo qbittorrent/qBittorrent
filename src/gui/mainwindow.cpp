@@ -1055,9 +1055,6 @@ TransferListWidget *MainWindow::transferListWidget() const
 
 bool MainWindow::unlockUI()
 {
-    if (m_unlockDlgShowing)
-        return false;
-
     bool ok = false;
     const QString password = AutoExpandableDialog::getText(this, tr("UI lock password")
         , tr("Please type the UI lock password:"), QLineEdit::Password, {}, &ok);
