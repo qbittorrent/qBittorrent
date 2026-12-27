@@ -597,7 +597,7 @@ void RSS::Private::Parser::parse(const QByteArray &feedData)
     }
 
     // articles were appended; reverse to restore original feed order
-    std::reverse(m_result.articles.begin(), m_result.articles.end());
+    std::ranges::reverse(m_result.articles);
 
     emit finished(m_result);
     m_result.articles.clear();
