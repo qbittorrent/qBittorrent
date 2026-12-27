@@ -54,7 +54,10 @@ foreach(testFile ${testFiles})
 
     add_executable("${testFilename}" "${testFile}")
     target_link_libraries("${testFilename}" PRIVATE Qt::Test qbt_base)
+
     add_test(NAME "${testFilename}" COMMAND "${testFilename}")
+
+    add_dependencies(check "${testFilename}")
 
     if (testFile IN_LIST guiTestFiles)
         target_link_libraries("${testFilename}" PRIVATE qbt_gui)
@@ -67,6 +70,4 @@ foreach(testFile ${testFiles})
     if (testFile IN_LIST webUITestFiles)
         target_link_libraries("${testFilename}" PRIVATE qbt_webui)
     endif()
-
-    add_dependencies(check "${testFilename}")
 endforeach()
