@@ -125,6 +125,7 @@ private:
     void dragEnterEvent(QDragEnterEvent *event) override;
     void dragMoveEvent(QDragMoveEvent *event) override;
     void dropEvent(QDropEvent *event) override;
+    void drawRow(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
     void wheelEvent(QWheelEvent *event) override;
     void openPreviewSelectDialog(const BitTorrent::Torrent *torrent);
     bool previewTorrentFile(const BitTorrent::Torrent *torrent, int fileIndex, QWidget *errorParent);

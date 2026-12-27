@@ -30,18 +30,24 @@
 
 #include "uithememanager.h"
 
+#include <QAbstractSpinBox>
+#include <QAccessibilityHints>
 #include <QApplication>
+#include <QEvent>
+#include <QLineEdit>
 #include <QPalette>
 #include <QPixmapCache>
 #include <QResource>
 #include <QStyle>
 #include <QStyleHints>
+#include <QTreeView>
 
 #include "base/logger.h"
 #include "base/path.h"
 #include "base/profile.h"
 #include "base/preferences.h"
 #include "uithemecommon.h"
+#include "desktopstyle/desktopstyle.h"
 
 #ifdef Q_OS_WIN
 #include "base/utils/reg.h"
@@ -98,7 +104,13 @@ UIThemeManager::UIThemeManager()
 
     applyColorScheme();
 
-    connect(QApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, &UIThemeManager::onColorSchemeChanged);
+    // Give the platform's high contrast theme priority at startup.
+    const bool useMaterial = DesktopStyle::isEnabled() && !m_useCustomTheme
+        && (QApplication::styleHints()->accessibility()->contrastPreference() != Qt::ContrastPreference::HighContrast);
+
+    // Qt emits colorSchemeChanged before the palette used by the stylesheet is updated.
+    connect(QApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, &UIThemeManager::onColorSchemeChanged
+            , useMaterial ? Qt::QueuedConnection : Qt::AutoConnection);
 
     if (m_useCustomTheme)
     {
@@ -125,6 +137,35 @@ UIThemeManager::UIThemeManager()
         applyPalette();
         applyStyleSheet();
     }
+    else if (useMaterial)
+    {
+        DesktopStyle::apply();
+        qApp->installEventFilter(this);
+    }
+}
+
+bool UIThemeManager::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::Show)
+    {
+        // Qt paints full-row focus without the view, bypassing its stylesheet outline.
+        if (auto *tree = qobject_cast<QTreeView *>(watched); tree && tree->allColumnsShowFocus())
+            tree->setAllColumnsShowFocus(false);
+
+        auto *edit = qobject_cast<QLineEdit *>(watched);
+        if (edit && qobject_cast<QAbstractSpinBox *>(edit->parentWidget()))
+        {
+            // Some Qt styles place the editor against the frame, dropping the stylesheet inset.
+            QMargins margins = edit->textMargins();
+            constexpr int inset = 7; // 1px frame + 6px horizontal padding
+            if (edit->geometry().left() == 0)
+                margins.setLeft(qMax(margins.left(), inset));
+            if (edit->geometry().right() == edit->parentWidget()->rect().right())
+                margins.setRight(qMax(margins.right(), inset));
+            edit->setTextMargins(margins);
+        }
+    }
+    return QObject::eventFilter(watched, event);
 }
 
 UIThemeManager *UIThemeManager::instance()
@@ -182,10 +223,16 @@ void UIThemeManager::applyStyleSheet() const
 
 void UIThemeManager::onColorSchemeChanged()
 {
-    emit themeChanged();
+    if (!DesktopStyle::isActive())
+        emit themeChanged();
 
     // workaround to refresh styled controls once color scheme is changed
     QApplication::setStyle(QApplication::style()->name());
+    if (DesktopStyle::isActive())
+    {
+        DesktopStyle::apply();
+        emit themeChanged();
+    }
 }
 
 QIcon UIThemeManager::getIcon(const QString &iconId, [[maybe_unused]] const QString &fallback, const ColorMode colorMode) const
@@ -263,7 +310,7 @@ QPixmap UIThemeManager::getScaledPixmap(const QString &iconId, const int height)
 
     Q_ASSERT(height > 0);
 
-    const QString cacheKey = iconId + u'@' + QString::number(height);
+    const QString cacheKey = iconId + (isDarkTheme() ? u"@dark"_s : u"@light"_s) + QString::number(height);
 
     QPixmap pixmap;
     if (!QPixmapCache::find(cacheKey, &pixmap))

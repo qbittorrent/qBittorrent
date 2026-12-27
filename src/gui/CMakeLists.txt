@@ -259,6 +259,15 @@ add_library(qbt_gui STATIC
 )
 
 target_sources(qbt_gui INTERFACE about.qrc)
+target_sources(qbt_gui PRIVATE desktopstyle/desktopstyle.cpp desktopstyle/desktopstyle.h)
+
+if (QUICK_MATERIAL)
+    find_package(Qt6 ${minQt6Version} REQUIRED COMPONENTS QuickWidgets QuickControls2)
+    target_compile_definitions(qbt_gui PRIVATE QBT_QUICK_MATERIAL)
+    target_sources(qbt_gui PRIVATE desktopstyle/materialoptions.cpp)
+    target_sources(qbt_gui INTERFACE desktopstyle/desktopstyle.qrc)
+    target_link_libraries(qbt_gui PRIVATE Qt::QuickWidgets Qt::QuickControls2)
+endif()
 
 # UI headers will be generated in ${CMAKE_CURRENT_BINARY_DIR}
 target_include_directories(qbt_gui PRIVATE ${CMAKE_CURRENT_BINARY_DIR})

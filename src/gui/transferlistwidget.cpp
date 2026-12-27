@@ -39,6 +39,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QMimeData>
+#include <QPainter>
 #include <QRegularExpression>
 #include <QSet>
 #include <QShortcut>
@@ -61,6 +62,7 @@
 #include "interfaces/iguiapplication.h"
 #include "mainwindow.h"
 #include "optionsdialog.h"
+#include "desktopstyle/desktopstyle.h"
 #include "previewselectdialog.h"
 #include "speedlimitdialog.h"
 #include "torrentcategorydialog.h"
@@ -156,6 +158,11 @@ TransferListWidget::TransferListWidget(IGUIApplication *app, QWidget *parent)
     // Default hidden columns
     if (!columnLoaded)
     {
+        if (DesktopStyle::isActive())
+        {
+            setColumnWidth(TransferListModel::TR_QUEUE_POSITION, qMax(48, header()->sectionSizeHint(TransferListModel::TR_QUEUE_POSITION)));
+            setColumnWidth(TransferListModel::TR_NAME, 32 * fontMetrics().averageCharWidth());
+        }
         setColumnHidden(TransferListModel::TR_CREATE_DATE, true);
         setColumnHidden(TransferListModel::TR_ADD_DATE, true);
         setColumnHidden(TransferListModel::TR_SEED_DATE, true);
@@ -1499,6 +1506,16 @@ void TransferListWidget::dropEvent(QDropEvent *event)
         // currently only handle the first entry
         // this is a stub that can be expanded later to create many torrents at once
         break;
+    }
+}
+
+void TransferListWidget::drawRow(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
+{
+    QTreeView::drawRow(painter, option, index);
+    if (DesktopStyle::isActive() && selectionModel()->isRowSelected(index.row(), index.parent()))
+    {
+        const int x = isRightToLeft() ? viewport()->width() - 3 : 0;
+        painter->fillRect(x, option.rect.y() + 1, 3, option.rect.height() - 2, DesktopStyle::accent());
     }
 }
 

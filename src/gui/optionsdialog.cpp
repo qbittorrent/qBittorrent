@@ -73,6 +73,7 @@
 #include "base/utils/sslkey.h"
 #include "advancedsettings.h"
 #include "banlistoptionsdialog.h"
+#include "desktopstyle/desktopstyle.h"
 #include "interfaces/iguiapplication.h"
 #include "ipsubnetwhitelistoptionsdialog.h"
 #include "rss/automatedrssdownloader.h"
@@ -153,8 +154,8 @@ namespace
 
     // Shortcuts for frequently used signals that have more than one overload. They would require
     // type casts and that is why we declare required member pointer here instead.
-    void (QComboBox::*qComboBoxCurrentIndexChanged)(int) = &QComboBox::currentIndexChanged;
-    void (QSpinBox::*qSpinBoxValueChanged)(int) = &QSpinBox::valueChanged;
+    constexpr auto qComboBoxCurrentIndexChanged = qOverload<int>(&QComboBox::currentIndexChanged);
+    constexpr auto qSpinBoxValueChanged = qOverload<int>(&QSpinBox::valueChanged);
 }
 
 // Constructor
@@ -162,7 +163,7 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     : GUIApplicationComponent(app, parent)
     , m_ui {new Ui::OptionsDialog}
     , m_storeDialogSize {SETTINGS_KEY(u"Size"_s)}
-    , m_storeHSplitterSize {SETTINGS_KEY(u"HorizontalSplitterSizes"_s)}
+    , m_storeHSplitterSize {DesktopStyle::isActive() ? SETTINGS_KEY(u"MaterialSplitterSizes"_s) : SETTINGS_KEY(u"HorizontalSplitterSizes"_s)}
     , m_storeLastViewedPage {SETTINGS_KEY(u"LastViewedPage"_s)}
 {
     m_ui->setupUi(this);
@@ -191,14 +192,39 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
 #endif
     m_ui->tabSelection->item(TAB_ADVANCED)->setIcon(UIThemeManager::instance()->getIcon(u"preferences-advanced"_s, u"preferences-other"_s));
 
-    // set uniform size for all icons
-    int maxHeight = -1;
-    for (int i = 0; i < m_ui->tabSelection->count(); ++i)
-        maxHeight = std::max(maxHeight, m_ui->tabSelection->visualItemRect(m_ui->tabSelection->item(i)).size().height());
-    for (int i = 0; i < m_ui->tabSelection->count(); ++i)
+    if (!DesktopStyle::isActive())
     {
-        const QSize size(std::numeric_limits<int>::max(), static_cast<int>(maxHeight * 1.2));
-        m_ui->tabSelection->item(i)->setSizeHint(size);
+        int maxHeight = -1;
+        for (int i = 0; i < m_ui->tabSelection->count(); ++i)
+            maxHeight = std::max(maxHeight, m_ui->tabSelection->visualItemRect(m_ui->tabSelection->item(i)).size().height());
+        for (int i = 0; i < m_ui->tabSelection->count(); ++i)
+        {
+            const QSize size(std::numeric_limits<int>::max(), static_cast<int>(maxHeight * 1.2));
+            m_ui->tabSelection->item(i)->setSizeHint(size);
+        }
+    }
+    else
+    {
+        m_ui->labelStyleHint->setWordWrap(true);
+        m_ui->labelRestartRequired->setWordWrap(true);
+        // Long, unselected menu items need not determine the minimum page width.
+        for (auto *combo : {m_ui->actionTorrentDlOnDblClBox, m_ui->actionTorrentFnOnDblClBox, m_ui->comboHideZero})
+        {
+            combo->setMinimumContentsLength(18);
+            combo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+            combo->view()->setMinimumWidth(combo->view()->sizeHintForColumn(0) + style()->pixelMetric(QStyle::PM_ScrollBarExtent));
+        }
+        m_ui->tabSelection->setViewMode(QListView::ListMode);
+        const int extent = std::max(fontMetrics().height(), style()->pixelMetric(QStyle::PM_SmallIconSize));
+        m_ui->tabSelection->setIconSize({extent, extent});
+
+        // Flat sections share a leading edge with the rows outside a group.
+        const int gap = std::max(4, fontMetrics().height() / 3);
+        for (QGroupBox *section : asConst(findChildren<QGroupBox *>()))
+        {
+            if (auto *layout = section->layout())
+                layout->setContentsMargins(0, gap, 0, gap);
+        }
     }
 
     connect(m_ui->tabSelection, &QListWidget::currentItemChanged, this, &ThisType::changePage);
@@ -236,6 +262,10 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
         widget->installEventFilter(wheelEventEater);
 
     m_ui->tabSelection->setCurrentRow(m_storeLastViewedPage);
+#ifdef QBT_QUICK_MATERIAL
+    if (DesktopStyle::isActive())
+        DesktopStyle::installOptions(m_ui);
+#endif
 
     if (const QSize dialogSize = m_storeDialogSize; dialogSize.isValid())
         resize(dialogSize);
@@ -267,6 +297,11 @@ void OptionsDialog::loadBehaviorTabOptions()
     initializeStyleCombo();
     initializeColorSchemeOptions();
 
+#ifdef QBT_QUICK_MATERIAL
+    m_ui->checkMaterialStyle->setChecked(DesktopStyle::isEnabled());
+#else
+    m_ui->checkMaterialStyle->hide();
+#endif
     m_ui->checkUseCustomTheme->setChecked(Preferences::instance()->useCustomUITheme());
     m_ui->customThemeFilePath->setSelectedPath(Preferences::instance()->customUIThemePath());
     m_ui->customThemeFilePath->setMode(FileSystemPathEdit::Mode::FileOpen);
@@ -399,6 +434,9 @@ void OptionsDialog::loadBehaviorTabOptions()
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     connect(m_ui->checkUseSystemIcon, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
 #endif
+    m_ui->checkMaterialStyle->setDisabled(m_ui->checkUseCustomTheme->isChecked());
+    connect(m_ui->checkUseCustomTheme, &QGroupBox::toggled, m_ui->checkMaterialStyle, &QWidget::setDisabled);
+    connect(m_ui->checkMaterialStyle, &QCheckBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->checkUseCustomTheme, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->customThemeFilePath, &FileSystemPathEdit::selectedPathChanged, this, &ThisType::enableApplyButton);
 
@@ -496,6 +534,9 @@ void OptionsDialog::saveBehaviorTabOptions() const
 
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     pref->useSystemIcons(m_ui->checkUseSystemIcon->isChecked());
+#endif
+#ifdef QBT_QUICK_MATERIAL
+    DesktopStyle::setEnabled(m_ui->checkMaterialStyle->isChecked());
 #endif
     pref->setUseCustomUITheme(m_ui->checkUseCustomTheme->isChecked());
     pref->setCustomUIThemePath(m_ui->customThemeFilePath->selectedPath());
@@ -1491,6 +1532,12 @@ void OptionsDialog::loadWebUITabOptions()
 
     connect(m_ui->textWebUIUsername, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
     connect(m_ui->textWebUIPassword, &QLineEdit::textChanged, this, &ThisType::enableApplyButton);
+    if (DesktopStyle::isActive())
+    {
+        m_ui->btnWebUIAPIKeyCopy->setIcon(UIThemeManager::instance()->getIcon(u"edit-copy"_s));
+        m_ui->btnWebUIAPIKeyRotate->setIcon(UIThemeManager::instance()->getIcon(u"view-refresh"_s));
+        m_ui->btnWebUIAPIKeyDelete->setIcon(UIThemeManager::instance()->getIcon(u"list-remove"_s));
+    }
     connect(m_ui->btnWebUIAPIKeyCopy, &QPushButton::clicked, this, &ThisType::onBtnWebUIAPIKeyCopyClicked);
     connect(m_ui->btnWebUIAPIKeyRotate, &QPushButton::clicked, this, &ThisType::onBtnWebUIAPIKeyRotateClicked);
     connect(m_ui->btnWebUIAPIKeyDelete, &QPushButton::clicked, this, &ThisType::onBtnWebUIAPIKeyDeleteClicked);
@@ -1661,8 +1708,10 @@ void OptionsDialog::changePage(QListWidgetItem *current, QListWidgetItem *previo
 
 void OptionsDialog::loadSplitterState()
 {
-    // width has been modified, use height as width reference instead
-    const int width = m_ui->tabSelection->item(TAB_UI)->sizeHint().height() * 2;
+    // Icon-mode items span the entire viewport and have no useful width hint.
+    const int width = DesktopStyle::isActive()
+        ? std::max(180, m_ui->tabSelection->sizeHintForColumn(0) + style()->pixelMetric(QStyle::PM_ScrollBarExtent))
+        : (m_ui->tabSelection->item(TAB_UI)->sizeHint().height() * 2);
     const QStringList defaultSizes = {QString::number(width), QString::number(m_ui->hsplitter->width() - width)};
 
     QList<int> splitterSizes;

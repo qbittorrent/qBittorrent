@@ -54,6 +54,8 @@
 #include "gui/autoexpandabledialog.h"
 #include "gui/filterpatternformatmenu.h"
 #include "gui/lineedit.h"
+#include "gui/desktopstyle/desktopstyle.h"
+#include "gui/torrentcontentwidget.h"
 #include "gui/trackerlist/trackerlistwidget.h"
 #include "gui/uithememanager.h"
 #include "gui/utils.h"
@@ -357,7 +359,12 @@ void PropertiesWidget::readSettings()
     }
     const int currentTab = pref->getPropCurTab();
     const bool visible = pref->getPropVisible();
-    m_ui->filesList->header()->restoreState(pref->getPropFileListState());
+    auto *files = m_ui->filesList;
+    if (!files->header()->restoreState(pref->getPropFileListState()) && DesktopStyle::isActive())
+    {
+        files->setColumnWidth(TorrentContentWidget::Name, 36 * files->fontMetrics().averageCharWidth());
+        files->resizeColumnToContents(TorrentContentWidget::Priority);
+    }
     m_tabBar->setCurrentIndex(currentTab);
     if (!visible)
         setVisibility(false);
