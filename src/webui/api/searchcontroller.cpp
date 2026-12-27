@@ -44,7 +44,6 @@
 #include "base/utils/foreignapps.h"
 #include "base/utils/string.h"
 #include "apierror.h"
-#include "isessionmanager.h"
 #include "webui/searchjobmanager.h"
 
 namespace
