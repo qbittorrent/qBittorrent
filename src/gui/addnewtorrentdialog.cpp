@@ -182,6 +182,8 @@ AddNewTorrentDialog::AddNewTorrentDialog(const BitTorrent::TorrentDescriptor &to
     , m_storeFilterPatternFormat {u"GUI/" SETTINGS_KEY(u"FilterPatternFormat"_s)}
 {
     m_ui->setupUi(this);
+    if (DesktopStyle::isActive())
+        DesktopStyle::alignColumn({m_ui->labelCategory, m_ui->tagsLabel});
     Utils::Gui::nameNestedGroupBoxes(this);
 
     m_ui->scrollArea->viewport()->setAutoFillBackground(false);

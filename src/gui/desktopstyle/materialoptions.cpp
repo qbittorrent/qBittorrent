@@ -10,6 +10,7 @@
 #include <QQuickItem>
 #include <QQuickWidget>
 #include <QShortcut>
+#include <QStyle>
 
 #include "gui/uithememanager.h"
 #include "ui_optionsdialog.h"
@@ -75,6 +76,79 @@ namespace
         {
             property.write(root, value);
         });
+    }
+
+    void alignForms(Ui::OptionsDialog *ui)
+    {
+        // Align related rows while keeping each checkable group responsible
+        // for its own enabled state and preserving the existing tab order.
+        DesktopStyle::alignColumn({ui->labelLanguage, ui->labelStyle, ui->labelColorScheme});
+        DesktopStyle::alignColumn({ui->comboLanguage, ui->comboStyle, ui->comboColorScheme});
+        DesktopStyle::alignColumn({ui->checkFileLogBackup, ui->checkFileLogDelete});
+        ui->spinFileLogSize->setMinimumWidth(ui->spinFileLogAge->sizeHint().width()
+                + ui->horizontalLayout_9->spacing() + ui->comboFileLogAgeType->sizeHint().width());
+        DesktopStyle::alignColumn({ui->contentLayoutLabel, ui->stopConditionLabel});
+        DesktopStyle::alignColumn({ui->contentLayoutComboBox, ui->stopConditionComboBox});
+        DesktopStyle::alignColumn({ui->label_25, ui->label_2, ui->label_3, ui->labelSMTPEncryption, ui->label_7, ui->label_8});
+        ui->labelSMTPEncryptionPortInfo->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
+        ui->layoutSMTPEncryption->setStretch(0, 1);
+
+        // Separate the proxy selector so both endpoint rows share the same grid.
+        auto *type = new QHBoxLayout;
+        ui->proxyTypeLayout->removeWidget(ui->ProxyType_lbl);
+        ui->proxyTypeLayout->removeWidget(ui->comboProxyType);
+        type->addWidget(ui->ProxyType_lbl);
+        type->addWidget(ui->comboProxyType);
+        type->addStretch();
+        ui->verticalLayout_29->insertLayout(0, type);
+        DesktopStyle::alignColumn({ui->ProxyType_lbl, ui->labelI2PHost, ui->lblProxyIP});
+        DesktopStyle::alignColumn({ui->labelI2PPort, ui->lblProxyPort});
+        DesktopStyle::alignColumn({ui->spinI2PPort, ui->spinProxyPort});
+        ui->i2pLayout->setStretch(1, 1);
+        ui->proxyTypeLayout->setStretch(1, 1);
+
+        DesktopStyle::alignColumn({ui->labelMaxActiveCheckingTorrents, ui->label_max_active_dl
+                , ui->label_max_active_up, ui->maxActiveTorrents_lbl, ui->labelDownloadRateForSlowTorrents
+                , ui->labelUploadRateForSlowTorrents, ui->labelSlowTorrentInactivityTimer});
+        DesktopStyle::alignColumn({ui->spinBoxMaxActiveCheckingTorrents, ui->spinMaxActiveDownloads
+                , ui->spinMaxActiveUploads, ui->spinMaxActiveTorrents, ui->spinDownloadRateForSlowTorrents
+                , ui->spinUploadRateForSlowTorrents, ui->spinSlowTorrentsInactivityTimer});
+#ifndef DISABLE_WEBUI
+        DesktopStyle::alignColumn({ui->lblBanCounter, ui->lblBanDuration, ui->lblSessionTimeout, ui->labelWebUISessionsCountLimit});
+        DesktopStyle::alignColumn({ui->spinBanCounter, ui->spinBanDuration, ui->spinSessionTimeout, ui->spinBoxWebUISessionsCountLimit});
+#endif
+
+        // Let long actions fill the available width. Their popups can be wider
+        // than the closed field without forcing the page to scroll sideways.
+        const auto flexible = [](QComboBox *combo)
+        {
+            const int popupWidth = combo->view()->sizeHintForColumn(0);
+            combo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+            combo->setMinimumContentsLength(8);
+            combo->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+            combo->view()->setMinimumWidth(popupWidth + combo->style()->pixelMetric(QStyle::PM_ScrollBarExtent));
+        };
+        for (auto *combo : {ui->actionTorrentDlOnDblClBox, ui->actionTorrentFnOnDblClBox, ui->comboHideZero
+                , ui->comboSavingMode, ui->comboTorrentCategoryChanged, ui->comboCategoryDefaultPathChanged
+                , ui->comboCategoryChanged})
+        {
+            flexible(combo);
+        }
+        for (auto *spacer : {ui->horizontalSpacer_10, ui->horizontalSpacer_12, ui->horizontalSpacer_160
+                , ui->horizontalSpacer_17, ui->horizontalSpacer_18, ui->horizontalSpacer_19
+                , ui->horizontalSpacer_22, ui->horizontalSpacer_24, ui->horizontalSMTPEncryptionSpacer})
+        {
+            spacer->changeSize(0, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+        }
+
+        // The seeding action is wider than a numeric limit. Give it its own
+        // full row rather than stretching each spin box to its longest entry.
+        auto *action = new QHBoxLayout;
+        ui->gridLayout_15->removeWidget(ui->labelRatioLimitAct);
+        ui->gridLayout_15->removeWidget(ui->comboRatioLimitAct);
+        action->addWidget(ui->labelRatioLimitAct);
+        action->addWidget(ui->comboRatioLimitAct, 1);
+        ui->gridLayout_15->addLayout(action, 4, 0, 1, 3);
     }
 
     int minutes(const QTime time)
@@ -152,10 +226,15 @@ void DesktopStyle::installOptions(Ui::OptionsDialog *ui)
     }))
         return;
 
+    alignForms(ui);
+
     // Give the upload and download limits equal space above the time fields.
     const auto arrangeLimits = [](QGridLayout *grid, QSpacerItem *spacer, QLabel *upload, QSpinBox *up
             , QLabel *download, QSpinBox *down)
     {
+        auto *icon = grid->itemAtPosition(0, 0)->widget();
+        grid->removeWidget(icon);
+        grid->addWidget(icon, 1, 0, Qt::AlignCenter);
         grid->removeItem(spacer);
         delete spacer;
         grid->removeWidget(upload);
@@ -208,8 +287,11 @@ void DesktopStyle::installOptions(Ui::OptionsDialog *ui)
     ui->hsplitter->replaceWidget(0, navigation.get());
     pages->setParent(dialog);
     pages->hide();
-    delete ui->gridLayout_6->replaceWidget(group, schedule.get());
+    // The original schedule spans a fourth column for the trailing spacer.
+    // Keeping that span reserves an extra gutter beside the download limit.
+    ui->gridLayout_6->removeWidget(group);
     group->hide();
+    ui->gridLayout_6->addWidget(schedule.get(), 2, 0, 1, 3);
     QWidget::setTabOrder(ui->spinDownloadLimitAlt, schedule.get());
     const QKeySequence mnemonic = QKeySequence::mnemonic(group->title());
     if (!mnemonic.isEmpty())

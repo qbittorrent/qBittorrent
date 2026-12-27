@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "desktopstyle.h"
 
+#include <algorithm>
+
 #include <QApplication>
 #include <QColor>
 #include <QFile>
 #include <QFont>
 #include <QFontInfo>
 #include <QPalette>
+#include <QWidget>
 
 #include "base/settingsstorage.h"
 
@@ -41,6 +44,20 @@ bool DesktopStyle::isEnabled()
 void DesktopStyle::setEnabled(const bool enabled)
 {
     SettingsStorage::instance()->storeValue(MATERIAL_KEY, enabled);
+}
+
+// Rows in separate layouts still need a common column boundary. Use the
+// translated controls' preferred sizes, including the current style and font.
+void DesktopStyle::alignColumn(const std::initializer_list<QWidget *> widgets)
+{
+    int width = 0;
+    for (QWidget *widget : widgets)
+    {
+        widget->ensurePolished();
+        width = std::max(width, widget->sizeHint().width());
+    }
+    for (QWidget *widget : widgets)
+        widget->setMinimumWidth(width);
 }
 
 void DesktopStyle::apply()

@@ -207,13 +207,6 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     {
         m_ui->labelStyleHint->setWordWrap(true);
         m_ui->labelRestartRequired->setWordWrap(true);
-        // Long, unselected menu items need not determine the minimum page width.
-        for (auto *combo : {m_ui->actionTorrentDlOnDblClBox, m_ui->actionTorrentFnOnDblClBox, m_ui->comboHideZero})
-        {
-            combo->setMinimumContentsLength(18);
-            combo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-            combo->view()->setMinimumWidth(combo->view()->sizeHintForColumn(0) + style()->pixelMetric(QStyle::PM_ScrollBarExtent));
-        }
         m_ui->tabSelection->setViewMode(QListView::ListMode);
         const int extent = std::max(fontMetrics().height(), style()->pixelMetric(QStyle::PM_SmallIconSize));
         m_ui->tabSelection->setIconSize({extent, extent});

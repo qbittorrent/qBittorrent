@@ -25,7 +25,8 @@ Rectangle {
 
     color: surface.a > 0 ? surface : (dark ? "#202124" : "#ffffff")
     implicitWidth: 480
-    implicitHeight: layout.implicitHeight + 12 + (errorHint.visible ? errorHint.implicitHeight + 6 : 0)
+    // Reserve the inline error row so editing never resizes the scroll area.
+    implicitHeight: layout.implicitHeight + 12 + errorHint.implicitHeight
     Material.theme: dark ? Material.Dark : Material.Light
     Material.accent: dark ? "#9dcaff" : "#135fa9"
     LayoutMirroring.enabled: rightToLeft

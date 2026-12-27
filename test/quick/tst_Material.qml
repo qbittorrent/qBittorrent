@@ -141,12 +141,14 @@ Item {
         }
 
         function test_replaceWithoutSelection() {
+            const previousHeight = schedule.implicitHeight
             start.forceActiveFocus()
             start.cursorPosition = 0
             for (const digit of "1999")
                 keyClick(digit)
             compare(schedule.startMinutes, 480)
             verify(findChild(demo, "timeError").visible)
+            compare(schedule.implicitHeight, previousHeight)
             keyClick(Qt.Key_Tab)
             compare(start.text, "08:00")
             compare(schedule.startMinutes, 480)
