@@ -31,6 +31,7 @@
 #pragma once
 
 #include <QtSystemDetection>
+#include <QtTypes>
 
 #ifdef Q_OS_WIN
 #include <string>
@@ -47,6 +48,9 @@ enum class ShutdownDialogAction;
 namespace Utils::OS
 {
     void shutdownComputer(const ShutdownDialogAction &action);
+
+    // Physical memory that can be used without swapping, in bytes. Returns 0 if it's unknown.
+    qint64 availableMemory();
 
 #ifdef Q_OS_WIN
     Path windowsSystemPath();
