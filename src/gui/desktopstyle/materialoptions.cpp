@@ -4,6 +4,7 @@
 #include <memory>
 
 #include <QApplication>
+#include <QFormLayout>
 #include <QMetaProperty>
 #include <QQmlEngine>
 #include <QQuickImageProvider>
@@ -141,14 +142,34 @@ namespace
             spacer->changeSize(0, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
         }
 
+        // Keep the numeric limits aligned. On narrow pages, Qt can place
+        // the editors below their translated checkboxes without clipping.
+        auto *limits = new QFormLayout;
+        limits->setRowWrapPolicy(QFormLayout::WrapLongRows);
+        limits->setFieldGrowthPolicy(QFormLayout::FieldsStayAtSizeHint);
+        auto *grid = ui->gridLayout_15;
+        grid->removeItem(ui->horizontalSpacer_2);
+        delete ui->horizontalSpacer_2;
+        const auto addLimit = [grid, limits](QCheckBox *check, QAbstractSpinBox *field)
+        {
+            grid->removeWidget(check);
+            grid->removeWidget(field);
+            limits->addRow(check, field);
+        };
+        addLimit(ui->checkMaxRatio, ui->spinMaxRatio);
+        addLimit(ui->checkMaxSeedingMinutes, ui->spinMaxSeedingMinutes);
+        addLimit(ui->checkMaxInactiveSeedingMinutes, ui->spinMaxInactiveSeedingMinutes);
+        DesktopStyle::alignColumn({ui->spinMaxRatio, ui->spinMaxSeedingMinutes, ui->spinMaxInactiveSeedingMinutes});
+        grid->addLayout(limits, 0, 0, 1, 2);
+
         // The seeding action is wider than a numeric limit. Give it its own
         // full row rather than stretching each spin box to its longest entry.
         auto *action = new QHBoxLayout;
-        ui->gridLayout_15->removeWidget(ui->labelRatioLimitAct);
-        ui->gridLayout_15->removeWidget(ui->comboRatioLimitAct);
+        grid->removeWidget(ui->labelRatioLimitAct);
+        grid->removeWidget(ui->comboRatioLimitAct);
         action->addWidget(ui->labelRatioLimitAct);
         action->addWidget(ui->comboRatioLimitAct, 1);
-        ui->gridLayout_15->addLayout(action, 4, 0, 1, 3);
+        grid->addLayout(action, 4, 0, 1, 2);
     }
 
     int minutes(const QTime time)

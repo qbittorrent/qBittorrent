@@ -129,7 +129,9 @@ QScrollArea { background: palette(base); border: 0; }
 QScrollArea > QWidget#qt_scrollarea_viewport, QScrollArea > QWidget#qt_scrollarea_viewport > QWidget {
     background: palette(base); color: palette(text); }
 QGroupBox { border: 0; border-bottom: 1px solid @divider@; margin-top: 1.3em;
-    font-size: @sectionFontSize@; font-weight: 600; }
+    font-weight: 600; }
+/* Checkable titles are actions, often whole sentences. Keep the system text size. */
+QGroupBox[checkable="false"] { font-size: @sectionFontSize@; }
 QGroupBox::title { subcontrol-origin: margin; top: 2px; padding: 0; }
 QGroupBox QGroupBox, StatsDialog QGroupBox#groupTracker { border-bottom: 0; }
 StatsDialog QLabel[metricValue="true"] { color: palette(text); font-weight: 600; }
