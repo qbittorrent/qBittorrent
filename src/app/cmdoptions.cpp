@@ -51,6 +51,7 @@
 
 #ifndef DISABLE_GUI
 #include "gui/utils.h"
+#include "gui/windowstate.h"
 #endif
 
 namespace
@@ -173,6 +174,12 @@ namespace
         {
             QString val = env.value(envVarName());
             return val.isEmpty() ? defaultValue : Utils::String::unquote(val, u"'\""_s);
+        }
+
+        // Public so that callers can refer to the environment variable in diagnostics.
+        QString envVarName() const
+        {
+            return Option::envVarName();
         }
 
         QString usage(const QString &valueName) const
@@ -314,6 +321,7 @@ namespace
     constexpr const BoolOption DAEMON_OPTION {u"daemon", u'd'};
 #else
     constexpr const BoolOption NO_SPLASH_OPTION {u"no-splash"};
+    constexpr const StringOption WINDOW_STATE_OPTION {u"window-state"};
 #endif
     constexpr const IntOption WEBUI_PORT_OPTION {u"webui-port"};
     constexpr const IntOption TORRENTING_PORT_OPTION {u"torrenting-port"};
@@ -380,6 +388,10 @@ namespace
             + u'\n'
 #ifndef DISABLE_GUI
             + NO_SPLASH_OPTION.usage() + wrapText(QCoreApplication::translate("CMD Options", "Disable splash screen")) + u'\n'
+            + WINDOW_STATE_OPTION.usage(QCoreApplication::translate("CMD Options", "state"))
+            + wrapText(QCoreApplication::translate("CMD Options", "Start the application in the specified window state (%1). "
+                                    "Overrides the 'Window state on start up' setting.")
+                       .arg(windowStateNames().join(u", "_s))) + u'\n'
 #elif !defined(Q_OS_WIN)
             + DAEMON_OPTION.usage() + wrapText(QCoreApplication::translate("CMD Options", "Run in daemon-mode (background)")) + u'\n'
 #endif
@@ -426,6 +438,7 @@ QBtCommandLineParameters::QBtCommandLineParameters(const QProcessEnvironment &en
     , relativeFastresumePaths(RELATIVE_FASTRESUME.value(env))
 #ifndef DISABLE_GUI
     , noSplash(NO_SPLASH_OPTION.value(env))
+    , windowState(WINDOW_STATE_OPTION.value(env))
 #elif !defined(Q_OS_WIN)
     , shouldDaemonize(DAEMON_OPTION.value(env))
 #endif
@@ -435,6 +448,15 @@ QBtCommandLineParameters::QBtCommandLineParameters(const QProcessEnvironment &en
     , profileDir(Utils::Fs::toAbsolutePath(Path(PROFILE_OPTION.value(env))))
     , configurationName(CONFIGURATION_OPTION.value(env))
 {
+#ifndef DISABLE_GUI
+    // Log (but don't reject) an invalid window state supplied via the
+    // environment variable; the invalid value is simply ignored, mirroring
+    // how invalid integer and boolean environment values are reported.
+    if (!windowState.isEmpty() && !toWindowState(windowState))
+        qDebug() << QCoreApplication::translate("CMD Options", "Invalid window state '%1' in environment variable '%2'.")
+            .arg(windowState, WINDOW_STATE_OPTION.envVarName());
+#endif
+
     addTorrentParams.savePath = Path(SAVE_PATH_OPTION.value(env));
     addTorrentParams.category = CATEGORY_OPTION.value(env);
     addTorrentParams.seedMode = SEED_MODE_OPTION.value(env);
@@ -487,6 +509,14 @@ QBtCommandLineParameters parseCommandLine(const QStringList &args)
             else if (arg == NO_SPLASH_OPTION)
             {
                 result.noSplash = true;
+            }
+            else if (arg == WINDOW_STATE_OPTION)
+            {
+                result.windowState = WINDOW_STATE_OPTION.value(arg);
+                if (!toWindowState(result.windowState))
+                    throw CommandLineParameterError(QCoreApplication::translate("CMD Options", "%1 must specify a valid window state (%2).")
+                                                    .arg(u"--window-state"_s)
+                                                    .arg(windowStateNames().join(u", "_s)));
             }
 #elif !defined(Q_OS_WIN)
             else if (arg == DAEMON_OPTION)
