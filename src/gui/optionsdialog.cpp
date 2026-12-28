@@ -41,6 +41,7 @@
 #include <QDialogButtonBox>
 #include <QEvent>
 #include <QFileDialog>
+#include <QGuiApplication>
 #include <QMessageBox>
 #include <QStyleFactory>
 #include <QSystemTrayIcon>
@@ -342,6 +343,10 @@ void OptionsDialog::loadBehaviorTabOptions()
     }
     m_ui->checkShowSystray->setChecked(pref->systemTrayEnabled());
     m_ui->checkMinimizeToSysTray->setChecked(pref->minimizeToTray());
+#ifdef Q_OS_LINUX
+    // Minimizing to the systray is not supported on Wayland
+    m_ui->labelMinimizeToSysTrayWayland->setVisible(QGuiApplication::platformName() == QLatin1String("wayland"));
+#endif
     m_ui->checkCloseToSystray->setChecked(pref->closeToTray());
     m_ui->comboTrayIcon->setCurrentIndex(static_cast<int>(UIThemeManager::instance()->trayIconStyle()));
 #endif
