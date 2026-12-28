@@ -139,6 +139,13 @@ TransferListFiltersWidget::TransferListFiltersWidget(QWidget *parent, TransferLi
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setWidget(mainWidget);
 
+    connect(m_trackersFilterWidget->model(), &QAbstractItemModel::rowsMoved, this, [this, scroll, mainWidget]
+    {
+        const QRect rect = m_trackersFilterWidget->visualItemRect(m_trackersFilterWidget->currentItem());
+        const QPoint center = m_trackersFilterWidget->viewport()->mapTo(mainWidget, rect.center());
+        scroll->ensureVisible(center.x(), center.y(), 0, rect.height());
+    });
+
     auto *vLayout = new QVBoxLayout(this);
     vLayout->setContentsMargins(0, 0, 0, 0);
     vLayout->addWidget(scroll);

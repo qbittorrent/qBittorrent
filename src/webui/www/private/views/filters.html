@@ -209,6 +209,12 @@
             targets: ".trackersFilterContextMenuTarget",
             menu: "trackersFilterMenu",
             actions: {
+                pinTrackerToTop: (element) => {
+                    setTrackerPinned(element.id, true);
+                },
+                unpinTracker: (element) => {
+                    setTrackerPinned(element.id, false);
+                },
                 deleteTracker: (element, ref) => {
                     deleteTrackerFN(element.id);
                 },

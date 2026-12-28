@@ -176,6 +176,7 @@ inline QSet<QString> defaultUIThemeIcons()
         u"peers"_s,
         u"peers-add"_s,
         u"peers-remove"_s,
+        u"pin"_s,
         u"plugins"_s,
         u"preferences-advanced"_s,
         u"preferences-bittorrent"_s,

@@ -343,6 +343,7 @@
         <file>private/images/peers-add.svg</file>
         <file>private/images/peers-remove.svg</file>
         <file>private/images/peers.svg</file>
+        <file>private/images/pin.svg</file>
         <file>private/images/plugins.svg</file>
         <file>private/images/preferences-advanced.svg</file>
         <file>private/images/preferences-bittorrent.svg</file>
