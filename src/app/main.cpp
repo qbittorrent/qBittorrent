@@ -67,14 +67,15 @@ Q_IMPORT_PLUGIN(QICOPlugin)
 #include <cstdio>
 
 #ifdef Q_OS_MACOS
-#include <cerrno>
 #include <cstring>
 
 #include <crt_externs.h>
 #include <fcntl.h>
 #include <spawn.h>
 
+#include <QByteArray>
 #include <QFile>
+#include <QList>
 #include <QScopeGuard>
 #endif
 #endif // DISABLE_GUI
@@ -187,9 +188,9 @@ namespace
 #endif
 
 #if defined(Q_OS_MACOS) && defined(DISABLE_GUI)
-    constexpr char DAEMON_CHILD_ENV[] = "QBT_DAEMON_CHILD";
+    constexpr char DAEMON_CHILD_ARG[] = "--internal-daemon-child";
 
-    int startDaemon(const QByteArray &executable, char *const argv[])
+    int startDaemon(const QByteArray &executable, const int argc, char *const argv[])
     {
         posix_spawnattr_t attributes {};
         if (const int error = ::posix_spawnattr_init(&attributes); error != 0)
@@ -212,11 +213,13 @@ namespace
         }
 
         // Keep the daemon options so the child also rejects a competing instance.
-        if (::setenv(DAEMON_CHILD_ENV, "1", 1) != 0)
-            return errno;
+        QByteArray childArg {DAEMON_CHILD_ARG};
+        QList<char *> childArgs {argv, argv + argc};
+        childArgs.append(childArg.data());
+        childArgs.append(nullptr);
 
         pid_t pid = 0;
-        return ::posix_spawn(&pid, executable.constData(), &actions, &attributes, argv, *_NSGetEnviron());
+        return ::posix_spawn(&pid, executable.constData(), &actions, &attributes, childArgs.data(), *_NSGetEnviron());
     }
 #endif
 }
@@ -224,6 +227,13 @@ namespace
 // Main
 int main(int argc, char *argv[])
 {
+#if defined(Q_OS_MACOS) && defined(DISABLE_GUI)
+    // Consume the private argument before Qt or qBittorrent parses the command line.
+    const bool isDaemonChild = (argc > 1) && (std::strcmp(argv[argc - 1], DAEMON_CHILD_ARG) == 0);
+    if (isDaemonChild)
+        argv[--argc] = nullptr;
+#endif
+
 #ifdef DISABLE_GUI
     setvbuf(stdout, nullptr, _IONBF, 0);
 #endif
@@ -321,15 +331,11 @@ int main(int argc, char *argv[])
 #ifdef Q_OS_MACOS
 #ifdef DISABLE_GUI
         // Start a fresh process instead of reinitializing macOS frameworks after fork().
-        if (qgetenv(DAEMON_CHILD_ENV) == "1")
-        {
-            qunsetenv(DAEMON_CHILD_ENV);
-        }
-        else if (params.shouldDaemonize)
+        if (params.shouldDaemonize && !isDaemonChild)
         {
             const QByteArray executable = QFile::encodeName(QCoreApplication::applicationFilePath());
             app.reset(); // Release the instance lock before starting the daemon
-            if (const int error = startDaemon(executable, argv); error != 0)
+            if (const int error = startDaemon(executable, argc, argv); error != 0)
             {
                 throw RuntimeError(QCoreApplication::translate("Main", "Error when daemonizing. Reason: \"%1\". Error code: %2.")
                     .arg(QString::fromLocal8Bit(std::strerror(error)), QString::number(error)));
