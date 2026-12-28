@@ -73,6 +73,7 @@ window.qBittorrent.Client ??= (() => {
             "display_density",
             "full_url_tracker_column",
             "hide_zero_status_filters",
+            "pinned_trackers",
             "qbt_selected_log_levels",
             "search_in_filter",
             "show_filters_sidebar",
@@ -396,10 +397,18 @@ const TRACKERS_WARNING = "82a702c5-210c-412b-829f-97632d7557e9";
 // Map<trackerHost: String, Map<trackerURL: String, torrents: Set>>
 const trackerMap = new Map();
 
+const canPinTracker = (host) => {
+    const trackers = trackerMap.get(host);
+    // getHost() falls back to the original URL. Require at least one URL
+    // different from the host so a tracker passkey cannot be saved as a pin.
+    return (trackers !== undefined) && ((trackers.size > 1) || !trackers.has(host));
+};
+
 const clientData = window.qBittorrent.ClientData;
 
 let selectedTracker = localPreferences.get("selected_tracker", TRACKERS_ALL);
 let setTrackerFilter = () => {};
+let setTrackerPinned = () => {};
 
 /* All filters */
 let selectedStatus = localPreferences.get("selected_filter", "all");
@@ -916,6 +925,36 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             tag.classList.toggle("selectedFilter", (tag.id === selectedTag));
     };
 
+    let pendingPinSave = Promise.resolve();
+    setTrackerPinned = (host, pinned) => {
+        if (!canPinTracker(host))
+            return;
+
+        pendingPinSave = pendingPinSave
+            .then(async () => {
+                // Retry a failed startup load. fetch() skips cached keys.
+                await clientData.fetch(["pinned_trackers"]);
+                const hosts = clientData.get("pinned_trackers");
+                if ((hosts !== undefined) && (!Array.isArray(hosts) || hosts.some(value => typeof value !== "string")))
+                    throw new TypeError("Expected an array of tracker host names");
+
+                const pins = new Set(hosts);
+                if (pinned)
+                    pins.add(host);
+                else
+                    pins.delete(host);
+
+                await clientData.set({ pinned_trackers: [...pins] });
+                updateTrackerList();
+                if (selectedTracker === host)
+                    document.querySelector("#trackerFilterList .selectedFilter")?.scrollIntoView({ block: "nearest" });
+            })
+            .catch((error) => {
+                console.error(error);
+                alert("QBT_TR_JS(Unable to save pinned trackers.)QBT_TR[CONTEXT=TrackerFiltersList]");
+            });
+    };
+
     const updateTrackerList = () => {
         const trackerFilterList = document.getElementById("trackerFilterList");
         if (trackerFilterList === null)
@@ -926,7 +965,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
 
         const trackerItemTemplate = document.getElementById("trackerFilterItem");
 
-        const createLink = (host, text, count) => {
+        const createLink = (host, text, count, pinned = false) => {
             const trackerFilterItem = trackerItemTemplate.content.cloneNode(true).firstElementChild;
             trackerFilterItem.id = host;
             trackerFilterItem.classList.toggle("selectedFilter", (host === selectedTracker));
@@ -944,6 +983,15 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                     break;
                 case TRACKERS_WARNING:
                     span.firstElementChild.src = "images/tracker-warning.svg";
+                    break;
+                default:
+                    if (pinned) {
+                        trackerFilterItem.classList.add("pinned");
+                        const icon = span.firstElementChild;
+                        icon.src = "images/pin.svg";
+                        icon.alt = "QBT_TR_JS(Pinned tracker)QBT_TR[CONTEXT=TrackerFiltersList]";
+                        trackerFilterItem.title = `${host}\n${icon.alt}`;
+                    }
                     break;
             }
 
@@ -970,7 +1018,9 @@ window.addEventListener("DOMContentLoaded", async (event) => {
         trackerFilterList.appendChild(createLink(TRACKERS_ANNOUNCE_ERROR, "QBT_TR_JS(Other error)QBT_TR[CONTEXT=TrackerFiltersList]", announceErrorCount));
         trackerFilterList.appendChild(createLink(TRACKERS_WARNING, "QBT_TR_JS(Warning)QBT_TR[CONTEXT=TrackerFiltersList]", trackerWarningCount));
 
-        // Sort trackers by hostname
+        // Keep pinned trackers first, sorting both groups by hostname.
+        const savedPins = clientData.get("pinned_trackers");
+        const pinnedTrackers = new Set(Array.isArray(savedPins) ? savedPins : []);
         const sortedList = [];
         for (const [host, trackerTorrentMap] of trackerMap) {
             const uniqueTorrents = new Set();
@@ -982,11 +1032,16 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             sortedList.push({
                 trackerHost: host,
                 trackerCount: uniqueTorrents.size,
+                pinned: pinnedTrackers.has(host),
             });
         }
-        sortedList.sort((left, right) => window.qBittorrent.Misc.naturalSortCollator.compare(left.trackerHost, right.trackerHost));
-        for (const { trackerHost, trackerCount } of sortedList)
-            trackerFilterList.appendChild(createLink(trackerHost, trackerHost, trackerCount));
+        sortedList.sort((left, right) => {
+            if (left.pinned !== right.pinned)
+                return left.pinned ? -1 : 1;
+            return window.qBittorrent.Misc.naturalSortCollator.compare(left.trackerHost, right.trackerHost);
+        });
+        for (const { trackerHost, trackerCount, pinned } of sortedList)
+            trackerFilterList.appendChild(createLink(trackerHost, trackerHost, trackerCount, pinned));
 
         window.qBittorrent.Filters.trackersFilterContextMenu.searchAndAddTargets();
     };

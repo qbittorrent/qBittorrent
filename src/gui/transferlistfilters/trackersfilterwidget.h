@@ -33,6 +33,7 @@
 #include <QHash>
 
 #include "base/path.h"
+#include "base/settingvalue.h"
 #include "basefilterwidget.h"
 
 class TransferListWidget;
@@ -83,7 +84,8 @@ private:
     void decreaseTorrentsCount(const QString &trackerHost);
     void refreshStatusItems(const BitTorrent::Torrent *torrent);
     QString trackerFromRow(int row) const;
-    int rowFromTracker(const QString &tracker) const;
+    int trackerInsertionRow(const QString &trackerHost, bool pinned) const;
+    void setTrackerPinned(const QString &trackerHost, bool pinned);
     void downloadFavicon(const QString &trackerHost, const QString &faviconURL);
     void removeTracker(const QString &trackerHost);
 
@@ -95,9 +97,14 @@ private:
     {
         qsizetype torrentsCount = 0;
         QListWidgetItem *item = nullptr;
+        bool hasFavicon = false;
     };
 
+    void updateTrackerAppearance(const QString &trackerHost, const TrackerData &tracker);
+
     QHash<QString, TrackerData> m_trackers;   // <tracker host, tracker data>
+    SettingValue<QStringList> m_storePinnedTrackers;
+    QSet<QString> m_pinnedTrackers;
     QSet<const BitTorrent::Torrent *> m_errors;
     QSet<const BitTorrent::Torrent *> m_trackerErrors;
     QSet<const BitTorrent::Torrent *> m_warnings;

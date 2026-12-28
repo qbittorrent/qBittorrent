@@ -628,7 +628,9 @@ window.qBittorrent.ContextMenu ??= (() => {
 
     class TrackersFilterContextMenu extends FilterListContextMenu {
         updateMenuItems() {
-            switch (this.options.element.id) {
+            const { id, classList } = this.options.element;
+            this.hideItem("pinTrackerToTop").hideItem("unpinTracker");
+            switch (id) {
                 case TRACKERS_ALL:
                 case TRACKERS_ANNOUNCE_ERROR:
                 case TRACKERS_ERROR:
@@ -637,6 +639,8 @@ window.qBittorrent.ContextMenu ??= (() => {
                     this.hideItem("deleteTracker");
                     break;
                 default:
+                    if (canPinTracker(id))
+                        this.showItem(classList.contains("pinned") ? "unpinTracker" : "pinTrackerToTop");
                     this.showItem("deleteTracker");
                     break;
             }

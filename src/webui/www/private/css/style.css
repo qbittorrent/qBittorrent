@@ -653,6 +653,10 @@ span.link :is(img, button) {
     color: var(--color-text-white);
 }
 
+#trackerFilterList .pinned {
+    font-weight: bold;
+}
+
 .subcategories,
 .subcategories ul {
     margin: 0;

@@ -29,7 +29,11 @@
 
 #include "trackersfilterwidget.h"
 
+#include <algorithm>
+#include <ranges>
+
 #include <QCheckBox>
+#include <QFont>
 #include <QIcon>
 #include <QListWidgetItem>
 #include <QMenu>
@@ -142,6 +146,7 @@ namespace
 
 TrackersFilterWidget::TrackersFilterWidget(QWidget *parent, TransferListWidget *transferList, const bool downloadFavicon)
     : BaseFilterWidget(parent, transferList)
+    , m_storePinnedTrackers {u"TransferListFilters/PinnedTrackers"_s}
     , m_downloadTrackerFavicon {downloadFavicon}
 {
     auto *allTrackersItem = new QListWidgetItem(this);
@@ -168,6 +173,9 @@ TrackersFilterWidget::TrackersFilterWidget(QWidget *parent, TransferListWidget *
                 applyFilter(currentRow());
         }
     });
+
+    const QStringList pinnedTrackers = m_storePinnedTrackers.get();
+    m_pinnedTrackers = {pinnedTrackers.cbegin(), pinnedTrackers.cend()};
 
     const auto *btSession = BitTorrent::Session::instance();
     handleTorrentsLoaded(btSession->torrents());
@@ -254,10 +262,11 @@ void TrackersFilterWidget::increaseTorrentsCount(const QString &trackerHost, con
     else
     {
         trackerItem = new QListWidgetItem();
-        trackerItem->setData(Qt::DecorationRole, UIThemeManager::instance()->getIcon(u"trackers"_s, u"network-server"_s));
+        trackerItem->setData(Qt::UserRole, trackerHost);
 
         const TrackerData trackerData {0, trackerItem};
         trackersIt = m_trackers.insert(trackerHost, trackerData);
+        updateTrackerAppearance(trackerHost, trackerData);
 
         const QString scheme = getScheme(trackerHost);
         downloadFavicon(trackerHost, u"%1://%2/favicon.ico"_s.arg((scheme.startsWith(u"http") ? scheme : u"http"_s), getFaviconHost(trackerHost)));
@@ -271,19 +280,72 @@ void TrackersFilterWidget::increaseTorrentsCount(const QString &trackerHost, con
     if (exists)
         return;
 
-    Q_ASSERT(count() >= numSpecialRows());
-    const Utils::Compare::NaturalLessThan<Qt::CaseSensitive> naturalLessThan {};
-    int insPos = count();
-    for (int i = numSpecialRows(); i < count(); ++i)
-    {
-        if (naturalLessThan(trackerHost, item(i)->text()))
-        {
-            insPos = i;
-            break;
-        }
-    }
-    QListWidget::insertItem(insPos, trackerItem);
+    insertItem(trackerInsertionRow(trackerHost, m_pinnedTrackers.contains(trackerHost)), trackerItem);
     updateGeometry();
+}
+
+int TrackersFilterWidget::trackerInsertionRow(const QString &trackerHost, const bool pinned) const
+{
+    Q_ASSERT(count() >= numSpecialRows());
+
+    const Utils::Compare::NaturalLessThan<Qt::CaseSensitive> naturalLessThan {};
+    const auto rows = std::views::iota(static_cast<int>(numSpecialRows()), count());
+    const auto it = std::ranges::partition_point(rows, [this, &trackerHost, pinned, &naturalLessThan](const int row)
+    {
+        const QString otherHost = trackerFromRow(row);
+        const bool otherPinned = m_pinnedTrackers.contains(otherHost);
+        return (pinned != otherPinned) ? otherPinned : naturalLessThan(otherHost, trackerHost);
+    });
+    return (it == rows.end()) ? count() : *it;
+}
+
+void TrackersFilterWidget::setTrackerPinned(const QString &trackerHost, const bool pinned)
+{
+    const auto it = m_trackers.constFind(trackerHost);
+    if ((it == m_trackers.cend()) || (m_pinnedTrackers.contains(trackerHost) == pinned))
+        return;
+
+    // Search while the rows are still sorted by their original pin state.
+    const int source = row(it->item);
+    const int destination = trackerInsertionRow(trackerHost, pinned);
+
+    if (pinned)
+        m_pinnedTrackers.insert(trackerHost);
+    else
+        m_pinnedTrackers.remove(trackerHost);
+
+    m_storePinnedTrackers = m_pinnedTrackers.values();
+    updateTrackerAppearance(trackerHost, it.value());
+
+    // Move the existing item so the active filter and selection follow it.
+    if ((destination != source) && (destination != (source + 1)))
+        model()->moveRow({}, source, {}, destination);
+}
+
+void TrackersFilterWidget::updateTrackerAppearance(const QString &trackerHost, const TrackerData &tracker)
+{
+    const bool pinned = m_pinnedTrackers.contains(trackerHost);
+    if (!tracker.hasFavicon)
+    {
+        tracker.item->setIcon(pinned ? UIThemeManager::instance()->getIcon(u"pin"_s)
+                                    : UIThemeManager::instance()->getIcon(u"trackers"_s, u"network-server"_s));
+    }
+
+    if (pinned)
+    {
+        QFont font;
+        font.setBold(true);
+        tracker.item->setFont(font);
+        const QString description = tr("Pinned tracker");
+        tracker.item->setToolTip(trackerHost + u'\n' + description);
+        tracker.item->setData(Qt::AccessibleDescriptionRole, description);
+    }
+    else
+    {
+        tracker.item->setData(Qt::FontRole, {});
+        tracker.item->setData(Qt::ToolTipRole, {});
+        tracker.item->setData(Qt::AccessibleDescriptionRole, {});
+    }
 }
 
 void TrackersFilterWidget::decreaseTorrentsCount(const QString &trackerHost)
@@ -517,17 +579,13 @@ void TrackersFilterWidget::handleFavicoDownloadFinished(const Net::DownloadResul
     bool matchedTrackerFound = false;
     for (const auto &trackerHost : trackerHosts)
     {
-        if (!m_trackers.contains(trackerHost))
+        const auto it = m_trackers.find(trackerHost);
+        if (it == m_trackers.end())
             continue;
 
         matchedTrackerFound = true;
-
-        QListWidgetItem *trackerItem = item(rowFromTracker(trackerHost));
-        Q_ASSERT(trackerItem);
-        if (!trackerItem) [[unlikely]]
-            continue;
-
-        trackerItem->setData(Qt::DecorationRole, icon);
+        it->hasFavicon = true;
+        it->item->setIcon(icon);
     }
 
     if (matchedTrackerFound)
@@ -543,6 +601,17 @@ void TrackersFilterWidget::showMenu()
 
     if (currentRow() >= numSpecialRows())
     {
+        const QString trackerHost = trackerFromRow(currentRow());
+        // If parsing fails, getTrackerHost() returns the full URL. Only save host names.
+        QUrl url;
+        url.setHost(trackerHost);
+        if (!url.host().isEmpty())
+        {
+            const bool pinned = m_pinnedTrackers.contains(trackerHost);
+            menu->addAction(UIThemeManager::instance()->getIcon(u"pin"_s), pinned ? tr("Unpin tracker") : tr("Pin tracker to top")
+                , this, [this, trackerHost, pinned] { setTrackerPinned(trackerHost, !pinned); });
+        }
+
         menu->addAction(UIThemeManager::instance()->getIcon(u"edit-clear"_s, u"list-remove"_s), tr("Remove tracker")
             , this, &TrackersFilterWidget::onRemoveTrackerTriggered);
         menu->addSeparator();
@@ -697,23 +766,8 @@ void TrackersFilterWidget::onRemoveTrackerTriggered()
     confirmBox->open();
 }
 
-QString TrackersFilterWidget::trackerFromRow(int row) const
+QString TrackersFilterWidget::trackerFromRow(const int row) const
 {
-    Q_ASSERT(row > 1);
-    const QString tracker = item(row)->text();
-    QStringList parts = tracker.split(u' ');
-    Q_ASSERT(parts.size() >= 2);
-    parts.removeLast(); // Remove trailing number
-    return parts.join(u' ');
-}
-
-int TrackersFilterWidget::rowFromTracker(const QString &tracker) const
-{
-    Q_ASSERT(!tracker.isEmpty());
-    for (int i = numSpecialRows(); i < count(); ++i)
-    {
-        if (tracker == trackerFromRow(i))
-            return i;
-    }
-    return -1;
+    Q_ASSERT(row >= numSpecialRows());
+    return item(row)->data(Qt::UserRole).toString();
 }

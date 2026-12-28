@@ -322,6 +322,7 @@
         <file>peers-add.svg</file>
         <file>peers-remove.svg</file>
         <file>peers.svg</file>
+        <file>pin.svg</file>
         <file>plugins.svg</file>
         <file>preferences-advanced.svg</file>
         <file>preferences-bittorrent.svg</file>
