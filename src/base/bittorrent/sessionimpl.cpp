@@ -5501,7 +5501,7 @@ bool SessionImpl::isActiveIncompleteDownload(const TorrentImpl *torrent) const
     // so their resolution is never blocked by the disk space threshold.
     return torrent->hasMetadata() && !torrent->isStopped() && !torrent->isQueued()
             && !torrent->isFinished() && !torrent->isChecking() && !torrent->isMoving()
-            && !torrent->hasError() && torrent->isDownloading();
+            && !torrent->hasError() && (torrent->isDownloading() || torrent->isDiskSpaceLimited());
 }
 
 qint64 SessionImpl::pendingWriteFootprint(const TorrentImpl *torrent) const
