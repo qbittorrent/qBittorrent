@@ -46,6 +46,8 @@ namespace BitTorrent
         explicit DBResumeDataStorage(const Path &dbPath, QObject *parent = nullptr);
         ~DBResumeDataStorage() override;
 
+        bool isNewlyCreated() const;
+
         QList<TorrentID> registeredTorrents() const override;
         LoadResumeDataResult load(const TorrentID &id) const override;
 
@@ -65,5 +67,6 @@ namespace BitTorrent
         Worker *m_asyncWorker = nullptr;
 
         mutable QReadWriteLock m_dbLock;
+        bool m_isNewlyCreated = false;
     };
 }
