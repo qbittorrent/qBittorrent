@@ -104,6 +104,8 @@
                 if (!isFormValid())
                     return;
 
+                document.getElementById("save").disabled = true;
+
                 const shareLimit = getSelectedRadioValue("shareLimit");
                 if (shareLimit === "adjust") {
                     fetch("api/v2/torrents/adjustShareLimits", {
@@ -117,8 +119,10 @@
                             })
                         })
                         .then((response) => {
-                            if (!response.ok)
+                            if (!response.ok) {
+                                document.getElementById("save").disabled = false;
                                 return;
+                            }
 
                             window.parent.qBittorrent.Client.closeFrameWindow(window);
                         });
@@ -169,8 +173,10 @@
                         })
                     })
                     .then((response) => {
-                        if (!response.ok)
+                        if (!response.ok) {
+                            document.getElementById("save").disabled = false;
                             return;
+                        }
 
                         window.parent.qBittorrent.Client.closeFrameWindow(window);
                     });
