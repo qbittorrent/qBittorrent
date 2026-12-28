@@ -26,19 +26,50 @@
  * exception statement from your version.
  */
 
+#include <filesystem>
+
+#include <QDir>
+#include <QFile>
 #include <QObject>
+#include <QProcess>
+#include <QScopeGuard>
 #include <QString>
+#include <QTemporaryDir>
 #include <QTest>
 #include <QUrl>
 
 #include "base/http/constants.h"
 #include "base/http/request.h"
+#include "base/http/responsewriter.h"
+#include "base/logger.h"
+#include "base/path.h"
+#include "base/preferences.h"
+#include "base/profile.h"
+#include "base/settingsstorage.h"
+#include "base/utils/fs.h"
 #include "webui/requestorigin.h"
+#include "webui/webapplication.h"
 
 using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
+    class ResponseWriter final : public Http::ResponseWriter
+    {
+    public:
+        void setResponse(const Http::Response &value) override { response = value; }
+        void streamFile(const Path &path, const Http::HeaderMap &headers) override
+        {
+            QFile file {path.data()};
+            response = {.status = {.code = 200}, .headers = headers};
+            if (file.open(QIODevice::ReadOnly))
+                response.content = file.readAll();
+        }
+        bool isFinished() const override { return true; }
+
+        Http::Response response;
+    };
+
     using RequestOrigin::Header;
     using RequestOrigin::Type;
 
@@ -67,6 +98,102 @@ public:
     TestWebUIRequestOrigin() = default;
 
 private slots:
+    void testAlternativeUIFile_data() const
+    {
+        QTest::addColumn<QString>("route");
+        QTest::addColumn<QString>("requestPath");
+        QTest::addColumn<int>("linkType");
+        for (const int linkType : {0, 1, 2})
+        {
+#ifndef Q_OS_WIN
+            if (linkType == 2)
+                continue;
+#endif
+            for (const QString &route : {u"private"_s, u"public"_s, u"fallback"_s})
+            {
+                for (const QString &path : {u"/probe.txt"_s, u"/views/probe.txt"_s})
+                {
+                    const QByteArray name = (QString::number(linkType) + u'/' + route + path).toUtf8();
+                    QTest::newRow(name.constData()) << route << path << linkType;
+                }
+            }
+        }
+    }
+
+    void testAlternativeUIFile() const
+    {
+        QFETCH(QString, route);
+        QFETCH(QString, requestPath);
+        QFETCH(int, linkType);
+        QTemporaryDir fixture {QDir::currentPath() + u"/webui-file-XXXXXX"};
+        QVERIFY2(fixture.isValid(), qPrintable(fixture.errorString()));
+        Profile::initInstance(Path(fixture.path()) / Path(u"profile"_s), {}, false);
+        const auto freeProfile = qScopeGuard([] { Profile::freeInstance(); });
+        Logger::initInstance();
+        const auto freeLogger = qScopeGuard([] { Logger::freeInstance(); });
+        SettingsStorage::initInstance();
+        const auto freeSettings = qScopeGuard([] { SettingsStorage::freeInstance(); });
+        Preferences::initInstance();
+        const auto freePreferences = qScopeGuard([] { Preferences::freeInstance(); });
+
+        const Path root = Path(fixture.path()) / Path(u"ui"_s);
+        const Path folder = root / Path((route == u"private") ? u"private"_s : u"public"_s);
+        const Path target = (linkType == 0) ? folder : (Path(fixture.path()) / Path(u"outside"_s));
+        const Path filePath = target / Path(requestPath);
+        QVERIFY(Utils::Fs::mkpath(root));
+        QVERIFY(Utils::Fs::mkpath(filePath.parentPath()));
+        QFile file {filePath.data()};
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        QCOMPARE(file.write("fixture content"), 15);
+        file.close();
+
+        if (linkType == 1)
+        {
+            std::error_code error;
+            std::filesystem::create_directory_symlink(target.toStdFsPath(), folder.toStdFsPath(), error);
+            if (error)
+                QSKIP("Creating directory symbolic links requires filesystem support or privileges");
+        }
+        else if (linkType == 2)
+        {
+            QProcess process;
+            process.start(u"cmd.exe"_s, {u"/c"_s, u"mklink"_s, u"/J"_s, folder.toString(), target.toString()});
+            QVERIFY2(process.waitForFinished(), qPrintable(process.errorString()));
+            QCOMPARE(process.exitCode(), 0);
+        }
+        const auto removeLink = qScopeGuard([&folder, linkType]
+        {
+            if (linkType == 0)
+                return;
+#ifdef Q_OS_WIN
+            QDir().rmdir(folder.data());
+#else
+            QFile::remove(folder.data());
+#endif
+        });
+
+        auto *preferences = Preferences::instance();
+        preferences->setAltWebUIEnabled(true);
+        preferences->setWebUIRootFolder(root);
+        preferences->setWebUIHostHeaderValidationEnabled(false);
+        preferences->setWebUICSRFProtectionEnabled(false);
+        preferences->setWebUILocalAuthEnabled(false);
+        WebApplication application {nullptr};
+        Http::Request request;
+        request.method = u"GET"_s;
+        request.path = requestPath;
+        Http::Environment environment;
+        environment.clientAddress = (route == u"public")
+            ? QHostAddress(u"192.0.2.1"_s) : QHostAddress(QHostAddress::LocalHost);
+        ResponseWriter writer;
+        application.processRequest(request, environment, writer);
+        QCOMPARE(writer.response.status.code, (linkType == 0) ? 200 : 500);
+        if (linkType == 0)
+            QCOMPARE(writer.response.content, QByteArray("fixture content"));
+        else
+            QVERIFY(!writer.response.content.contains("fixture content"));
+    }
+
     void testNoHeaders() const
     {
         const RequestOrigin::Result result = classify({}, {}, {});
@@ -153,5 +280,5 @@ private slots:
     }
 };
 
-QTEST_APPLESS_MAIN(TestWebUIRequestOrigin)
+QTEST_GUILESS_MAIN(TestWebUIRequestOrigin)
 #include "testwebuirequestorigin.moc"

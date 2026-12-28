@@ -49,7 +49,6 @@ namespace Utils::Fs
 
     bool isValidFileName(QStringView name);
     bool isRegularFile(const Path &path);
-    bool hasSymlinkInPath(const Path &path, const Path &root);
     bool isDir(const Path &path);
     bool isReadable(const Path &path);
     bool isWritable(const Path &path);

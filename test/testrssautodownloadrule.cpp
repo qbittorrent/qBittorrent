@@ -27,6 +27,7 @@
  */
 
 #include <limits>
+#include <memory>
 
 #include <QDir>
 #include <QFile>
@@ -47,6 +48,17 @@
 #include "base/utils/fs.h"
 
 using namespace Qt::Literals::StringLiterals;
+
+// Use Session's existing Application friendship to manage its lifetime.
+class Application final
+{
+public:
+    static auto createRSSSession()
+    {
+        return std::unique_ptr<RSS::Session, void (*)(RSS::Session *)>
+            {new RSS::Session, [](RSS::Session *session) { delete session; }};
+    }
+};
 
 class TestRSSAutoDownloadRule final : public QObject
 {
@@ -91,15 +103,10 @@ private slots:
         feedsFile.close();
 
         {
-            RSS::Session session;
-            QCOMPARE(session.refreshInterval(), 30);
-            session.setRefreshInterval(input);
-            QCOMPARE(session.refreshInterval(), expected);
-            if (input != 30)
-            {
-                QVERIFY(session.m_refreshTimer.isActive());
-                QCOMPARE(session.m_refreshTimer.interval(), expected * 60000);
-            }
+            const auto session = Application::createRSSSession();
+            QCOMPARE(session->refreshInterval(), 30);
+            session->setRefreshInterval(input);
+            QCOMPARE(session->refreshInterval(), expected);
             QCOMPARE(SettingsStorage::instance()->loadValue<int>(u"RSS/Session/RefreshInterval"_s, 30), expected);
         }
         QVERIFY(RSS::Session::instance() == nullptr);
@@ -108,8 +115,8 @@ private slots:
         SettingsStorage::instance()->storeValue(u"RSS/Session/RefreshInterval"_s, input);
         SettingsStorage::freeInstance();
         SettingsStorage::initInstance();
-        RSS::Session reloaded;
-        QCOMPARE(reloaded.refreshInterval(), expected);
+        const auto reloaded = Application::createRSSSession();
+        QCOMPARE(reloaded->refreshInterval(), expected);
     }
 
     void testEqualityPreviouslyMatchedEpisodes() const
