@@ -34,6 +34,7 @@
 #include <QLocale>
 #include <QPainter>
 #include <QPen>
+#include <QPolygon>
 
 #include "base/bittorrent/session.h"
 #include "base/global.h"
@@ -353,12 +354,13 @@ void SpeedPlotView::paintEvent(QPaintEvent *)
     const qreal xTickSize = static_cast<qreal>(rect.width()) / (m_currentMaxDuration - lastDuration).count();
     const qreal yMultiplier = (niceScale.arg == 0) ? 0 : (static_cast<qreal>(rect.height()) / niceScale.sizeInBytes());
 
+    std::array<QPolygon, NB_GRAPHS> graphPoints;
     for (int id = UP; id < NB_GRAPHS; ++id)
     {
         if (!m_properties[static_cast<GraphID>(id)].enable)
             continue;
 
-        QList<QPoint> points;
+        QPolygon &points = graphPoints[id];
         milliseconds duration {0};
 
         for (int i = static_cast<int>(queue.size()) - 1; i >= 0; --i)
@@ -371,6 +373,31 @@ void SpeedPlotView::paintEvent(QPaintEvent *)
             if (duration >= m_currentMaxDuration)
                 break;
         }
+    }
+
+    // Keep all graph lines above the translucent areas.
+    painter.setPen(Qt::NoPen);
+    for (const GraphID id : {UP, DOWN})
+    {
+        const QPolygon &points = graphPoints[id];
+        if (points.size() < 2)
+            continue;
+
+        QPolygon area = points;
+        area.append(QPoint(points.last().x(), rect.bottom()));
+        area.append(QPoint(points.first().x(), rect.bottom()));
+        QColor color = m_properties[id].pen.color();
+        color.setAlphaF(0.15f);
+        painter.setBrush(color);
+        painter.drawPolygon(area);
+    }
+
+    painter.setBrush(Qt::NoBrush);
+    for (int id = UP; id < NB_GRAPHS; ++id)
+    {
+        const QPolygon &points = graphPoints[id];
+        if (points.isEmpty())
+            continue;
 
         painter.setPen(m_properties[static_cast<GraphID>(id)].pen);
         painter.drawPolyline(points.data(), points.size());
