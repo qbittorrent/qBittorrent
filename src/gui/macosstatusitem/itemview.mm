@@ -29,6 +29,7 @@
 #import "itemview.h"
 
 #include <QString>
+#include "base/preferences.h"
 #include "base/utils/misc.h"
 
 namespace
@@ -41,6 +42,7 @@ namespace
 
 @property(nonatomic) int64_t fDownloadRate;
 @property(nonatomic) int64_t fUploadRate;
+@property(nonatomic) BOOL fUseBitSpeedUnits;
 
 @property(strong) NSStatusItem *statusItem;
 
@@ -55,6 +57,7 @@ namespace
     if ((self = [super init])){
         self.fDownloadRate = 0.0;
         self.fUploadRate = 0.0;
+        self.fUseBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
 
         NSString *iconPath = [NSBundle.mainBundle pathForResource:@"qbittorrent-tray-light" ofType:@"svg"];
         NSImage *icon = [[NSImage alloc] initWithContentsOfFile:iconPath];
@@ -70,8 +73,8 @@ namespace
 
         self.statusMenu = [[NSMenu alloc] init];
 
-        const QString uploadString = Utils::Misc::friendlyUnit(self.fUploadRate, true);
-        const QString downloadString = Utils::Misc::friendlyUnit(self.fDownloadRate, true);
+        const QString uploadString = Utils::Misc::friendlyTransferSpeed(self.fUploadRate);
+        const QString downloadString = Utils::Misc::friendlyTransferSpeed(self.fDownloadRate);
 
         NSString *uploadNSString = uploadString.toNSString();
         NSString *downloadNSString = downloadString.toNSString();
@@ -91,14 +94,17 @@ namespace
 
 - (BOOL)setRatesWithDownload:(int64_t)downloadRate upload:(int64_t)uploadRate
 {
-    if ((downloadRate == self.fDownloadRate) && (uploadRate == self.fUploadRate))
+    const bool useBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
+    if ((downloadRate == self.fDownloadRate) && (uploadRate == self.fUploadRate)
+        && (useBitSpeedUnits == self.fUseBitSpeedUnits))
         return NO;
 
     self.fDownloadRate = downloadRate;
     self.fUploadRate = uploadRate;
+    self.fUseBitSpeedUnits = useBitSpeedUnits;
 
-    const QString uploadString = Utils::Misc::friendlyUnit(self.fUploadRate, true);
-    const QString downloadString = Utils::Misc::friendlyUnit(self.fDownloadRate, true);
+    const QString uploadString = Utils::Misc::friendlyTransferSpeed(self.fUploadRate);
+    const QString downloadString = Utils::Misc::friendlyTransferSpeed(self.fDownloadRate);
 
     NSString *uploadNSString = uploadString.toNSString();
     NSString *downloadNSString = downloadString.toNSString();

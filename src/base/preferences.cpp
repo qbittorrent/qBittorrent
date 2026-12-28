@@ -173,6 +173,19 @@ void Preferences::showSpeedInTitleBar(const bool show)
     setValue(u"Preferences/General/SpeedInTitleBar"_s, show);
 }
 
+bool Preferences::useBitSpeedUnits() const
+{
+    return value(u"Preferences/General/UseBitSpeedUnits"_s, false);
+}
+
+void Preferences::setUseBitSpeedUnits(const bool use)
+{
+    if (use == useBitSpeedUnits())
+        return;
+
+    setValue(u"Preferences/General/UseBitSpeedUnits"_s, use);
+}
+
 bool Preferences::useAlternatingRowColors() const
 {
     return value(u"Preferences/General/AlternatingRowColors"_s, true);

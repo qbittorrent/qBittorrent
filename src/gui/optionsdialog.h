@@ -35,6 +35,7 @@
 #include "base/pathfwd.h"
 #include "base/settingvalue.h"
 #include "guiapplicationcomponent.h"
+#include "speedlimitvalue.h"
 
 class QListWidgetItem;
 
@@ -120,7 +121,7 @@ private:
 
     // Methods
     bool applySettings();
-    void saveOptions() const;
+    void saveOptions();
 
     void loadBehaviorTabOptions();
     void saveBehaviorTabOptions() const;
@@ -132,7 +133,7 @@ private:
     void saveConnectionTabOptions() const;
 
     void loadSpeedTabOptions();
-    void saveSpeedTabOptions() const;
+    void saveSpeedTabOptions();
 
     void loadBittorrentTabOptions();
     void saveBittorrentTabOptions() const;
@@ -208,6 +209,11 @@ private:
     SettingValue<int> m_storeLastViewedPage;
 
     QPushButton *m_applyButton = nullptr;
+
+    SpeedLimitValue m_uploadLimit;
+    SpeedLimitValue m_downloadLimit;
+    SpeedLimitValue m_altUploadLimit;
+    SpeedLimitValue m_altDownloadLimit;
 
     AdvancedSettings *m_advancedSettings = nullptr;
 

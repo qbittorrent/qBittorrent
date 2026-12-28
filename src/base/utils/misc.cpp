@@ -50,6 +50,7 @@
 
 #include "base/net/downloadmanager.h"
 #include "base/path.h"
+#include "base/preferences.h"
 #include "base/unicodestrings.h"
 #include "base/utils/string.h"
 
@@ -92,6 +93,51 @@ namespace
         }
         return {{value, static_cast<Utils::Misc::SizeUnit>(i)}};
     }
+
+    QString formatBitSpeed(const qint64 bytesPerSecond, const int precision, const bool compact)
+    {
+        if (bytesPerSecond < 0)
+            return QCoreApplication::translate("misc", "Unknown", "Unknown (size)");
+
+        static const char *const speedUnits[] =
+        {
+            QT_TRANSLATE_NOOP("misc", "bit/s"),
+            QT_TRANSLATE_NOOP("misc", "kbit/s"),
+            QT_TRANSLATE_NOOP("misc", "Mbit/s"),
+            QT_TRANSLATE_NOOP("misc", "Gbit/s"),
+            QT_TRANSLATE_NOOP("misc", "Tbit/s"),
+            QT_TRANSLATE_NOOP("misc", "Pbit/s"),
+            QT_TRANSLATE_NOOP("misc", "Ebit/s")
+        };
+        static const char *const compactUnits[] =
+        {
+            QT_TRANSLATE_NOOP("misc", "b"),
+            QT_TRANSLATE_NOOP("misc", "kb"),
+            QT_TRANSLATE_NOOP("misc", "Mb"),
+            QT_TRANSLATE_NOOP("misc", "Gb"),
+            QT_TRANSLATE_NOOP("misc", "Tb"),
+            QT_TRANSLATE_NOOP("misc", "Pb"),
+            QT_TRANSLATE_NOOP("misc", "Eb")
+        };
+
+        qreal value = static_cast<qreal>(bytesPerSecond) * 8;
+        int unitIndex = 0;
+        while ((value >= 1000) && (unitIndex < 6))
+        {
+            value /= 1000;
+            ++unitIndex;
+        }
+
+        int digitPrecision = 0;
+        if (precision >= 0)
+            digitPrecision = precision;
+        else if (unitIndex > 0)
+            digitPrecision = (value < 10) ? 2 : ((value < 100) ? 1 : 0);
+
+        return Utils::String::fromDouble(value, digitPrecision)
+               + QChar::Nbsp
+               + QCoreApplication::translate("misc", compact ? compactUnits[unitIndex] : speedUnits[unitIndex]);
+    }
 }
 
 QString Utils::Misc::unitString(const SizeUnit unit, const bool isSpeed)
@@ -112,6 +158,43 @@ QString Utils::Misc::friendlyUnit(const qint64 bytes, const bool isSpeed, const 
     const int digitPrecision = (precision >= 0) ? precision : friendlyUnitPrecision(result->unit);
     return Utils::String::fromDouble(result->value, digitPrecision)
            + QChar::Nbsp + unitString(result->unit, isSpeed);
+}
+
+QString Utils::Misc::friendlySpeed(const qint64 bytesPerSecond, const int precision)
+{
+    return formatBitSpeed(bytesPerSecond, precision, false);
+}
+
+QString Utils::Misc::friendlySpeedCompact(const qint64 bytesPerSecond)
+{
+    return formatBitSpeed(bytesPerSecond, -1, true);
+}
+
+QString Utils::Misc::friendlyTransferSpeed(const qint64 bytesPerSecond, const int precision)
+{
+    return Preferences::instance()->useBitSpeedUnits()
+            ? friendlySpeed(bytesPerSecond, precision)
+            : friendlyUnit(bytesPerSecond, true, precision);
+}
+
+qint64 Utils::Misc::speedLimitFromKibiBytes(const qint64 kibiBytes)
+{
+    return (kibiBytes <= 0) ? 0 : (kibiBytes * 1024);
+}
+
+qint64 Utils::Misc::speedLimitToKibiBytes(const qint64 bytesPerSecond)
+{
+    return (bytesPerSecond <= 0) ? 0 : ((bytesPerSecond + 512) / 1024);
+}
+
+qint64 Utils::Misc::speedLimitFromKiloBits(const qint64 kiloBits)
+{
+    return (kiloBits <= 0) ? 0 : ((kiloBits * 1000) + 4) / 8;
+}
+
+qint64 Utils::Misc::speedLimitToKiloBits(const qint64 bytesPerSecond)
+{
+    return (bytesPerSecond <= 0) ? 0 : ((bytesPerSecond * 8) + 500) / 1000;
 }
 
 QString Utils::Misc::friendlyUnitCompact(const qint64 bytes)
@@ -219,7 +302,7 @@ bool Utils::Misc::isTorrentLink(const QStringView str)
     return str.startsWith(u"magnet:", Qt::CaseInsensitive)
         || str.endsWith(TORRENT_FILE_EXTENSION, Qt::CaseInsensitive)
         || (!str.startsWith(u"file:", Qt::CaseInsensitive)
-            && Net::DownloadManager::hasSupportedScheme(str));
+            && ::Net::DownloadManager::hasSupportedScheme(str));
 }
 
 QString Utils::Misc::userFriendlyDuration(const qlonglong seconds, const qlonglong maxCap, const TimeResolution resolution)

@@ -33,6 +33,8 @@
 #include <QStyle>
 
 #include "base/bittorrent/session.h"
+#include "base/preferences.h"
+#include "base/utils/misc.h"
 #include "ui_speedlimitdialog.h"
 #include "uithememanager.h"
 #include "utils.h"
@@ -64,23 +66,43 @@ SpeedLimitDialog::SpeedLimitDialog(QWidget *parent)
     m_ui->labelAltGlobalSpeedIcon->setPixmap(
             UIThemeManager::instance()->getScaledPixmap(u"slow"_s, Utils::Gui::mediumIconSize(this).height()));
 
-    const auto initSlider = [](QSlider *slider, const int value, const int maximum)
+    const bool useBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
+    const QString speedSuffix = useBitSpeedUnits ? u" kbit/s"_s : u" KiB/s"_s;
+    m_ui->spinUploadLimit->setSuffix(speedSuffix);
+    m_ui->spinDownloadLimit->setSuffix(speedSuffix);
+    m_ui->spinAltUploadLimit->setSuffix(speedSuffix);
+    m_ui->spinAltDownloadLimit->setSuffix(speedSuffix);
+    if (useBitSpeedUnits)
+    {
+        m_ui->spinUploadLimit->setMaximum(16384000);
+        m_ui->spinDownloadLimit->setMaximum(16384000);
+        m_ui->spinAltUploadLimit->setMaximum(16384000);
+        m_ui->spinAltDownloadLimit->setMaximum(16384000);
+    }
+
+    const auto initSlider = [](QSlider *slider, const int value, const int maximum) -> void
     {
         slider->setMaximum(maximum);
         slider->setValue(value);
     };
     const auto *session = BitTorrent::Session::instance();
-    const int uploadVal = std::max(0, (session->globalUploadSpeedLimit() / 1024));
-    const int downloadVal = std::max(0, (session->globalDownloadSpeedLimit() / 1024));
-    const int maxUpload = std::max(10000, (session->globalUploadSpeedLimit() / 1024));
-    const int maxDownload = std::max(10000, (session->globalDownloadSpeedLimit() / 1024));
+    const auto speedToUi = [useBitSpeedUnits](const int bytesPerSecond) -> int
+    {
+        return useBitSpeedUnits
+                ? Utils::Misc::speedLimitToKiloBits(bytesPerSecond)
+                : Utils::Misc::speedLimitToKibiBytes(bytesPerSecond);
+    };
+    const int uploadVal = std::max(0, speedToUi(session->globalUploadSpeedLimit()));
+    const int downloadVal = std::max(0, speedToUi(session->globalDownloadSpeedLimit()));
+    const int maxUpload = std::max(10000, speedToUi(session->globalUploadSpeedLimit()));
+    const int maxDownload = std::max(10000, speedToUi(session->globalDownloadSpeedLimit()));
     initSlider(m_ui->sliderUploadLimit, uploadVal, maxUpload);
     initSlider(m_ui->sliderDownloadLimit, downloadVal, maxDownload);
 
-    const int altUploadVal = std::max(0, (session->altGlobalUploadSpeedLimit() / 1024));
-    const int altDownloadVal = std::max(0, (session->altGlobalDownloadSpeedLimit() / 1024));
-    const int altMaxUpload = std::max(10000, (session->altGlobalUploadSpeedLimit() / 1024));
-    const int altMaxDownload = std::max(10000, (session->altGlobalDownloadSpeedLimit() / 1024));
+    const int altUploadVal = std::max(0, speedToUi(session->altGlobalUploadSpeedLimit()));
+    const int altDownloadVal = std::max(0, speedToUi(session->altGlobalDownloadSpeedLimit()));
+    const int altMaxUpload = std::max(10000, speedToUi(session->altGlobalUploadSpeedLimit()));
+    const int altMaxDownload = std::max(10000, speedToUi(session->altGlobalDownloadSpeedLimit()));
     initSlider(m_ui->sliderAltUploadLimit, altUploadVal, altMaxUpload);
     initSlider(m_ui->sliderAltDownloadLimit, altDownloadVal, altMaxDownload);
 
@@ -120,19 +142,26 @@ SpeedLimitDialog::~SpeedLimitDialog()
 void SpeedLimitDialog::accept()
 {
     auto *session = BitTorrent::Session::instance();
-    const int uploadLimit = (m_ui->spinUploadLimit->value() * 1024);
+    const bool useBitSpeedUnits = Preferences::instance()->useBitSpeedUnits();
+    const auto speedFromUi = [useBitSpeedUnits](const int value) -> int
+    {
+        return useBitSpeedUnits
+                ? static_cast<int>(Utils::Misc::speedLimitFromKiloBits(value))
+                : static_cast<int>(Utils::Misc::speedLimitFromKibiBytes(value));
+    };
+    const int uploadLimit = speedFromUi(m_ui->spinUploadLimit->value());
     if (m_initialValues.uploadSpeedLimit != m_ui->spinUploadLimit->value())
         session->setGlobalUploadSpeedLimit(uploadLimit);
 
-    const int downloadLimit = (m_ui->spinDownloadLimit->value() * 1024);
+    const int downloadLimit = speedFromUi(m_ui->spinDownloadLimit->value());
     if (m_initialValues.downloadSpeedLimit != m_ui->spinDownloadLimit->value())
         session->setGlobalDownloadSpeedLimit(downloadLimit);
 
-    const int altUploadLimit = (m_ui->spinAltUploadLimit->value() * 1024);
+    const int altUploadLimit = speedFromUi(m_ui->spinAltUploadLimit->value());
     if (m_initialValues.altUploadSpeedLimit != m_ui->spinAltUploadLimit->value())
         session->setAltGlobalUploadSpeedLimit(altUploadLimit);
 
-    const int altDownloadLimit = (m_ui->spinAltDownloadLimit->value() * 1024);
+    const int altDownloadLimit = speedFromUi(m_ui->spinAltDownloadLimit->value());
     if (m_initialValues.altDownloadSpeedLimit != m_ui->spinAltDownloadLimit->value())
         session->setAltGlobalDownloadSpeedLimit(altDownloadLimit);
 
