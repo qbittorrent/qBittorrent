@@ -55,7 +55,6 @@ public:
     TorrentCategoryDialog(QWidget *parent, const QString &categoryName, const BitTorrent::CategoryOptions &categoryOptions);
     ~TorrentCategoryDialog() override;
 
-    void setCategoryNameEditable(bool editable);
     QString categoryName() const;
     void setCategoryName(const QString &categoryName);
     void setCategoryOptions(const BitTorrent::CategoryOptions &categoryOptions);
