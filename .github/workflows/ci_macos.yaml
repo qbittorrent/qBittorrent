@@ -43,6 +43,12 @@ jobs:
     env:
       boost_path: "${{ github.workspace }}/../boost"
       libtorrent_path: "${{ github.workspace }}/../libtorrent"
+      openssl_path: "${{ github.workspace }}/../openssl"
+      openssl_version: "3.5.10"
+      openssl_sha256: "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+      # minimum supported macOS version; must not be lower than what the Qt in use supports (Qt 6.12: 14.4)
+      MACOSX_DEPLOYMENT_TARGET: "14.4"
+      osx_architectures: "arm64;x86_64"
 
     steps:
       - name: Checkout repository
@@ -50,27 +56,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install dependencies
-        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
-        env:
-          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-          HOMEBREW_NO_INSTALL_CLEANUP: 1
-        with:
-          timeout_seconds: 90
-          retry_wait_seconds: 20
-          max_attempts: 6
-          command: |
-            brew update > /dev/null
-            # already preinstalled on the image: cmake ninja
-            brew install \
-              openssl@3 zlib
-            echo "CMAKE_PREFIX_PATH=/opt/homebrew/opt/openssl@3" >> "$GITHUB_ENV"
-
       - name: Setup ccache
         uses: Chocobo1/setup-ccache-action@ccc034167d57f9a0f3248c21b633819fcf331757 # v1.5.11
         with:
           store_cache: ${{ (github.repository != 'qbittorrent/qBittorrent') || (github.ref == 'refs/heads/master') }}
-          update_packager_index: false
           ccache_options: |
             max_size=1G
 
@@ -105,6 +94,42 @@ jobs:
           # Not sure why Qt made a hard dependency on qtdeclarative, try removing it when Qt > 6.4.0
           cache: true
 
+      - name: Install OpenSSL
+        run: |
+          # Homebrew bottles are built for the runner's macOS version and architecture only,
+          # so build a universal OpenSSL ourselves that honors MACOSX_DEPLOYMENT_TARGET
+          openssl_url="https://github.com/openssl/openssl/releases/download/openssl-${{ env.openssl_version }}/openssl-${{ env.openssl_version }}.tar.gz"
+          curl -L -o "${{ runner.temp }}/openssl.tar.gz" "$openssl_url"
+          echo "${{ env.openssl_sha256 }}  ${{ runner.temp }}/openssl.tar.gz" | shasum -a 256 -c -
+          for arch in arm64 x86_64; do
+            prefix="${{ env.openssl_path }}"
+            if [ "$arch" = "x86_64" ]; then
+              prefix="${{ runner.temp }}/openssl-x86_64-install"
+            fi
+            src_dir="${{ runner.temp }}/openssl-${arch}"
+            mkdir -p "$src_dir"
+            tar -xf "${{ runner.temp }}/openssl.tar.gz" -C "$src_dir" --strip-components=1
+            pushd "$src_dir"
+            ./Configure \
+              "darwin64-${arch}-cc" \
+              no-docs \
+              no-shared \
+              no-tests \
+              --prefix="$prefix" \
+              --libdir=lib
+            make -j"$(sysctl -n hw.ncpu)"
+            make install_sw
+            popd
+          done
+          # merge the x86_64 static libraries into the arm64 installation
+          for file in libssl.a libcrypto.a; do
+            lipo -create \
+              "${{ env.openssl_path }}/lib/$file" \
+              "${{ runner.temp }}/openssl-x86_64-install/lib/$file" \
+              -output "${{ env.openssl_path }}/lib/$file"
+            lipo "${{ env.openssl_path }}/lib/$file" -verify_arch arm64 x86_64
+          done
+
       - name: Install libtorrent
         run: |
           git clone \
@@ -121,7 +146,9 @@ jobs:
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DCMAKE_CXX_STANDARD=20 \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_OSX_ARCHITECTURES="${{ env.osx_architectures }}" \
             -DBOOST_ROOT="${{ env.boost_path }}/lib/cmake" \
+            -DOpenSSL_ROOT="${{ env.openssl_path }}" \
             -Ddeprecated-functions=OFF \
             ${{ matrix.libtorrent.libt_build_flags }}
           cmake --build build
@@ -136,7 +163,9 @@ jobs:
             -G "Ninja" \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_OSX_ARCHITECTURES="${{ env.osx_architectures }}" \
             -DBOOST_ROOT="${{ env.boost_path }}/lib/cmake" \
+            -DOpenSSL_ROOT="${{ env.openssl_path }}" \
             -DTESTING=ON \
             -DVERBOSE_CONFIGURE=ON \
             -D${{ matrix.qbt_gui }}
@@ -144,10 +173,13 @@ jobs:
           cmake --build build
           cmake --build build --target check
           if [ "${{ matrix.qbt_gui }}" = "GUI=ON" ]; then
-            build/qbittorrent.app/Contents/MacOS/qbittorrent -v
+            appBinary="build/qbittorrent.app/Contents/MacOS/qbittorrent"
           else
-            build/qbittorrent-nox.app/Contents/MacOS/qbittorrent-nox -v
+            appBinary="build/qbittorrent-nox.app/Contents/MacOS/qbittorrent-nox"
           fi
+          "$appBinary" -v
+          lipo "$appBinary" -verify_arch arm64 x86_64
+          vtool -show-build "$appBinary"
 
       - name: Prepare build artifacts
         run: |
@@ -165,6 +197,19 @@ jobs:
             "$appName.app/Contents/Frameworks"/* \
             "$appName.app/Contents/MacOS/$appName"
           codesign --verify --deep --strict -v "$appName.app"
+          # verify that nothing in the bundle requires a newer macOS than MACOSX_DEPLOYMENT_TARGET
+          tooNew=0
+          while IFS= read -r -d '' file; do
+            minosList=$(otool -l "$file" 2>/dev/null | awk '/minos/ {print $2}' | sort -u)
+            for minos in $minosList; do
+              newest=$(printf '%s\n%s\n' "$MACOSX_DEPLOYMENT_TARGET" "$minos" | sort -V | tail -1)
+              if [ "$newest" != "$MACOSX_DEPLOYMENT_TARGET" ]; then
+                echo "::error::$file requires macOS $minos, but MACOSX_DEPLOYMENT_TARGET is $MACOSX_DEPLOYMENT_TARGET"
+                tooNew=1
+              fi
+            done
+          done < <(find "$appName.app" -type f \( -perm +111 -o -name "*.dylib" \) -print0)
+          [ "$tooNew" -eq 0 ]
           # create .dmg
           PACKAGE_RETRY=0
           while [ "$PACKAGE_RETRY" -lt "3" ]; do
