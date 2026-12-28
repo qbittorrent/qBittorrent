@@ -30,6 +30,7 @@
 
 #include <QHash>
 #include <QListWidget>
+#include <QString>
 
 namespace RSS
 {
@@ -57,10 +58,12 @@ private slots:
 
 private:
     void checkInvariant() const;
+    bool acceptsArticle(const RSS::Article *article) const;
     QListWidgetItem *createItem(RSS::Article *article) const;
     void applyUITheme(QListWidgetItem *item) const;
 
     RSS::Item *m_rssItem = nullptr;
     bool m_unreadOnly = false;
+    QString m_filter;
     QHash<RSS::Article *, QListWidgetItem *> m_rssArticleToListItemMapping;
 };
