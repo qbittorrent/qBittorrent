@@ -71,9 +71,6 @@ private slots:
     void handleTMMChanged();
     void handleUseDownloadPathChanged();
 
-    void handleUpSpeedLimitChanged();
-    void handleDownSpeedLimitChanged();
-
 private:
     QList<BitTorrent::TorrentID> m_torrentIDs;
     Ui::TorrentOptionsDialog *m_ui = nullptr;
