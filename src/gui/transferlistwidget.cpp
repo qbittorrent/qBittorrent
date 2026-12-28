@@ -36,6 +36,7 @@
 #include <QDebug>
 #include <QFileDialog>
 #include <QHeaderView>
+#include <QKeyEvent>
 #include <QList>
 #include <QMenu>
 #include <QMessageBox>
@@ -1426,6 +1427,25 @@ void TransferListWidget::reportAccessibleFocus()
     {
         QAccessibleEvent event {this, QAccessible::Focus};
         QAccessible::updateAccessibility(&event);
+    }
+}
+
+void TransferListWidget::keyPressEvent(QKeyEvent *event)
+{
+    QTreeView::keyPressEvent(event);
+
+    if (!selectionModel()->hasSelection() && currentIndex().isValid())
+    {
+        // Qt ignores Up/Down at the edge of the list, so an unselected current torrent would stay unselected
+        const bool isUpDown = (event->key() == Qt::Key_Up) || (event->key() == Qt::Key_Down);
+        const bool hasModifiers = (event->modifiers() & ~Qt::KeypadModifier);
+        if (isUpDown && !hasModifiers)
+        {
+            selectionModel()->select(currentIndex(), (QItemSelectionModel::Select | QItemSelectionModel::Rows));
+            // Screen readers might still refer to an accessible item that was reset after a deletion
+            reportAccessibleFocus();
+            event->accept();
+        }
     }
 }
 
