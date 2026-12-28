@@ -62,11 +62,16 @@ public:
     void setShareLimitAction(BitTorrent::ShareLimitAction action);
 
     void setDefaults(UsedDefaults usedDefaults, const BitTorrent::ShareLimits &shareLimits);
+    void enableAdjustment();
 
     std::optional<qreal> ratioLimit() const;
     std::optional<int> seedingTimeLimit() const;
     std::optional<int> inactiveSeedingTimeLimit() const;
     std::optional<int> minSeedCountLimit() const;
+    std::optional<qreal> ratioLimitAdjustment() const;
+    std::optional<int> seedingTimeLimitAdjustment() const;
+    std::optional<int> inactiveSeedingTimeLimitAdjustment() const;
+    std::optional<int> minSeedCountLimitAdjustment() const;
     std::optional<BitTorrent::ShareLimitsMode> shareLimitsMode() const;
     std::optional<BitTorrent::ShareLimitAction> shareLimitAction() const;
 

@@ -29,7 +29,11 @@
 
 #pragma once
 
+#include <algorithm>
+
 #include <QMetaEnum>
+
+#include "base/utils/number.h"
 
 namespace BitTorrent
 {
@@ -87,4 +91,15 @@ namespace BitTorrent
 
         friend bool operator==(const ShareLimits &lhs, const ShareLimits &rhs) = default;
     };
+
+    // Negative limits are special values (default, unlimited) so they are left unchanged
+    inline int adjustShareLimit(const int limit, const int adjustment)
+    {
+        return (limit < 0) ? limit : std::max(0, Utils::Number::clampingAdd(limit, adjustment));
+    }
+
+    inline qreal adjustShareLimit(const qreal limit, const qreal adjustment)
+    {
+        return (limit < 0) ? limit : std::max<qreal>(0, (limit + adjustment));
+    }
 }
