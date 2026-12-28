@@ -28,6 +28,7 @@
  */
 
 #include "mainwindow.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QtProcessorDetection>
 #include <QtSystemDetection>
@@ -70,6 +71,7 @@
 #include "base/path.h"
 #include "base/plugins/pluginsengine.h"
 #include "base/preferences.h"
+#include "base/settingsstorage.h"
 #include "base/rss/rss_folder.h"
 #include "base/rss/rss_session.h"
 #include "base/utils/foreignapps.h"
@@ -126,6 +128,7 @@ namespace
 #define SETTINGS_KEY(name) u"GUI/" name
 #define EXECUTIONLOG_SETTINGS_KEY(name) (SETTINGS_KEY(u"Log/"_s) name)
 
+    const QString MATERIAL_SIDEBAR_WIDTH = u"GUI/MainWindow/MaterialFiltersSidebarWidth"_s;
     const std::chrono::seconds PREVENT_SUSPEND_INTERVAL {60};
 
 #if defined(Q_OS_WIN)
@@ -875,11 +878,14 @@ void MainWindow::saveSettings() const
 
 void MainWindow::saveSplitterSettings() const
 {
-    if (!m_transferListFiltersWidget)
+    if (!m_transferListFiltersWidget || m_transferListFiltersWidget->isCompact())
         return;
 
-    auto *pref = Preferences::instance();
-    pref->setFiltersSidebarWidth(m_splitter->sizes()[0]);
+    const int width = m_splitter->sizes()[0];
+    if (DesktopStyle::isActive())
+        SettingsStorage::instance()->storeValue(MATERIAL_SIDEBAR_WIDTH, width);
+    else
+        Preferences::instance()->setFiltersSidebarWidth(width);
 }
 
 void MainWindow::cleanup()
@@ -1427,7 +1433,20 @@ void MainWindow::showFiltersSidebar(const bool show)
         // according to the relative weight of the sizes.
         m_splitter->setStretchFactor(0, 0);
         m_splitter->setStretchFactor(1, 1);
-        m_splitter->setSizes({Preferences::instance()->getFiltersSidebarWidth()});
+        if (DesktopStyle::isActive())
+        {
+            const auto restoreWidth = [this](const bool compact)
+            {
+                const int width = compact ? m_transferListFiltersWidget->minimumWidth()
+                    : SettingsStorage::instance()->loadValue<int>(MATERIAL_SIDEBAR_WIDTH, 190);
+                m_splitter->setCollapsible(0, !compact);
+                m_splitter->setSizes({width, qMax(1, m_splitter->width() - width)});
+            };
+            connect(m_transferListFiltersWidget, &TransferListFiltersWidget::compactChanged, this, restoreWidth);
+            restoreWidth(m_transferListFiltersWidget->isCompact());
+        }
+        else
+            m_splitter->setSizes({Preferences::instance()->getFiltersSidebarWidth()});
     }
     else if (!show && m_transferListFiltersWidget)
     {

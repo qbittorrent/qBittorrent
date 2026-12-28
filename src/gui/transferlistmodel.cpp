@@ -32,6 +32,8 @@
 #include <optional>
 
 #include <QApplication>
+#include <QColorSpace>
+#include <QColorTransform>
 #include <QDateTime>
 #include <QDebug>
 
@@ -44,12 +46,38 @@
 #include "base/utils/fs.h"
 #include "base/utils/misc.h"
 #include "base/utils/string.h"
+#include "desktopstyle/desktopstyle.h"
 #include "uithememanager.h"
 
 using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
+    QColor readableStateColor(const QColor &color)
+    {
+        if (!DesktopStyle::isActive() || !color.isValid())
+            return color;
+
+        // Preserve the state hue when possible, leaving some margin for alternating rows.
+        const auto luminance = [](const QColor &value)
+        {
+            static const auto transform = QColorSpace(QColorSpace::SRgb).transformationToColorSpace(QColorSpace::SRgbLinear);
+            const QColor linear = transform.map(value);
+            return 0.2126 * linear.redF() + 0.7152 * linear.greenF() + 0.0722 * linear.blueF();
+        };
+        const double base = luminance(qApp->palette().base().color());
+        const QColor ink = qApp->palette().text().color();
+        for (int step = 0; step < 10; ++step)
+        {
+            const auto mix = [step](const int a, const int b) { return (a * (10 - step) + b * step) / 10; };
+            const QColor candidate(mix(color.red(), ink.red()), mix(color.green(), ink.green()), mix(color.blue(), ink.blue()));
+            const double level = luminance(candidate);
+            if ((qMax(base, level) + 0.05) >= 5 * (qMin(base, level) + 0.05))
+                return candidate;
+        }
+        return ink;
+    }
+
     QHash<BitTorrent::TorrentState, QColor> torrentStateColorsFromUITheme()
     {
         struct TorrentStateColorDescriptor
@@ -84,7 +112,7 @@ namespace
         for (const TorrentStateColorDescriptor &colorDescriptor : colorDescriptors)
         {
             const QColor themeColor = UIThemeManager::instance()->getColor(colorDescriptor.id);
-            colors.insert(colorDescriptor.state, themeColor);
+            colors.insert(colorDescriptor.state, readableStateColor(themeColor));
         }
         return colors;
     }

@@ -28,6 +28,7 @@
  */
 
 #include "trackerlistwidget.h"
+#include "gui/desktopstyle/desktopstyle.h"
 
 #include <QAction>
 #include <QApplication>
@@ -405,7 +406,8 @@ void TrackerListWidget::setModel([[maybe_unused]] QAbstractItemModel *model)
 
 void TrackerListWidget::loadSettings()
 {
-    header()->restoreState(Preferences::instance()->getTrackerListState());
+    if (!header()->restoreState(Preferences::instance()->getTrackerListState()) && DesktopStyle::isActive())
+        setColumnWidth(TrackerListModel::COL_URL, 36 * fontMetrics().averageCharWidth());
 }
 
 void TrackerListWidget::saveSettings() const

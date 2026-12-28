@@ -49,6 +49,7 @@
 #include "base/global.h"
 #include "base/utils/fs.h"
 #include "base/utils/misc.h"
+#include "desktopstyle/desktopstyle.h"
 #include "ui_torrentcreatordialog.h"
 #include "utils.h"
 
@@ -129,6 +130,12 @@ TorrentCreatorDialog::TorrentCreatorDialog(QWidget *parent, const Path &defaultP
         const int size = 1024 << i;
         const QString displaySize = Utils::Misc::friendlyUnit(size, false, 0);
         m_ui->comboPieceSize->addItem(displaySize, size);
+    }
+
+    if (DesktopStyle::isActive())
+    {
+        DesktopStyle::alignColumn({m_ui->labelTorrentFormat, m_ui->txtPieceSize});
+        DesktopStyle::alignColumn({m_ui->comboTorrentFormat, m_ui->comboPieceSize});
     }
 
     m_ui->buttonBox->button(QDialogButtonBox::Ok)->setText(tr("Create Torrent"));

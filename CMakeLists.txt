@@ -22,6 +22,7 @@ include(FeatureOptionsSetup)
 
 # features, list is loosely sorted by user's interests
 feature_option(GUI "Build GUI application" ON)
+feature_option_dependent(QUICK_MATERIAL "Build experimental Qt Quick Material interface" OFF "GUI" OFF)
 feature_option(WEBUI "Enable built-in HTTP server for remote control" ON)
 feature_option(PLUGINS "Enable built-in Lua plugins engine" ON)
 feature_option(STACKTRACE "Enable stacktrace support" ON)

@@ -233,6 +233,16 @@
                 </layout>
                </item>
                <item>
+                <widget class="QCheckBox" name="checkMaterialStyle">
+                 <property name="text">
+                  <string>Use Material style</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Custom UI themes and system high contrast take precedence. Restart to apply changes.</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
                 <widget class="QGroupBox" name="checkUseCustomTheme">
                  <property name="title">
                   <string>Use custom UI Theme</string>

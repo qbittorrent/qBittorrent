@@ -34,6 +34,7 @@
 #include "base/bittorrent/torrent.h"
 #include "base/utils/compare.h"
 #include "base/utils/string.h"
+#include "desktopstyle/desktopstyle.h"
 #include "flowlayout.h"
 #include "fspathedit.h"
 #include "torrenttagsdialog.h"
@@ -73,6 +74,8 @@ AddTorrentParamsWidget::AddTorrentParamsWidget(BitTorrent::AddTorrentParams addT
     , m_ui {new Ui::AddTorrentParamsWidget}
 {
     m_ui->setupUi(this);
+    if (DesktopStyle::isActive())
+        DesktopStyle::alignColumn({m_ui->labelCategory, m_ui->tagsLabel});
 
     m_ui->savePathEdit->setMode(FileSystemPathEdit::Mode::DirectorySave);
     m_ui->savePathEdit->setDialogCaption(tr("Choose save path"));
