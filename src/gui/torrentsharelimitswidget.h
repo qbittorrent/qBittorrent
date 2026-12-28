@@ -76,6 +76,7 @@ private:
     void onInactiveSeedingTimeLimitModeChanged(int currentIndex, int previousIndex);
     void onMinSeedCountLimitModeChanged(int currentIndex, int previousIndex);
     void resetDefaultItemsText();
+    qreal ratioLimitValue() const;
 
     Ui::TorrentShareLimitsWidget *m_ui = nullptr;
 
