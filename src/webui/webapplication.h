@@ -138,6 +138,7 @@ private:
     Http::Request m_request;
     Http::Environment m_env;
     const QString m_cacheID;
+    const bool m_isOidcRequired;
 
     const QHash<std::pair<QString, QString>, QString> m_allowedMethod =
     {

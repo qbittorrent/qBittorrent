@@ -1,7 +1,7 @@
 // Run with Node.js 22+ against an OIDC-enabled qBittorrent-nox.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { createHash, generateKeyPairSync, randomBytes, sign } from "node:crypto";
+import { createHash, generateKeyPairSync, pbkdf2Sync, randomBytes, sign } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, request } from "node:https";
 import { createServer as createSocket } from "node:net";
@@ -20,6 +20,8 @@ let issuer, base, provider, processHandle;
 const issuerPath = "/a%2Fb%5C%25";
 const prefix = "/qbt/";
 const apiKey = "qbt_" + randomBytes(21).toString("base64url");
+const password = randomBytes(16).toString("hex");
+const basicAuth = "Basic " + Buffer.from("admin:" + password).toString("base64");
 let stall;
 let exchanges = 0;
 let challenge, nonce, scenario, previousSession;
@@ -85,24 +87,26 @@ async function serve(req, response) {
     });
 }
 
-function get(path, cookie = "", headers = {}, method = "GET") {
+function get(path, cookie = "", headers = {}, method = "GET", body) {
     return new Promise((resolve, reject) => {
         const req = request(base + path, { method, ca: readFileSync(cert), headers: {
             Cookie: cookie, "X-Forwarded-Proto": "https", "X-Forwarded-Prefix": prefix, ...headers
         } }, res => {
-            res.resume();
+            res.body = "";
+            res.setEncoding("utf8");
+            res.on("data", chunk => { res.body += chunk; });
             res.on("end", () => resolve(res));
         });
         req.on("error", reject);
         req.setTimeout(10000, () => req.destroy(new Error("WebUI request timed out")));
-        req.end();
+        req.end(body);
     });
 }
 
-async function check(name) {
+async function check(name, start, browserCookie = "") {
     scenario = name;
     const before = exchanges;
-    const start = await get("api/v2/auth/oidc");
+    start ??= await get("api/v2/auth/oidc", browserCookie);
     if (name === "plain" || name === "discovery") {
         assert.equal(start.statusCode, 403);
         assert.equal(exchanges, before);
@@ -134,7 +138,9 @@ async function check(name) {
     if (name === "verifier")
         challenge = "wrong";
     const success = name === "valid" || name === "rotate";
-    const result = await get(callback, name === "rotate" ? cookie + "; " + previousSession : cookie);
+    if (name === "rotate")
+        browserCookie = previousSession;
+    const result = await get(callback, [cookie, browserCookie].filter(Boolean).join("; "));
     assert.equal(result.statusCode, success ? 303 : 403);
     assert.equal((await get(callback, cookie)).statusCode, 403);
     assert.equal(exchanges, before + 1);
@@ -150,6 +156,7 @@ async function check(name) {
         assert.match(logout.headers["set-cookie"][0], /; secure(?:;|$)/i);
         assert.equal((await get("api/v2/torrents/info", session)).statusCode, 403);
     }
+    return result;
 }
 
 async function disconnect(path, upstream, cookie = "") {
@@ -200,6 +207,46 @@ async function checkLimit(addresses) {
     console.log("attempt limit for " + addresses + " addresses passed");
 }
 
+async function stop() {
+    if (processHandle && processHandle.exitCode === null && processHandle.signalCode === null) {
+        const exited = new Promise(resolve => processHandle.once("exit", resolve));
+        processHandle.kill();
+        await exited;
+    }
+}
+
+async function launch(port, overrides = {}) {
+    processHandle = spawn(binary, ["--profile=" + directory, "--confirm-legal-notice", "--webui-port=" + port], {
+        stdio: "ignore",
+        env: { ...process.env, QBT_OIDC_REQUIRED: "", QBT_OIDC_ISSUER: issuer, QBT_OIDC_CLIENT_ID: "webui",
+            QBT_OIDC_SUBJECT: "allowed", QBT_OIDC_WEBUI_URL: new URL(prefix, base).href, ...overrides }
+    });
+    processHandle.on("error", () => { processHandle = null; });
+    for (let attempt = 0; ; ++attempt) {
+        try {
+            // Probe an API route so readiness does not start a sign-in attempt.
+            await get("api/v2/torrents/info");
+            return;
+        }
+        catch (error) {
+            if (attempt === 50 || !processHandle || processHandle.exitCode !== null)
+                throw error;
+            await delay(100);
+        }
+    }
+}
+
+function passwordLogin(cookie = "", headers = {}) {
+    return get("api/v2/auth/login", cookie, { "Content-Type": "application/x-www-form-urlencoded", ...headers }, "POST",
+        new URLSearchParams({ username: "admin", password }).toString());
+}
+
+function changeSessionTimeout() {
+    return get("api/v2/app/setPreferences", "", {
+        "Content-Type": "application/x-www-form-urlencoded", "X-API-Key": apiKey
+    }, "POST", new URLSearchParams({ json: JSON.stringify({ web_ui_session_timeout: 120 }) }).toString());
+}
+
 try {
     provider = createServer({ key: readFileSync(key), cert: readFileSync(cert) }, serve);
     await new Promise(resolve => provider.listen(0, host, resolve));
@@ -211,29 +258,25 @@ try {
     base = "https://" + host + ":" + port + "/";
     const config = join(directory, "qBittorrent", "config");
     mkdirSync(config, { recursive: true });
-    writeFileSync(join(config, "qBittorrent.conf"), [
+    const configPath = join(config, "qBittorrent.conf");
+    const salt = randomBytes(16);
+    const hash = salt.toString("base64") + ":" + pbkdf2Sync(password, salt, 100000, 64, "sha512").toString("base64");
+    const settings = [
         "[Preferences]", "WebUI\\Address=" + host, "WebUI\\HTTPS\\Enabled=true",
         "WebUI\\HTTPS\\CertificatePath=" + cert, "WebUI\\HTTPS\\KeyPath=" + key,
         "WebUI\\ReverseProxySupportEnabled=true", "WebUI\\TrustedReverseProxiesList=" + host,
-        "WebUI\\APIKey=" + apiKey
-    ].join("\n"));
-    processHandle = spawn(binary, ["--profile=" + directory, "--confirm-legal-notice", "--webui-port=" + port], {
-        stdio: "ignore",
-        env: { ...process.env, QBT_OIDC_ISSUER: issuer, QBT_OIDC_CLIENT_ID: "webui",
-            QBT_OIDC_SUBJECT: "allowed", QBT_OIDC_WEBUI_URL: new URL(prefix, base).href }
-    });
-    processHandle.on("error", () => { processHandle = null; });
-    for (let attempt = 0; ; ++attempt) {
-        try {
-            assert.equal((await get("")).statusCode, 200);
-            break;
-        }
-        catch (error) {
-            if (attempt === 50 || !processHandle || processHandle.exitCode !== null)
-                throw error;
-            await delay(100);
-        }
-    }
+        "WebUI\\APIKey=" + apiKey, 'WebUI\\Password_PBKDF2="@ByteArray(' + hash + ')"'
+    ].join("\n");
+    writeFileSync(configPath, settings);
+    await launch(port);
+    assert.match((await get("")).body, /<form\b/);
+    const localLogin = await passwordLogin();
+    assert.equal(localLogin.statusCode, 204);
+    assert.equal((await changeSessionTimeout()).statusCode, 200);
+    const localCookie = localLogin.headers["set-cookie"][0].split(";")[0];
+    assert.match((await get("api/v2/torrents/info", localCookie)).headers["set-cookie"][0], /expires=/i);
+    assert.equal((await get("api/v2/torrents/info", "", { Authorization: basicAuth })).statusCode, 200);
+    console.log("default password login passed");
     for (const protocol of ["", "http", "https, http"]) {
         const result = await get("api/v2/auth/oidc", "", { "X-Forwarded-Proto": protocol });
         assert.equal(result.statusCode, 403);
@@ -256,13 +299,75 @@ try {
         await check(name);
         console.log(name + " passed");
     }
+    await stop();
+    writeFileSync(configPath, settings + "\nWebUI\\LocalHostAuth=false\n"
+        + "WebUI\\AuthSubnetWhitelistEnabled=true\nWebUI\\AuthSubnetWhitelist=192.0.2.0/24\n");
+    await launch(port, { QBT_OIDC_REQUIRED: "1" });
+    const externalNavigation = await get("", "", { "Sec-Fetch-Site": "cross-site" });
+    assert.equal(externalNavigation.statusCode, 200);
+    assert.match(externalNavigation.body, /href="api\/v2\/auth\/oidc"/);
+    assert.equal(externalNavigation.headers["set-cookie"], undefined);
+    const redirect = await get("");
+    assert.equal(redirect.statusCode, 302, "Required OIDC starts sign-in at the WebUI root");
+    assert.equal(new URL(redirect.headers.location).origin, new URL(issuer).origin);
+    assert.doesNotMatch(redirect.body, /<form\b/);
+    const api = "api/v2/torrents/info";
+    assert.equal((await passwordLogin()).statusCode, 403);
+    assert.equal((await get(api)).statusCode, 403);
+    assert.equal((await get(api, "", { "X-Forwarded-For": "192.0.2.1" })).statusCode, 403);
+    assert.equal((await get(api, "", { Authorization: basicAuth, "X-Forwarded-For": "198.51.100.1" })).statusCode, 403);
+    assert.equal((await get(api, "", { "X-API-Key": apiKey })).statusCode, 200);
+    const oidcLogin = await check("valid", redirect);
+    assert.equal((await changeSessionTimeout()).statusCode, 200);
+    const authenticatedRequest = await get(api, previousSession);
+    assert.equal(authenticatedRequest.statusCode, 200);
+    assert.equal(authenticatedRequest.headers["set-cookie"], undefined,
+        "An authenticated response must not overwrite a later logout cookie");
+    assert.doesNotMatch(oidcLogin.headers["set-cookie"][0], /expires=/i);
+    assert.equal((await get("", previousSession)).statusCode, 200);
+    assert.equal((await passwordLogin(previousSession)).statusCode, 403);
+    const pending = await get("api/v2/auth/oidc", previousSession);
+    assert.equal(pending.statusCode, 302);
+    const pendingState = new URL(pending.headers.location).searchParams.get("state");
+    const pendingCookie = pending.headers["set-cookie"][0].split(";")[0];
+    const logout = await get("api/v2/auth/logout", previousSession + "; " + pendingCookie,
+        { Origin: new URL(base).origin }, "POST");
+    assert.equal(logout.statusCode, 200);
+    const signedOut = logout.headers["set-cookie"][0].split(";")[0];
+    for (const path of ["", "index.html"]) {
+        const landing = await get(path, signedOut);
+        assert.equal(landing.statusCode, 200);
+        assert.match(landing.body, /href="api\/v2\/auth\/oidc"/);
+        assert.doesNotMatch(landing.body, /<form\b/);
+    }
+    assert.equal((await get(api, previousSession)).statusCode, 403);
+    assert.equal((await get(api, signedOut)).statusCode, 403);
+    const beforeLateCallback = exchanges;
+    const lateCallback = "api/v2/auth/oidcCallback?" + new URLSearchParams({ state: pendingState, code: "a%+=b" });
+    assert.equal((await get(lateCallback, pendingCookie + "; " + signedOut)).statusCode, 403);
+    assert.equal(exchanges, beforeLateCallback);
+    await check("valid", undefined, signedOut);
+    assert.equal((await get("", previousSession)).statusCode, 200);
+    console.log("required sign-in and logout passed");
+
+    await stop();
+    await launch(port, { QBT_OIDC_REQUIRED: "1", QBT_OIDC_ISSUER: "" });
+    assert.equal((await get("")).statusCode, 503);
+    assert.equal((await get(api)).statusCode, 403);
+    assert.equal((await passwordLogin()).statusCode, 403);
+    assert.equal((await get(api, "", { Authorization: "Bearer " + apiKey })).statusCode, 200);
+    await stop();
+    await launch(port, { QBT_OIDC_ISSUER: "" });
+    const externalClient = { "X-Forwarded-For": "198.51.100.1" };
+    assert.match((await get("", "", externalClient)).body, /<form\b/);
+    assert.equal((await passwordLogin("", externalClient)).statusCode, 204);
+    assert.equal((await get(api, signedOut, { ...externalClient, Authorization: basicAuth })).statusCode, 200);
+    assert.equal((await get(api)).statusCode, 200);
+    assert.equal((await get(api, "", { "X-Forwarded-For": "192.0.2.1" })).statusCode, 200);
+    console.log("misconfiguration and recovery passed");
 }
 finally {
-    if (processHandle && processHandle.exitCode === null) {
-        const exited = new Promise(resolve => processHandle.once("exit", resolve));
-        processHandle.kill();
-        await exited;
-    }
+    await stop();
     provider?.close();
     rmSync(directory, { recursive: true, force: true });
 }

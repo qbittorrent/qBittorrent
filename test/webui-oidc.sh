@@ -53,6 +53,14 @@ case "$redirect" in
     "$callback"\?*) ;;
     *) exit 1 ;;
 esac
+# A provider error also returns 403 at the callback, without testing the subject restriction.
+params=$(printf '%s\n' "${redirect#*\?}" | tr '&' '\n')
+if printf '%s\n' "$params" | grep -Eq '^[^=]*%|^error(=|$)'; then
+    exit 1
+fi
+test "$(printf '%s\n' "$params" | sed -n 's/^state=//p')" = "$state"
+test "$(printf '%s\n' "$params" | grep -c '^code=')" = 1
+printf '%s\n' "$params" | grep -q '^code=.'
 test "$(curl -sS -o /dev/null -w '%{http_code}' "$redirect")" = 403
 test "$(request "$redirect")" = "${3:-303}"
 if test "${3:-303}" = 403; then

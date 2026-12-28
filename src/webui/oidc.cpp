@@ -155,10 +155,11 @@ namespace
 class Oidc::Attempt final : public QAbstractOAuthReplyHandler
 {
 public:
-    explicit Attempt(Oidc *owner)
+    Attempt(Oidc *owner, const QString &logoutMarker)
         : QAbstractOAuthReplyHandler(owner)
         , oidc {owner}
         , flow {owner->m_client, &network}
+        , logoutMarker {logoutMarker}
     {
         flow.setReplyHandler(this);
         flow.setState(QString::fromLatin1(randomValue()));
@@ -213,6 +214,11 @@ public:
         deleteLater();
     }
 
+    QString cookieName() const
+    {
+        return u"__Host-QBT_OIDC_"_s + flow.state();
+    }
+
     void watch(Http::ResponseWriter &writer)
     {
         // A callback can use a different connection from the initial redirect.
@@ -230,6 +236,7 @@ public:
     Oidc *oidc;
     Network network;
     QOAuth2AuthorizationCodeFlow flow;
+    const QString logoutMarker;
     QUrl jwks;
     const QByteArray browserSecret = randomValue();
     QDeadlineTimer deadline {LIFETIME};
@@ -265,6 +272,16 @@ void Oidc::cancel()
     }
 }
 
+void Oidc::cancelBrowserAttempts(const QStringMap &cookies)
+{
+    for (QObject *child : children())
+    {
+        auto *attempt = static_cast<Attempt *>(child);
+        if (cookies.value(attempt->cookieName()).toLatin1() == attempt->browserSecret)
+            attempt->finish(false);
+    }
+}
+
 bool Oidc::isEnabled() const
 {
     static const QRegularExpression pathPattern {u"^/(?:[A-Za-z0-9._~-]+/)*$"_s};
@@ -285,13 +302,13 @@ bool Oidc::matchesOrigin(const QString &host, const QString &prefix) const
         && (m_baseUrl.path(QUrl::FullyEncoded) == prefix);
 }
 
-void Oidc::start(const QString &clientAddress, Http::Response response, Http::ResponseWriter &writer)
+void Oidc::start(const QString &clientAddress, const QString &logoutMarker, Http::Response response, Http::ResponseWriter &writer)
 {
     if ((m_count >= MAX_ATTEMPTS) || (m_discoveries >= MAX_DISCOVERIES)
         || (m_attemptsByAddress.value(clientAddress) >= MAX_ATTEMPTS_PER_ADDRESS))
         throw ForbiddenHTTPError();
 
-    auto *attempt = new Attempt(this);
+    auto *attempt = new Attempt(this, logoutMarker);
     ++m_count;
     ++m_discoveries;
     ++m_attemptsByAddress[clientAddress];
@@ -312,7 +329,7 @@ void Oidc::start(const QString &clientAddress, Http::Response response, Http::Re
 
         m_pending.insert(state, attempt);
         attempt->complete = {};
-        QNetworkCookie cookie {"__Host-QBT_OIDC_" + state.toLatin1(), attempt->browserSecret};
+        QNetworkCookie cookie {attempt->cookieName().toLatin1(), attempt->browserSecret};
         cookie.setPath(u"/"_s);
         cookie.setHttpOnly(true);
         cookie.setSecure(true);
@@ -351,7 +368,7 @@ void Oidc::start(const QString &clientAddress, Http::Response response, Http::Re
     });
 }
 
-void Oidc::callback(const Http::Request &request, const QString &cookie, Http::Response response,
+void Oidc::callback(const Http::Request &request, const QStringMap &cookies, const QString &logoutMarker, Http::Response response,
         Http::ResponseWriter &writer, const std::function<void(Http::HeaderMap &)> &createSession)
 {
     const auto &query = request.query;
@@ -361,7 +378,8 @@ void Oidc::callback(const Http::Request &request, const QString &cookie, Http::R
 
     const QString key = QString::fromLatin1(state);
     Attempt *attempt = m_pending.value(key);
-    if (!attempt || (attempt->browserSecret != cookie.toLatin1()))
+    if (!attempt || (attempt->browserSecret != cookies.value(attempt->cookieName()).toLatin1())
+        || (attempt->logoutMarker != logoutMarker))
         throw ForbiddenHTTPError();
     m_pending.remove(key);
 

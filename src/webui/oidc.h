@@ -36,6 +36,7 @@
 #include <QUrl>
 
 #include "base/http/response.h"
+#include "base/types.h"
 
 namespace Http
 {
@@ -49,10 +50,11 @@ public:
     explicit Oidc(QObject *parent);
     ~Oidc() override;
     void cancel();
+    void cancelBrowserAttempts(const QStringMap &cookies);
     bool isEnabled() const;
     bool matchesOrigin(const QString &host, const QString &prefix) const;
-    void start(const QString &clientAddress, Http::Response response, Http::ResponseWriter &writer);
-    void callback(const Http::Request &request, const QString &cookie, Http::Response response,
+    void start(const QString &clientAddress, const QString &logoutMarker, Http::Response response, Http::ResponseWriter &writer);
+    void callback(const Http::Request &request, const QStringMap &cookies, const QString &logoutMarker, Http::Response response,
             Http::ResponseWriter &writer, const std::function<void(Http::HeaderMap &)> &createSession);
 
 private:
