@@ -1670,6 +1670,30 @@ void TorrentsController::setShareLimitsAction()
     setResult(QString());
 }
 
+void TorrentsController::adjustShareLimitsAction()
+{
+    requireParams({u"hashes"_s, u"ratioLimit"_s, u"seedingTimeLimit"_s, u"inactiveSeedingTimeLimit"_s, u"minSeedCountLimit"_s});
+
+    const qreal ratioLimit = params()[u"ratioLimit"_s].toDouble();
+    const int seedingTimeLimit = params()[u"seedingTimeLimit"_s].toInt();
+    const int inactiveSeedingTimeLimit = params()[u"inactiveSeedingTimeLimit"_s].toInt();
+    const int minSeedCountLimit = params()[u"minSeedCountLimit"_s].toInt();
+
+    const QStringList hashes = params()[u"hashes"_s].split(u'|');
+
+    applyToTorrents(hashes, [ratioLimit, seedingTimeLimit, inactiveSeedingTimeLimit, minSeedCountLimit](BitTorrent::Torrent *const torrent)
+    {
+        BitTorrent::ShareLimits shareLimits = torrent->shareLimits();
+        shareLimits.ratioLimit = BitTorrent::adjustShareLimit(shareLimits.ratioLimit, ratioLimit);
+        shareLimits.seedingTimeLimit = BitTorrent::adjustShareLimit(shareLimits.seedingTimeLimit, seedingTimeLimit);
+        shareLimits.inactiveSeedingTimeLimit = BitTorrent::adjustShareLimit(shareLimits.inactiveSeedingTimeLimit, inactiveSeedingTimeLimit);
+        shareLimits.minSeedCountLimit = BitTorrent::adjustShareLimit(shareLimits.minSeedCountLimit, minSeedCountLimit);
+        torrent->setShareLimits(shareLimits);
+    });
+
+    setResult(QString());
+}
+
 void TorrentsController::toggleSequentialDownloadAction()
 {
     requireParams({u"hashes"_s});
