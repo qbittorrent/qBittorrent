@@ -118,6 +118,9 @@
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
 #include "programupdater.h"
 #endif
+#ifdef Q_OS_WIN
+#include "windowstaskbar.h"
+#endif
 
 using namespace std::chrono_literals;
 
@@ -149,6 +152,9 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     , m_storeExecutionLogEnabled {EXECUTIONLOG_SETTINGS_KEY(u"Enabled"_s)}
     , m_storeDownloadTrackerFavicon {SETTINGS_KEY(u"DownloadTrackerFavicon"_s)}
     , m_storeExecutionLogTypes {EXECUTIONLOG_SETTINGS_KEY(u"Types"_s), Log::MsgType::ALL}
+#ifdef Q_OS_WIN
+    , m_taskbar {std::make_unique<WindowsTaskbar>(this)}
+#endif // Q_OS_WIN
 #ifdef Q_OS_MACOS
     , m_badger {std::make_unique<MacUtils::Badger>()}
     , m_statusItem {std::make_unique<MacUtils::StatusItem>()}
@@ -902,6 +908,9 @@ void MainWindow::cleanup()
 #if (defined(Q_OS_WIN) || defined(Q_OS_MACOS))
     if (m_programUpdateTimer)
         m_programUpdateTimer->stop();
+#endif
+#ifdef Q_OS_WIN
+    m_taskbar.reset();
 #endif
 
     // remove all child widgets

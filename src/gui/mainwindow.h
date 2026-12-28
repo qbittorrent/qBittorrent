@@ -29,6 +29,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <QMainWindow>
 #include <QPointer>
 
@@ -64,6 +66,9 @@ class TransferListWidget;
 
 struct PluginInfo;
 
+#ifdef Q_OS_WIN
+class WindowsTaskbar;
+#endif
 #ifdef Q_OS_MACOS
 namespace MacUtils
 {
@@ -269,6 +274,9 @@ private:
     void handleUpdateCheckFinished(ProgramUpdater *updater, bool invokedByUser);
 
     QTimer *m_programUpdateTimer = nullptr;
+#endif
+#ifdef Q_OS_WIN
+    std::unique_ptr<WindowsTaskbar> m_taskbar;
 #endif
 #ifdef Q_OS_MACOS
     bool m_hideOnFullScreenExit = false;

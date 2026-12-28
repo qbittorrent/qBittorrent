@@ -368,6 +368,12 @@ void OptionsDialog::loadBehaviorTabOptions()
     m_ui->checkProgramUpdates->setVisible(false);
 #endif
 
+#ifdef Q_OS_WIN
+    m_ui->checkShowProgressInTaskbar->setChecked(pref->isTaskbarProgressEnabled());
+#else
+    m_ui->checkShowProgressInTaskbar->hide();
+#endif
+
     m_ui->checkPreventFromSuspendWhenDownloading->setChecked(pref->preventFromSuspendWhenDownloading());
     m_ui->checkPreventFromSuspendWhenSeeding->setChecked(pref->preventFromSuspendWhenSeeding());
 
@@ -451,6 +457,9 @@ void OptionsDialog::loadBehaviorTabOptions()
 
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
     connect(m_ui->checkProgramUpdates, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+#endif
+#ifdef Q_OS_WIN
+    connect(m_ui->checkShowProgressInTaskbar, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
 #endif
 
 #ifdef Q_OS_WIN
@@ -547,6 +556,9 @@ void OptionsDialog::saveBehaviorTabOptions() const
 
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
     pref->setUpdateCheckEnabled(m_ui->checkProgramUpdates->isChecked());
+#endif
+#ifdef Q_OS_WIN
+    pref->setTaskbarProgressEnabled(m_ui->checkShowProgressInTaskbar->isChecked());
 #endif
 
     pref->setPreventFromSuspendWhenDownloading(m_ui->checkPreventFromSuspendWhenDownloading->isChecked());
