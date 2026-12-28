@@ -241,9 +241,9 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
         const QString rootFolder = m_rootFolder.data();
 
         QFileInfo fileInfo {localPath.parentPath().data()};
-        while (fileInfo.path() != rootFolder)
+        while (fileInfo.filePath() != rootFolder)
         {
-            if (fileInfo.isSymLink())
+            if (fileInfo.isSymLink() || fileInfo.isJunction())
             {
 #ifdef DISABLE_GUI
                 if (path == INDEX_HTML)

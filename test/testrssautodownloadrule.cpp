@@ -26,15 +26,39 @@
  * exception statement from your version.
  */
 
+#include <limits>
+#include <memory>
+
+#include <QDir>
+#include <QFile>
 #include <QObject>
+#include <QScopeGuard>
 #include <QStringList>
+#include <QTemporaryDir>
 #include <QTest>
 #include <QVariantHash>
 
+#include "base/logger.h"
+#include "base/path.h"
+#include "base/profile.h"
+#include "base/settingsstorage.h"
 #include "base/rss/rss_article.h"
 #include "base/rss/rss_autodownloadrule.h"
+#include "base/rss/rss_session.h"
+#include "base/utils/fs.h"
 
 using namespace Qt::Literals::StringLiterals;
+
+// Use Session's existing Application friendship to manage its lifetime.
+class Application final
+{
+public:
+    static auto createRSSSession()
+    {
+        return std::unique_ptr<RSS::Session, void (*)(RSS::Session *)>
+            {new RSS::Session, [](RSS::Session *session) { delete session; }};
+    }
+};
 
 class TestRSSAutoDownloadRule final : public QObject
 {
@@ -45,6 +69,56 @@ public:
     TestRSSAutoDownloadRule() = default;
 
 private slots:
+    void testRefreshInterval_data() const
+    {
+        QTest::addColumn<int>("input");
+        QTest::addColumn<int>("expected");
+        QTest::newRow("negative") << -1 << 0;
+        QTest::newRow("minimum-int") << std::numeric_limits<int>::min() << 0;
+        QTest::newRow("zero") << 0 << 0;
+        QTest::newRow("positive") << 1 << 1;
+        QTest::newRow("default") << 30 << 30;
+    }
+
+    void testRefreshInterval() const
+    {
+        QFETCH(int, input);
+        QFETCH(int, expected);
+
+        QTemporaryDir profileDir {QDir::currentPath() + u"/rss-profile-XXXXXX"};
+        QVERIFY2(profileDir.isValid(), qPrintable(profileDir.errorString()));
+        Profile::initInstance(Path(profileDir.path()), {}, false);
+        const auto freeProfile = qScopeGuard([] { Profile::freeInstance(); });
+        Logger::initInstance();
+        const auto freeLogger = qScopeGuard([] { Logger::freeInstance(); });
+        SettingsStorage::initInstance();
+        const auto freeSettings = qScopeGuard([] { SettingsStorage::freeInstance(); });
+
+        // Start with an empty session, without loading or fetching real feeds.
+        const Path feedsPath = specialFolderLocation(SpecialFolder::Config) / Path(u"rss/feeds.json"_s);
+        QVERIFY(Utils::Fs::mkpath(feedsPath.parentPath()));
+        QFile feedsFile {feedsPath.data()};
+        QVERIFY(feedsFile.open(QIODevice::WriteOnly));
+        QCOMPARE(feedsFile.write("{}"), 2);
+        feedsFile.close();
+
+        {
+            const auto session = Application::createRSSSession();
+            QCOMPARE(session->refreshInterval(), 30);
+            session->setRefreshInterval(input);
+            QCOMPARE(session->refreshInterval(), expected);
+            QCOMPARE(SettingsStorage::instance()->loadValue<int>(u"RSS/Session/RefreshInterval"_s, 30), expected);
+        }
+        QVERIFY(RSS::Session::instance() == nullptr);
+
+        // Reload an unnormalized stored value through the real settings backend.
+        SettingsStorage::instance()->storeValue(u"RSS/Session/RefreshInterval"_s, input);
+        SettingsStorage::freeInstance();
+        SettingsStorage::initInstance();
+        const auto reloaded = Application::createRSSSession();
+        QCOMPARE(reloaded->refreshInterval(), expected);
+    }
+
     void testEqualityPreviouslyMatchedEpisodes() const
     {
         RSS::AutoDownloadRule rule {u"rule"_s};

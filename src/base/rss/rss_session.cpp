@@ -64,7 +64,7 @@ QPointer<Session> Session::m_instance = nullptr;
 
 Session::Session()
     : m_storeProcessingEnabled(u"RSS/Session/EnableProcessing"_s)
-    , m_storeRefreshInterval(u"RSS/Session/RefreshInterval"_s, 30)
+    , m_storeRefreshInterval(u"RSS/Session/RefreshInterval"_s, 30, [](const int n) { return std::max(n, 0); })
     , m_storeFetchDelay(u"RSS/Session/FetchDelay"_s, 2)
     , m_storeMaxArticlesPerFeed(u"RSS/Session/MaxArticlesPerFeed"_s, 50, [](const int n) { return std::max(n, 0); })
     , m_workingThread(new QThread)
@@ -546,9 +546,10 @@ int Session::refreshInterval() const
 
 void Session::setRefreshInterval(const int refreshInterval)
 {
-    if (m_storeRefreshInterval != refreshInterval)
+    const int interval = std::max(refreshInterval, 0);
+    if (m_storeRefreshInterval != interval)
     {
-        m_storeRefreshInterval = refreshInterval;
+        m_storeRefreshInterval = interval;
         m_refreshTimer.start(std::chrono::minutes(m_storeRefreshInterval));
     }
 }
