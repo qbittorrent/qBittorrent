@@ -31,6 +31,7 @@
 
 #include <algorithm>
 
+#include <QAccessible>
 #include <QClipboard>
 #include <QDebug>
 #include <QFileDialog>
@@ -445,6 +446,11 @@ void TransferListWidget::deleteSelectedTorrents(const bool deleteLocalFiles)
             // Some torrents might be removed when waiting for user input, so refetch the torrent list
             // NOTE: this will only work when dialog is modal
             removeTorrents(getSelectedTorrents(), dialog->isRemoveContentSelected());
+
+            // If the list regains focus from the dialog before QTreeView resets its accessible items, screen readers lose
+            // the focused item. So run the pending layout now, which queues that reset, and report the focus again after it.
+            executeDelayedItemsLayout();
+            QMetaObject::invokeMethod(this, &TransferListWidget::reportAccessibleFocus, Qt::QueuedConnection);
         });
         dialog->open();
     }
@@ -1412,6 +1418,15 @@ void TransferListWidget::saveSettings()
 bool TransferListWidget::loadSettings()
 {
     return header()->restoreState(Preferences::instance()->getTransHeaderState());
+}
+
+void TransferListWidget::reportAccessibleFocus()
+{
+    if (hasFocus())
+    {
+        QAccessibleEvent event {this, QAccessible::Focus};
+        QAccessible::updateAccessibility(&event);
+    }
 }
 
 void TransferListWidget::dragEnterEvent(QDragEnterEvent *event)
