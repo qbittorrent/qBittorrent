@@ -226,6 +226,7 @@ bool RequestParser::parseRequestLine(const QByteArrayView line)
     const qsizetype sepPos = url.indexOf('?');
     const QByteArrayView pathComponent = ((sepPos == -1) ? url : url.first(sepPos));
 
+    m_request.hasEncodedPath = pathComponent.contains('%');
     m_request.path = QString::fromUtf8(QByteArray::fromPercentEncoding(asQByteArray(pathComponent)));
 
     if (sepPos >= 0)
@@ -246,6 +247,8 @@ bool RequestParser::parseRequestLine(const QByteArrayView line)
                 QByteArray::fromPercentEncoding(asQByteArray(nameComponent).replace('+', ' ')));
             const QByteArray paramValue = QByteArray::fromPercentEncoding(asQByteArray(valueComponent).replace('+', ' '));
 
+            if (m_request.query.contains(paramName))
+                m_request.hasDuplicateQueryParameters = true;
             m_request.query[paramName] = paramValue;
         }
     }

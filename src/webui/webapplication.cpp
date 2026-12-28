@@ -74,6 +74,9 @@
 #include "searchjobmanager.h"
 #include "translationutils.h"
 #include "websession.h"
+#ifdef QBT_OIDC
+#include "oidc.h"
+#endif
 
 const int MAX_ALLOWED_FILESIZE = 10 * 1024 * 1024;
 const int MAX_LOGGED_CLIENT_DIAGNOSTICS = 128;  // distinct client addresses reported per diagnostic before further reports are suppressed
@@ -265,6 +268,12 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
 
 void WebApplication::translateDocument(QString &data) const
 {
+    QString login;
+#ifdef QBT_OIDC
+    if (m_oidc->isEnabled())
+        login = u"<a href=\"api/v2/auth/oidc\">QBT_TR_HTML(Sign in with OpenID Connect)QBT_TR[CONTEXT=Login]</a>"_s;
+#endif
+    data.replace(u"${OIDC_LOGIN}"_s, login);
     data.replace(u"${LANG}"_s, m_currentLocale.left(2));
     data.replace(u"${CACHEID}"_s, m_cacheID);
 
@@ -503,6 +512,7 @@ void WebApplication::processAuthRequest(const QString &action, const QHash<QStri
         {
             QNetworkCookie cookie {m_sessionCookieName.toLatin1()};
             cookie.setPath(u"/"_s);
+            cookie.setSecure(m_isSecureCookieEnabled && isOriginTrustworthy());
             cookie.setExpirationDate(QDateTime::currentDateTime().addDays(-1));
             response.headers.insert(Http::HEADER_SET_COOKIE, QString::fromLatin1(cookie.toRawForm()));
         }
@@ -520,6 +530,13 @@ void WebApplication::processAuthRequest(const QString &action, const QHash<QStri
 void WebApplication::configure()
 {
     const auto *pref = Preferences::instance();
+#ifdef QBT_OIDC
+    // Invalidate pending logins when their security settings change.
+    if (m_oidc)
+        m_oidc->cancel();
+    else
+        m_oidc = new Oidc(this);
+#endif
 
     const bool isAltUIUsed = pref->isAltWebUIEnabled();
     const Path rootFolder = (!isAltUIUsed ? Path(WWW_FOLDER) : pref->getWebUIRootFolder());
@@ -757,7 +774,12 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
         // CSRF check is skipped for the webroot so that cross-origin hyperlinks to
         // the WebUI succeed; the root document is static and has no side effects.
         const bool isWebRoot = (request.path == u"/") || (request.path == INDEX_HTML);
-        if ((!isUsingApiKey && m_isCSRFProtectionEnabled && !isWebRoot && isCrossSiteRequest(m_request))
+        bool isOidcCallback = false;
+#ifdef QBT_OIDC
+        const bool oidcEnabled = m_oidc->isEnabled();
+        isOidcCallback = oidcEnabled && (request.path == u"/api/v2/auth/oidcCallback");
+#endif
+        if ((!isUsingApiKey && m_isCSRFProtectionEnabled && !isWebRoot && !isOidcCallback && isCrossSiteRequest(m_request))
             || (m_isHostHeaderValidationEnabled && !validateHostHeader()))
         {
             throw UnauthorizedHTTPError();
@@ -773,6 +795,51 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
                 logUntrustedReverseProxy();
         }
 
+#ifdef QBT_OIDC
+        if (isOidcCallback || (oidcEnabled && (request.path == u"/api/v2/auth/oidc")))
+        {
+            if (request.hasEncodedPath)
+                throw ForbiddenHTTPError();
+
+            const QString prefix = m_isReverseProxySupportEnabled
+                ? request.headers.value(u"x-forwarded-prefix"_s, u"/"_s)
+                : u"/"_s;
+            const bool https = m_isReverseProxySupportEnabled
+                ? (request.headers.value(Http::HEADER_X_FORWARDED_PROTO).compare(u"https", Qt::CaseInsensitive) == 0)
+                : m_isHttpsEnabled;
+            if (isUsingApiKey || !authHeader.isEmpty() || (request.method != Http::HEADER_REQUEST_METHOD_GET)
+                || !m_isCSRFProtectionEnabled || !m_isHostHeaderValidationEnabled || !m_isSecureCookieEnabled
+                || (m_isReverseProxySupportEnabled && !Utils::Net::isIPInSubnets(m_env.clientAddress, m_trustedReverseProxyList))
+                || !https || !m_oidc->matchesOrigin(requestTargetOrigin(request), prefix))
+                throw ForbiddenHTTPError();
+
+            Http::Response response {.status = {403, u"Forbidden"_s}, .headers = commonHeaders};
+            response.headers.insert(Http::HEADER_CACHE_CONTROL, u"no-store"_s);
+            response.headers.insert(Http::HEADER_REFERRER_POLICY, u"no-referrer"_s);
+            if (isOidcCallback)
+            {
+                const auto cookies = parseCookie(request.headers.value(Http::HEADER_COOKIE));
+                const QString state = QString::fromLatin1(request.query.value(u"state"_s));
+                m_oidc->callback(request, cookies.value(u"__Host-QBT_OIDC_"_s + state), response, responseWriter,
+                        [this, previousId = cookies.value(m_sessionCookieName)](Http::HeaderMap &headers)
+                {
+                    if (const auto *previous = m_sessions.value(previousId);
+                        previous && (previous->type() == WebSessionType::CookieBased))
+                    {
+                        delete m_sessions.take(previousId);
+                    }
+                    createSession(generateSid(), WebSessionType::CookieBased);
+                    setSessionCookie(headers, true);
+                    m_currentSession = nullptr;
+                });
+            }
+            else
+            {
+                m_oidc->start(clientId(), response, responseWriter);
+            }
+            return;
+        }
+#endif
         if (isUsingApiKey)
         {
             apiKeySessionInitialize(!apiKeyHeader.isEmpty() ? apiKeyHeader : authData);
@@ -821,7 +888,7 @@ QString WebApplication::clientId() const
     return m_clientAddress.toString();
 }
 
-void WebApplication::setSessionCookie(Http::HeaderMap &headers)
+void WebApplication::setSessionCookie(Http::HeaderMap &headers, const bool secure)
 {
     Q_ASSERT(m_currentSession && (m_currentSession->type() == WebSessionType::CookieBased));
 
@@ -833,7 +900,7 @@ void WebApplication::setSessionCookie(Http::HeaderMap &headers)
         QNetworkCookie cookie {m_sessionCookieName.toLatin1(), currentSession->id().toLatin1()};
         cookie.setExpirationDate(QDateTime::currentDateTime().addDuration(cookieExpireDuration));
         cookie.setHttpOnly(true);
-        cookie.setSecure(m_isSecureCookieEnabled && isOriginTrustworthy());  // [rfc6265] 4.1.2.5. The Secure Attribute
+        cookie.setSecure(secure || (m_isSecureCookieEnabled && isOriginTrustworthy()));  // [rfc6265] 4.1.2.5. The Secure Attribute
         cookie.setPath(u"/"_s);
         if (m_isCSRFProtectionEnabled)
             cookie.setSameSitePolicy(QNetworkCookie::SameSite::Lax);

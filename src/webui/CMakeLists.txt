@@ -46,3 +46,12 @@ add_library(qbt_webui STATIC
 target_sources(qbt_webui INTERFACE www/webui.qrc)
 
 target_link_libraries(qbt_webui PRIVATE qbt_base)
+
+if (OIDC)
+    find_package(Qt6 ${minQt6Version} REQUIRED COMPONENTS NetworkAuth)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(LibJWT REQUIRED IMPORTED_TARGET libjwt>=3.6.1)
+    target_sources(qbt_webui PRIVATE oidc.cpp oidc.h)
+    target_compile_definitions(qbt_webui PRIVATE QBT_OIDC)
+    target_link_libraries(qbt_webui PRIVATE Qt6::NetworkAuth PkgConfig::LibJWT)
+endif()

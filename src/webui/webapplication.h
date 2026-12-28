@@ -64,6 +64,7 @@ class QNetworkCookie;
 class APIController;
 class ClientDataStorage;
 class SearchJobManager;
+class Oidc;
 class WebSession;
 
 enum class WebSessionType : qint8;
@@ -107,7 +108,7 @@ private:
 
     // Session management
     QString generateSid() const;
-    void setSessionCookie(Http::HeaderMap &headers);
+    void setSessionCookie(Http::HeaderMap &headers, bool secure = false);
     void cookieSessionInitialize(const QString &authScheme, const QString &authData);
     void apiKeySessionInitialize(const QString &apiKey);
     bool isAuthNeeded();
@@ -272,6 +273,7 @@ private:
     BitTorrent::TorrentCreationManager *m_torrentCreationManager = nullptr;
     SearchJobManager *m_searchJobManager = nullptr;
     ClientDataStorage *m_clientDataStorage = nullptr;
+    Oidc *m_oidc = nullptr;
 
     struct FailedLogin
     {
