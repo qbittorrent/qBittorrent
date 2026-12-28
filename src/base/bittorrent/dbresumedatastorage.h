@@ -45,7 +45,8 @@ namespace BitTorrent
         Q_DISABLE_COPY_MOVE(DBResumeDataStorage)
 
     public:
-        explicit DBResumeDataStorage(const Path &dbPath, QObject *parent = nullptr);
+        // `preloadLimit` is in MiB, 0 disables preloading, -1 means that the limit depends on the available memory
+        DBResumeDataStorage(const Path &dbPath, int preloadLimit, QObject *parent = nullptr);
         ~DBResumeDataStorage() override;
 
         QList<TorrentID> registeredTorrents() const override;

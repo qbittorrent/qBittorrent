@@ -310,7 +310,7 @@ namespace BitTorrent
     };
 }
 
-BitTorrent::DBResumeDataStorage::DBResumeDataStorage(const Path &dbPath, QObject *parent)
+BitTorrent::DBResumeDataStorage::DBResumeDataStorage(const Path &dbPath, const int preloadLimit, QObject *parent)
     : ResumeDataStorage(dbPath, parent)
 {
     const bool needCreateDB = !dbPath.exists();
@@ -319,11 +319,16 @@ BitTorrent::DBResumeDataStorage::DBResumeDataStorage(const Path &dbPath, QObject
     // results in mostly random reads, which is very slow on HDD. Load the file in advance instead.
     // It must be done before the database is opened, since closing a file drops all POSIX locks
     // the process holds on it, including those of SQLite.
-    if (!needCreateDB)
+    if (!needCreateDB && (preloadLimit != 0))
     {
-        // Leave some memory for the torrents themselves
-        const qint64 availableMemory = Utils::OS::availableMemory();
-        const qint64 maxPreloadSize = (availableMemory > 0) ? (availableMemory / 2) : (1024LL * 1024 * 1024);
+        qint64 maxPreloadSize = preloadLimit * 1024LL * 1024;
+        if (preloadLimit < 0)
+        {
+            // Leave some memory for the torrents themselves
+            const qint64 availableMemory = Utils::OS::availableMemory();
+            maxPreloadSize = (availableMemory > 0) ? (availableMemory / 2) : (1024LL * 1024 * 1024);
+        }
+
         m_filePreloader = std::make_unique<FilePreloader>(dbPath, maxPreloadSize);
     }
 

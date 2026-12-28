@@ -447,6 +447,8 @@ namespace BitTorrent
         void setBannedIPs(const QStringList &newList) override;
         ResumeDataStorageType resumeDataStorageType() const override;
         void setResumeDataStorageType(ResumeDataStorageType type) override;
+        int resumeDataPreloadLimit() const override;
+        void setResumeDataPreloadLimit(int limit) override;
         bool isMergeTrackersEnabled() const override;
         void setMergeTrackersEnabled(bool enabled) override;
         bool isStartPaused() const override;
@@ -818,6 +820,7 @@ namespace BitTorrent
         CachedSettingValue<bool> m_isExcludeFilesWithoutExtensionEnabled;
         CachedSettingValue<QStringList> m_bannedIPs;
         CachedSettingValue<ResumeDataStorageType> m_resumeDataStorageType;
+        CachedSettingValue<int> m_resumeDataPreloadLimit;
         CachedSettingValue<bool> m_isMergeTrackersEnabled;
         CachedSettingValue<bool> m_isI2PEnabled;
         CachedSettingValue<QString> m_I2PAddress;

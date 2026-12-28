@@ -37,6 +37,9 @@
   * `torrents/categories` and `sync/maindata` endpoints include `min_seed_count_limit` (int) category data
   * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minSeedCountLimit` (int) parameter
   * `torrents/setShareLimits` endpoint requires `minSeedCountLimit` (int) parameter
+* [#25553](https://github.com/qbittorrent/qBittorrent/pull/25553)
+  * `app/preferences` endpoint includes `resume_data_preload_limit` (int) option
+  * `app/setPreferences` endpoint allows to set `resume_data_preload_limit` (int) option
 
 ## 2.16.2
 

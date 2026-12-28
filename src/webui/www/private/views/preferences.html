@@ -1321,6 +1321,14 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         </select>
                     </td>
                 </tr>
+                <tr>
+                    <td>
+                        <label for="resumeDataPreloadLimit">QBT_TR_HTML(SQLite database preload limit (requires restart) [0: disabled, -1: auto]:)QBT_TR[CONTEXT=OptionsDialog]</label>
+                    </td>
+                    <td>
+                        <input type="text" id="resumeDataPreloadLimit" style="width: 15em;" title="QBT_TR_HTML(Loads the database into memory at startup, up to this size, which is much faster on HDD. Auto: half of the available memory.)QBT_TR[CONTEXT=OptionsDialog]">&nbsp;&nbsp;QBT_TR_HTML(MiB)QBT_TR[CONTEXT=OptionsDialog]
+                    </td>
+                </tr>
                 <tr id="rowTorrentContentRemoveOption">
                     <td>
                         <label for="torrentContentRemoveOption">QBT_TR_HTML(Torrent content removing mode:)QBT_TR[CONTEXT=OptionsDialog]</label>
@@ -2959,6 +2967,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     // Advanced settings
                     // qBittorrent section
                     document.getElementById("resumeDataStorageType").value = pref.resume_data_storage_type;
+                    document.getElementById("resumeDataPreloadLimit").value = pref.resume_data_preload_limit;
                     document.getElementById("torrentContentRemoveOption").value = pref.torrent_content_remove_option;
                     document.getElementById("memoryWorkingSetLimit").value = pref.memory_working_set_limit;
                     updateNetworkInterfaces(pref.current_network_interface, pref.current_interface_name);
@@ -3486,6 +3495,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             // Update advanced settings
             // qBittorrent section
             settings["resume_data_storage_type"] = document.getElementById("resumeDataStorageType").value;
+            settings["resume_data_preload_limit"] = Number(document.getElementById("resumeDataPreloadLimit").value);
             settings["torrent_content_remove_option"] = document.getElementById("torrentContentRemoveOption").value;
             settings["memory_working_set_limit"] = Number(document.getElementById("memoryWorkingSetLimit").value);
             settings["current_network_interface"] = document.getElementById("networkInterface").value;
