@@ -168,13 +168,16 @@ bool SettingsStorage::writeNativeSettings() const
     const auto *profile = Profile::instance();
 
     // No-op when it has no write permission
-    if (const auto confPath = Path(profile->applicationSettings(m_nativeSettingsName)->fileName());
-        confPath.exists() && !Utils::Fs::isWritable(confPath))
-    {
+    const Path finalPath {profile->applicationSettings(m_nativeSettingsName)->fileName()};
+    if (finalPath.exists() && !Utils::Fs::isWritable(finalPath))
         return true;  // no need to retry saving
-    }
 
     std::unique_ptr<QSettings> nativeSettings = profile->applicationSettings(m_nativeSettingsName + u"_new");
+    const Path newPath {nativeSettings->fileName()};
+
+    // "_new" file is the only copy if the previous save failed to rename it
+    if (newPath.exists() && !finalPath.exists() && !Utils::Fs::renameFile(newPath, finalPath))
+        return false;
 
     // QSettings deletes the file before writing it out. This can result in problems
     // if the disk is full or a power outage occurs. Those events might occur
@@ -186,7 +189,6 @@ bool SettingsStorage::writeNativeSettings() const
 
     nativeSettings->sync(); // Important to get error status
     const QSettings::Status status = nativeSettings->status();
-    const Path newPath {nativeSettings->fileName()};
 
     nativeSettings.reset();  // close QSettings
 
@@ -211,11 +213,6 @@ bool SettingsStorage::writeNativeSettings() const
         return false;
     }
 
-    QString finalPathStr = newPath.data();
-    const qsizetype index = finalPathStr.lastIndexOf(u"_new", -1, Qt::CaseInsensitive);
-    finalPathStr.remove(index, 4);
-
-    const Path finalPath {finalPathStr};
     std::ignore = Utils::Fs::removeFile(finalPath);
     return Utils::Fs::renameFile(newPath, finalPath);
 }
