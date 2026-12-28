@@ -36,6 +36,7 @@
 #include <QCoreApplication>
 #include <QPointer>
 #include <QStringList>
+#include <QTimer>
 #include <QTranslator>
 
 #ifndef DISABLE_GUI
@@ -154,6 +155,7 @@ private slots:
     void torrentAdded(const BitTorrent::Torrent *torrent) const;
     void torrentFinished(const BitTorrent::Torrent *torrent);
     void allTorrentsFinished();
+    void autoShutdownDelayElapsed();
     void cleanup();
 
 #if (!defined(DISABLE_GUI) && defined(Q_OS_WIN))
@@ -170,6 +172,7 @@ private:
     void processParams(const QBtCommandLineParameters &params);
     void runExternalProgram(const QString &programTemplate, const BitTorrent::Torrent *torrent) const;
     void sendNotificationEmail(const BitTorrent::Torrent *torrent);
+    void performAutoShutdownAction();
 
 #if defined(QBT_USES_LIBTORRENT2) && !defined(Q_OS_MACOS)
     void applyMemoryWorkingSetLimit() const;
@@ -197,6 +200,7 @@ private:
     QList<QBtCommandLineParameters> m_paramsQueue;
 
     ShutdownDialogAction m_shutdownAct = ShutdownDialogAction::Exit;
+    QTimer m_autoShutdownDelayTimer;
 
     QTranslator m_qtTranslator;
     QTranslator m_translator;
