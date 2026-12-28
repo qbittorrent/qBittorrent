@@ -78,6 +78,7 @@ class QThread;
 
 class Application;
 class AsyncFileStorage;
+class TestRSSAutoDownloadRule;
 
 namespace RSS
 {
@@ -91,6 +92,7 @@ namespace RSS
         Q_DISABLE_COPY_MOVE(Session)
 
         friend class ::Application;
+        friend class ::TestRSSAutoDownloadRule;
 
         Session();
         ~Session() override;

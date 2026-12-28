@@ -238,25 +238,17 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
             throw InternalServerErrorHTTPError(tr("Unacceptable file type, only regular file is allowed."));
         }
 
-        const QString rootFolder = m_rootFolder.data();
-
-        QFileInfo fileInfo {localPath.parentPath().data()};
-        while (fileInfo.filePath() != rootFolder)
+        if (Utils::Fs::hasSymlinkInPath(localPath.parentPath(), m_rootFolder))
         {
-            if (fileInfo.isSymLink() || fileInfo.isJunction())
-            {
 #ifdef DISABLE_GUI
-                if (path == INDEX_HTML)
-                {
-                    auto *preferences = Preferences::instance();
-                    preferences->setAltWebUIEnabled(false);
-                    preferences->apply();
-                }
-#endif
-                throw InternalServerErrorHTTPError(tr("Symlinks inside alternative UI folder are forbidden."));
+            if (path == INDEX_HTML)
+            {
+                auto *preferences = Preferences::instance();
+                preferences->setAltWebUIEnabled(false);
+                preferences->apply();
             }
-
-            fileInfo.setFile(fileInfo.path());
+#endif
+            throw InternalServerErrorHTTPError(tr("Symlinks inside alternative UI folder are forbidden."));
         }
     }
 

@@ -26,13 +26,25 @@
  * exception statement from your version.
  */
 
+#include <limits>
+
+#include <QDir>
+#include <QFile>
 #include <QObject>
+#include <QScopeGuard>
 #include <QStringList>
+#include <QTemporaryDir>
 #include <QTest>
 #include <QVariantHash>
 
+#include "base/logger.h"
+#include "base/path.h"
+#include "base/profile.h"
+#include "base/settingsstorage.h"
 #include "base/rss/rss_article.h"
 #include "base/rss/rss_autodownloadrule.h"
+#include "base/rss/rss_session.h"
+#include "base/utils/fs.h"
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -45,6 +57,61 @@ public:
     TestRSSAutoDownloadRule() = default;
 
 private slots:
+    void testRefreshInterval_data() const
+    {
+        QTest::addColumn<int>("input");
+        QTest::addColumn<int>("expected");
+        QTest::newRow("negative") << -1 << 0;
+        QTest::newRow("minimum-int") << std::numeric_limits<int>::min() << 0;
+        QTest::newRow("zero") << 0 << 0;
+        QTest::newRow("positive") << 1 << 1;
+        QTest::newRow("default") << 30 << 30;
+    }
+
+    void testRefreshInterval() const
+    {
+        QFETCH(int, input);
+        QFETCH(int, expected);
+
+        QTemporaryDir profileDir {QDir::currentPath() + u"/rss-profile-XXXXXX"};
+        QVERIFY2(profileDir.isValid(), qPrintable(profileDir.errorString()));
+        Profile::initInstance(Path(profileDir.path()), {}, false);
+        const auto freeProfile = qScopeGuard([] { Profile::freeInstance(); });
+        Logger::initInstance();
+        const auto freeLogger = qScopeGuard([] { Logger::freeInstance(); });
+        SettingsStorage::initInstance();
+        const auto freeSettings = qScopeGuard([] { SettingsStorage::freeInstance(); });
+
+        // Start with an empty session, without loading or fetching real feeds.
+        const Path feedsPath = specialFolderLocation(SpecialFolder::Config) / Path(u"rss/feeds.json"_s);
+        QVERIFY(Utils::Fs::mkpath(feedsPath.parentPath()));
+        QFile feedsFile {feedsPath.data()};
+        QVERIFY(feedsFile.open(QIODevice::WriteOnly));
+        QCOMPARE(feedsFile.write("{}"), 2);
+        feedsFile.close();
+
+        {
+            RSS::Session session;
+            QCOMPARE(session.refreshInterval(), 30);
+            session.setRefreshInterval(input);
+            QCOMPARE(session.refreshInterval(), expected);
+            if (input != 30)
+            {
+                QVERIFY(session.m_refreshTimer.isActive());
+                QCOMPARE(session.m_refreshTimer.interval(), expected * 60000);
+            }
+            QCOMPARE(SettingsStorage::instance()->loadValue<int>(u"RSS/Session/RefreshInterval"_s, 30), expected);
+        }
+        QVERIFY(RSS::Session::instance() == nullptr);
+
+        // Reload an unnormalized stored value through the real settings backend.
+        SettingsStorage::instance()->storeValue(u"RSS/Session/RefreshInterval"_s, input);
+        SettingsStorage::freeInstance();
+        SettingsStorage::initInstance();
+        RSS::Session reloaded;
+        QCOMPARE(reloaded.refreshInterval(), expected);
+    }
+
     void testEqualityPreviouslyMatchedEpisodes() const
     {
         RSS::AutoDownloadRule rule {u"rule"_s};

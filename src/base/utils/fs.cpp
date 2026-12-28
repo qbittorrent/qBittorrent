@@ -340,6 +340,19 @@ bool Utils::Fs::isRegularFile(const Path &path)
     return std::filesystem::is_regular_file(status);
 }
 
+bool Utils::Fs::hasSymlinkInPath(const Path &path, const Path &root)
+{
+    // Check the path and its parents, excluding the configured root itself.
+    for (Path current = path; !current.isEmpty() && (current != root); current = current.parentPath())
+    {
+        const QFileInfo fileInfo {current.data()};
+        if (fileInfo.isSymLink() || fileInfo.isJunction())
+            return true;
+    }
+
+    return false;
+}
+
 bool Utils::Fs::isNetworkFileSystem(const Path &path)
 {
 #if defined Q_OS_HAIKU
