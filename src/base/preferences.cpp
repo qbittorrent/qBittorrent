@@ -398,6 +398,17 @@ void Preferences::setTorrentContentDragEnabled(const bool enabled)
     setValue(u"Preferences/General/TorrentContentDragEnabled"_s, enabled);
 }
 
+bool Preferences::showTorrentDetailsTabsOnTop() const
+{
+    return value(u"Preferences/General/TorrentDetailsTabsOnTop"_s, false);
+}
+
+void Preferences::setShowTorrentDetailsTabsOnTop(const bool enabled)
+{
+    if (enabled != showTorrentDetailsTabsOnTop())
+        setValue(u"Preferences/General/TorrentDetailsTabsOnTop"_s, enabled);
+}
+
 bool Preferences::isStatusbarDisplayed() const
 {
     return value(u"Preferences/General/StatusbarDisplayed"_s, true);
