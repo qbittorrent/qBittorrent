@@ -3654,6 +3654,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
 
         const setup = () => {
             watchedFoldersTable = new HtmlTable(document.getElementById("watched_folders_tab"));
+            setupAPIKeyButtons();
 
             const buildInfo = window.qBittorrent.Cache.buildInfo.get();
 
@@ -3709,7 +3710,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             document.getElementById("maxSeedingTimeCheckbox").addEventListener("change", (e) => { updateMaxRatioTimeEnabled(); });
             document.getElementById("maxInactiveSeedingTimeCheckbox").addEventListener("change", (e) => { updateMaxRatioTimeEnabled(); });
             document.getElementById("minSeedCountCheckbox").addEventListener("change", (e) => { updateMaxRatioTimeEnabled(); });
-            setupAPIKeyButtons();
 
             loadPreferences();
 
