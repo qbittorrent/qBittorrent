@@ -56,11 +56,12 @@ private slots:
     void callUpdateGeometry();
     void addTag();
     void removeTag();
+    void renameTag();
     void removeUnusedTags();
 
 private:
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
     void rowsInserted(const QModelIndex &parent, int start, int end) override;
-    Tag askTagName();
+    Tag askTagName(const QString &title, const Tag &initialTag);
 };
