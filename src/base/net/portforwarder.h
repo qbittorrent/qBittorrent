@@ -48,6 +48,9 @@ namespace Net
         virtual bool isEnabled() const = 0;
         virtual void setEnabled(bool enabled) = 0;
 
+        virtual QString NATPMPGateway() const = 0;
+        virtual void setNATPMPGateway(const QString &gateway) = 0;
+
         virtual void setPorts(const QString &profile, QSet<quint16> ports) = 0;
         virtual void removePorts(const QString &profile) = 0;
 
