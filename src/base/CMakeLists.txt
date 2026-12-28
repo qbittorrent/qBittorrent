@@ -26,7 +26,12 @@ add_library(qbt_base STATIC
     bittorrent/nativesessionextension.h
     bittorrent/nativetorrentextension.h
     bittorrent/peeraddress.h
+    bittorrent/peerblacklist.hpp
+    bittorrent/peerfilter.h
+    bittorrent/peerfilterplugin.h
+    bittorrent/peerfiltersessionplugin.hpp
     bittorrent/peerinfo.h
+    bittorrent/peershadowbanplugin.h
     bittorrent/portforwarderimpl.h
     bittorrent/resumedatastorage.h
     bittorrent/session.h
@@ -155,7 +160,10 @@ add_library(qbt_base STATIC
     bittorrent/nativesessionextension.cpp
     bittorrent/nativetorrentextension.cpp
     bittorrent/peeraddress.cpp
+    bittorrent/peerfilter.cpp
+    bittorrent/peerfilterplugin.cpp
     bittorrent/peerinfo.cpp
+    bittorrent/peershadowbanplugin.cpp
     bittorrent/portforwarderimpl.cpp
     bittorrent/resumedatastorage.cpp
     bittorrent/sessionimpl.cpp
