@@ -655,6 +655,12 @@ int SearchWidget::addTab(const QString &tabID, SearchJobWidget *searchJobWdget)
     Q_ASSERT(!m_tabWidgets.contains(tabID));
 
     connect(searchJobWdget, &SearchJobWidget::statusChanged, this, [this, searchJobWdget]() { tabStatusChanged(searchJobWdget); });
+    connect(searchJobWdget, &SearchJobWidget::statusTipChanged, this, [this, searchJobWdget]()
+    {
+        const int tabIndex = m_ui->tabWidget->indexOf(searchJobWdget);
+        if (tabIndex >= 0)
+            m_ui->tabWidget->setTabToolTip(tabIndex, searchJobWdget->statusTip());
+    });
     m_tabWidgets.insert(tabID, searchJobWdget);
     return m_ui->tabWidget->addTab(searchJobWdget, makeTabName(searchJobWdget));
 }

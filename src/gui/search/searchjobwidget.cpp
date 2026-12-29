@@ -38,7 +38,9 @@
 #include <QMessageBox>
 #include <QPalette>
 #include <QPersistentModelIndex>
+#include <QRegularExpression>
 #include <QStandardItemModel>
+#include <QStandardPaths>
 #include <QUrl>
 
 #include "base/logger.h"
@@ -46,6 +48,7 @@
 #include "base/search/searchdownloadhandler.h"
 #include "base/search/searchhandler.h"
 #include "base/search/searchpluginmanager.h"
+#include "base/utils/foreignapps.h"
 #include "base/utils/misc.h"
 #include "gui/interfaces/iguiapplication.h"
 #include "gui/lineedit.h"
@@ -82,6 +85,22 @@ namespace
         case SearchJobWidget::Status::NoResults:
             return SearchJobWidget::tr("Search returned no results");
         }
+        return {};
+    }
+
+    QString resolvePythonExecutable(const QString &errorMessage, const Utils::ForeignApps::PythonInfo &pyInfo)
+    {
+        static const QRegularExpression pythonExecutableRegex {u"using Python '(.+)'\\. Python's CA certificate bundle"_s};
+        if (const QRegularExpressionMatch match = pythonExecutableRegex.match(errorMessage); match.hasMatch())
+            return match.captured(1);
+
+        if (pyInfo.isValid())
+        {
+            const QString configuredPath = pyInfo.executablePath.toString();
+            const QString resolvedPath = QStandardPaths::findExecutable(configuredPath);
+            return resolvedPath.isEmpty() ? configuredPath : resolvedPath;
+        }
+
         return {};
     }
 }
@@ -395,14 +414,20 @@ void SearchJobWidget::copyField(const int column) const
         QApplication::clipboard()->setText(list.join(u'\n'));
 }
 
-void SearchJobWidget::setStatus(const Status value)
+void SearchJobWidget::setStatus(const Status value, const QString &customStatusTip)
 {
-    if (m_status == value)
+    const QString newStatusTip = customStatusTip.isEmpty() ? statusText(value) : customStatusTip;
+    const bool isStatusChanged = (m_status != value);
+    const bool isTipChanged = (statusTip() != newStatusTip);
+    if (!isStatusChanged && !isTipChanged)
         return;
 
     m_status = value;
-    setStatusTip(statusText(value));
-    emit statusChanged();
+    setStatusTip(newStatusTip);
+    if (isStatusChanged)
+        emit statusChanged();
+    else
+        emit statusTipChanged();
 }
 
 void SearchJobWidget::downloadTorrent(const QModelIndex &rowIndex, const AddTorrentOption option)
@@ -640,9 +665,46 @@ void SearchJobWidget::searchFinished(bool cancelled)
         setStatus(Status::Finished);
 }
 
-void SearchJobWidget::searchFailed([[maybe_unused]] const QString &errorMessage)
+void SearchJobWidget::searchFailed(const QString &errorMessage)
 {
-    setStatus(Status::Error);
+    if (!m_noSearchResults || !SearchHandler::isUntrustedSSLIssuerError(errorMessage))
+    {
+        setStatus(Status::Error);
+        return;
+    }
+
+    setStatus(Status::Error, tr("SSL certificate issuer not trusted — Python's CA certificate bundle may be missing/misconfigured, or a search site may have an incomplete certificate chain."));
+
+    // Avoid interrupting users on another tab and show the dialog at most once per session
+    static bool sslWarningShown = false;
+    if (sslWarningShown || !isVisible())
+        return;
+    sslWarningShown = true;
+
+    const Utils::ForeignApps::PythonInfo pyInfo = Utils::ForeignApps::pythonInfo();
+    const QString pythonPath = resolvePythonExecutable(errorMessage, pyInfo);
+    QString text = tr("SSL certificate issuer not trusted while running the search engine.");
+    if (!pythonPath.isEmpty())
+        text += u"\n\n" + tr("Python interpreter: %1").arg(pythonPath);
+    text += u'\n' + tr("Python's CA certificate bundle may be missing or misconfigured (SSL_CERT_FILE/SSL_CERT_DIR), or a search site may send an incomplete certificate chain or use a private CA.");
+#ifdef Q_OS_MACOS
+    if (pyInfo.version.isValid())
+    {
+        text += u'\n' + tr("If Python's certificate bundle is missing (common with python.org installers on macOS), run: '/Applications/Python %1.%2/Install Certificates.command'")
+            .arg(pyInfo.version.majorNumber()).arg(pyInfo.version.minorNumber());
+    }
+    else
+    {
+        text += u'\n' + tr("If Python's certificate bundle is missing (common with python.org installers on macOS), run \"Install Certificates.command\" in your Python Applications folder.");
+    }
+#endif
+
+    auto *warning = new QMessageBox(QMessageBox::Warning, tr("Search failed"), {}, QMessageBox::Ok, this);
+    warning->setAttribute(Qt::WA_DeleteOnClose);
+    warning->setTextFormat(Qt::PlainText);
+    warning->setText(text);
+    warning->setDetailedText(errorMessage);
+    warning->open();
 }
 
 void SearchJobWidget::appendSearchResults(const QList<SearchResult> &results)

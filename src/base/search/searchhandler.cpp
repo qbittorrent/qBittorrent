@@ -81,7 +81,13 @@ namespace
             return SearchHandler::tr("Process unknown error");
         }
         return {};
-    };
+    }
+}
+
+bool SearchHandler::isUntrustedSSLIssuerError(const QString &errorMessage)
+{
+    return errorMessage.contains(u"Certificate issuer not trusted:"_s)
+        || errorMessage.contains(u"unable to get local issuer certificate"_s);
 }
 
 SearchHandler::SearchHandler(const QString &pattern, const QString &category, const QStringList &usedPlugins, SearchPluginManager *manager)
@@ -168,11 +174,20 @@ void SearchHandler::processFinished(const int exitcode)
     }
 
     if (m_searchCancelled)
+    {
         emit searchFinished(true);
+    }
     else if ((m_searchProcess->exitStatus() == QProcess::NormalExit) && (exitcode == 0))
-        emit searchFinished(false);
+    {
+        if (m_results.isEmpty() && isUntrustedSSLIssuerError(errMsg))
+            emit searchFailed(errMsg);
+        else
+            emit searchFinished(false);
+    }
     else
+    {
         emit searchFailed(errMsg);
+    }
 }
 
 // search QProcess return output as soon as it gets new
