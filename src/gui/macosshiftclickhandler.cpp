@@ -28,6 +28,7 @@
 
 #include "macosshiftclickhandler.h"
 
+#include <QKeyEvent>
 #include <QMouseEvent>
 #include <QTreeView>
 
@@ -36,11 +37,31 @@ MacOSShiftClickHandler::MacOSShiftClickHandler(QTreeView *treeView)
     , m_treeView {treeView}
 {
     treeView->installEventFilter(this);
+    treeView->viewport()->installEventFilter(this);
 }
 
 bool MacOSShiftClickHandler::eventFilter(QObject *watched, QEvent *event)
 {
-    if ((watched == m_treeView) && (event->type() == QEvent::MouseButtonPress))
+    if ((watched == m_treeView) && (event->type() == QEvent::KeyPress))
+    {
+        const auto *keyEvent = static_cast<QKeyEvent *>(event);
+        switch (keyEvent->key())
+        {
+        case Qt::Key_Up:
+        case Qt::Key_Down:
+        case Qt::Key_Home:
+        case Qt::Key_End:
+        case Qt::Key_PageUp:
+        case Qt::Key_PageDown:
+            // Let Qt move the current row before starting a new mouse range.
+            if (!keyEvent->modifiers().testFlag(Qt::ShiftModifier))
+                m_lastClickedIndex = QModelIndex();
+            else if (!m_lastClickedIndex.isValid())
+                m_lastClickedIndex = m_treeView->currentIndex();
+            break;
+        }
+    }
+    else if ((event->type() == QEvent::MouseButtonPress) && (watched == m_treeView->viewport()))
     {
         const auto *mouseEvent = static_cast<QMouseEvent *>(event);
         if (mouseEvent->button() != Qt::LeftButton)
@@ -51,7 +72,13 @@ bool MacOSShiftClickHandler::eventFilter(QObject *watched, QEvent *event)
             return false;
 
         const Qt::KeyboardModifiers modifiers = mouseEvent->modifiers();
+        if (modifiers.testAnyFlags(Qt::AltModifier | Qt::MetaModifier))
+            return false;
+
         const bool shiftPressed = modifiers.testFlag(Qt::ShiftModifier);
+
+        if (shiftPressed && !m_lastClickedIndex.isValid())
+            m_lastClickedIndex = m_treeView->currentIndex();
 
         if (shiftPressed && m_lastClickedIndex.isValid())
         {
@@ -65,8 +92,7 @@ bool MacOSShiftClickHandler::eventFilter(QObject *watched, QEvent *event)
             return true;
         }
 
-        if (!modifiers.testFlags(Qt::AltModifier | Qt::MetaModifier))
-            m_lastClickedIndex = clickedIndex;
+        m_lastClickedIndex = clickedIndex;
     }
 
     return QObject::eventFilter(watched, event);
