@@ -52,7 +52,8 @@ window.qBittorrent.Cache = { preferences: { get: () => preferences } };
 window.qBittorrent.Client = { categoryMap: categoryMap };
 
 const dialogs = [
-    { file: "newcategory.html", idPrefix: "category" }
+    { file: "newcategory.html", idPrefix: "category" },
+    { file: "views/rssDownloader.html", idPrefix: "rule" }
 ];
 
 describe.each(dialogs)("Share limits in $file", ({ file, idPrefix }) => {

@@ -34,6 +34,7 @@ import "../../private/scripts/contextmenu.js";
 import "../../private/scripts/localpreferences.js";
 import "../../private/scripts/misc.js";
 import "../../private/scripts/dynamicTable.js";
+import "../../private/scripts/share-limits.js";
 
 // provided by MooTools, which isn't loaded here
 Array.prototype.contains ??= Array.prototype.includes;
@@ -145,4 +146,31 @@ test("Test saving a rule keeps what the dialog can't show", async () => {
     saveRule();
     expect(savedRules[1][1].affectedFeeds).toStrictEqual([]);
     expect(savedRules[1][1].torrentParams.category).toBe("");
+});
+
+test("Test share limits are saved to the rule that is being edited", async () => {
+    const shareLimits = {
+        ratio_limit: 0.004,
+        seeding_time_limit: -1,
+        inactive_seeding_time_limit: 10000000,
+        min_seed_count_limit: 0,
+        share_limits_mode: "MatchAll",
+        share_limit_action: "RemoveWithContent"
+    };
+    await openDialog({ A: createRule({}, shareLimits), B: createRule() });
+
+    clickRule("A");
+    saveRule();
+    expect(savedRules[0][1].torrentParams).toMatchObject(shareLimits);
+
+    clickRule("B");
+    saveRule();
+    expect(savedRules[1][1].torrentParams).toMatchObject({
+        ratio_limit: -2,
+        seeding_time_limit: -2,
+        inactive_seeding_time_limit: -2,
+        min_seed_count_limit: -2,
+        share_limits_mode: "Default",
+        share_limit_action: "Default"
+    });
 });

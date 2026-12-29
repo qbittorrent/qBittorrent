@@ -22,6 +22,7 @@
     #centerRssDownloaderColumn {
         width: 50%;
         float: left;
+        overflow: auto;
     }
 
     #rightRssDownloaderColumn {
@@ -40,6 +41,7 @@
 
     #rssDownloaderFeeds {
         height: calc(100% - 355px);
+        min-height: 150px;
         overflow: hidden;
     }
 
@@ -133,6 +135,32 @@
 
     #rulesFileButtons button {
         flex: 1;
+    }
+
+    #ruleShareLimits {
+        display: grid;
+        grid-template-columns: minmax(0, max-content) max-content minmax(5em, 1fr) max-content;
+        align-items: center;
+        gap: 6px 8px;
+        min-width: 0;
+        margin: 5px 0 0;
+        padding: 0 3px;
+        border: 0;
+    }
+
+    #ruleShareLimits legend {
+        margin: 0 auto 5px;
+        font-weight: bold;
+    }
+
+    #ruleShareLimits select,
+    #ruleShareLimits input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #ruleShareLimits .ruleShareLimitsWideSelect {
+        grid-column: 2 / -1;
     }
 
 </style>
@@ -295,6 +323,60 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                     </tr>
                 </tbody>
             </table>
+            <fieldset disabled id="ruleShareLimits">
+                <legend>QBT_TR_HTML(Torrent share limits)QBT_TR[CONTEXT=Category]</legend>
+                <label id="ruleRatioLimitLabel" for="ruleRatioLimitMode">QBT_TR_HTML(Ratio:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
+                <select id="ruleRatioLimitMode">
+                    <option value="default">QBT_TR_HTML(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="unlimited">QBT_TR_HTML(Unlimited)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="custom">QBT_TR_HTML(Set to)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                </select>
+                <input disabled type="number" id="ruleRatioLimit" step="0.01" min="0" aria-labelledby="ruleRatioLimitLabel">
+                <span></span>
+
+                <label id="ruleSeedingTimeLimitLabel" for="ruleSeedingTimeLimitMode">QBT_TR_HTML(Seeding time:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
+                <select id="ruleSeedingTimeLimitMode">
+                    <option value="default">QBT_TR_HTML(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="unlimited">QBT_TR_HTML(Unlimited)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="custom">QBT_TR_HTML(Set to)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                </select>
+                <input disabled type="number" id="ruleSeedingTimeLimit" step="1" min="0" max="2147483647" aria-labelledby="ruleSeedingTimeLimitLabel">
+                <span>QBT_TR_HTML(min)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</span>
+
+                <label id="ruleInactiveSeedingTimeLimitLabel" for="ruleInactiveSeedingTimeLimitMode">QBT_TR_HTML(Inactive seeding time:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
+                <select id="ruleInactiveSeedingTimeLimitMode">
+                    <option value="default">QBT_TR_HTML(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="unlimited">QBT_TR_HTML(Unlimited)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="custom">QBT_TR_HTML(Set to)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                </select>
+                <input disabled type="number" id="ruleInactiveSeedingTimeLimit" step="1" min="0" max="2147483647" aria-labelledby="ruleInactiveSeedingTimeLimitLabel">
+                <span>QBT_TR_HTML(min)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</span>
+
+                <label id="ruleMinSeedCountLimitLabel" for="ruleMinSeedCountLimitMode">QBT_TR_HTML(Seed count:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
+                <select id="ruleMinSeedCountLimitMode">
+                    <option value="default">QBT_TR_HTML(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="unlimited">QBT_TR_HTML(Unlimited)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="custom">QBT_TR_HTML(Set to)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                </select>
+                <input disabled type="number" id="ruleMinSeedCountLimit" step="1" min="0" max="2147483647" aria-labelledby="ruleMinSeedCountLimitLabel">
+                <span></span>
+
+                <label for="ruleShareLimitsMode">QBT_TR_HTML(Mode:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
+                <select id="ruleShareLimitsMode" class="ruleShareLimitsWideSelect">
+                    <option value="Default">QBT_TR_HTML(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="MatchAny">QBT_TR_HTML(Match any limit)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="MatchAll">QBT_TR_HTML(Match all the limits)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                </select>
+
+                <label for="ruleShareLimitAction">QBT_TR_HTML(Action when the limit is reached:)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</label>
+                <select id="ruleShareLimitAction" class="ruleShareLimitsWideSelect">
+                    <option value="Default">QBT_TR_HTML(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="Stop">QBT_TR_HTML(Stop torrent)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="Remove">QBT_TR_HTML(Remove torrent)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="RemoveWithContent">QBT_TR_HTML(Remove torrent and its content)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                    <option value="EnableSuperSeeding">QBT_TR_HTML(Enable super seeding for torrent)QBT_TR[CONTEXT=TorrentShareLimitsWidget]</option>
+                </select>
+            </fieldset>
         </fieldset>
         <fieldset class="settings" id="rssDownloaderFeeds">
             <legend>QBT_TR_HTML(Apply Rule to Feeds:)QBT_TR[CONTEXT=AutomatedRssDownloader]</legend>
@@ -374,6 +456,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
 
         let rulesList = {};
         let feedList = [];
+        let shareLimitsEditor;
 
         const exportRules = () => {
             const url = new URL("api/v2/rss/exportRules", window.location);
@@ -407,6 +490,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
 
         const setup = () => {
             const pref = window.parent.qBittorrent.Cache.preferences.get();
+            shareLimitsEditor = new window.qBittorrent.ShareLimits.ShareLimitsEditor("rule");
 
             if (!pref.rss_auto_downloading_enabled)
                 document.getElementById("rssDownloaderDisabled").classList.remove("invisible");
@@ -499,6 +583,9 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 });
             document.getElementById("savetoDifferentDir").addEventListener("click", (event) => {
                 document.getElementById("saveToText").disabled = !event.target.checked;
+            });
+            document.getElementById("assignCategoryCombobox").addEventListener("change", (event) => {
+                shareLimitsEditor.setInheritedCategory(event.target.value);
             });
             updateRulesList();
         };
@@ -638,6 +725,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         };
 
         const saveSettings = () => {
+            if (!shareLimitsEditor.isValid()) {
+                alert("QBT_TR_JS(Share limit values cannot be empty or invalid.)QBT_TR[CONTEXT=TorrentShareLimitsWidget]");
+                return;
+            }
+
             const rule = rssDownloaderRulesTable.getRow(rssDownloaderRulesTable.getSelectedRowId()).full_data.name;
 
             rulesList[rule].useRegex = document.getElementById("useRegEx").checked;
@@ -689,6 +781,15 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                     rulesList[rule].torrentParams.content_layout = "NoSubfolder";
                     break;
             }
+
+            const { torrentParams } = rulesList[rule];
+            const shareLimits = shareLimitsEditor.getLimits();
+            torrentParams.ratio_limit = shareLimits.ratioLimit;
+            torrentParams.seeding_time_limit = shareLimits.seedingTimeLimit;
+            torrentParams.inactive_seeding_time_limit = shareLimits.inactiveSeedingTimeLimit;
+            torrentParams.min_seed_count_limit = shareLimits.minSeedCountLimit;
+            torrentParams.share_limits_mode = shareLimits.shareLimitsMode;
+            torrentParams.share_limit_action = shareLimits.shareLimitAction;
 
             fetch("api/v2/rss/setRule", {
                     method: "POST",
@@ -758,6 +859,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 document.getElementById("ignoreDaysValue").disabled = true;
                 document.getElementById("addStoppedCombobox").disabled = true;
                 document.getElementById("contentLayoutCombobox").disabled = true;
+                document.getElementById("ruleShareLimits").disabled = true;
 
                 // reset all boxes
                 document.getElementById("useRegEx").checked = false;
@@ -773,6 +875,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 document.getElementById("lastMatchText").textContent = "QBT_TR_JS(Last Match: Unknown)QBT_TR[CONTEXT=AutomatedRssDownloader]";
                 document.getElementById("addStoppedCombobox").value = "default";
                 document.getElementById("contentLayoutCombobox").value = "Default";
+                shareLimitsEditor.setInheritedCategory("");
+                shareLimitsEditor.setLimits({});
                 rssDownloaderFeedSelectionTable.clear();
                 rssDownloaderArticlesTable.clear();
 
@@ -794,6 +898,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 document.getElementById("ignoreDaysValue").disabled = false;
                 document.getElementById("addStoppedCombobox").disabled = false;
                 document.getElementById("contentLayoutCombobox").disabled = false;
+                document.getElementById("ruleShareLimits").disabled = false;
 
                 // load rule settings
                 document.getElementById("useRegEx").checked = rulesList[ruleName].useRegex;
@@ -837,6 +942,17 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                     document.getElementById("contentLayoutCombobox").value = "Default";
                 else
                     document.getElementById("contentLayoutCombobox").value = rulesList[ruleName].torrentParams.content_layout;
+
+                const { torrentParams } = rulesList[ruleName];
+                shareLimitsEditor.setInheritedCategory(category);
+                shareLimitsEditor.setLimits({
+                    ratioLimit: torrentParams.ratio_limit,
+                    seedingTimeLimit: torrentParams.seeding_time_limit,
+                    inactiveSeedingTimeLimit: torrentParams.inactive_seeding_time_limit,
+                    minSeedCountLimit: torrentParams.min_seed_count_limit,
+                    shareLimitsMode: torrentParams.share_limits_mode,
+                    shareLimitAction: torrentParams.share_limit_action
+                });
 
                 setElementTitles();
 
