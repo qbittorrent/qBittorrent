@@ -108,15 +108,19 @@
 
                 const shareLimit = getSelectedRadioValue("shareLimit");
                 if (shareLimit === "adjust") {
+                    const params = { hashes: searchParams.get("hashes") };
+                    if (document.getElementById("setRatio").checked)
+                        params.ratioLimit = document.getElementById("ratio").value;
+                    if (document.getElementById("setTotalMinutes").checked)
+                        params.seedingTimeLimit = document.getElementById("totalMinutes").value;
+                    if (document.getElementById("setInactiveMinutes").checked)
+                        params.inactiveSeedingTimeLimit = document.getElementById("inactiveMinutes").value;
+                    if (document.getElementById("setMinSeedCount").checked)
+                        params.minSeedCountLimit = document.getElementById("minSeedCount").value;
+
                     fetch("api/v2/torrents/adjustShareLimits", {
                             method: "POST",
-                            body: new URLSearchParams({
-                                hashes: searchParams.get("hashes"),
-                                ratioLimit: document.getElementById("setRatio").checked ? document.getElementById("ratio").value : 0,
-                                seedingTimeLimit: document.getElementById("setTotalMinutes").checked ? document.getElementById("totalMinutes").value : 0,
-                                inactiveSeedingTimeLimit: document.getElementById("setInactiveMinutes").checked ? document.getElementById("inactiveMinutes").value : 0,
-                                minSeedCountLimit: document.getElementById("setMinSeedCount").checked ? document.getElementById("minSeedCount").value : 0,
-                            })
+                            body: new URLSearchParams(params)
                         })
                         .then((response) => {
                             if (!response.ok) {

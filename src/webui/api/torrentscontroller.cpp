@@ -203,6 +203,32 @@ namespace
         return std::nullopt;
     }
 
+    std::optional<int> getOptionalInt(const StringMap &params, const QString &name)
+    {
+        const std::optional<QString> optionalValue = Utils::Dict::get(params, name);
+        if (!optionalValue)
+            return std::nullopt;
+
+        const std::optional<int> value = parseInt(*optionalValue);
+        if (!value)
+            throw APIError(APIErrorType::BadParams, TorrentsController::tr("'%1' parameter has invalid value").arg(name));
+
+        return value;
+    }
+
+    std::optional<double> getOptionalDouble(const StringMap &params, const QString &name)
+    {
+        const std::optional<QString> optionalValue = Utils::Dict::get(params, name);
+        if (!optionalValue)
+            return std::nullopt;
+
+        const std::optional<double> value = parseDouble(*optionalValue);
+        if (!value || !std::isfinite(*value))
+            throw APIError(APIErrorType::BadParams, TorrentsController::tr("'%1' parameter has invalid value").arg(name));
+
+        return value;
+    }
+
     void applyShareLimitsParams(BitTorrent::ShareLimits &shareLimits, const StringMap &params)
     {
         const QString PARAM_RATIO_LIMIT = u"ratioLimit"_s;
@@ -1672,12 +1698,12 @@ void TorrentsController::setShareLimitsAction()
 
 void TorrentsController::adjustShareLimitsAction()
 {
-    requireParams({u"hashes"_s, u"ratioLimit"_s, u"seedingTimeLimit"_s, u"inactiveSeedingTimeLimit"_s, u"minSeedCountLimit"_s});
+    requireParams({u"hashes"_s});
 
-    const qreal ratioLimit = params()[u"ratioLimit"_s].toDouble();
-    const int seedingTimeLimit = params()[u"seedingTimeLimit"_s].toInt();
-    const int inactiveSeedingTimeLimit = params()[u"inactiveSeedingTimeLimit"_s].toInt();
-    const int minSeedCountLimit = params()[u"minSeedCountLimit"_s].toInt();
+    const qreal ratioLimit = getOptionalDouble(params(), u"ratioLimit"_s).value_or(0);
+    const int seedingTimeLimit = getOptionalInt(params(), u"seedingTimeLimit"_s).value_or(0);
+    const int inactiveSeedingTimeLimit = getOptionalInt(params(), u"inactiveSeedingTimeLimit"_s).value_or(0);
+    const int minSeedCountLimit = getOptionalInt(params(), u"minSeedCountLimit"_s).value_or(0);
 
     const QStringList hashes = params()[u"hashes"_s].split(u'|');
 

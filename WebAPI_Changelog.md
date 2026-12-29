@@ -38,8 +38,8 @@
   * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minSeedCountLimit` (int) parameter
   * `torrents/setShareLimits` endpoint requires `minSeedCountLimit` (int) parameter
 * [#25663](https://github.com/qbittorrent/qBittorrent/pull/25663)
-  * Add `torrents/adjustShareLimits` endpoint with `hashes` (string), `ratioLimit` (float), `seedingTimeLimit` (int), `inactiveSeedingTimeLimit` (int) and `minSeedCountLimit` (int) as parameters for adjusting the existing share limits of torrents by the given amounts (accepts `POST` requests only) \
-    Negative amounts decrease the limits. Limits that are set to default or unlimited are left unchanged.
+  * Add `torrents/adjustShareLimits` endpoint with `hashes` (string) and optional `ratioLimit` (float), `seedingTimeLimit` (int), `inactiveSeedingTimeLimit` (int) and `minSeedCountLimit` (int) as parameters for adjusting the existing share limits of torrents by the given amounts (accepts `POST` requests only) \
+    Negative amounts decrease the limits. Limits that are omitted, or set to default or unlimited, are left unchanged.
 
 ## 2.16.2
 
