@@ -28,6 +28,8 @@
 
 #include "addtorrentparamswidget.h"
 
+#include <variant>
+
 #include <QVariant>
 
 #include "base/bittorrent/session.h"
@@ -144,10 +146,10 @@ void AddTorrentParamsWidget::setAddTorrentParams(BitTorrent::AddTorrentParams ad
 BitTorrent::AddTorrentParams AddTorrentParamsWidget::addTorrentParams() const
 {
     BitTorrent::AddTorrentParams addTorrentParams = cleanParams(m_addTorrentParams);
-    addTorrentParams.shareLimits.ratioLimit = m_ui->torrentShareLimitsWidget->ratioLimit().value();
-    addTorrentParams.shareLimits.seedingTimeLimit = m_ui->torrentShareLimitsWidget->seedingTimeLimit().value();
-    addTorrentParams.shareLimits.inactiveSeedingTimeLimit = m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimit().value();
-    addTorrentParams.shareLimits.minSeedCountLimit = m_ui->torrentShareLimitsWidget->minSeedCountLimit().value();
+    addTorrentParams.shareLimits.ratioLimit = std::get<qreal>(m_ui->torrentShareLimitsWidget->ratioLimit().value());
+    addTorrentParams.shareLimits.seedingTimeLimit = std::get<int>(m_ui->torrentShareLimitsWidget->seedingTimeLimit().value());
+    addTorrentParams.shareLimits.inactiveSeedingTimeLimit = std::get<int>(m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimit().value());
+    addTorrentParams.shareLimits.minSeedCountLimit = std::get<int>(m_ui->torrentShareLimitsWidget->minSeedCountLimit().value());
     addTorrentParams.shareLimits.mode = m_ui->torrentShareLimitsWidget->shareLimitsMode().value();
     addTorrentParams.shareLimits.action = m_ui->torrentShareLimitsWidget->shareLimitAction().value();
 

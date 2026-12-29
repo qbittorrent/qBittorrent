@@ -38,6 +38,7 @@
 #include "base/bittorrent/sharelimits.h"
 #include "base/path.h"
 #include "base/settingvalue.h"
+#include "torrentsharelimitswidget.h"
 
 class QAbstractButton;
 
@@ -87,10 +88,10 @@ private:
         Path savePath;
         Path downloadPath;
         QString category;
-        std::optional<qreal> ratio;
-        std::optional<int> seedingTime;
-        std::optional<int> inactiveSeedingTime;
-        std::optional<int> minSeedCount;
+        std::optional<TorrentShareLimitsWidget::Limit<qreal>> ratio;
+        std::optional<TorrentShareLimitsWidget::Limit<int>> seedingTime;
+        std::optional<TorrentShareLimitsWidget::Limit<int>> inactiveSeedingTime;
+        std::optional<TorrentShareLimitsWidget::Limit<int>> minSeedCount;
         std::optional<BitTorrent::ShareLimitsMode> shareLimitsMode;
         std::optional<BitTorrent::ShareLimitAction> shareLimitAction;
         int upSpeedLimit;

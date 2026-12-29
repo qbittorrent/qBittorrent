@@ -32,6 +32,7 @@
 #include "torrentoptionsdialog.h"
 
 #include <algorithm>
+#include <variant>
 
 #include <QLineEdit>
 #include <QMessageBox>
@@ -54,6 +55,17 @@ namespace
         if (value > slider->maximum())
             slider->setMaximum(value);
         slider->setValue(value);
+    }
+
+    template <typename T>
+    T applyLimit(const T currentLimit, const TorrentShareLimitsWidget::Limit<T> &limit)
+    {
+        using Adjustment = TorrentShareLimitsWidget::Adjustment<T>;
+
+        if (std::holds_alternative<Adjustment>(limit))
+            return BitTorrent::adjustShareLimit(currentLimit, std::get<Adjustment>(limit).value);
+
+        return std::get<T>(limit);
     }
 }
 
@@ -465,44 +477,28 @@ void TorrentOptionsDialog::accept()
 
         BitTorrent::ShareLimits shareLimits = torrent->shareLimits();
 
-        if (const std::optional<qreal> ratioLimitAdjustment = m_ui->torrentShareLimitsWidget->ratioLimitAdjustment())
-        {
-            shareLimits.ratioLimit = BitTorrent::adjustShareLimit(shareLimits.ratioLimit, ratioLimitAdjustment.value());
-        }
-        else if (const std::optional<qreal> ratioLimit = m_ui->torrentShareLimitsWidget->ratioLimit();
+        if (const std::optional<TorrentShareLimitsWidget::Limit<qreal>> ratioLimit = m_ui->torrentShareLimitsWidget->ratioLimit();
                 m_initialValues.ratio != ratioLimit)
         {
-            shareLimits.ratioLimit = ratioLimit.value();
+            shareLimits.ratioLimit = applyLimit(shareLimits.ratioLimit, ratioLimit.value());
         }
 
-        if (const std::optional<int> seedingTimeLimitAdjustment = m_ui->torrentShareLimitsWidget->seedingTimeLimitAdjustment())
-        {
-            shareLimits.seedingTimeLimit = BitTorrent::adjustShareLimit(shareLimits.seedingTimeLimit, seedingTimeLimitAdjustment.value());
-        }
-        else if (const std::optional<int> seedingTimeLimit = m_ui->torrentShareLimitsWidget->seedingTimeLimit();
+        if (const std::optional<TorrentShareLimitsWidget::Limit<int>> seedingTimeLimit = m_ui->torrentShareLimitsWidget->seedingTimeLimit();
                 m_initialValues.seedingTime != seedingTimeLimit)
         {
-            shareLimits.seedingTimeLimit = seedingTimeLimit.value();
+            shareLimits.seedingTimeLimit = applyLimit(shareLimits.seedingTimeLimit, seedingTimeLimit.value());
         }
 
-        if (const std::optional<int> inactiveSeedingTimeLimitAdjustment = m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimitAdjustment())
-        {
-            shareLimits.inactiveSeedingTimeLimit = BitTorrent::adjustShareLimit(shareLimits.inactiveSeedingTimeLimit, inactiveSeedingTimeLimitAdjustment.value());
-        }
-        else if (const std::optional<int> inactiveSeedingTimeLimit = m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimit();
+        if (const std::optional<TorrentShareLimitsWidget::Limit<int>> inactiveSeedingTimeLimit = m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimit();
                 m_initialValues.inactiveSeedingTime != inactiveSeedingTimeLimit)
         {
-            shareLimits.inactiveSeedingTimeLimit = inactiveSeedingTimeLimit.value();
+            shareLimits.inactiveSeedingTimeLimit = applyLimit(shareLimits.inactiveSeedingTimeLimit, inactiveSeedingTimeLimit.value());
         }
 
-        if (const std::optional<int> minSeedCountLimitAdjustment = m_ui->torrentShareLimitsWidget->minSeedCountLimitAdjustment())
-        {
-            shareLimits.minSeedCountLimit = BitTorrent::adjustShareLimit(shareLimits.minSeedCountLimit, minSeedCountLimitAdjustment.value());
-        }
-        else if (const std::optional<int> minSeedCountLimit = m_ui->torrentShareLimitsWidget->minSeedCountLimit();
+        if (const std::optional<TorrentShareLimitsWidget::Limit<int>> minSeedCountLimit = m_ui->torrentShareLimitsWidget->minSeedCountLimit();
                 m_initialValues.minSeedCount != minSeedCountLimit)
         {
-            shareLimits.minSeedCountLimit = minSeedCountLimit.value();
+            shareLimits.minSeedCountLimit = applyLimit(shareLimits.minSeedCountLimit, minSeedCountLimit.value());
         }
 
         if (const std::optional<BitTorrent::ShareLimitsMode> shareLimitsMode = m_ui->torrentShareLimitsWidget->shareLimitsMode();

@@ -367,7 +367,7 @@ void TorrentShareLimitsWidget::enableAdjustment()
     m_ui->comboBoxMinSeedCountMode->addItem(tr("Adjust by"));
 }
 
-std::optional<qreal> TorrentShareLimitsWidget::ratioLimit() const
+std::optional<TorrentShareLimitsWidget::Limit<qreal>> TorrentShareLimitsWidget::ratioLimit() const
 {
     switch (m_ui->comboBoxRatioMode->currentIndex())
     {
@@ -377,12 +377,14 @@ std::optional<qreal> TorrentShareLimitsWidget::ratioLimit() const
         return BitTorrent::NO_RATIO_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxRatioValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<qreal> {m_ui->spinBoxRatioValue->value()};
     default:
         return std::nullopt;
     }
 }
 
-std::optional<int> TorrentShareLimitsWidget::seedingTimeLimit() const
+std::optional<TorrentShareLimitsWidget::Limit<int>> TorrentShareLimitsWidget::seedingTimeLimit() const
 {
     switch (m_ui->comboBoxSeedingTimeMode->currentIndex())
     {
@@ -392,12 +394,14 @@ std::optional<int> TorrentShareLimitsWidget::seedingTimeLimit() const
         return BitTorrent::NO_SEEDING_TIME_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxSeedingTimeValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<int> {m_ui->spinBoxSeedingTimeValue->value()};
     default:
         return std::nullopt;
     }
 }
 
-std::optional<int> TorrentShareLimitsWidget::inactiveSeedingTimeLimit() const
+std::optional<TorrentShareLimitsWidget::Limit<int>> TorrentShareLimitsWidget::inactiveSeedingTimeLimit() const
 {
     switch (m_ui->comboBoxInactiveSeedingTimeMode->currentIndex())
     {
@@ -407,12 +411,14 @@ std::optional<int> TorrentShareLimitsWidget::inactiveSeedingTimeLimit() const
         return BitTorrent::NO_SEEDING_TIME_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxInactiveSeedingTimeValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<int> {m_ui->spinBoxInactiveSeedingTimeValue->value()};
     default:
         return std::nullopt;
     }
 }
 
-std::optional<int> TorrentShareLimitsWidget::minSeedCountLimit() const
+std::optional<TorrentShareLimitsWidget::Limit<int>> TorrentShareLimitsWidget::minSeedCountLimit() const
 {
     switch (m_ui->comboBoxMinSeedCountMode->currentIndex())
     {
@@ -422,41 +428,11 @@ std::optional<int> TorrentShareLimitsWidget::minSeedCountLimit() const
         return BitTorrent::NO_MIN_SEED_COUNT_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxMinSeedCountValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<int> {m_ui->spinBoxMinSeedCountValue->value()};
     default:
         return std::nullopt;
     }
-}
-
-std::optional<qreal> TorrentShareLimitsWidget::ratioLimitAdjustment() const
-{
-    if (m_ui->comboBoxRatioMode->currentIndex() != AdjustedComboModeIndex)
-        return std::nullopt;
-
-    return m_ui->spinBoxRatioValue->value();
-}
-
-std::optional<int> TorrentShareLimitsWidget::seedingTimeLimitAdjustment() const
-{
-    if (m_ui->comboBoxSeedingTimeMode->currentIndex() != AdjustedComboModeIndex)
-        return std::nullopt;
-
-    return m_ui->spinBoxSeedingTimeValue->value();
-}
-
-std::optional<int> TorrentShareLimitsWidget::inactiveSeedingTimeLimitAdjustment() const
-{
-    if (m_ui->comboBoxInactiveSeedingTimeMode->currentIndex() != AdjustedComboModeIndex)
-        return std::nullopt;
-
-    return m_ui->spinBoxInactiveSeedingTimeValue->value();
-}
-
-std::optional<int> TorrentShareLimitsWidget::minSeedCountLimitAdjustment() const
-{
-    if (m_ui->comboBoxMinSeedCountMode->currentIndex() != AdjustedComboModeIndex)
-        return std::nullopt;
-
-    return m_ui->spinBoxMinSeedCountValue->value();
 }
 
 std::optional<BitTorrent::ShareLimitsMode> TorrentShareLimitsWidget::shareLimitsMode() const
