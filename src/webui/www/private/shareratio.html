@@ -12,6 +12,7 @@
 
         const UseGlobalLimit = -2;
         const NoLimit = -1;
+        const rememberedShareLimit = {};
         let limitReachedActionsEl;
         let shareLimitsModeEl;
 
@@ -84,6 +85,10 @@
                 shareLimitsModeEl.value = values.shareLimitsMode;
             }
 
+            document.getElementById("default").addEventListener("change", (e) => { shareLimitChanged(); });
+            document.getElementById("shareLimitNone").addEventListener("change", (e) => { shareLimitChanged(); });
+            document.getElementById("shareLimitCustom").addEventListener("change", (e) => { shareLimitChanged(); });
+            document.getElementById("shareLimitAdjust").addEventListener("change", (e) => { shareLimitChanged(); });
             document.getElementById("setRatio").addEventListener("change", (e) => { enableInputBoxes(); });
             document.getElementById("setTotalMinutes").addEventListener("change", (e) => { enableInputBoxes(); });
             document.getElementById("setInactiveMinutes").addEventListener("change", (e) => { enableInputBoxes(); });
@@ -99,7 +104,35 @@
                 if (!isFormValid())
                     return;
 
+                document.getElementById("save").disabled = true;
+
                 const shareLimit = getSelectedRadioValue("shareLimit");
+                if (shareLimit === "adjust") {
+                    const params = { hashes: searchParams.get("hashes") };
+                    if (document.getElementById("setRatio").checked)
+                        params.ratioLimit = document.getElementById("ratio").value;
+                    if (document.getElementById("setTotalMinutes").checked)
+                        params.seedingTimeLimit = document.getElementById("totalMinutes").value;
+                    if (document.getElementById("setInactiveMinutes").checked)
+                        params.inactiveSeedingTimeLimit = document.getElementById("inactiveMinutes").value;
+                    if (document.getElementById("setMinSeedCount").checked)
+                        params.minSeedCountLimit = document.getElementById("minSeedCount").value;
+
+                    fetch("api/v2/torrents/adjustShareLimits", {
+                            method: "POST",
+                            body: new URLSearchParams(params)
+                        })
+                        .then((response) => {
+                            if (!response.ok) {
+                                document.getElementById("save").disabled = false;
+                                return;
+                            }
+
+                            window.parent.qBittorrent.Client.closeFrameWindow(window);
+                        });
+                    return;
+                }
+
                 let ratioLimitValue = 0; // eslint-disable-line no-useless-assignment -- ESLint trips over `else return;` case but we want to keep the variable initialized
                 let seedingTimeLimitValue = 0; // eslint-disable-line no-useless-assignment
                 let inactiveSeedingTimeLimitValue = 0; // eslint-disable-line no-useless-assignment
@@ -144,8 +177,10 @@
                         })
                     })
                     .then((response) => {
-                        if (!response.ok)
+                        if (!response.ok) {
+                            document.getElementById("save").disabled = false;
                             return;
+                        }
 
                         window.parent.qBittorrent.Client.closeFrameWindow(window);
                     });
@@ -172,16 +207,36 @@
 
         const shareLimitChanged = () => {
             const customShareLimit = getSelectedRadioValue("shareLimit") === "custom";
-            document.getElementById("setRatio").disabled = !customShareLimit;
-            document.getElementById("setTotalMinutes").disabled = !customShareLimit;
-            document.getElementById("setInactiveMinutes").disabled = !customShareLimit;
-            document.getElementById("setMinSeedCount").disabled = !customShareLimit;
+            const adjustShareLimit = getSelectedRadioValue("shareLimit") === "adjust";
+            const enableLimits = customShareLimit || adjustShareLimit;
+            document.getElementById("setRatio").disabled = !enableLimits;
+            document.getElementById("setTotalMinutes").disabled = !enableLimits;
+            document.getElementById("setInactiveMinutes").disabled = !enableLimits;
+            document.getElementById("setMinSeedCount").disabled = !enableLimits;
             limitReachedActionsEl.disabled = !customShareLimit;
             shareLimitsModeEl.disabled = !customShareLimit;
 
+            updateLimitInput("ratio", adjustShareLimit);
+            updateLimitInput("totalMinutes", adjustShareLimit);
+            updateLimitInput("inactiveMinutes", adjustShareLimit);
+            updateLimitInput("minSeedCount", adjustShareLimit);
             enableInputBoxes();
 
             document.getElementById("save").disabled = !isFormValid();
+        };
+
+        const updateLimitInput = (valueID, isAdjust) => {
+            const valueElem = document.getElementById(valueID);
+            if (isAdjust) {
+                rememberedShareLimit[valueID] = valueElem.value;
+                valueElem.value = 0;
+                valueElem.removeAttribute("min");
+            }
+            else if (rememberedShareLimit[valueID] !== undefined) {
+                valueElem.value = rememberedShareLimit[valueID];
+                valueElem.min = 0;
+                rememberedShareLimit[valueID] = undefined;
+            }
         };
 
         const enableInputBoxes = () => {
@@ -194,7 +249,8 @@
         };
 
         const isFormValid = () => {
-            return !((getSelectedRadioValue("shareLimit") === "custom") && !document.getElementById("setRatio").checked
+            const shareLimit = getSelectedRadioValue("shareLimit");
+            return !(((shareLimit === "custom") || (shareLimit === "adjust")) && !document.getElementById("setRatio").checked
                 && !document.getElementById("setTotalMinutes").checked && !document.getElementById("setInactiveMinutes").checked && !document.getElementById("setMinSeedCount").checked);
         };
     </script>
@@ -202,9 +258,10 @@
 
 <body>
     <div style="padding: 10px 10px 0px 10px;">
-        <input type="radio" name="shareLimit" id="default" value="default" onchange="shareLimitChanged()" checked style="margin-bottom: 5px;"><label for="default">QBT_TR_HTML(Use global share limit)QBT_TR[CONTEXT=UpDownRatioDialog]</label><br>
-        <input type="radio" name="shareLimit" id="shareLimitNone" value="none" onchange="shareLimitChanged()" style="margin-bottom: 5px;"><label for="shareLimitNone">QBT_TR_HTML(Set no share limit)QBT_TR[CONTEXT=UpDownRatioDialog]</label><br>
-        <input type="radio" name="shareLimit" id="shareLimitCustom" value="custom" onchange="shareLimitChanged()" style="margin-bottom: 5px;"><label for="shareLimitCustom">QBT_TR_HTML(Set share limit to)QBT_TR[CONTEXT=UpDownRatioDialog]</label><br>
+        <input type="radio" name="shareLimit" id="default" value="default" checked style="margin-bottom: 5px;"><label for="default">QBT_TR_HTML(Use global share limit)QBT_TR[CONTEXT=UpDownRatioDialog]</label><br>
+        <input type="radio" name="shareLimit" id="shareLimitNone" value="none" style="margin-bottom: 5px;"><label for="shareLimitNone">QBT_TR_HTML(Set no share limit)QBT_TR[CONTEXT=UpDownRatioDialog]</label><br>
+        <input type="radio" name="shareLimit" id="shareLimitCustom" value="custom" style="margin-bottom: 5px;"><label for="shareLimitCustom">QBT_TR_HTML(Set share limit to)QBT_TR[CONTEXT=UpDownRatioDialog]</label><br>
+        <input type="radio" name="shareLimit" id="shareLimitAdjust" value="adjust" style="margin-bottom: 5px;"><label for="shareLimitAdjust">QBT_TR_HTML(Adjust share limit by)QBT_TR[CONTEXT=UpDownRatioDialog]</label><br>
 
         <div style="margin-left: 40px; margin-bottom: 5px;">
             <input type="checkbox" id="setRatio" class="shareLimitInput">

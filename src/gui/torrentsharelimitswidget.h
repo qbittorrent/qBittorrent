@@ -29,6 +29,7 @@
 #pragma once
 
 #include <optional>
+#include <variant>
 
 #include <QWidget>
 
@@ -51,6 +52,20 @@ public:
         Category
     };
 
+    template <typename T>
+    struct Adjustment
+    {
+        T value {};
+
+        friend bool operator==(const Adjustment &lhs, const Adjustment &rhs) = default;
+    };
+
+    // Limit is represented by one of the following:
+    // - T: value to set the limit to
+    // - Adjustment<T>: amount to adjust the existing limit by
+    template <typename T>
+    using Limit = std::variant<T, Adjustment<T>>;
+
     explicit TorrentShareLimitsWidget(QWidget *parent = nullptr);
     ~TorrentShareLimitsWidget() override;
 
@@ -62,11 +77,12 @@ public:
     void setShareLimitAction(BitTorrent::ShareLimitAction action);
 
     void setDefaults(UsedDefaults usedDefaults, const BitTorrent::ShareLimits &shareLimits);
+    void enableAdjustment();
 
-    std::optional<qreal> ratioLimit() const;
-    std::optional<int> seedingTimeLimit() const;
-    std::optional<int> inactiveSeedingTimeLimit() const;
-    std::optional<int> minSeedCountLimit() const;
+    std::optional<Limit<qreal>> ratioLimit() const;
+    std::optional<Limit<int>> seedingTimeLimit() const;
+    std::optional<Limit<int>> inactiveSeedingTimeLimit() const;
+    std::optional<Limit<int>> minSeedCountLimit() const;
     std::optional<BitTorrent::ShareLimitsMode> shareLimitsMode() const;
     std::optional<BitTorrent::ShareLimitAction> shareLimitAction() const;
 

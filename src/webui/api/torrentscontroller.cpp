@@ -203,6 +203,32 @@ namespace
         return std::nullopt;
     }
 
+    std::optional<int> getOptionalInt(const StringMap &params, const QString &name)
+    {
+        const std::optional<QString> optionalValue = Utils::Dict::get(params, name);
+        if (!optionalValue)
+            return std::nullopt;
+
+        const std::optional<int> value = parseInt(*optionalValue);
+        if (!value)
+            throw APIError(APIErrorType::BadParams, TorrentsController::tr("'%1' parameter has invalid value").arg(name));
+
+        return value;
+    }
+
+    std::optional<double> getOptionalDouble(const StringMap &params, const QString &name)
+    {
+        const std::optional<QString> optionalValue = Utils::Dict::get(params, name);
+        if (!optionalValue)
+            return std::nullopt;
+
+        const std::optional<double> value = parseDouble(*optionalValue);
+        if (!value || !std::isfinite(*value))
+            throw APIError(APIErrorType::BadParams, TorrentsController::tr("'%1' parameter has invalid value").arg(name));
+
+        return value;
+    }
+
     void applyShareLimitsParams(BitTorrent::ShareLimits &shareLimits, const StringMap &params)
     {
         const QString PARAM_RATIO_LIMIT = u"ratioLimit"_s;
@@ -1668,6 +1694,28 @@ void TorrentsController::setShareLimitsAction()
     });
 
     setResult(QString());
+}
+
+void TorrentsController::adjustShareLimitsAction()
+{
+    requireParams({u"hashes"_s});
+
+    const qreal ratioLimit = getOptionalDouble(params(), u"ratioLimit"_s).value_or(0);
+    const int seedingTimeLimit = getOptionalInt(params(), u"seedingTimeLimit"_s).value_or(0);
+    const int inactiveSeedingTimeLimit = getOptionalInt(params(), u"inactiveSeedingTimeLimit"_s).value_or(0);
+    const int minSeedCountLimit = getOptionalInt(params(), u"minSeedCountLimit"_s).value_or(0);
+
+    const QStringList hashes = params()[u"hashes"_s].split(u'|');
+
+    applyToTorrents(hashes, [ratioLimit, seedingTimeLimit, inactiveSeedingTimeLimit, minSeedCountLimit](BitTorrent::Torrent *const torrent)
+    {
+        BitTorrent::ShareLimits shareLimits = torrent->shareLimits();
+        shareLimits.ratioLimit = BitTorrent::adjustShareLimit(shareLimits.ratioLimit, ratioLimit);
+        shareLimits.seedingTimeLimit = BitTorrent::adjustShareLimit(shareLimits.seedingTimeLimit, seedingTimeLimit);
+        shareLimits.inactiveSeedingTimeLimit = BitTorrent::adjustShareLimit(shareLimits.inactiveSeedingTimeLimit, inactiveSeedingTimeLimit);
+        shareLimits.minSeedCountLimit = BitTorrent::adjustShareLimit(shareLimits.minSeedCountLimit, minSeedCountLimit);
+        torrent->setShareLimits(shareLimits);
+    });
 }
 
 void TorrentsController::toggleSequentialDownloadAction()

@@ -39,7 +39,8 @@ namespace
         UninitializedComboModeIndex = -1,
         DefaultComboModeIndex,
         UnlimitedComboModeIndex,
-        AssignedComboModeIndex
+        AssignedComboModeIndex,
+        AdjustedComboModeIndex
     };
 
     enum ShareLimitActionIndex
@@ -358,7 +359,15 @@ void TorrentShareLimitsWidget::setDefaults(UsedDefaults usedDefaults, const BitT
     resetDefaultItemsText();
 }
 
-std::optional<qreal> TorrentShareLimitsWidget::ratioLimit() const
+void TorrentShareLimitsWidget::enableAdjustment()
+{
+    m_ui->comboBoxRatioMode->addItem(tr("Adjust by"));
+    m_ui->comboBoxSeedingTimeMode->addItem(tr("Adjust by"));
+    m_ui->comboBoxInactiveSeedingTimeMode->addItem(tr("Adjust by"));
+    m_ui->comboBoxMinSeedCountMode->addItem(tr("Adjust by"));
+}
+
+std::optional<TorrentShareLimitsWidget::Limit<qreal>> TorrentShareLimitsWidget::ratioLimit() const
 {
     switch (m_ui->comboBoxRatioMode->currentIndex())
     {
@@ -368,12 +377,14 @@ std::optional<qreal> TorrentShareLimitsWidget::ratioLimit() const
         return BitTorrent::NO_RATIO_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxRatioValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<qreal> {m_ui->spinBoxRatioValue->value()};
     default:
         return std::nullopt;
     }
 }
 
-std::optional<int> TorrentShareLimitsWidget::seedingTimeLimit() const
+std::optional<TorrentShareLimitsWidget::Limit<int>> TorrentShareLimitsWidget::seedingTimeLimit() const
 {
     switch (m_ui->comboBoxSeedingTimeMode->currentIndex())
     {
@@ -383,12 +394,14 @@ std::optional<int> TorrentShareLimitsWidget::seedingTimeLimit() const
         return BitTorrent::NO_SEEDING_TIME_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxSeedingTimeValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<int> {m_ui->spinBoxSeedingTimeValue->value()};
     default:
         return std::nullopt;
     }
 }
 
-std::optional<int> TorrentShareLimitsWidget::inactiveSeedingTimeLimit() const
+std::optional<TorrentShareLimitsWidget::Limit<int>> TorrentShareLimitsWidget::inactiveSeedingTimeLimit() const
 {
     switch (m_ui->comboBoxInactiveSeedingTimeMode->currentIndex())
     {
@@ -398,12 +411,14 @@ std::optional<int> TorrentShareLimitsWidget::inactiveSeedingTimeLimit() const
         return BitTorrent::NO_SEEDING_TIME_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxInactiveSeedingTimeValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<int> {m_ui->spinBoxInactiveSeedingTimeValue->value()};
     default:
         return std::nullopt;
     }
 }
 
-std::optional<int> TorrentShareLimitsWidget::minSeedCountLimit() const
+std::optional<TorrentShareLimitsWidget::Limit<int>> TorrentShareLimitsWidget::minSeedCountLimit() const
 {
     switch (m_ui->comboBoxMinSeedCountMode->currentIndex())
     {
@@ -413,6 +428,8 @@ std::optional<int> TorrentShareLimitsWidget::minSeedCountLimit() const
         return BitTorrent::NO_MIN_SEED_COUNT_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxMinSeedCountValue->value();
+    case AdjustedComboModeIndex:
+        return Adjustment<int> {m_ui->spinBoxMinSeedCountValue->value()};
     default:
         return std::nullopt;
     }
@@ -454,14 +471,20 @@ std::optional<BitTorrent::ShareLimitAction> TorrentShareLimitsWidget::shareLimit
 
 void TorrentShareLimitsWidget::onRatioLimitModeChanged(const int currentIndex, const int previousIndex)
 {
-    m_ui->spinBoxRatioValue->setEnabled(currentIndex == AssignedComboModeIndex);
+    m_ui->spinBoxRatioValue->setEnabled((currentIndex == AssignedComboModeIndex) || (currentIndex == AdjustedComboModeIndex));
 
     if (previousIndex == AssignedComboModeIndex)
         m_ratioLimit = m_ui->spinBoxRatioValue->value();
 
+    m_ui->spinBoxRatioValue->setMinimum((currentIndex == AdjustedComboModeIndex) ? -m_ui->spinBoxRatioValue->maximum() : 0);
+
     if (currentIndex == AssignedComboModeIndex)
     {
         m_ui->spinBoxRatioValue->setValue(m_ratioLimit);
+    }
+    else if (currentIndex == AdjustedComboModeIndex)
+    {
+        m_ui->spinBoxRatioValue->setValue(0);
     }
     else if ((currentIndex == DefaultComboModeIndex) && (m_defaultRatioLimit >= 0))
     {
@@ -475,14 +498,21 @@ void TorrentShareLimitsWidget::onRatioLimitModeChanged(const int currentIndex, c
 
 void TorrentShareLimitsWidget::onSeedingTimeLimitModeChanged(const int currentIndex, const int previousIndex)
 {
-    m_ui->spinBoxSeedingTimeValue->setEnabled(currentIndex == AssignedComboModeIndex);
+    m_ui->spinBoxSeedingTimeValue->setEnabled((currentIndex == AssignedComboModeIndex) || (currentIndex == AdjustedComboModeIndex));
 
     if (previousIndex == AssignedComboModeIndex)
         m_seedingTimeLimit = m_ui->spinBoxSeedingTimeValue->value();
 
+    m_ui->spinBoxSeedingTimeValue->setMinimum((currentIndex == AdjustedComboModeIndex) ? -m_ui->spinBoxSeedingTimeValue->maximum() : 0);
+
     if (currentIndex == AssignedComboModeIndex)
     {
         m_ui->spinBoxSeedingTimeValue->setValue(m_seedingTimeLimit);
+        m_ui->spinBoxSeedingTimeValue->setSuffix(tr(" min"));
+    }
+    else if (currentIndex == AdjustedComboModeIndex)
+    {
+        m_ui->spinBoxSeedingTimeValue->setValue(0);
         m_ui->spinBoxSeedingTimeValue->setSuffix(tr(" min"));
     }
     else if ((currentIndex == DefaultComboModeIndex) && (m_defaultSeedingTimeLimit >= 0))
@@ -499,14 +529,21 @@ void TorrentShareLimitsWidget::onSeedingTimeLimitModeChanged(const int currentIn
 
 void TorrentShareLimitsWidget::onInactiveSeedingTimeLimitModeChanged(const int currentIndex, const int previousIndex)
 {
-    m_ui->spinBoxInactiveSeedingTimeValue->setEnabled(currentIndex == AssignedComboModeIndex);
+    m_ui->spinBoxInactiveSeedingTimeValue->setEnabled((currentIndex == AssignedComboModeIndex) || (currentIndex == AdjustedComboModeIndex));
 
     if (previousIndex == AssignedComboModeIndex)
         m_inactiveSeedingTimeLimit = m_ui->spinBoxInactiveSeedingTimeValue->value();
 
+    m_ui->spinBoxInactiveSeedingTimeValue->setMinimum((currentIndex == AdjustedComboModeIndex) ? -m_ui->spinBoxInactiveSeedingTimeValue->maximum() : 0);
+
     if (currentIndex == AssignedComboModeIndex)
     {
         m_ui->spinBoxInactiveSeedingTimeValue->setValue(m_inactiveSeedingTimeLimit);
+        m_ui->spinBoxInactiveSeedingTimeValue->setSuffix(tr(" min"));
+    }
+    else if (currentIndex == AdjustedComboModeIndex)
+    {
+        m_ui->spinBoxInactiveSeedingTimeValue->setValue(0);
         m_ui->spinBoxInactiveSeedingTimeValue->setSuffix(tr(" min"));
     }
     else if ((currentIndex == DefaultComboModeIndex) && (m_defaultInactiveSeedingTimeLimit >= 0))
@@ -523,14 +560,20 @@ void TorrentShareLimitsWidget::onInactiveSeedingTimeLimitModeChanged(const int c
 
 void TorrentShareLimitsWidget::onMinSeedCountLimitModeChanged(const int currentIndex, const int previousIndex)
 {
-    m_ui->spinBoxMinSeedCountValue->setEnabled(currentIndex == AssignedComboModeIndex);
+    m_ui->spinBoxMinSeedCountValue->setEnabled((currentIndex == AssignedComboModeIndex) || (currentIndex == AdjustedComboModeIndex));
 
     if (previousIndex == AssignedComboModeIndex)
         m_minSeedCountLimit = m_ui->spinBoxMinSeedCountValue->value();
 
+    m_ui->spinBoxMinSeedCountValue->setMinimum((currentIndex == AdjustedComboModeIndex) ? -m_ui->spinBoxMinSeedCountValue->maximum() : 0);
+
     if (currentIndex == AssignedComboModeIndex)
     {
         m_ui->spinBoxMinSeedCountValue->setValue(m_minSeedCountLimit);
+    }
+    else if (currentIndex == AdjustedComboModeIndex)
+    {
+        m_ui->spinBoxMinSeedCountValue->setValue(0);
     }
     else if ((currentIndex == DefaultComboModeIndex) && (m_defaultMinSeedCountLimit >= 0))
     {

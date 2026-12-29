@@ -28,6 +28,8 @@
 
 #include "torrentcategorydialog.h"
 
+#include <variant>
+
 #include <QMessageBox>
 #include <QPushButton>
 
@@ -157,10 +159,10 @@ BitTorrent::CategoryOptions TorrentCategoryDialog::categoryOptions() const
         categoryOptions.downloadPath = {false, {}};
 
     categoryOptions.shareLimits = {
-        .ratioLimit = m_ui->torrentShareLimitsWidget->ratioLimit().value_or(BitTorrent::DEFAULT_RATIO_LIMIT),
-        .seedingTimeLimit = m_ui->torrentShareLimitsWidget->seedingTimeLimit().value_or(BitTorrent::DEFAULT_SEEDING_TIME_LIMIT),
-        .inactiveSeedingTimeLimit = m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimit().value_or(BitTorrent::DEFAULT_SEEDING_TIME_LIMIT),
-        .minSeedCountLimit = m_ui->torrentShareLimitsWidget->minSeedCountLimit().value_or(BitTorrent::DEFAULT_MIN_SEED_COUNT_LIMIT),
+        .ratioLimit = std::get<qreal>(m_ui->torrentShareLimitsWidget->ratioLimit().value_or(BitTorrent::DEFAULT_RATIO_LIMIT)),
+        .seedingTimeLimit = std::get<int>(m_ui->torrentShareLimitsWidget->seedingTimeLimit().value_or(BitTorrent::DEFAULT_SEEDING_TIME_LIMIT)),
+        .inactiveSeedingTimeLimit = std::get<int>(m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimit().value_or(BitTorrent::DEFAULT_SEEDING_TIME_LIMIT)),
+        .minSeedCountLimit = std::get<int>(m_ui->torrentShareLimitsWidget->minSeedCountLimit().value_or(BitTorrent::DEFAULT_MIN_SEED_COUNT_LIMIT)),
         .mode = m_ui->torrentShareLimitsWidget->shareLimitsMode().value_or(BitTorrent::ShareLimitsMode::Default),
         .action = m_ui->torrentShareLimitsWidget->shareLimitAction().value_or(BitTorrent::ShareLimitAction::Default)
     };

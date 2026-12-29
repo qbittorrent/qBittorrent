@@ -98,6 +98,7 @@ private slots:
     void setUploadLimitAction();
     void setDownloadLimitAction();
     void setShareLimitsAction();
+    void adjustShareLimitsAction();
     void increasePrioAction();
     void decreasePrioAction();
     void topPrioAction();
