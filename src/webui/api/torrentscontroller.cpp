@@ -1690,8 +1690,6 @@ void TorrentsController::adjustShareLimitsAction()
         shareLimits.minSeedCountLimit = BitTorrent::adjustShareLimit(shareLimits.minSeedCountLimit, minSeedCountLimit);
         torrent->setShareLimits(shareLimits);
     });
-
-    setResult(QString());
 }
 
 void TorrentsController::toggleSequentialDownloadAction()
