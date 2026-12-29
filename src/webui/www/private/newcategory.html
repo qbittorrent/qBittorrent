@@ -39,6 +39,7 @@
     <script defer src="scripts/color-scheme.js?v=${CACHEID}"></script>
     <script defer src="scripts/misc.js?locale=${LANG}&v=${CACHEID}"></script>
     <script defer src="scripts/pathAutofill.js?v=${CACHEID}"></script>
+    <script defer src="scripts/share-limits.js?locale=${LANG}&v=${CACHEID}"></script>
     <script>
         "use strict";
 
@@ -86,87 +87,6 @@
                 }
             };
 
-            const UseDefaultLimit = -2;
-            const NoLimit = -1;
-
-            // `app/preferences` reports the global share limit action as the raw enum value
-            const ShareLimitActionNames = ["Stop", "Remove", "EnableSuperSeeding", "RemoveWithContent"];
-
-            const shareLimitFields = [
-                ["categoryRatioLimitMode", "categoryRatioLimit", "ratioLimit"],
-                ["categorySeedingTimeLimitMode", "categorySeedingTimeLimit", "seedingTimeLimit"],
-                ["categoryInactiveSeedingTimeLimitMode", "categoryInactiveSeedingTimeLimit", "inactiveSeedingTimeLimit"],
-                ["categoryMinSeedCountLimitMode", "categoryMinSeedCountLimit", "minSeedCountLimit"]
-            ];
-
-            const rememberedShareLimit = {
-                categoryRatioLimit: "1.00",
-                categorySeedingTimeLimit: "1440",
-                categoryInactiveSeedingTimeLimit: "1440",
-                categoryMinSeedCountLimit: "10"
-            };
-
-            // what an unset limit resolves to, so that a disabled box can show the value it
-            // inherits the way the GUI does. Refreshed whenever the parent category changes
-            let inheritsFromParentCategory = false;
-            let inheritedShareLimits = {};
-
-            const inheritedValueText = (limitKey) => {
-                const limit = inheritedShareLimits[limitKey];
-                if (limit < 0)
-                    return "";
-                return (limitKey === "ratioLimit") ? limit.toFixed(2) : String(limit);
-            };
-
-            const updateShareLimitInput = (modeID, valueID, limitKey) => {
-                const valueElem = document.getElementById(valueID);
-                const mode = document.getElementById(modeID).value;
-                const isCustom = (mode === "custom");
-
-                if (!isCustom && !valueElem.disabled && (valueElem.value !== ""))
-                    rememberedShareLimit[valueID] = valueElem.value;
-
-                valueElem.disabled = !isCustom;
-                valueElem.value = "";
-                switch (mode) {
-                    case "custom":
-                        valueElem.value = rememberedShareLimit[valueID];
-                        break;
-                    case "default":
-                        valueElem.value = inheritedValueText(limitKey);
-                        break;
-                }
-            };
-
-            const setShareLimit = (modeID, valueID, limitKey, limit) => {
-                const modeElem = document.getElementById(modeID);
-                switch (limit) {
-                    case UseDefaultLimit:
-                    case null:
-                    case undefined:
-                        modeElem.value = "default";
-                        break;
-                    case NoLimit:
-                        modeElem.value = "unlimited";
-                        break;
-                    default:
-                        modeElem.value = "custom";
-                        rememberedShareLimit[valueID] = limit;
-                        break;
-                }
-                updateShareLimitInput(modeID, valueID, limitKey);
-            };
-
-            const getShareLimit = (modeID, valueID) => {
-                switch (document.getElementById(modeID).value) {
-                    case "default":
-                        return UseDefaultLimit;
-                    case "unlimited":
-                        return NoLimit;
-                }
-                return document.getElementById(valueID).value;
-            };
-
             const searchParams = new URLSearchParams(window.location.search);
             const uriAction = window.qBittorrent.Misc.safeTrim(searchParams.get("action"));
             const uriHashes = window.qBittorrent.Misc.safeTrim(searchParams.get("hashes"));
@@ -175,82 +95,14 @@
             const pref = window.parent.qBittorrent.Cache.preferences.get();
             const categoryData = window.parent.qBittorrent.Client.categoryMap.get(uriCategoryName);
 
-            // `Session::parentCategoryName()`: the text before the last separator, so a name whose
-            // only separator is the first character has no parent name
-            const parentCategoryName = (categoryName) => {
-                const separatorIndex = categoryName.lastIndexOf("/");
-                return (separatorIndex >= 0) ? categoryName.substring(0, separatorIndex) : "";
+            const shareLimitsEditor = new window.qBittorrent.ShareLimits.ShareLimitsEditor("category");
+
+            // The parent follows the name as it is typed, as `categoryNameChanged()` does in the GUI
+            const updateInheritedShareLimits = (categoryName) => {
+                shareLimitsEditor.setInheritedCategory(window.qBittorrent.ShareLimits.parentCategoryName(categoryName));
             };
 
-            const globalShareLimits = () => ({
-                ratioLimit: pref.max_ratio,
-                seedingTimeLimit: pref.max_seeding_time,
-                inactiveSeedingTimeLimit: pref.max_inactive_seeding_time,
-                minSeedCountLimit: pref.min_seed_count,
-                shareLimitsMode: pref.share_limits_mode,
-                // `app/preferences` reports the global share limit action as the raw enum value
-                shareLimitAction: ShareLimitActionNames[Number(pref.max_ratio_act)]
-            });
-
-            // `SessionImpl::categoryShareLimits()`: each limit a category leaves unset is taken from
-            // its parent category, and from the global settings once the chain runs out
-            const categoryShareLimits = (categoryName) => {
-                if (categoryName === "")
-                    return globalShareLimits();
-
-                const own = window.parent.qBittorrent.Client.categoryMap.get(categoryName) ?? {};
-                const parent = categoryShareLimits(parentCategoryName(categoryName));
-                const resolve = (limit, unset, parentLimit) => (((limit === undefined) || (limit === null) || (limit === unset)) ? parentLimit : limit);
-                return {
-                    ratioLimit: resolve(own.ratioLimit, UseDefaultLimit, parent.ratioLimit),
-                    seedingTimeLimit: resolve(own.seedingTimeLimit, UseDefaultLimit, parent.seedingTimeLimit),
-                    inactiveSeedingTimeLimit: resolve(own.inactiveSeedingTimeLimit, UseDefaultLimit, parent.inactiveSeedingTimeLimit),
-                    minSeedCountLimit: resolve(own.minSeedCountLimit, UseDefaultLimit, parent.minSeedCountLimit),
-                    shareLimitsMode: resolve(own.shareLimitsMode, "Default", parent.shareLimitsMode),
-                    shareLimitAction: resolve(own.shareLimitAction, "Default", parent.shareLimitAction)
-                };
-            };
-
-            // a limit left unset is inherited from the parent category when there is one and from
-            // the global settings otherwise, so name the source the way the GUI does and show the
-            // value that will be used. The parent follows the name as it is typed, as
-            // `categoryNameChanged()` does in the GUI
-            const updateInheritedLabels = (categoryName) => {
-                const parentName = parentCategoryName(categoryName);
-                inheritsFromParentCategory = (parentName !== "");
-                inheritedShareLimits = categoryShareLimits(parentName);
-
-                const inheritedFromLabel = inheritsFromParentCategory
-                    ? "QBT_TR_JS(From category)QBT_TR[CONTEXT=TorrentShareLimitsWidget]"
-                    : "QBT_TR_JS(Default)QBT_TR[CONTEXT=TorrentShareLimitsWidget]";
-
-                for (const [modeID, valueID, limitKey] of shareLimitFields) {
-                    const modeElem = document.getElementById(modeID);
-                    modeElem.options[0].textContent = inheritedFromLabel;
-                    // only a box that is showing an inherited value needs refreshing, so that a
-                    // value being typed survives a change to the name. `setDefaults()` in the GUI
-                    // guards each box the same way
-                    if (modeElem.value === "default")
-                        document.getElementById(valueID).value = inheritedValueText(limitKey);
-                }
-
-                const setInheritedLabel = (selectID, inheritedValue) => {
-                    const selectElem = document.getElementById(selectID);
-                    const inheritedOption = Array.prototype.find.call(selectElem.options, (option) => option.value === inheritedValue);
-                    if ((inheritedOption === undefined) || (inheritedValue === "Default")) {
-                        selectElem.options[0].textContent = inheritedFromLabel;
-                        return;
-                    }
-                    selectElem.options[0].textContent = (inheritsFromParentCategory
-                        ? "QBT_TR_JS(From category (%1))QBT_TR[CONTEXT=TorrentShareLimitsWidget]"
-                        : "QBT_TR_JS(Default (%1))QBT_TR[CONTEXT=TorrentShareLimitsWidget]").replace("%1", inheritedOption.textContent);
-                };
-
-                setInheritedLabel("categoryShareLimitsMode", inheritedShareLimits.shareLimitsMode);
-                setInheritedLabel("categoryShareLimitAction", inheritedShareLimits.shareLimitAction);
-            };
-
-            updateInheritedLabels(uriCategoryName);
+            updateInheritedShareLimits(uriCategoryName);
 
             const useDownloadPathElem = document.getElementById("useDownloadPath");
             const categoryNameElem = document.getElementById("categoryName");
@@ -280,12 +132,7 @@
                         break;
                 }
 
-                setShareLimit("categoryRatioLimitMode", "categoryRatioLimit", "ratioLimit", categoryData.ratioLimit);
-                setShareLimit("categorySeedingTimeLimitMode", "categorySeedingTimeLimit", "seedingTimeLimit", categoryData.seedingTimeLimit);
-                setShareLimit("categoryInactiveSeedingTimeLimitMode", "categoryInactiveSeedingTimeLimit", "inactiveSeedingTimeLimit", categoryData.inactiveSeedingTimeLimit);
-                setShareLimit("categoryMinSeedCountLimitMode", "categoryMinSeedCountLimit", "minSeedCountLimit", categoryData.minSeedCountLimit);
-                document.getElementById("categoryShareLimitsMode").value = categoryData.shareLimitsMode ?? "Default";
-                document.getElementById("categoryShareLimitAction").value = categoryData.shareLimitAction ?? "Default";
+                shareLimitsEditor.setLimits(categoryData);
             }
             else if (uriAction === "createSubcategory") {
                 categoryNameElem.value = uriCategoryName;
@@ -322,26 +169,12 @@
                     dlPathParams.downloadPath = document.getElementById("downloadPath").value.trim();
                 }
 
-                // typing -1 or -2 into a custom limit is taken by the server as the "unlimited" or
-                // "use global" sentinel, quietly replacing the mode that was picked. Anything else
-                // invalid the server rejects by name, so catching it here only saves the round-trip
-                for (const [_, valueID] of shareLimitFields) {
-                    const valueElem = document.getElementById(valueID);
-                    const value = valueElem.value.trim();
-                    if (!valueElem.disabled && ((value === "") || (Number(value) < 0))) {
-                        alert("QBT_TR_JS(Share limit values cannot be empty or invalid.)QBT_TR[CONTEXT=TorrentShareLimitsWidget]");
-                        return;
-                    }
+                if (!shareLimitsEditor.isValid()) {
+                    alert("QBT_TR_JS(Share limit values cannot be empty or invalid.)QBT_TR[CONTEXT=TorrentShareLimitsWidget]");
+                    return;
                 }
 
-                const shareLimitParams = {
-                    ratioLimit: getShareLimit("categoryRatioLimitMode", "categoryRatioLimit"),
-                    seedingTimeLimit: getShareLimit("categorySeedingTimeLimitMode", "categorySeedingTimeLimit"),
-                    inactiveSeedingTimeLimit: getShareLimit("categoryInactiveSeedingTimeLimitMode", "categoryInactiveSeedingTimeLimit"),
-                    minSeedCountLimit: getShareLimit("categoryMinSeedCountLimitMode", "categoryMinSeedCountLimit"),
-                    shareLimitsMode: document.getElementById("categoryShareLimitsMode").value,
-                    shareLimitAction: document.getElementById("categoryShareLimitAction").value
-                };
+                const shareLimitParams = shareLimitsEditor.getLimits();
 
                 switch (uriAction) {
                     case "set":
@@ -448,14 +281,8 @@
             });
 
             categoryNameElem.addEventListener("input", (e) => {
-                updateInheritedLabels(e.target.value.trim());
+                updateInheritedShareLimits(e.target.value.trim());
             });
-
-            for (const [modeID, valueID, limitKey] of shareLimitFields) {
-                document.getElementById(modeID).addEventListener("change", (e) => {
-                    updateShareLimitInput(modeID, valueID, limitKey);
-                });
-            }
 
             window.qBittorrent.pathAutofill.attachPathAutofill();
         });
