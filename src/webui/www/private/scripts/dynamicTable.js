@@ -3218,12 +3218,10 @@ window.qBittorrent.DynamicTable ??= (() => {
                 window.qBittorrent.RssDownloader.renameRule(this.getRow(tr.rowId).full_data.name);
             });
         }
-        selectRow(rowId) {
-            super.selectRow(rowId);
-
-            const row = this.getRow(rowId);
-            const name = row.full_data.name;
-            window.qBittorrent.RssDownloader.showRule(name);
+        onSelectedRowChanged() {
+            // only a single rule can be edited at a time
+            const ruleName = (this.selectedRows.length === 1) ? this.getRow(this.selectedRows[0]).full_data.name : "";
+            window.qBittorrent.RssDownloader.showRule(ruleName);
         }
         updateRowElement(tr, rowId, top) {
             super.updateRowElement(tr, rowId, top);
