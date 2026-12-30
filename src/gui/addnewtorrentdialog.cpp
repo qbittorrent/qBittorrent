@@ -43,6 +43,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QScrollBar>
 #include <QShortcut>
 #include <QSignalBlocker>
 #include <QSize>
@@ -219,8 +220,6 @@ AddNewTorrentDialog::AddNewTorrentDialog(const BitTorrent::TorrentDescriptor &to
         m_filterLine->selectAll();
     });
 
-    loadState();
-
     if (const QByteArray state = m_storeTreeHeaderState; !state.isEmpty())
         m_ui->contentTreeView->header()->restoreState(state);
     // Hide useless columns after loading the header state
@@ -265,6 +264,7 @@ AddNewTorrentDialog::AddNewTorrentDialog(const BitTorrent::TorrentDescriptor &to
     });
 
     setCurrentContext(std::make_shared<Context>(Context {torrentDescr, inParams}));
+    loadState();
 }
 
 AddNewTorrentDialog::~AddNewTorrentDialog()
@@ -282,7 +282,13 @@ void AddNewTorrentDialog::loadState()
     if (const QSize dialogSize = m_storeDialogSize; dialogSize.isValid())
         resize(dialogSize);
 
-    m_ui->splitter->restoreState(m_storeSplitterState);
+    if (!m_ui->splitter->restoreState(m_storeSplitterState))
+    {
+        // Base the initial split on the minimum widths of both panes.
+        const int optionsWidth = m_ui->torrentoptionsFrame->minimumSizeHint().width()
+            + m_ui->optionsScrollArea->verticalScrollBar()->sizeHint().width();
+        m_ui->splitter->setSizes({optionsWidth, m_ui->contentWidget->minimumSizeHint().width()});
+    }
 }
 
 void AddNewTorrentDialog::saveState()
