@@ -182,6 +182,7 @@ AddNewTorrentDialog::AddNewTorrentDialog(const BitTorrent::TorrentDescriptor &to
 {
     m_ui->setupUi(this);
     Utils::Gui::nameNestedGroupBoxes(this);
+    Utils::Gui::keepLabelSelectionVisible(m_ui->infoGroup);
 
     m_ui->scrollArea->viewport()->setAutoFillBackground(false);
     m_ui->scrollAreaWidgetContents->setAutoFillBackground(false);
