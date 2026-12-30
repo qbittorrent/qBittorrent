@@ -256,6 +256,8 @@ namespace BitTorrent
         bool needSaveResumeData() const;
 
         // Session interface
+        static QList<PeerInfo> retrievePeerInfo(const lt::torrent_handle &nativeHandle, const QBitArray &allPieces);
+
         lt::torrent_handle nativeHandle() const;
 
         int fileIndexFromNative(lt::file_index_t nativeFileIndex) const;

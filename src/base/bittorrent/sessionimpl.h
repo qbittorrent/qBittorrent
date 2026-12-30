@@ -486,6 +486,8 @@ namespace BitTorrent
 
         qint64 freeDiskSpace() const override;
 
+        QFuture<QHash<TorrentID, QList<PeerInfo>>> fetchPeerInfo() const override;
+
         // Torrent interface
         void handleTorrentResumeDataRequested(const TorrentImpl *torrent);
         void handleTorrentShareLimitChanged(TorrentImpl *torrent);

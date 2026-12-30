@@ -2975,20 +2975,25 @@ QFuture<QList<PeerInfo>> TorrentImpl::fetchPeerInfo() const
 {
     return invokeAsync([nativeHandle = m_nativeHandle, allPieces = pieces()]() -> QList<PeerInfo>
     {
-        try
-        {
-            std::vector<lt::peer_info> nativePeers;
-            nativeHandle.get_peer_info(nativePeers);
-            QList<PeerInfo> peers;
-            peers.reserve(static_cast<decltype(peers)::size_type>(nativePeers.size()));
-            for (const lt::peer_info &peer : nativePeers)
-                peers.append(PeerInfo(peer, allPieces));
-            return peers;
-        }
-        catch (const std::exception &) {}
-
-        return {};
+        return retrievePeerInfo(nativeHandle, allPieces);
     });
+}
+
+QList<PeerInfo> TorrentImpl::retrievePeerInfo(const lt::torrent_handle &nativeHandle, const QBitArray &allPieces)
+{
+    try
+    {
+        std::vector<lt::peer_info> nativePeers;
+        nativeHandle.get_peer_info(nativePeers);
+        QList<PeerInfo> peers;
+        peers.reserve(static_cast<decltype(peers)::size_type>(nativePeers.size()));
+        for (const lt::peer_info &peer : nativePeers)
+            peers.append(PeerInfo(peer, allPieces));
+        return peers;
+    }
+    catch (const std::exception &) {}
+
+    return {};
 }
 
 QFuture<QList<QUrl>> TorrentImpl::fetchURLSeeds() const

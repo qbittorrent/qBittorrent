@@ -45,9 +45,12 @@
 
 class QString;
 
+template <typename T> class QFuture;
+
 namespace BitTorrent
 {
     class InfoHash;
+    class PeerInfo;
     class Torrent;
     class TorrentDescriptor;
     class TorrentID;
@@ -503,6 +506,8 @@ namespace BitTorrent
         virtual QString lastExternalIPv6Address() const = 0;
 
         virtual qint64 freeDiskSpace() const = 0;
+
+        virtual QFuture<QHash<TorrentID, QList<PeerInfo>>> fetchPeerInfo() const = 0;
 
     signals:
         void startupProgressUpdated(int progress);
