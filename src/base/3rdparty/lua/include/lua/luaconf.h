@@ -54,7 +54,6 @@
 
 #if defined(LUA_USE_WINDOWS)
 #define LUA_DL_DLL	/* enable support for DLL */
-#define LUA_USE_C89	/* broadly, Windows is C89 */
 #endif
 
 
@@ -342,7 +341,7 @@
 @@ LUA_COMPAT_GLOBAL avoids 'global' being a reserved word
 */
 #if !defined(LUA_COMPAT_GLOBAL)
-#define LUA_COMPAT_GLOBAL	1
+#define LUA_COMPAT_GLOBAL	0
 #endif
 
 
