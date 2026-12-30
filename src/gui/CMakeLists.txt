@@ -86,6 +86,7 @@ add_library(qbt_gui STATIC
     properties/proptabbar.h
     properties/speedplotview.h
     properties/speedwidget.h
+    properties/torrentpeerlistwidget.h
     raisedmessagebox.h
     rss/articlelistwidget.h
     rss/automatedrssdownloader.h
@@ -192,6 +193,7 @@ add_library(qbt_gui STATIC
     properties/proptabbar.cpp
     properties/speedplotview.cpp
     properties/speedwidget.cpp
+    properties/torrentpeerlistwidget.cpp
     raisedmessagebox.cpp
     rss/articlelistwidget.cpp
     rss/automatedrssdownloader.cpp

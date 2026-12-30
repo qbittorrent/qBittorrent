@@ -29,23 +29,20 @@
 
 #include "peerlistwidget.h"
 
-#include <algorithm>
-
 #include <QApplication>
 #include <QClipboard>
-#include <QFuture>
 #include <QHeaderView>
 #include <QHostAddress>
 #include <QList>
 #include <QMenu>
 #include <QMessageBox>
-#include <QPointer>
 #include <QSet>
 #include <QShortcut>
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
 #include <QWheelEvent>
 
+#include "base/bittorrent/infohash.h"
 #include "base/bittorrent/peeraddress.h"
 #include "base/bittorrent/peerinfo.h"
 #include "base/bittorrent/session.h"
@@ -61,11 +58,10 @@
 #include "gui/uithememanager.h"
 #include "gui/utils/keysequence.h"
 #include "peerlistsortmodel.h"
-#include "peersadditiondialog.h"
-#include "propertieswidget.h"
 
 struct PeerEndpoint
 {
+    BitTorrent::TorrentID torrentID;
     BitTorrent::PeerAddress address;
     QString connectionType; // matches return type of `PeerInfo::connectionType()`
 
@@ -74,7 +70,7 @@ struct PeerEndpoint
 
 std::size_t qHash(const PeerEndpoint &peerEndpoint, const std::size_t seed = 0)
 {
-    return qHashMulti(seed, peerEndpoint.address, peerEndpoint.connectionType);
+    return qHashMulti(seed, peerEndpoint.torrentID, peerEndpoint.address, peerEndpoint.connectionType);
 }
 
 namespace
@@ -92,12 +88,11 @@ namespace
     }
 }
 
-PeerListWidget::PeerListWidget(PropertiesWidget *parent)
+PeerListWidget::PeerListWidget(const QByteArray &headerState, QWidget *parent)
     : QTreeView(parent)
-    , m_properties(parent)
 {
     // Load settings
-    const bool columnLoaded = loadSettings();
+    const bool columnLoaded = header()->restoreState(headerState);
     // Visual settings
     setUniformRowHeights(true);
     setRootIsDecorated(false);
@@ -180,7 +175,12 @@ PeerListWidget::PeerListWidget(PropertiesWidget *parent)
     // Enable sorting
     setSortingEnabled(true);
     // IP to Hostname resolver
-    updatePeerHostNameResolutionState();
+    m_resolveHostNames = Preferences::instance()->resolvePeerHostNames();
+    if (m_resolveHostNames)
+    {
+        connect(Net::ReverseResolution::instance(), &Net::ReverseResolution::ipResolved
+                , this, &PeerListWidget::handleResolved);
+    }
     // SIGNAL/SLOT
     header()->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(header(), &QWidget::customContextMenuRequested, this, &PeerListWidget::displayColumnHeaderMenu);
@@ -195,10 +195,7 @@ PeerListWidget::PeerListWidget(PropertiesWidget *parent)
     connect(deleteHotkey, &QShortcut::activated, this, &PeerListWidget::banSelectedPeers);
 }
 
-PeerListWidget::~PeerListWidget()
-{
-    saveSettings();
-}
+PeerListWidget::~PeerListWidget() = default;
 
 void PeerListWidget::displayColumnHeaderMenu()
 {
@@ -255,7 +252,7 @@ void PeerListWidget::updatePeerHostNameResolutionState()
     {
         connect(Net::ReverseResolution::instance(), &Net::ReverseResolution::ipResolved
                 , this, &PeerListWidget::handleResolved);
-        loadPeers(m_properties->getCurrentTorrent());
+        reloadPeers();
     }
     else
     {
@@ -273,7 +270,7 @@ void PeerListWidget::updatePeerCountryResolutionState()
     m_resolveCountries = resolveCountries;
     if (m_resolveCountries)
     {
-        loadPeers(m_properties->getCurrentTorrent());
+        reloadPeers();
         showColumn(PeerListColumns::COUNTRY);
         if (columnWidth(PeerListColumns::COUNTRY) <= 0)
             resizeColumnToContents(PeerListColumns::COUNTRY);
@@ -284,56 +281,22 @@ void PeerListWidget::updatePeerCountryResolutionState()
     }
 }
 
-void PeerListWidget::showPeerListMenu()
+void PeerListWidget::addPeerActions(QMenu *menu)
 {
-    BitTorrent::Torrent *torrent = m_properties->getCurrentTorrent();
-    if (!torrent) return;
-
-    auto *menu = new QMenu(this);
-    menu->setAttribute(Qt::WA_DeleteOnClose);
-    menu->setToolTipsVisible(true);
-
-    QAction *addNewPeer = menu->addAction(UIThemeManager::instance()->getIcon(u"peers-add"_s), tr("Add peers...")
-        , this, [this, torrent]()
-    {
-        const QList<BitTorrent::PeerAddress> peersList = PeersAdditionDialog::askForPeers(this);
-        const int peerCount = std::ranges::count_if(peersList, [torrent](const BitTorrent::PeerAddress &peer)
-        {
-            return torrent->connectPeer(peer);
-        });
-        if (peerCount < peersList.length())
-            QMessageBox::information(this, tr("Adding peers"), tr("Some peers cannot be added. Check the Log for details."));
-        else if (peerCount > 0)
-            QMessageBox::information(this, tr("Adding peers"), tr("Peers are added to this torrent."));
-    });
     QAction *copyPeers = menu->addAction(UIThemeManager::instance()->getIcon(u"edit-copy"_s), tr("Copy IP:port")
         , this, &PeerListWidget::copySelectedPeers);
     menu->addSeparator();
     QAction *banPeers = menu->addAction(UIThemeManager::instance()->getIcon(u"peers-remove"_s), tr("Ban peer permanently")
         , this, &PeerListWidget::banSelectedPeers);
 
-    // disable actions
-    const auto disableAction = [](QAction *action, const QString &tooltip)
-    {
-        action->setEnabled(false);
-        action->setToolTip(tooltip);
-    };
-
-    if (torrent->isPrivate())
-        disableAction(addNewPeer, tr("Cannot add peers to a private torrent"));
-    else if (torrent->isChecking())
-        disableAction(addNewPeer, tr("Cannot add peers when the torrent is checking"));
-    else if (torrent->isQueued())
-        disableAction(addNewPeer, tr("Cannot add peers when the torrent is queued"));
-
     if (selectionModel()->selectedRows().isEmpty())
     {
         const QString tooltip = tr("No peer was selected");
-        disableAction(copyPeers, tooltip);
-        disableAction(banPeers, tooltip);
+        copyPeers->setEnabled(false);
+        copyPeers->setToolTip(tooltip);
+        banPeers->setEnabled(false);
+        banPeers->setToolTip(tooltip);
     }
-
-    menu->popup(QCursor::pos());
 }
 
 void PeerListWidget::banSelectedPeers()
@@ -362,7 +325,7 @@ void PeerListWidget::banSelectedPeers()
         LogMsg(tr("Peer \"%1\" is manually banned").arg(ip));
     }
     // Refresh list
-    loadPeers(m_properties->getCurrentTorrent());
+    reloadPeers();
 }
 
 void PeerListWidget::copySelectedPeers()
@@ -395,44 +358,27 @@ void PeerListWidget::clear()
         m_listModel->removeRows(0, nbrows);
 }
 
-bool PeerListWidget::loadSettings()
+void PeerListWidget::updatePeers(const QHash<const BitTorrent::Torrent *, QList<BitTorrent::PeerInfo>> &torrentPeers)
 {
-    return header()->restoreState(Preferences::instance()->getPeerListState());
-}
+    // Remove I2P peers since they will be completely reloaded.
+    for (const QStandardItem *item : asConst(m_I2PPeerItems))
+        m_listModel->removeRow(item->row());
+    m_I2PPeerItems.clear();
 
-void PeerListWidget::saveSettings() const
-{
-    Preferences::instance()->setPeerListState(header()->saveState());
-}
+    QSet<PeerEndpoint> existingPeers;
+    existingPeers.reserve(m_peerItems.size());
+    for (auto i = m_peerItems.cbegin(); i != m_peerItems.cend(); ++i)
+        existingPeers.insert(i.key());
 
-void PeerListWidget::loadPeers(const BitTorrent::Torrent *torrent)
-{
-    if (!torrent)
-        return;
-
-    torrent->fetchPeerInfo().then(this, [this, torrent = QPointer(torrent)](const QList<BitTorrent::PeerInfo> &peers)
+    const Preferences *pref = Preferences::instance();
+    const bool hideZeroValues = (pref->getHideZeroValues() && (pref->getHideZeroComboValues() == 0));
+    for (auto it = torrentPeers.cbegin(); it != torrentPeers.cend(); ++it)
     {
-        if (const BitTorrent::Torrent *currentTorrent = m_properties->getCurrentTorrent();
-            !currentTorrent || (currentTorrent != torrent))
+        const BitTorrent::Torrent *torrent = it.key();
+        const BitTorrent::TorrentID torrentID = torrent->id();
+        for (const BitTorrent::PeerInfo &peer : it.value())
         {
-            return;
-        }
-
-        // Remove I2P peers since they will be completely reloaded.
-        for (const QStandardItem *item : asConst(m_I2PPeerItems))
-            m_listModel->removeRow(item->row());
-        m_I2PPeerItems.clear();
-
-        QSet<PeerEndpoint> existingPeers;
-        existingPeers.reserve(m_peerItems.size());
-        for (auto i = m_peerItems.cbegin(); i != m_peerItems.cend(); ++i)
-            existingPeers.insert(i.key());
-
-        const Preferences *pref = Preferences::instance();
-        const bool hideZeroValues = (pref->getHideZeroValues() && (pref->getHideZeroComboValues() == 0));
-        for (const BitTorrent::PeerInfo &peer : peers)
-        {
-            const PeerEndpoint peerEndpoint {peer.address(), peer.connectionType()};
+            const PeerEndpoint peerEndpoint {torrentID, peer.address(), peer.connectionType()};
 
             auto itemIter = m_peerItems.find(peerEndpoint);
             const bool isNewPeer = (itemIter == m_peerItems.end());
@@ -470,24 +416,24 @@ void PeerListWidget::loadPeers(const BitTorrent::Torrent *torrent)
 
             updatePeer(row, torrent, peer, hideZeroValues);
         }
+    }
 
-        // Remove peers that are gone
-        for (const PeerEndpoint &peerEndpoint : asConst(existingPeers))
-        {
-            QStandardItem *item = m_peerItems.take(peerEndpoint);
+    // Remove peers that are gone
+    for (const PeerEndpoint &peerEndpoint : asConst(existingPeers))
+    {
+        QStandardItem *item = m_peerItems.take(peerEndpoint);
 
-            const auto items = m_itemsByIP.find(peerEndpoint.address.ip);
-            Q_ASSERT(items != m_itemsByIP.end());
-            if (items == m_itemsByIP.end()) [[unlikely]]
-                continue;
+        const auto items = m_itemsByIP.find(peerEndpoint.address.ip);
+        Q_ASSERT(items != m_itemsByIP.end());
+        if (items == m_itemsByIP.end()) [[unlikely]]
+            continue;
 
-            items->remove(item);
-            if (items->isEmpty())
-                m_itemsByIP.erase(items);
+        items->remove(item);
+        if (items->isEmpty())
+            m_itemsByIP.erase(items);
 
-            m_listModel->removeRow(item->row());
-        }
-    });
+        m_listModel->removeRow(item->row());
+    }
 }
 
 void PeerListWidget::updatePeer(const int row, const BitTorrent::Torrent *torrent, const BitTorrent::PeerInfo &peer, const bool hideZeroValues)
