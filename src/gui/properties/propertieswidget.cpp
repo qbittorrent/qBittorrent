@@ -71,6 +71,7 @@ PropertiesWidget::PropertiesWidget(QWidget *parent)
     , m_storeFilterPatternFormat {u"GUI/PropertiesWidget/FilterPatternFormat"_s}
 {
     m_ui->setupUi(this);
+    Utils::Gui::keepLabelSelectionVisible(m_ui->groupInfosBox);
 #ifndef Q_OS_MACOS
     setAutoFillBackground(true);
 #endif
