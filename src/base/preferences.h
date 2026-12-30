@@ -370,6 +370,8 @@ public:
     void setMainLastDir(const Path &path);
     QByteArray getPeerListState() const;
     void setPeerListState(const QByteArray &state);
+    QByteArray getGlobalPeerListState() const;
+    void setGlobalPeerListState(const QByteArray &state);
     QString getPropSplitterSizes() const;
     void setPropSplitterSizes(const QString &sizes);
     QByteArray getPropFileListState() const;

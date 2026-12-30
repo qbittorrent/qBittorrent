@@ -88,8 +88,9 @@ namespace
     }
 }
 
-PeerListWidget::PeerListWidget(const QByteArray &headerState, QWidget *parent)
+PeerListWidget::PeerListWidget(const QByteArray &headerState, const bool hasTorrentColumn, QWidget *parent)
     : QTreeView(parent)
+    , m_hasTorrentColumn(hasTorrentColumn)
 {
     // Load settings
     const bool columnLoaded = header()->restoreState(headerState);
@@ -121,6 +122,7 @@ PeerListWidget::PeerListWidget(const QByteArray &headerState, QWidget *parent)
     m_listModel->setHeaderData(PeerListColumns::RELEVANCE, Qt::Horizontal, tr("Relevance", "i.e: How relevant this peer is to us. How many pieces it has that we don't."));
     m_listModel->setHeaderData(PeerListColumns::CONTRIBUTION, Qt::Horizontal, tr("Contribution", "i.e: How much of this peer's current progress was provided by us"));
     m_listModel->setHeaderData(PeerListColumns::DOWNLOADING_PIECE, Qt::Horizontal, tr("Files", "i.e. files that are being downloaded right now"));
+    m_listModel->setHeaderData(PeerListColumns::TORRENT, Qt::Horizontal, tr("Torrent"));
     // Set header text alignment
     m_listModel->setHeaderData(PeerListColumns::PORT, Qt::Horizontal, QVariant(Qt::AlignRight | Qt::AlignVCenter), Qt::TextAlignmentRole);
     m_listModel->setHeaderData(PeerListColumns::PROGRESS, Qt::Horizontal, QVariant(Qt::AlignRight | Qt::AlignVCenter), Qt::TextAlignmentRole);
@@ -146,6 +148,8 @@ PeerListWidget::PeerListWidget(const QByteArray &headerState, QWidget *parent)
         hideColumn(PeerListColumns::PEERID_CLIENT);
     }
 
+    if (!m_hasTorrentColumn)
+        hideColumn(PeerListColumns::TORRENT);
     m_resolveCountries = Preferences::instance()->resolvePeerCountries();
     if (!m_resolveCountries)
         hideColumn(PeerListColumns::COUNTRY);
@@ -207,6 +211,8 @@ void PeerListWidget::displayColumnHeaderMenu()
     for (int i = 0; i < PeerListColumns::IP_HIDDEN; ++i)
     {
         if ((i == PeerListColumns::COUNTRY) && !Preferences::instance()->resolvePeerCountries())
+            continue;
+        if ((i == PeerListColumns::TORRENT) && !m_hasTorrentColumn)
             continue;
 
         const auto columnName = m_listModel->headerData(i, Qt::Horizontal, Qt::DisplayRole).toString();
@@ -490,6 +496,9 @@ void PeerListWidget::updatePeer(const int row, const BitTorrent::Torrent *torren
     const QString downloadingFilesDisplayValue = downloadingFiles.join(u';');
     setModelData(m_listModel, row, PeerListColumns::DOWNLOADING_PIECE, downloadingFilesDisplayValue
             , downloadingFilesDisplayValue, {}, downloadingFiles.join(u'\n'));
+
+    const QString torrentName = torrent->name();
+    setModelData(m_listModel, row, PeerListColumns::TORRENT, torrentName, torrentName, {}, torrentName);
 
     if (!peer.useI2PSocket() && m_resolveHostNames)
     {

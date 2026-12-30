@@ -73,6 +73,7 @@ public:
         RELEVANCE,
         DOWNLOADING_PIECE,
         CONTRIBUTION,
+        TORRENT,
         IP_HIDDEN,
 
         COL_COUNT
@@ -85,7 +86,7 @@ public:
     void clear();
 
 protected:
-    PeerListWidget(const QByteArray &headerState, QWidget *parent);
+    PeerListWidget(const QByteArray &headerState, bool hasTorrentColumn, QWidget *parent);
 
     void addPeerActions(QMenu *menu);
     void updatePeers(const QHash<const BitTorrent::Torrent *, QList<BitTorrent::PeerInfo>> &torrentPeers);
@@ -112,6 +113,7 @@ private:
     QHash<PeerEndpoint, QStandardItem *> m_peerItems;
     QList<QStandardItem *> m_I2PPeerItems;
     QHash<QHostAddress, QSet<QStandardItem *>> m_itemsByIP;  // must be kept in sync with `m_peerItems`
+    bool m_hasTorrentColumn = false;
     bool m_resolveCountries = false;
     bool m_resolveHostNames = false;
 };

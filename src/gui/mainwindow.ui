@@ -118,6 +118,7 @@
     <addaction name="separator"/>
     <addaction name="actionSearchWidget"/>
     <addaction name="actionRSSReader"/>
+    <addaction name="actionAllPeers"/>
     <addaction name="menuLog"/>
     <addaction name="separator"/>
     <addaction name="actionStatistics"/>
@@ -345,6 +346,14 @@
    </property>
    <property name="text">
     <string>&amp;RSS Reader</string>
+   </property>
+  </action>
+  <action name="actionAllPeers">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>&amp;All Peers</string>
    </property>
   </action>
   <action name="actionSearchWidget">

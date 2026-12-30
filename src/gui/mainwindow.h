@@ -49,6 +49,7 @@ class QTimer;
 class AboutDialog;
 class DownloadFromURLDialog;
 class ExecutionLogWidget;
+class GlobalPeerListWidget;
 class LineEdit;
 class OptionsDialog;
 class PowerManagement;
@@ -129,6 +130,7 @@ private slots:
     void displaySearchTab();
     void displayRSSTab();
     void displayExecutionLogTab();
+    void displayAllPeersTab();
     void toggleFocusBetweenLineEdits();
     void loadSessionStats();
     void reloadTorrentStats(const QList<BitTorrent::Torrent *> &torrents);
@@ -149,6 +151,7 @@ private slots:
 
     void on_actionSearchWidget_triggered();
     void on_actionRSSReader_triggered();
+    void on_actionAllPeers_triggered(bool checked);
     void on_actionSpeedInTitleBar_triggered();
     void on_actionTopToolBar_triggered();
     void on_actionShowStatusbar_triggered();
@@ -255,6 +258,7 @@ private:
     QPointer<SearchWidget> m_searchWidget;
     QPointer<RSSWidget> m_rssWidget;
     QPointer<ExecutionLogWidget> m_executionLog;
+    QPointer<GlobalPeerListWidget> m_globalPeerList;
     // Power Management
     PowerManagement *m_pwr = nullptr;
     QTimer *m_preventTimer = nullptr;
@@ -262,6 +266,7 @@ private:
 
     SettingValue<bool> m_storeExecutionLogEnabled;
     SettingValue<bool> m_storeDownloadTrackerFavicon;
+    SettingValue<bool> m_storeAllPeersTabEnabled;
     CachedSettingValue<Log::MsgTypes> m_storeExecutionLogTypes;
 
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
