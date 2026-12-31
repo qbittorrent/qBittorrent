@@ -36,6 +36,7 @@ class QMenu;
 class QPixmap;
 class QSize;
 class QString;
+class QWidget;
 
 namespace MacUtils
 {
@@ -53,5 +54,7 @@ namespace MacUtils
     QString badgeLabelText();
     void setBadgeLabelText(const QString &text);
 
+    void closeNativeWindow(const QWidget *widget);
+    void setupFileMenu(QMenu *fileMenu);
     void setupWindowMenu(QMenu *windowMenu);
 }

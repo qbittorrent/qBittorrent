@@ -18,7 +18,7 @@
         <file>private/css/vanillaSelectBox.css</file>
         <file>private/css/Window.css</file>
         <file>private/download.html</file>
-        <file>private/editfeedurl.html</file>
+        <file>private/editfeed.html</file>
         <file>private/edittracker.html</file>
         <file>private/editwebseed.html</file>
         <file>private/images/application-exit.svg</file>
@@ -56,6 +56,7 @@
         <file>private/images/flags/ar.svg</file>
         <file>private/images/flags/arab.svg</file>
         <file>private/images/flags/as.svg</file>
+        <file>private/images/flags/asean.svg</file>
         <file>private/images/flags/at.svg</file>
         <file>private/images/flags/au.svg</file>
         <file>private/images/flags/aw.svg</file>

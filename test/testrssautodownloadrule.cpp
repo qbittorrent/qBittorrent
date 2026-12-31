@@ -29,7 +29,9 @@
 #include <QObject>
 #include <QStringList>
 #include <QTest>
+#include <QVariantHash>
 
+#include "base/rss/rss_article.h"
 #include "base/rss/rss_autodownloadrule.h"
 
 using namespace Qt::Literals::StringLiterals;
@@ -70,6 +72,39 @@ private slots:
             changed.setPreviouslyMatchedEpisodes({u"1x01"_s});
             QVERIFY(changed != rule);
         }
+    }
+
+    void testEpisodeFilterSeparator() const
+    {
+        const auto matches = [](const QString &episodeFilter, const QString &title) -> bool
+        {
+            RSS::AutoDownloadRule rule {u"rule"_s};
+            rule.setEpisodeFilter(episodeFilter);
+            const QVariantHash article = {{RSS::Article::KeyTitle, title}};
+            return rule.matches(article);
+        };
+
+        // single episode
+        QVERIFY(matches(u"1x1;"_s, u"Show S01E01"_s));
+        QVERIFY(matches(u"1x1;"_s, u"Show S1E1"_s));
+        QVERIFY(matches(u"1x1;"_s, u"Show S01 E01"_s));
+        QVERIFY(matches(u"1x1;"_s, u"Show S01-E01"_s));
+        QVERIFY(matches(u"1x1;"_s, u"Show S01_E01"_s));
+        QVERIFY(matches(u"1x1;"_s, u"Show S01.E01"_s));
+        QVERIFY(matches(u"1x1;"_s, u"Show 1x01"_s));
+
+        // the separator must be a single space, hyphen, underscore or dot only,
+        // in particular it must not be any character in the range from ' ' to '_'
+        QVERIFY(!matches(u"1x1;"_s, u"Show S10E01"_s));
+        QVERIFY(!matches(u"1x1;"_s, u"Show S11E01"_s));
+        QVERIFY(!matches(u"1x1;"_s, u"Show S01ZE01"_s));
+        QVERIFY(matches(u"10x1;"_s, u"Show S10E01"_s));
+
+        // range
+        QVERIFY(matches(u"1x1-3;"_s, u"Show S01-E02"_s));
+        QVERIFY(!matches(u"1x1-3;"_s, u"Show S01E04"_s));
+        QVERIFY(!matches(u"1x1-3;"_s, u"Show S10E02"_s));
+        QVERIFY(!matches(u"1x1-3;"_s, u"Show S01ZE02"_s));
     }
 };
 

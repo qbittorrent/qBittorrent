@@ -2,6 +2,9 @@
 
 ## 2.17.0
 
+* [#25484](https://github.com/qbittorrent/qBittorrent/pull/25484)
+  * `app/preferences` endpoint omits the following keys: `dyndns_password`, `mail_notification_password` and `proxy_password`.
+    These fields now behave like the `web_ui_password` field. The client should only set them via `app/setPreferences` when the user updates them.
 * [#24955](https://github.com/qbittorrent/qBittorrent/pull/24955)
   * `search/results` endpoint includes `engineFullName` (string) data as the display name of the engine
 * [#25093](https://github.com/qbittorrent/qBittorrent/pull/25093)
@@ -18,6 +21,22 @@
   * `app/setPreferences` endpoint allows to set `exclude_files_without_extension` (bool) option
 * [#25207](https://github.com/qbittorrent/qBittorrent/pull/25207)
   * A request with Basic auth and an expired or unknown session cookie no longer starts a new session, except for `auth/login` and same-origin browser requests; it is rejected with `403` so the client logs in again
+* [#25476](https://github.com/qbittorrent/qBittorrent/pull/25476)
+  * `app/getDirectoryContent` endpoint responds with `403` instead of an empty list when `dirPath` is a directory that is not readable
+* [#25538](https://github.com/qbittorrent/qBittorrent/pull/25538)
+  * Changing the WebUI password via `app/setPreferences` now terminates all other cookie-based sessions \
+    The session that initiates the password change remains active. \
+    API-key-based sessions are unaffected.
+* [#25462](https://github.com/qbittorrent/qBittorrent/pull/25462)
+  * `app/preferences` endpoint includes `natpmp_gateway` (string) option
+  * `app/setPreferences` endpoint allows to set `natpmp_gateway` (string) option
+* [#25614](https://github.com/qbittorrent/qBittorrent/pull/25614)
+  * `app/preferences` endpoint includes `min_seed_count_enabled` (bool) and `min_seed_count` (int) options
+  * `app/setPreferences` endpoint allows to set `min_seed_count_enabled` (bool) and `min_seed_count` (int) options
+  * `torrents/info` and `sync/maindata` endpoints include `min_seed_count` (int) and `min_seed_count_limit` (int) data
+  * `torrents/categories` and `sync/maindata` endpoints include `min_seed_count_limit` (int) category data
+  * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minSeedCountLimit` (int) parameter
+  * `torrents/setShareLimits` endpoint requires `minSeedCountLimit` (int) parameter
 * [#25386](https://github.com/qbittorrent/qBittorrent/pull/25386)
   * Unauthenticated requests on the `torrents/downloadFile` endpoint respond with `401` and a `WWW-Authenticate` challenge instead of `403`
 

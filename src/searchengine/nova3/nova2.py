@@ -1,4 +1,4 @@
-# VERSION: 1.55
+# VERSION: 1.57
 
 # Author:
 #  Fabien Devaux <fab AT gnux DOT info>
@@ -34,6 +34,7 @@
 import importlib
 import logging
 import multiprocessing as MP
+import os
 import pathlib
 import sys
 import urllib.parse
@@ -42,13 +43,12 @@ from abc import ABC, abstractmethod
 from collections.abc import Iterable
 from enum import Enum
 from glob import glob
-from os import path
 from typing import Optional
 
 # qbt tend to run this script in 'isolate mode' so append the current path manually
-current_path = str(pathlib.Path(__file__).parent.resolve())
-if current_path not in sys.path:
-    sys.path.append(current_path)
+_current_path = str(pathlib.Path(__file__).parent.resolve())
+if _current_path not in sys.path:
+    sys.path.append(_current_path)
 
 logging.basicConfig(
     format="{levelname} | {message} | {pathname}:{lineno}",
@@ -61,12 +61,6 @@ import helpers
 
 # enable SOCKS proxy for all plugins by default
 helpers.enable_socks_proxy(True)
-
-THREADED: bool = True
-try:
-    MAX_THREADS: int = MP.cpu_count()
-except NotImplementedError:
-    MAX_THREADS = 1  # pyright: ignore[reportConstantRedefinition]
 
 Category = Enum('Category', ['all', 'anime', 'books', 'games', 'movies', 'music', 'pictures', 'software', 'tv'])
 
@@ -111,10 +105,10 @@ class Engine(ABC):
 
 
 # global state
-engine_dict: dict[EngineModuleName, Optional[type[Engine]]] = {}
+_engine_dict: dict[EngineModuleName, Optional[type[Engine]]] = {}
 
 
-def list_engines() -> list[EngineModuleName]:
+def _list_engines() -> list[EngineModuleName]:
     """
     List all engines
 
@@ -125,8 +119,8 @@ def list_engines() -> list[EngineModuleName]:
 
     names: list[EngineModuleName] = []
 
-    for engine_path in glob(path.join(path.dirname(__file__), 'engines', '*.py')):
-        engine_module_name = path.basename(engine_path).split('.')[0].strip()
+    for engine_path in glob(os.path.join(os.path.dirname(__file__), 'engines', '*.py')):
+        engine_module_name = os.path.basename(engine_path).split('.')[0].strip()
         if len(engine_module_name) == 0 or engine_module_name.startswith('_'):
             continue
         names.append(engine_module_name)
@@ -134,9 +128,9 @@ def list_engines() -> list[EngineModuleName]:
     return sorted(names)
 
 
-def import_engine(engine_module_name: EngineModuleName) -> Optional[type[Engine]]:
-    if engine_module_name in engine_dict:
-        return engine_dict[engine_module_name]
+def _import_engine(engine_module_name: EngineModuleName) -> Optional[type[Engine]]:
+    if engine_module_name in _engine_dict:
+        return _engine_dict[engine_module_name]
 
     # when import fails, return `None`
     engine_class = None
@@ -147,11 +141,11 @@ def import_engine(engine_module_name: EngineModuleName) -> Optional[type[Engine]
     except Exception:
         _logger.exception(f"Import engine error. Engine name: '{engine_module_name}'.")
 
-    engine_dict[engine_module_name] = engine_class
+    _engine_dict[engine_module_name] = engine_class
     return engine_class
 
 
-def get_capabilities(engines: Iterable[EngineModuleName]) -> str:
+def _get_capabilities(engines: Iterable[EngineModuleName]) -> str:
     """
     Return capabilities in XML format
 
@@ -171,7 +165,7 @@ def get_capabilities(engines: Iterable[EngineModuleName]) -> str:
     capabilities_element = ET.Element('capabilities')
 
     for engine_module_name in engines:
-        engine_class = import_engine(engine_module_name)
+        engine_class = _import_engine(engine_module_name)
         if engine_class is None:
             continue
 
@@ -194,7 +188,31 @@ def get_capabilities(engines: Iterable[EngineModuleName]) -> str:
     return ET.tostring(capabilities_element, 'unicode')
 
 
-def run_search(search_params: tuple[type[Engine], str, Category]) -> bool:
+def _get_process_limit() -> int:
+    """
+    Get the process limit from the manager side
+
+    :return: The process limit count
+    """
+
+    try:
+        default_limit = MP.cpu_count()
+    except NotImplementedError:
+        default_limit = 1
+
+    limit_str = os.environ.get("QBT_SEARCH_PROCESS_LIMIT")
+    if limit_str is None:
+        return default_limit
+
+    try:
+        limit = int(limit_str)
+    except ValueError:
+        return default_limit
+
+    return limit if limit > 0 else default_limit
+
+
+def _run_search(search_params: tuple[type[Engine], str, Category]) -> bool:
     """
     Run search in engine
 
@@ -225,7 +243,7 @@ if __name__ == "__main__":
             AppError = 1
             ArgError = 2
 
-        found_engines = list_engines()
+        found_engines = _list_engines()
 
         prog_name = sys.argv[0]
         prog_usage = (f"Usage: {prog_name} all|engine1[,engine2]* <category> <keywords>\n"
@@ -234,10 +252,10 @@ if __name__ == "__main__":
 
         if "--capabilities" in sys.argv:
             if "--names" in sys.argv:
-                print(",".join(e for e in found_engines if import_engine(e) is not None))
+                print(",".join(e for e in found_engines if _import_engine(e) is not None))
                 return ExitCode.OK.value
 
-            print(get_capabilities(found_engines))
+            print(_get_capabilities(found_engines))
             return ExitCode.OK.value
         elif len(sys.argv) < 4:
             print(prog_usage, file=sys.stderr)
@@ -255,16 +273,13 @@ if __name__ == "__main__":
             return ExitCode.ArgError.value
 
         what = urllib.parse.quote(' '.join(sys.argv[3:]))
-        params = ((engine_class, what, category) for e in engines if (engine_class := import_engine(e)) is not None)
+        params = ((engine_class, what, category) for e in engines if (engine_class := _import_engine(e)) is not None)
+        process_limit = max(min(len(engines), _get_process_limit()), 1)
 
         search_success = False
-        if THREADED:
-            processes = max(min(len(engines), MAX_THREADS), 1)
-            # cannot use `forkserver` as it will interfere with `helpers.enable_socks_proxy()`
-            with MP.get_context("spawn").Pool(processes) as pool:
-                search_success = all(pool.map(run_search, params))
-        else:
-            search_success = all(map(run_search, params))
+        # cannot use `forkserver` as it will interfere with `helpers.enable_socks_proxy()`
+        with MP.get_context("spawn").Pool(process_limit) as pool:
+            search_success = all(pool.map(_run_search, params))
 
         return ExitCode.OK.value if search_success else ExitCode.AppError.value
 

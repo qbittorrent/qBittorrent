@@ -30,16 +30,18 @@
 
 #include <limits>
 
-#include <QtVersionChecks>
 #include <QHeaderView>
 #include <QHostAddress>
 #include <QLabel>
 #include <QNetworkInterface>
+#include <QRegularExpression>
+#include <QTextDocumentFragment>
 
 #include <libtorrent/version.hpp>
 
 #include "base/bittorrent/session.h"
 #include "base/global.h"
+#include "base/net/portforwarder.h"
 #include "base/preferences.h"
 #include "base/unicodestrings.h"
 #include "gui/desktopintegration.h"
@@ -51,6 +53,25 @@ namespace
     QString makeLink(const QStringView url, const QStringView linkLabel)
     {
          return u"<a href=\"%1\">%2</a>"_s.arg(url, linkLabel);
+    }
+
+    // the "(?)" documentation links are visual decoration, not something to spell out
+    QString toSpokenText(const QString &richText)
+    {
+        static const QRegularExpression linkPattern {uR"(<a\s[^>]*>[^<]*</a>)"_s};
+
+        QString text = richText;
+        text.remove(linkPattern);
+        return QTextDocumentFragment::fromHtml(text).toPlainText().simplified();
+    }
+
+    // the cells only hold widgets, so the model itself has to supply the text to announce
+    QTableWidgetItem *createAccessibleItem(const QString &name, const QString &description)
+    {
+        auto *item = new QTableWidgetItem;
+        item->setData(Qt::AccessibleTextRole, name);
+        item->setData(Qt::AccessibleDescriptionRole, description);
+        return item;
     }
 
     enum AdvSettingsCols
@@ -154,6 +175,9 @@ namespace
         SOCKET_BACKLOG_SIZE,
         OUTGOING_PORT_MIN,
         OUTGOING_PORT_MAX,
+#if LIBTORRENT_VERSION_NUM >= 20012
+        NATPMP_GATEWAY,
+#endif
         UPNP_LEASE_DURATION,
         PEER_DSCP,
         UTP_MIX_MODE,
@@ -304,6 +328,10 @@ void AdvancedSettings::saveAdvancedSettings() const
     // Outgoing ports
     session->setOutgoingPortsMin(m_spinBoxOutgoingPortsMin.value());
     session->setOutgoingPortsMax(m_spinBoxOutgoingPortsMax.value());
+#if LIBTORRENT_VERSION_NUM >= 20012
+    // Override default NAT-PMP gateway
+    Net::PortForwarder::instance()->setNATPMPGateway(m_lineEditNATPMPGateway.text());
+#endif
     // UPnP lease duration
     session->setUPnPLeaseDuration(m_spinBoxUPnPLeaseDuration.value());
     // Type of service
@@ -773,6 +801,13 @@ void AdvancedSettings::loadAdvancedSettings()
     addRow(OUTGOING_PORT_MAX, (tr("Outgoing ports (Max) [0: disabled]")
         + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#outgoing_port", u"(?)"))
         , &m_spinBoxOutgoingPortsMax);
+#if LIBTORRENT_VERSION_NUM >= 20012
+    // Override default NAT-PMP gateway
+    m_lineEditNATPMPGateway.setText(Net::PortForwarder::instance()->NATPMPGateway());
+    addRow(NATPMP_GATEWAY, (tr("Override default NAT-PMP gateway")
+        + u' ' + makeLink(u"https://www.libtorrent.org/reference-Settings.html#natpmp_gateway", u"(?)"))
+        , &m_lineEditNATPMPGateway);
+#endif
     // UPnP lease duration
     m_spinBoxUPnPLeaseDuration.setMinimum(0);
     m_spinBoxUPnPLeaseDuration.setMaximum(std::numeric_limits<int>::max());
@@ -1106,17 +1141,22 @@ void AdvancedSettings::addRow(const int row, const QString &text, T *widget)
     if constexpr (std::is_same_v<T, FileSystemPathLineEdit>)
         connect(widget, &FileSystemPathEdit::selectedPathChanged, this, &AdvancedSettings::settingsChanged);
     else if constexpr (std::is_same_v<T, QCheckBox>)
-    {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
         connect(widget, &QCheckBox::checkStateChanged, this, &AdvancedSettings::settingsChanged);
-#else
-        connect(widget, &QCheckBox::stateChanged, this, &AdvancedSettings::settingsChanged);
-#endif
-    }
     else if constexpr (std::is_same_v<T, QComboBox>)
         connect(widget, &QComboBox::currentIndexChanged, this, &AdvancedSettings::settingsChanged);
     else if constexpr (std::is_same_v<T, QLineEdit>)
         connect(widget, &QLineEdit::textChanged, this, &AdvancedSettings::settingsChanged);
     else if constexpr (std::is_same_v<T, QSpinBox>)
         connect(widget, &QSpinBox::valueChanged, this, &AdvancedSettings::settingsChanged);
+
+    // accessibility: screen readers announce the value widget by its own name, and they walk
+    // the table through its model, which would otherwise be empty since the cells only hold widgets
+
+    const QString spokenName = toSpokenText(text);
+    // section headers are labels that already name themselves
+    if constexpr (!std::is_same_v<T, QLabel>)
+        widget->setAccessibleName(spokenName);
+
+    setItem(row, PROPERTY, createAccessibleItem(spokenName, widget->toolTip()));
+    setItem(row, VALUE, createAccessibleItem(spokenName, widget->toolTip()));
 }

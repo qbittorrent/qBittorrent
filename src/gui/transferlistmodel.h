@@ -93,6 +93,8 @@ public:
         TR_REANNOUNCE,
         TR_PRIVATE,
         TR_CREATE_DATE,
+        TR_SUPER_SEEDING,
+        TR_MANAGEMENT_MODE,
 
         NB_COLUMNS
     };

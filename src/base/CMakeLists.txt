@@ -47,6 +47,7 @@ add_library(qbt_base STATIC
     bittorrent/torrentdescriptor.h
     bittorrent/torrentimpl.h
     bittorrent/torrentinfo.h
+    bittorrent/torrentoperatingmode.h
     bittorrent/tracker.h
     bittorrent/trackerentry.h
     bittorrent/trackerentrystatus.h
@@ -239,7 +240,6 @@ target_link_libraries(qbt_base
     PUBLIC
         LibtorrentRasterbar::torrent-rasterbar
         Qt::Core
-        Qt::CorePrivate
         Qt::Network
         Qt::Sql
         Qt::Xml
@@ -251,6 +251,15 @@ target_link_libraries(qbt_base
         # FindZLIB (from cmake) and zlib own scripts
         $<IF:$<TARGET_EXISTS:ZLIB::ZLIB>,ZLIB::ZLIB,ZLIB::ZLIBSTATIC>
 )
+
+if (NOT (CMAKE_SYSTEM_NAME STREQUAL "Darwin") AND NOT (CMAKE_SYSTEM_NAME STREQUAL "Windows"))
+    get_target_property(qt_enabled_features Qt6::Core QT_ENABLED_PRIVATE_FEATURES)
+
+    # Determine whether Qt Core was built with ICU support without using private headers.
+    if ("icu" IN_LIST qt_enabled_features)
+        target_compile_definitions(qbt_base PUBLIC QBT_QT_HAS_ICU)
+    endif()
+endif()
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     find_library(AppKit_LIBRARY AppKit)

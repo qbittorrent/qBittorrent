@@ -81,6 +81,8 @@ namespace BitTorrent
         AnnounceTimePoint nextAnnounceTime {};
         AnnounceTimePoint minAnnounceTime {};
 
+        bool needScraping = false;
+
         QHash<std::pair<QString, int>, TrackerEndpointStatus> endpoints {};
 
         void clear();

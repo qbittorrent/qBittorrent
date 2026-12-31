@@ -149,22 +149,17 @@ private:
         const qint64 fileSize = file.size();
 
         qint64 rangeEnd = -1;
-        if (std::holds_alternative<qint64>(rangeRequest)) // suffix length mode
-        {
-            const auto suffixLength = std::get<qint64>(rangeRequest);
-            Q_ASSERT(suffixLength >= 0); // `suffixLength` is actually unsigned
-
-            size = suffixLength;
-            offset = fileSize - size;
-            rangeEnd = fileSize - 1;
-        }
-        else
+        if (std::holds_alternative<Range>(rangeRequest))
         {
             const auto range = std::get<Range>(rangeRequest);
             offset = range.start;
             if (range.end >= 0)
             {
-                rangeEnd = range.end;
+                // [rfc9110] 14.1.2. Byte Ranges
+                // If the `last-pos` value is absent, or if the value is greater than or equal
+                // to the current length of the representation data, the byte range is interpreted
+                // as the remainder of the representation ...
+                rangeEnd = std::min(range.end, (fileSize - 1));
                 size = (rangeEnd + 1) - offset;
             }
             else
@@ -172,6 +167,18 @@ private:
                 rangeEnd = fileSize - 1;
                 size = fileSize - offset;
             }
+        }
+        else // suffix length mode
+        {
+            const auto suffixLength = std::get<qint64>(rangeRequest);
+            Q_ASSERT(suffixLength >= 0); // `suffixLength` is actually unsigned
+
+            // [rfc9110] 14.1.2. Byte Ranges
+            // If the selected representation is shorter than the specified `suffix-length`,
+            // the entire representation is used.
+            size = std::min(suffixLength, fileSize);
+            offset = fileSize - size;
+            rangeEnd = fileSize - 1;
         }
 
         if ((offset < 0) || (size <= 0) || ((offset + size) > fileSize))

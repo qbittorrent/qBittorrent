@@ -41,6 +41,7 @@
 #include <QPointer>
 #include <QProcess>
 #include <QSet>
+#include <QThread>
 #include <QUrl>
 
 #include "base/global.h"
@@ -91,7 +92,7 @@ QPointer<SearchPluginManager> SearchPluginManager::m_instance = nullptr;
 
 SearchPluginManager::SearchPluginManager()
     : m_updateUrl(u"https://raw.githubusercontent.com/qbittorrent/search-plugins/refs/heads/master/nova3/engines/"_s)
-    , m_proxyEnv {QProcessEnvironment::systemEnvironment()}
+    , m_processEnvironment {QProcessEnvironment::systemEnvironment()}
 {
     Q_ASSERT(!m_instance); // only one instance is allowed
     m_instance = this;
@@ -99,8 +100,8 @@ SearchPluginManager::SearchPluginManager()
     connect(Net::ProxyConfigurationManager::instance(), &Net::ProxyConfigurationManager::proxyConfigurationChanged
             , this, &SearchPluginManager::applyProxySettings);
     connect(Preferences::instance(), &Preferences::changed
-            , this, &SearchPluginManager::applyProxySettings);
-    applyProxySettings();
+            , this, &SearchPluginManager::updateProcessEnvironment);
+    updateProcessEnvironment();
 
     updateNova();
     update();
@@ -409,9 +410,9 @@ SearchHandler *SearchPluginManager::startSearch(const QString &pattern, const QS
     return new SearchHandler(pattern, category, usedPlugins, this);
 }
 
-QProcessEnvironment SearchPluginManager::proxyEnvironment() const
+QProcessEnvironment SearchPluginManager::processEnvironment() const
 {
-    return m_proxyEnv;
+    return m_processEnvironment;
 }
 
 QString SearchPluginManager::categoryFullName(const QString &categoryName)
@@ -453,6 +454,19 @@ Path SearchPluginManager::engineLocation()
     return location;
 }
 
+void SearchPluginManager::updateProcessEnvironment()
+{
+    applyProcessLimit();
+    applyProxySettings();
+}
+
+void SearchPluginManager::applyProcessLimit()
+{
+    // the search procedure is I/O-bound, so give it a multiplier
+    const int limit = QThread::idealThreadCount() * 2;
+    m_processEnvironment.insert(u"QBT_SEARCH_PROCESS_LIMIT"_s, QString::number(limit));
+}
+
 void SearchPluginManager::applyProxySettings()
 {
     // for python `urllib`: https://docs.python.org/3/library/urllib.request.html#urllib.request.ProxyHandler
@@ -463,9 +477,9 @@ void SearchPluginManager::applyProxySettings()
 
     if (!Preferences::instance()->useProxyForGeneralPurposes())
     {
-        m_proxyEnv.remove(HTTP_PROXY);
-        m_proxyEnv.remove(HTTPS_PROXY);
-        m_proxyEnv.remove(SOCKS_PROXY);
+        m_processEnvironment.remove(HTTP_PROXY);
+        m_processEnvironment.remove(HTTPS_PROXY);
+        m_processEnvironment.remove(SOCKS_PROXY);
         return;
     }
 
@@ -473,9 +487,9 @@ void SearchPluginManager::applyProxySettings()
     switch (proxyConfig.type)
     {
     case Net::ProxyType::None:
-        m_proxyEnv.remove(HTTP_PROXY);
-        m_proxyEnv.remove(HTTPS_PROXY);
-        m_proxyEnv.remove(SOCKS_PROXY);
+        m_processEnvironment.remove(HTTP_PROXY);
+        m_processEnvironment.remove(HTTPS_PROXY);
+        m_processEnvironment.remove(SOCKS_PROXY);
         break;
 
     case Net::ProxyType::HTTP:
@@ -491,9 +505,9 @@ void SearchPluginManager::applyProxySettings()
             }
 
             const QString proxyURL = url.toString();
-            m_proxyEnv.insert(HTTP_PROXY, proxyURL);
-            m_proxyEnv.insert(HTTPS_PROXY, proxyURL);
-            m_proxyEnv.remove(SOCKS_PROXY);
+            m_processEnvironment.insert(HTTP_PROXY, proxyURL);
+            m_processEnvironment.insert(HTTPS_PROXY, proxyURL);
+            m_processEnvironment.remove(SOCKS_PROXY);
         }
         break;
 
@@ -509,9 +523,9 @@ void SearchPluginManager::applyProxySettings()
                 url.setPassword(proxyConfig.password);
             }
 
-            m_proxyEnv.remove(HTTP_PROXY);
-            m_proxyEnv.remove(HTTPS_PROXY);
-            m_proxyEnv.insert(SOCKS_PROXY, url.toString());
+            m_processEnvironment.remove(HTTP_PROXY);
+            m_processEnvironment.remove(HTTPS_PROXY);
+            m_processEnvironment.insert(SOCKS_PROXY, url.toString());
         }
         break;
 
@@ -522,9 +536,9 @@ void SearchPluginManager::applyProxySettings()
             url.setHost(proxyConfig.ip);
             url.setPort(proxyConfig.port);
 
-            m_proxyEnv.remove(HTTP_PROXY);
-            m_proxyEnv.remove(HTTPS_PROXY);
-            m_proxyEnv.insert(SOCKS_PROXY, url.toString());
+            m_processEnvironment.remove(HTTP_PROXY);
+            m_processEnvironment.remove(HTTPS_PROXY);
+            m_processEnvironment.insert(SOCKS_PROXY, url.toString());
         }
         break;
     }
@@ -600,7 +614,7 @@ void SearchPluginManager::updateNova()
 void SearchPluginManager::update()
 {
     QProcess nova;
-    nova.setProcessEnvironment(proxyEnvironment());
+    nova.setProcessEnvironment(processEnvironment());
 #ifdef Q_OS_UNIX
     nova.setUnixProcessParameters(QProcess::UnixProcessFlag::CloseFileDescriptors);
 #endif

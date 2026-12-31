@@ -121,6 +121,7 @@ TorrentCreatorDialog::TorrentCreatorDialog(QWidget *parent, const Path &defaultP
     , m_storeSource(SETTINGS_KEY(u"Source"_s))
 {
     m_ui->setupUi(this);
+    Utils::Gui::nameNestedGroupBoxes(this);
 
     m_ui->comboPieceSize->addItem(tr("Auto"), 0);
     for (int i = 4; i <= 17; ++i)
@@ -370,7 +371,8 @@ void TorrentCreatorDialog::handleCreationSuccess(const BitTorrent::TorrentCreato
                 params.shareLimits = {
                     .ratioLimit = BitTorrent::NO_RATIO_LIMIT,
                     .seedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT,
-                    .inactiveSeedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT
+                    .inactiveSeedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT,
+                    .minSeedCountLimit = BitTorrent::NO_MIN_SEED_COUNT_LIMIT
                 };
             }
 

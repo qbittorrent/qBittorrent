@@ -208,6 +208,7 @@ namespace
         const QString PARAM_RATIO_LIMIT = u"ratioLimit"_s;
         const QString PARAM_SEEDING_TIME_LIMIT = u"seedingTimeLimit"_s;
         const QString PARAM_INACTIVE_SEEDING_TIME_LIMIT = u"inactiveSeedingTimeLimit"_s;
+        const QString PARAM_MIN_SEED_COUNT_LIMIT = u"minSeedCountLimit"_s;
         const QString PARAM_SHARE_LIMITS_MODE = u"shareLimitsMode"_s;
         const QString PARAM_SHARE_LIMIT_ACTION = u"shareLimitAction"_s;
 
@@ -239,6 +240,15 @@ namespace
                 throw APIError(APIErrorType::BadParams, TorrentsController::tr("'%1' parameter has invalid value").arg(PARAM_INACTIVE_SEEDING_TIME_LIMIT));
 
             shareLimits.inactiveSeedingTimeLimit = *inactiveSeedingTimeLimit;
+        }
+
+        if (const std::optional<QString> value = Utils::Dict::get(params, PARAM_MIN_SEED_COUNT_LIMIT))
+        {
+            const std::optional<int> minSeedCountLimit = parseInt(*value);
+            if (!minSeedCountLimit || (*minSeedCountLimit < BitTorrent::DEFAULT_MIN_SEED_COUNT_LIMIT))
+                throw APIError(APIErrorType::BadParams, TorrentsController::tr("'%1' parameter has invalid value").arg(PARAM_MIN_SEED_COUNT_LIMIT));
+
+            shareLimits.minSeedCountLimit = *minSeedCountLimit;
         }
 
         // an unrecognized value must not silently fall back to `Default`, which would reset
@@ -455,10 +465,10 @@ namespace
 
         const QUrl url {normalizedUrlStr, QUrl::StrictMode};
         if (!url.isValid())
-            return nonstd::make_unexpected(TorrentsController::tr("\"%1\" is not a valid URL").arg(normalizedUrlStr));
+            return nonstd::unexpected(TorrentsController::tr("\"%1\" is not a valid URL").arg(normalizedUrlStr));
 
         if (!SUPPORTED_WEB_SEED_SCHEMES.contains(url.scheme()))
-            return nonstd::make_unexpected(TorrentsController::tr("URL scheme must be one of [%1]").arg(SUPPORTED_WEB_SEED_SCHEMES.values().join(u", ")));
+            return nonstd::unexpected(TorrentsController::tr("URL scheme must be one of [%1]").arg(SUPPORTED_WEB_SEED_SCHEMES.values().join(u", ")));
 
         return url;
     }
@@ -577,9 +587,9 @@ namespace
         bool ok = false;
         const auto priority = static_cast<BitTorrent::DownloadPriority>(priorityStr.toInt(&ok));
         if (!ok)
-            return nonstd::make_unexpected(TorrentsController::tr("Priority must be an integer"));
+            return nonstd::unexpected(TorrentsController::tr("Priority must be an integer"));
         if (!isValidDownloadPriority(priority))
-            return nonstd::make_unexpected(TorrentsController::tr("Priority is not valid"));
+            return nonstd::unexpected(TorrentsController::tr("Priority is not valid"));
         return priority;
     }
 
@@ -1168,6 +1178,7 @@ void TorrentsController::addAction()
     const double ratioLimit = parseDouble(params()[u"ratioLimit"_s]).value_or(BitTorrent::DEFAULT_RATIO_LIMIT);
     const int seedingTimeLimit = parseInt(params()[u"seedingTimeLimit"_s]).value_or(BitTorrent::DEFAULT_SEEDING_TIME_LIMIT);
     const int inactiveSeedingTimeLimit = parseInt(params()[u"inactiveSeedingTimeLimit"_s]).value_or(BitTorrent::DEFAULT_SEEDING_TIME_LIMIT);
+    const int minSeedCountLimit = parseInt(params()[u"minSeedCountLimit"_s]).value_or(BitTorrent::DEFAULT_MIN_SEED_COUNT_LIMIT);
     const BitTorrent::ShareLimitsMode shareLimitsMode = Utils::String::toEnum(params()[u"shareLimitsMode"_s], BitTorrent::ShareLimitsMode::Default);
     const BitTorrent::ShareLimitAction shareLimitAction = Utils::String::toEnum(params()[u"shareLimitAction"_s], BitTorrent::ShareLimitAction::Default);
     const std::optional<bool> autoTMM = parseBool(params()[u"autoTMM"_s]);
@@ -1233,6 +1244,7 @@ void TorrentsController::addAction()
             .ratioLimit = ratioLimit,
             .seedingTimeLimit = seedingTimeLimit,
             .inactiveSeedingTimeLimit = inactiveSeedingTimeLimit,
+            .minSeedCountLimit = minSeedCountLimit,
             .mode = shareLimitsMode,
             .action = shareLimitAction
         },
@@ -1637,12 +1649,13 @@ void TorrentsController::setDownloadLimitAction()
 
 void TorrentsController::setShareLimitsAction()
 {
-    requireParams({u"hashes"_s, u"ratioLimit"_s, u"seedingTimeLimit"_s, u"inactiveSeedingTimeLimit"_s, u"shareLimitAction"_s, u"shareLimitsMode"_s});
+    requireParams({u"hashes"_s, u"ratioLimit"_s, u"seedingTimeLimit"_s, u"inactiveSeedingTimeLimit"_s, u"minSeedCountLimit"_s, u"shareLimitAction"_s, u"shareLimitsMode"_s});
 
     const BitTorrent::ShareLimits shareLimits {
         .ratioLimit = params()[u"ratioLimit"_s].toDouble(),
         .seedingTimeLimit = params()[u"seedingTimeLimit"_s].toInt(),
         .inactiveSeedingTimeLimit = params()[u"inactiveSeedingTimeLimit"_s].toInt(),
+        .minSeedCountLimit = params()[u"minSeedCountLimit"_s].toInt(),
         .mode = Utils::String::toEnum(params()[u"shareLimitsMode"_s], BitTorrent::ShareLimitsMode::Default),
         .action = Utils::String::toEnum(params()[u"shareLimitAction"_s], BitTorrent::ShareLimitAction::Default)
     };

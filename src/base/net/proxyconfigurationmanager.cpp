@@ -30,17 +30,6 @@
 
 #define SETTINGS_KEY(name) (u"Network/Proxy/" name)
 
-bool Net::operator==(const ProxyConfiguration &left, const ProxyConfiguration &right)
-{
-    return (left.type == right.type)
-            && (left.ip == right.ip)
-            && (left.port == right.port)
-            && (left.authEnabled == right.authEnabled)
-            && (left.username == right.username)
-            && (left.password == right.password)
-            && (left.hostnameLookupEnabled == right.hostnameLookupEnabled);
-}
-
 using namespace Net;
 
 ProxyConfigurationManager *ProxyConfigurationManager::m_instance = nullptr;

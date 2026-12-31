@@ -305,17 +305,11 @@ bool AutoDownloadRule::matchesEpisodeFilterExpression(const QString &articleTitl
 
         // We need to trim leading zeroes, but if it's all zeros then we want episode zero.
         while ((episode.size() > 1) && episode.startsWith(u'0'))
-        {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
             episode.slice(1);
-#else
-            episode = episode.sliced(1);
-#endif
-        }
 
         if (episode.contains(u'-'))
         { // Range detected
-            const QString partialPattern1 {u"\\bs0?(\\d{1,4})[ -_\\.]?e(0?\\d{1,4})(?:\\D|\\b)"_s};
+            const QString partialPattern1 {u"\\bs0?(\\d{1,4})[ \\-_\\.]?e(0?\\d{1,4})(?:\\D|\\b)"_s};
             const QString partialPattern2 {u"\\b(\\d{1,4})x(0?\\d{1,4})(?:\\D|\\b)"_s};
 
             // Extract partial match from article and compare as digits
@@ -356,7 +350,7 @@ bool AutoDownloadRule::matchesEpisodeFilterExpression(const QString &articleTitl
         }
         else
         { // Single number
-            const QString expStr {u"\\b(?:s0?%1[ -_\\.]?e0?%2|%1x0?%2)(?:\\D|\\b)"_s.arg(season, episode)};
+            const QString expStr {u"\\b(?:s0?%1[ \\-_\\.]?e0?%2|%1x0?%2)(?:\\D|\\b)"_s.arg(season, episode)};
             if (cachedRegex(expStr).match(articleTitle).hasMatch())
                 return true;
         }

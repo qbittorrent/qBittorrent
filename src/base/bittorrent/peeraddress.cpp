@@ -59,11 +59,7 @@ PeerAddress PeerAddress::parse(const QStringView address)
         // IPv6
 
         ipPort = address.split(u"]:");
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
         ipPort[0].slice(1);  // chop '['
-#else
-        ipPort[0] = ipPort[0].sliced(1);  // chop '['
-#endif
     }
     else if (address.contains(u':'))
     {

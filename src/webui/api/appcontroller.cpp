@@ -231,7 +231,6 @@ void AppController::preferencesAction()
     data[u"mail_notification_encryption_type"_s] = Utils::String::fromEnum(pref->getMailNotificationSMTPEncryptionType());
     data[u"mail_notification_auth_enabled"_s] = pref->getMailNotificationSMTPAuth();
     data[u"mail_notification_username"_s] = pref->getMailNotificationSMTPUsername();
-    data[u"mail_notification_password"_s] = pref->getMailNotificationSMTPPassword();
     // Run an external program on torrent added
     data[u"autorun_on_torrent_added_enabled"_s] = pref->isAutoRunOnTorrentAddedEnabled();
     data[u"autorun_on_torrent_added_program"_s] = pref->getAutoRunOnTorrentAddedProgram();
@@ -273,7 +272,6 @@ void AppController::preferencesAction()
     data[u"proxy_port"_s] = proxyConf.port;
     data[u"proxy_auth_enabled"_s] = proxyConf.authEnabled;
     data[u"proxy_username"_s] = proxyConf.username;
-    data[u"proxy_password"_s] = proxyConf.password;
     data[u"proxy_hostname_lookup"_s] = proxyConf.hostnameLookupEnabled;
 
     data[u"proxy_bittorrent"_s] = pref->useProxyForBT();
@@ -333,6 +331,8 @@ void AppController::preferencesAction()
     data[u"max_seeding_time"_s] = shareLimits.seedingTimeLimit;
     data[u"max_inactive_seeding_time_enabled"_s] = (shareLimits.inactiveSeedingTimeLimit >= 0);
     data[u"max_inactive_seeding_time"_s] = shareLimits.inactiveSeedingTimeLimit;
+    data[u"min_seed_count_enabled"_s] = (shareLimits.minSeedCountLimit >= 0);
+    data[u"min_seed_count"_s] = shareLimits.minSeedCountLimit;
     data[u"share_limits_mode"_s] = Utils::String::fromEnum(shareLimits.mode);
     data[u"max_ratio_act"_s] = static_cast<int>(shareLimits.action);
     // Add trackers
@@ -383,7 +383,6 @@ void AppController::preferencesAction()
     data[u"dyndns_enabled"_s] = pref->isDynDNSEnabled();
     data[u"dyndns_service"_s] = static_cast<int>(pref->getDynDNSService());
     data[u"dyndns_username"_s] = pref->getDynDNSUsername();
-    data[u"dyndns_password"_s] = pref->getDynDNSPassword();
     data[u"dyndns_domain"_s] = pref->getDynDomainName();
 
     // RSS settings
@@ -497,6 +496,8 @@ void AppController::preferencesAction()
     // Outgoing ports
     data[u"outgoing_ports_min"_s] = session->outgoingPortsMin();
     data[u"outgoing_ports_max"_s] = session->outgoingPortsMax();
+    // Override default NAT-PMP gateway
+    data[u"natpmp_gateway"_s] = Net::PortForwarder::instance()->NATPMPGateway();
     // UPnP lease duration
     data[u"upnp_lease_duration"_s] = session->UPnPLeaseDuration();
     // Type of service
@@ -903,6 +904,10 @@ void AppController::setPreferencesAction()
         shareLimits.inactiveSeedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT;
     else if (hasKey(u"max_inactive_seeding_time"_s))
         shareLimits.inactiveSeedingTimeLimit = it.value().toInt();
+    if (hasKey(u"min_seed_count_enabled"_s) && !it.value().toBool())
+        shareLimits.minSeedCountLimit = BitTorrent::NO_MIN_SEED_COUNT_LIMIT;
+    else if (hasKey(u"min_seed_count"_s))
+        shareLimits.minSeedCountLimit = it.value().toInt();
     if (hasKey(u"share_limits_mode"_s))
         shareLimits.mode = Utils::String::toEnum(it.value().toString(), BitTorrent::ShareLimitsMode::MatchAny);
     if (hasKey(u"max_ratio_act"_s))
@@ -1209,6 +1214,9 @@ void AppController::setPreferencesAction()
         session->setOutgoingPortsMin(it.value().toInt());
     if (hasKey(u"outgoing_ports_max"_s))
         session->setOutgoingPortsMax(it.value().toInt());
+    // Override default NAT-PMP gateway
+    if (hasKey(u"natpmp_gateway"_s))
+        Net::PortForwarder::instance()->setNATPMPGateway(it.value().toString());
     // UPnP lease duration
     if (hasKey(u"upnp_lease_duration"_s))
         session->setUPnPLeaseDuration(it.value().toInt());
@@ -1306,11 +1314,13 @@ void AppController::getDirectoryContentAction()
     if (dirPath.isEmpty() || dirPath.startsWith(u':'))
         throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
 
-    const QDir dir {dirPath};
-    if (!dir.isAbsolute())
+    const QFileInfo dirInfo {dirPath};
+    if (!dirInfo.isAbsolute())
         throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
-    if (!dir.exists())
+    if (!dirInfo.isDir())
         throw APIError(APIErrorType::NotFound, tr("Directory does not exist"));
+    if (!dirInfo.isReadable())
+        throw APIError(APIErrorType::AccessDenied, tr("Directory is not readable"));
 
     const QString visibility = params().value(u"mode"_s, u"all"_s);
 
