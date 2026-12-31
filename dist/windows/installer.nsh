@@ -121,6 +121,18 @@ Function .onInit
         Abort
     ${EndIf}
 
+    ; `InstallDirRegKey` is evaluated before `.onInit` and only sees the 32-bit registry view.
+    ; Read the path again from the adjusted view, unless the user specified one with `/D=`.
+    ; NSIS removes `/D=` from $CMDLINE, so look for it in the original command line.
+    System::Call 'kernel32::GetCommandLine() t . r0'
+    ${GetOptionsS} $0 "/D=" $1
+    ${If} ${Errors}
+        ReadRegStr $0 HKLM "Software\qBittorrent" "InstallLocation"
+        ${If} $0 != ""
+            StrCpy $INSTDIR $0
+        ${EndIf}
+    ${EndIf}
+
     ;Search if qBittorrent is already installed.
     FindFirst $0 $1 "$INSTDIR\uninst.exe"
     FindClose $0
