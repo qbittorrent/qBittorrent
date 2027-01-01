@@ -30,8 +30,9 @@ For programming languages other than C++ (e.g. JavaScript) used in this reposito
 * [7. Header inclusion order](#7-header-inclusion-order)
 * [8. Include guard](#8-include-guard)
 * [9. Misc](#9-misc)
-* [10. Git commit message](#10-git-commit-message)
-* [11. Not covered above](#11-not-covered-above)
+* [10. Tests](#10-tests)
+* [11. Git commit message](#11-git-commit-message)
+* [12. Not covered above](#12-not-covered-above)
 
 ## 1. New lines & curly braces
 
@@ -490,7 +491,12 @@ class ExampleWidget : public QWidget
 
 * Method definitions aren't allowed in header files
 
-## 10. Git commit message
+## 10. Tests
+
+The project prioritizes tests that cover algorithms.
+UI and integration tests are fragile and costly to maintain long-term, so they are not accepted.
+
+## 11. Git commit message
 
 1. Limit the subject line to 50 characters. Subject should contain only the very essence of the changes (you should avoid extra details and internals)
 2. Separate subject from body with a blank line
@@ -501,7 +507,7 @@ class ExampleWidget : public QWidget
 7. Use the body to explain what and why vs. how
 8. If commit fixes a reported issue, mention it in the message body (e.g. `Closes #4134.`)
 
-## 11. Not covered above
+## 12. Not covered above
 
 If something isn't covered above, just follow the same style the file you are editing has. \
 *This guide is not exhaustive and the style for a particular piece of code not specified here will be determined by project members on code review.*
