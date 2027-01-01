@@ -97,6 +97,20 @@ namespace
         return entry;
     }
 
+    bool isScrapeSupported(const QString &trackerURL)
+    {
+        const QUrl url {trackerURL};
+        const QString scheme = url.scheme();
+        if (scheme == u"udp")
+            return true;
+
+        // libtorrent doesn't support webtorrent scraping
+        if ((scheme != u"http") && (scheme != u"https"))
+            return false;
+
+        return url.path().contains(u"announce");
+    }
+
     QString toString(const lt::tcp::endpoint &ltTCPEndpoint)
     {
         static QCache<lt::tcp::endpoint, QString> cache;
@@ -109,7 +123,7 @@ namespace
         return endpointName;
     }
 
-    void updateTrackerEntryStatus(TrackerEntryStatus &trackerEntryStatus, const lt::announce_entry &nativeEntry
+    bool updateTrackerEntryStatus(TrackerEntryStatus &trackerEntryStatus, const lt::announce_entry &nativeEntry
             , const QSet<int> &btProtocols, const QHash<lt::tcp::endpoint, QMap<int, int>> &updateInfo)
     {
         Q_ASSERT(trackerEntryStatus.url == QString::fromStdString(nativeEntry.url));
@@ -118,6 +132,7 @@ namespace
 
         const auto numEndpoints = static_cast<qsizetype>(nativeEntry.endpoints.size()) * btProtocols.size();
 
+        bool hasAnnounceReply = false;
         int numUpdating = 0;
         int numWorking = 0;
         int numNotWorking = 0;
@@ -149,6 +164,13 @@ namespace
                 trackerEndpointStatus.numDownloaded = ltAnnounceInfo.scrape_downloaded;
                 trackerEndpointStatus.nextAnnounceTime = ltAnnounceInfo.next_announce;
                 trackerEndpointStatus.minAnnounceTime = ltAnnounceInfo.min_announce;
+
+                if (endpointUpdateInfo.contains(protocolVersion))
+                {
+                    hasAnnounceReply = true;
+                    if ((trackerEndpointStatus.numSeeds < 0) || (trackerEndpointStatus.numLeeches < 0))
+                        trackerEntryStatus.needScraping = isScrapeSupported(trackerEntryStatus.url);
+                }
 
                 if (ltAnnounceInfo.updating)
                 {
@@ -284,6 +306,8 @@ namespace
                 }
             }
         }
+
+        return hasAnnounceReply;
     }
 
     template <typename Vector>
@@ -1067,6 +1091,8 @@ void TorrentImpl::setShareLimits(ShareLimits shareLimits)
         shareLimits.seedingTimeLimit = NO_SEEDING_TIME_LIMIT;
     if (shareLimits.inactiveSeedingTimeLimit < DEFAULT_SEEDING_TIME_LIMIT)
         shareLimits.inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT;
+    if (shareLimits.minSeedCountLimit < DEFAULT_MIN_SEED_COUNT_LIMIT)
+        shareLimits.minSeedCountLimit = NO_MIN_SEED_COUNT_LIMIT;
 
     if (m_shareLimits != shareLimits)
     {
@@ -1086,6 +1112,8 @@ ShareLimits TorrentImpl::effectiveShareLimits() const
             ? categoryShareLimits.seedingTimeLimit : m_shareLimits.seedingTimeLimit,
         .inactiveSeedingTimeLimit = (m_shareLimits.inactiveSeedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
             ? categoryShareLimits.inactiveSeedingTimeLimit : m_shareLimits.inactiveSeedingTimeLimit,
+        .minSeedCountLimit = (m_shareLimits.minSeedCountLimit == DEFAULT_MIN_SEED_COUNT_LIMIT)
+            ? categoryShareLimits.minSeedCountLimit : m_shareLimits.minSeedCountLimit,
         .mode = (m_shareLimits.mode == ShareLimitsMode::Default)
             ? categoryShareLimits.mode : m_shareLimits.mode,
         .action = (m_shareLimits.action == ShareLimitAction::Default)
@@ -1441,6 +1469,12 @@ qlonglong TorrentImpl::eta() const
             const qint64 inactiveSeedingTimeEta = std::max(
                     ((shareLimits.inactiveSeedingTimeLimit * 60) - timeSinceActivity()), ZERO_ETA);
             etaList.append(inactiveSeedingTimeEta);
+        }
+
+        if (shareLimits.minSeedCountLimit >= 0)
+        {
+            const qint64 minSeedCountEta = (totalSeedsCount() >= shareLimits.minSeedCountLimit) ? ZERO_ETA : MAX_ETA;
+            etaList.append(minSeedCountEta);
         }
 
         if (etaList.isEmpty())
@@ -1840,10 +1874,33 @@ TrackerEntryStatus TorrentImpl::updateTrackerEntryStatus(const lt::announce_entr
     const QSet<int> btProtocols {1};
 #endif
 
-    ::updateTrackerEntryStatus(*it, announceEntry, btProtocols, updateInfo);
+    const bool hasAnnounceReply = ::updateTrackerEntryStatus(*it, announceEntry, btProtocols, updateInfo);
     m_announceStatus.reset();
 
+    if (hasAnnounceReply && it->needScraping)
+        scrapeTracker(announceEntry.url);
+
     return *it;
+}
+
+void TorrentImpl::scrapeTracker(const std::string &trackerURL)
+{
+    // scraping by URL is only supported in libtorrent 2.1+
+#if LIBTORRENT_VERSION_NUM >= 20100
+    m_nativeHandle.scrape_tracker(trackerURL);
+#else
+    m_session->invokeAsync([nativeHandle = m_nativeHandle, trackerURL]
+    {
+        try
+        {
+            const std::vector<lt::announce_entry> nativeTrackers = nativeHandle.trackers();
+            const auto nativeTrackerIter = std::ranges::find(nativeTrackers, trackerURL, &lt::announce_entry::url);
+            if (nativeTrackerIter != nativeTrackers.end())
+                nativeHandle.scrape_tracker(static_cast<int>(std::distance(nativeTrackers.begin(), nativeTrackerIter)));
+        }
+        catch (const std::exception &) {}
+    });
+#endif
 }
 
 void TorrentImpl::resetTrackerEntryStatuses()
@@ -1852,10 +1909,12 @@ void TorrentImpl::resetTrackerEntryStatuses()
     {
         const QString tempUrl = status.url;
         const int tempTier = status.tier;
+        const bool tempNeedScraping = status.needScraping;
 
         status.clear();
         status.url = tempUrl;
         status.tier = tempTier;
+        status.needScraping = tempNeedScraping;
     }
 
     m_announceStatus = TorrentAnnounceStatusFlag::HasNoProblem;

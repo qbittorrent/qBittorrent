@@ -26,6 +26,8 @@
  * exception statement from your version.
  */
 
+#include <iterator>
+
 #include <QtSystemDetection>
 #include <QObject>
 #include <QTest>
@@ -413,6 +415,10 @@ private slots:
 
     void testIterator() const
     {
+        static_assert(std::input_iterator<Path::Iterator>);
+
+        QCOMPARE(Path::Iterator(), Path::Iterator());
+
         {
             const Path emptyPath;
 
@@ -423,6 +429,7 @@ private slots:
             const Path path {u"/usr/bin/qbittorrent"_s};
 
             QCOMPARE_NE(path.begin(), path.end());
+            QCOMPARE_NE(path.begin(), Path::Iterator());
 
             auto iter = path.begin();
             QCOMPARE(*iter, Path(u"/usr"_s));

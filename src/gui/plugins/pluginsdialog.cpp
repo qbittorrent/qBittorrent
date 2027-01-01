@@ -140,7 +140,7 @@ void PluginsDialog::dropEvent(QDropEvent *event)
 void PluginsDialog::onActionInstallTriggered()
 {
     const QStringList pathsList = QFileDialog::getOpenFileNames(
-            nullptr, tr("Select plugins"), m_storeLastPath.get(QDir::homePath())
+            this, tr("Select plugins"), m_storeLastPath.get(QDir::homePath())
             , (tr("qBittorrent plugin") + u" (*.lua)"));
 
     for (const QString &pathStr : pathsList)

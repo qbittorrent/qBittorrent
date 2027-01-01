@@ -24,6 +24,22 @@
 * [#24779](https://github.com/qbittorrent/qBittorrent/pull/24779)
   * `app/preferences` endpoint includes `proxy_send_host_in_connect` (string) option
   * `app/setPreferences` endpoint allows to set `proxy_send_host_in_connect` (string) option
+* [#25476](https://github.com/qbittorrent/qBittorrent/pull/25476)
+  * `app/getDirectoryContent` endpoint responds with `403` instead of an empty list when `dirPath` is a directory that is not readable
+* [#25538](https://github.com/qbittorrent/qBittorrent/pull/25538)
+  * Changing the WebUI password via `app/setPreferences` now terminates all other cookie-based sessions \
+    The session that initiates the password change remains active. \
+    API-key-based sessions are unaffected.
+* [#25462](https://github.com/qbittorrent/qBittorrent/pull/25462)
+  * `app/preferences` endpoint includes `natpmp_gateway` (string) option
+  * `app/setPreferences` endpoint allows to set `natpmp_gateway` (string) option
+* [#25614](https://github.com/qbittorrent/qBittorrent/pull/25614)
+  * `app/preferences` endpoint includes `min_seed_count_enabled` (bool) and `min_seed_count` (int) options
+  * `app/setPreferences` endpoint allows to set `min_seed_count_enabled` (bool) and `min_seed_count` (int) options
+  * `torrents/info` and `sync/maindata` endpoints include `min_seed_count` (int) and `min_seed_count_limit` (int) data
+  * `torrents/categories` and `sync/maindata` endpoints include `min_seed_count_limit` (int) category data
+  * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minSeedCountLimit` (int) parameter
+  * `torrents/setShareLimits` endpoint requires `minSeedCountLimit` (int) parameter
 
 ## 2.16.2
 

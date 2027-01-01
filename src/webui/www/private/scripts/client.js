@@ -878,7 +878,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             tagFilterItem.classList.toggle("selectedFilter", (tag === selectedTag));
 
             const span = tagFilterItem.firstElementChild;
-            span.lastChild.textContent = `${text} (${count})`;
+            span.lastElementChild.textContent = `${text} (${count})`;
 
             return tagFilterItem;
         };
@@ -932,18 +932,18 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             trackerFilterItem.classList.toggle("selectedFilter", (host === selectedTracker));
 
             const span = trackerFilterItem.firstElementChild;
-            span.lastChild.textContent = `${text} (${count})`;
+            span.lastElementChild.textContent = `${text} (${count})`;
 
             switch (host) {
                 case TRACKERS_ANNOUNCE_ERROR:
                 case TRACKERS_ERROR:
-                    span.lastElementChild.src = "images/tracker-error.svg";
+                    span.firstElementChild.src = "images/tracker-error.svg";
                     break;
                 case TRACKERS_TRACKERLESS:
-                    span.lastElementChild.src = "images/trackerless.svg";
+                    span.firstElementChild.src = "images/trackerless.svg";
                     break;
                 case TRACKERS_WARNING:
-                    span.lastElementChild.src = "images/tracker-warning.svg";
+                    span.firstElementChild.src = "images/tracker-warning.svg";
                     break;
             }
 
@@ -1040,9 +1040,6 @@ window.addEventListener("DOMContentLoaded", async (event) => {
 
                         const responseJSON = await response.json();
 
-                        clearTimeout(torrentsFilterInputTimer);
-                        torrentsFilterInputTimer = -1;
-
                         let torrentsTableSelectedRows;
                         let updateStatuses = false;
                         let updateCategories = false;
@@ -1078,6 +1075,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                                         ratioLimit: responseData.ratio_limit,
                                         seedingTimeLimit: responseData.seeding_time_limit,
                                         inactiveSeedingTimeLimit: responseData.inactive_seeding_time_limit,
+                                        minSeedCountLimit: responseData.min_seed_count_limit,
                                         shareLimitAction: responseData.share_limit_action,
                                         shareLimitsMode: responseData.share_limits_mode,
                                         torrents: new Set()
@@ -1094,6 +1092,8 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                                         categoryData.seedingTimeLimit = responseData.seeding_time_limit;
                                     if (responseData.inactive_seeding_time_limit !== undefined)
                                         categoryData.inactiveSeedingTimeLimit = responseData.inactive_seeding_time_limit;
+                                    if (responseData.min_seed_count_limit !== undefined)
+                                        categoryData.minSeedCountLimit = responseData.min_seed_count_limit;
                                     if (responseData.share_limit_action !== undefined)
                                         categoryData.shareLimitAction = responseData.share_limit_action;
                                     if (responseData.share_limits_mode !== undefined)
@@ -1188,8 +1188,13 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                         }
 
                         // don't update the table unnecessarily
-                        if (updateTorrents)
+                        if (updateTorrents) {
+                            // the pending filter input is applied by this update
+                            clearTimeout(torrentsFilterInputTimer);
+                            torrentsFilterInputTimer = -1;
+
                             torrentsTable.updateTable(fullUpdate);
+                        }
 
                         if (responseJSON["server_state"]) {
                             const tmp = responseJSON["server_state"];
@@ -1860,8 +1865,16 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             }
         },
         onContentLoaded: function() {
+            const updateFilesFilter = () => {
+                const showFilesFilter = document.getElementById("propFilesLink").classList.contains("selected") && !this.isCollapsed;
+                document.getElementById("torrentFilesFilterToolbar").classList.toggle("invisible", !showFilesFilter);
+            };
+
             this.panelHeaderCollapseBoxEl.addEvent("click", (event) => {
                 localPreferences.set("properties_panel_collapsed", this.isCollapsed.toString());
+                updateFilesFilter();
+                if (!this.isCollapsed)
+                    updatePropertiesPanel();
             });
 
             const togglePropertiesPanel = () => {
@@ -1898,16 +1911,15 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 if (!selectedTab)
                     return;
 
+                const wasCollapsed = this.isCollapsed;
                 selectTab(selectedTab.id);
-                updatePropertiesPanel();
+                if (!wasCollapsed)
+                    updatePropertiesPanel();
 
-                const showFilesFilter = (selectedTab.id === "propFilesLink") && !this.isCollapsed;
-                document.getElementById("torrentFilesFilterToolbar").classList.toggle("invisible", !showFilesFilter);
+                updateFilesFilter();
             });
 
-            const showFilesFilter = (lastUsedTab === "propFilesLink") && !this.isCollapsed;
-            if (showFilesFilter)
-                document.getElementById("torrentFilesFilterToolbar").classList.remove("invisible");
+            updateFilesFilter();
         },
         column: "mainColumn",
         height: prop_h
@@ -2106,25 +2118,26 @@ window.addEventListener("load", async (event) => {
 
     // switch to previously used tab
     const previouslyUsedTab = localPreferences.get("selected_window_tab", "transfers");
+    let targetElementID = "transfersTabLink";
     switch (previouslyUsedTab) {
         case "search":
             if (window.qBittorrent.Client.isShowSearchEngine())
-                document.getElementById("searchTabLink").click();
+                targetElementID = "searchTabLink";
             break;
         case "rss":
             if (window.qBittorrent.Client.isShowRssReader())
-                document.getElementById("rssTabLink").click();
+                targetElementID = "rssTabLink";
             break;
         case "log":
             if (window.qBittorrent.Client.isShowLogViewer())
-                document.getElementById("logTabLink").click();
+                targetElementID = "logTabLink";
             break;
         case "transfers":
-            document.getElementById("transfersTabLink").click();
+            targetElementID = "transfersTabLink";
             break;
         default:
             console.error(`Unexpected 'selected_window_tab' value: ${previouslyUsedTab}`);
-            document.getElementById("transfersTabLink").click();
             break;
     }
+    document.getElementById(targetElementID).click();
 });

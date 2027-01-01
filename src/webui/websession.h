@@ -38,8 +38,6 @@
 #include <QObject>
 #include <QString>
 
-#include "api/isessionmanager.h"
-
 using namespace std::chrono_literals;
 
 class APIController;
@@ -51,7 +49,7 @@ enum class WebSessionType : qint8
     APIKeyBased
 };
 
-class WebSession : public QObject, public ISession
+class WebSession : public QObject
 {
     Q_OBJECT
     Q_DISABLE_COPY_MOVE(WebSession)
@@ -61,7 +59,7 @@ public:
 
     explicit WebSession(const QString &sid);
 
-    QString id() const override;
+    QString id() const;
 
     virtual WebSessionType type() const = 0;
     virtual bool hasExpired(std::chrono::milliseconds duration) const = 0;

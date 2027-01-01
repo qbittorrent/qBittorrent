@@ -50,6 +50,18 @@ SearchDownloadHandler::SearchDownloadHandler(const QString &pluginName, const QS
     m_downloadProcess->setUnixProcessParameters(QProcess::UnixProcessFlag::CloseFileDescriptors);
 #endif
     connect(m_downloadProcess, &QProcess::finished, this, &SearchDownloadHandler::downloadProcessFinished);
+
+    connect(m_downloadProcess, &QProcess::errorOccurred, this, [this](const QProcess::ProcessError error)
+    {
+        if (error == QProcess::FailedToStart)
+        {
+            const QString errMsg = m_downloadProcess->errorString();
+            LogMsg(tr("Search engine download process failed to start. Engine: \"%1\". URL: \"%2\". Error: \"%3\".")
+                .arg(m_pluginName, m_url, errMsg), Log::WARNING);
+            emit downloadFinished({}, errMsg);
+        }
+    }, Qt::QueuedConnection);  // wait for the caller's `connect()` before emitting a signal
+
     const QStringList params
     {
         Utils::ForeignApps::PYTHON_ISOLATE_MODE_FLAG,
@@ -79,6 +91,12 @@ void SearchDownloadHandler::downloadProcessFinished(const int exitcode)
         const QList<QStringView> parts = QStringView(line).split(u' ');
         if (parts.size() == 2)
             path = parts[0].toString();
+    }
+
+    if (path.isEmpty() && errMsg.isEmpty())
+    {
+        LogMsg(tr("Search engine did not return a torrent file or magnet link. Engine: \"%1\". URL: \"%2\".")
+            .arg(m_pluginName, m_url), Log::WARNING);
     }
 
     emit downloadFinished(path, errMsg);

@@ -1,4 +1,4 @@
-# VERSION: 1.28
+# VERSION: 1.29
 
 # Author:
 #  Christophe DUMEZ (chris@qbittorrent.org)
@@ -35,9 +35,9 @@ import pathlib
 import sys
 
 # qbt tend to run this script in 'isolate mode' so append the current path manually
-current_path = str(pathlib.Path(__file__).parent.resolve())
-if current_path not in sys.path:
-    sys.path.append(current_path)
+_current_path = str(pathlib.Path(__file__).parent.resolve())
+if _current_path not in sys.path:
+    sys.path.append(_current_path)
 
 logging.basicConfig(
     format="{levelname} | {message} | {pathname}:{lineno}",

@@ -32,7 +32,7 @@
 #include <limits>
 
 #include <QDateTime>
-#include <QDir>
+#include <QDirListing>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -394,11 +394,11 @@ void SearchJobManager::removeAllResultFiles() const
 {
     const Path dataFolderPath = specialFolderLocation(SpecialFolder::Data) / DATA_FOLDER;
     // Remove all .json files except Session.json
-    const QStringList entries = QDir(dataFolderPath.data()).entryList({u"*.json"_s}, QDir::Files);
-    for (const QString &entry : entries)
+    const QDirListing listing {dataFolderPath.data(), {u"*.json"_s}, QDirListing::IteratorFlag::FilesOnly};
+    for (const QDirListing::DirEntry &entry : listing)
     {
-        if (entry != SESSION_FILE_NAME)
-            std::ignore = Utils::Fs::removeFile(dataFolderPath / Path(entry));
+        if (const QString filename = entry.fileName(); filename != SESSION_FILE_NAME)
+            std::ignore = Utils::Fs::removeFile(dataFolderPath / Path(filename));
     }
 }
 

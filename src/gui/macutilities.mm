@@ -39,6 +39,7 @@
 #include <QPixmap>
 #include <QSize>
 #include <QString>
+#include <QWidget>
 
 #include "base/logger.h"
 #include "base/path.h"
@@ -192,6 +193,39 @@ namespace MacUtils
     void setBadgeLabelText(const QString &text)
     {
         NSApp.dockTile.badgeLabel = text.toNSString();
+    }
+
+    void closeNativeWindow(const QWidget *widget)
+    {
+        auto *view = reinterpret_cast<NSView *>(widget->winId());
+        [view.window close];
+    }
+
+    void setupFileMenu(QMenu *fileMenu)
+    {
+        Q_ASSERT(fileMenu);
+        if (!fileMenu) [[unlikely]]
+            return;
+
+        @autoreleasepool
+        {
+            NSMenu *nsFileMenu = fileMenu->toNSMenu();
+            if (!nsFileMenu)
+            {
+                qWarning("Failed to get NSMenu from QMenu for File menu setup");
+                return;
+            }
+
+            NSMenuItem *closeWindowItem = [[[NSMenuItem alloc]
+                initWithTitle:NSLocalizedStringFromTableInBundle(
+                    @"Close Window",
+                    @"MenuCommands",
+                    [NSBundle bundleForClass:[NSApplication class]],
+                    @"")
+                action:@selector(performClose:)
+                keyEquivalent:@"w"] autorelease];
+            [nsFileMenu addItem:closeWindowItem];
+        }
     }
 
     void setupWindowMenu(QMenu *windowMenu)

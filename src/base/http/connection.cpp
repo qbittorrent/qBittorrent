@@ -120,11 +120,7 @@ bool Http::Connection::processRequest()
     {
     case RequestParser::ParseStatus::OK:
         {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
             m_receivedData.slice(result.frameSize);
-#else
-            m_receivedData.remove(0, result.frameSize);
-#endif
 
             const Environment env {m_socket->localAddress(), m_socket->localPort(), m_socket->peerAddress(), m_socket->peerPort()};
 
@@ -176,7 +172,8 @@ void Http::Connection::abort(const ResponseStatus &responseStatus)
 
 bool Http::Connection::hasExpired(const qint64 timeout) const
 {
-    return (m_socket->bytesAvailable() == 0)
+    return !m_isProcessingRequest
+        && (m_socket->bytesAvailable() == 0)
         && (m_socket->bytesToWrite() == 0)
         && m_idleTimer.hasExpired(timeout);
 }

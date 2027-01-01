@@ -155,6 +155,16 @@ Function check_instance
 FunctionEnd
 
 Function PageFinishRun
+    ; Disable the Finish button before invoking UAC_AsUser_ExecShell.
+    ; UAC.dll pumps window messages while waiting for the outer process to
+    ; finish ShellExecuteEx; without disabling IDOK, a second click/activation
+    ; re-enters PageFinishRun, corrupts UAC.dll's single-slot IPC events, and
+    ; leaves a blank unresponsive window.
+    Push $0
+    GetDlgItem $0 $HWNDPARENT 1 ; IDOK (Finish button)
+    EnableWindow $0 0
+    Pop $0
+
     !insertmacro UAC_AsUser_ExecShell "" "$INSTDIR\qbittorrent.exe" "" "" ""
 FunctionEnd
 

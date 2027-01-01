@@ -37,6 +37,7 @@
 #include <libtorrent/fwd.hpp>
 #include <libtorrent/portmap.hpp>
 #include <libtorrent/torrent_handle.hpp>
+#include <libtorrent/version.hpp>
 
 #include <QtContainerFwd>
 #include <QElapsedTimer>
@@ -57,6 +58,10 @@
 #include "session.h"
 #include "sessionstatus.h"
 #include "torrentinfo.h"
+
+#if LIBTORRENT_VERSION_NUM >= 20012
+#define QBT_HAS_NATPMP_GATEWAY_SUPPORT
+#endif
 
 class QString;
 class QTimer;
@@ -519,7 +524,11 @@ namespace BitTorrent
 
         void enablePortMapping();
         void disablePortMapping();
+#ifdef QBT_HAS_NATPMP_GATEWAY_SUPPORT
+        void setNATPMPGateway(const QString &gateway);
+#endif
         void addMappedPorts(const QSet<quint16> &ports);
+        void doAddMappedPorts(const QSet<quint16> &ports);
         void removeMappedPorts(const QSet<quint16> &ports);
 
         template <typename Func>
@@ -656,7 +665,9 @@ namespace BitTorrent
         void removeTorrentsQueue();
 
         void populateAdditionalTrackersFromURL();
+        void addTrackersFromURL(lt::add_torrent_params &ltAddTorrentParams) const;
 
+        void postTorrentUpdates();
         void fetchPendingAlerts(lt::time_duration time = lt::time_duration::zero());
         void endAlertSequence(int alertType, qsizetype alertCount);
 
@@ -752,6 +763,7 @@ namespace BitTorrent
         CachedSettingValue<qreal> m_globalMaxRatio;
         CachedSettingValue<int> m_globalMaxSeedingMinutes;
         CachedSettingValue<int> m_globalMaxInactiveSeedingMinutes;
+        CachedSettingValue<int> m_globalMinSeedCountLimit;
         CachedSettingValue<bool> m_isAddTorrentToQueueTop;
         CachedSettingValue<bool> m_isAddTorrentStopped;
         CachedSettingValue<Torrent::StopCondition> m_torrentStopCondition;

@@ -118,7 +118,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const needRerender = this.renderedHeight < height;
                 this.renderedHeight = height;
                 if (needRerender)
-                    this.rerender();
+                    this.scheduleRerender();
             });
             new ResizeObserver(resizeCallback).observe(this.dynamicTableDiv);
         }
@@ -129,7 +129,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const scrollTop = this.dynamicTableDiv.scrollTop;
                 if (scrollTop !== this.renderedOffset) {
                     this.renderedOffset = scrollTop;
-                    this.rerender();
+                    this.scheduleRerender();
                 }
             });
 
@@ -447,7 +447,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.colgroup.children[pos].style.width = `${column.width}px`;
             this.fixedTableHeaderColgroup.children[pos].style.width = `${column.width}px`;
             // rerender on column resize
-            this.rerender();
+            this.scheduleRerender();
 
             column.onResize?.(column.name);
         }
@@ -934,6 +934,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
         updateTable(fullUpdate = false) {
             const rows = this.getFilteredAndSortedRows();
+            this.filteredRowCount = rows.length;
             const rowIds = new Set(rows.map(row => row.rowId));
             window.qBittorrent.Misc.filterInPlace(this.selectedRows, (selectedRow => rowIds.has(selectedRow)));
 
@@ -941,7 +942,20 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.rerender(rows);
         }
 
+        scheduleRerender() {
+            if (this.rerenderRequestId !== undefined)
+                return;
+            this.rerenderRequestId = requestAnimationFrame(() => {
+                this.rerenderRequestId = undefined;
+                this.rerender();
+            });
+        }
+
         rerender(rows = this.getFilteredAndSortedRows()) {
+            if (this.rerenderRequestId !== undefined) {
+                cancelAnimationFrame(this.rerenderRequestId);
+                this.rerenderRequestId = undefined;
+            }
             // set the scrollable height
             const tableHeight = rows.length * this.rowHeight;
             if (tableHeight !== this.previousTableHeight) {
@@ -962,6 +976,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 startRow = Math.max(0, startRow - 1);
             const endRow = Math.min((startRow + visibleRowCount), rows.length);
 
+            const hadFocus = this.dynamicTableDiv.contains(document.activeElement);
             const elements = [];
             for (let i = startRow; i < endRow; ++i) {
                 const row = rows[i];
@@ -971,14 +986,27 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const position = i - startRow;
                 // reuse existing elements
                 let element = this.cachedElements[position];
-                if (element !== undefined)
+                if (element !== undefined) {
+                    // Keep recycled rows detached while their identity changes.
+                    if (element.rowId !== row.rowId)
+                        element.remove();
                     this.updateRowElement(element, row.rowId, offset);
-                else
+                }
+                else {
                     element = this.cachedElements[position] = this.createRowElement(row, offset);
+                }
                 elements.push(element);
             }
-            const hadFocus = this.dynamicTableDiv.contains(document.activeElement);
-            this.tableBody.replaceChildren(...elements);
+
+            // Keep unchanged row nodes attached so a refresh does not interrupt a click.
+            const tableRows = this.tableBody.children;
+            for (const [index, element] of elements.entries()) {
+                const current = tableRows[index];
+                if (element !== current)
+                    this.tableBody.insertBefore(element, (current ?? null));
+            }
+            while (tableRows.length > elements.length)
+                this.tableBody.lastElementChild.remove();
 
             // update row classes
             this.setRowClass();
@@ -1045,13 +1073,13 @@ window.qBittorrent.DynamicTable ??= (() => {
         removeRow(rowId) {
             this.selectedRows.erase(rowId);
             this.rows.delete(rowId);
-            this.rerender();
+            this.scheduleRerender();
         }
 
         clear() {
             this.deselectAll();
             this.rows.clear();
-            this.rerender();
+            this.scheduleRerender();
         }
 
         selectedRowsIds() {
@@ -1152,6 +1180,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.newColumn("reannounce", "", "QBT_TR_JS(Reannounce In)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("private", "", "QBT_TR_JS(Private)QBT_TR[CONTEXT=TransferListModel]", 100, false);
             this.newColumn("super_seeding", "", "QBT_TR_JS(Super Seeding)QBT_TR[CONTEXT=TransferListModel]", 100, false);
+            this.newColumn("auto_tmm", "", "QBT_TR_JS(Management Mode)QBT_TR[CONTEXT=TransferListModel]", 100, false);
 
             this.columns["state_icon"].dataProperties[0] = "state";
             this.columns["name"].dataProperties.push("state");
@@ -1554,6 +1583,15 @@ window.qBittorrent.DynamicTable ??= (() => {
             // private, super_seeding
             this.columns["private"].updateTd = displayYesNo;
             this.columns["super_seeding"].updateTd = displayYesNo;
+
+            // auto_tmm
+            this.columns["auto_tmm"].updateTd = function(td, row) {
+                const string = (this.getRowValue(row) === true)
+                    ? "QBT_TR_JS(Automatic)QBT_TR[CONTEXT=TransferListModel]"
+                    : "QBT_TR_JS(Manual)QBT_TR[CONTEXT=TransferListModel]";
+                td.textContent = string;
+                td.title = string;
+            };
         }
 
         applyFilter(row, filterName, category, tag, trackerHost, filterTerms) {
@@ -1732,7 +1770,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                     : null;
             }
             catch (e) { // SyntaxError: Invalid regex pattern
-                return filteredRows;
+                return rowsHashes;
             }
 
             for (const row of this.rows.values()) {
@@ -2372,8 +2410,11 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         clear() {
-            super.clear();
+            this.fileTree = new window.qBittorrent.FileTree.FileTree();
+            // a new set of files can have the same signature as the previous one
+            this.prevRowsString = null;
             this.collapseState.clear();
+            super.clear();
         }
 
         expandFolder(id) {
@@ -2991,7 +3032,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 const scrollTop = this.dynamicTableDiv.scrollTop;
                 if (scrollTop !== this.renderedOffset) {
                     this.renderedOffset = scrollTop;
-                    this.rerender();
+                    this.scheduleRerender();
                 }
             });
         }

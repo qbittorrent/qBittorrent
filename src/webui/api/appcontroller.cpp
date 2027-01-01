@@ -332,6 +332,8 @@ void AppController::preferencesAction()
     data[u"max_seeding_time"_s] = shareLimits.seedingTimeLimit;
     data[u"max_inactive_seeding_time_enabled"_s] = (shareLimits.inactiveSeedingTimeLimit >= 0);
     data[u"max_inactive_seeding_time"_s] = shareLimits.inactiveSeedingTimeLimit;
+    data[u"min_seed_count_enabled"_s] = (shareLimits.minSeedCountLimit >= 0);
+    data[u"min_seed_count"_s] = shareLimits.minSeedCountLimit;
     data[u"share_limits_mode"_s] = Utils::String::fromEnum(shareLimits.mode);
     data[u"max_ratio_act"_s] = static_cast<int>(shareLimits.action);
     // Add trackers
@@ -495,6 +497,8 @@ void AppController::preferencesAction()
     // Outgoing ports
     data[u"outgoing_ports_min"_s] = session->outgoingPortsMin();
     data[u"outgoing_ports_max"_s] = session->outgoingPortsMax();
+    // Override default NAT-PMP gateway
+    data[u"natpmp_gateway"_s] = Net::PortForwarder::instance()->NATPMPGateway();
     // UPnP lease duration
     data[u"upnp_lease_duration"_s] = session->UPnPLeaseDuration();
     // Type of service
@@ -903,6 +907,10 @@ void AppController::setPreferencesAction()
         shareLimits.inactiveSeedingTimeLimit = BitTorrent::NO_SEEDING_TIME_LIMIT;
     else if (hasKey(u"max_inactive_seeding_time"_s))
         shareLimits.inactiveSeedingTimeLimit = it.value().toInt();
+    if (hasKey(u"min_seed_count_enabled"_s) && !it.value().toBool())
+        shareLimits.minSeedCountLimit = BitTorrent::NO_MIN_SEED_COUNT_LIMIT;
+    else if (hasKey(u"min_seed_count"_s))
+        shareLimits.minSeedCountLimit = it.value().toInt();
     if (hasKey(u"share_limits_mode"_s))
         shareLimits.mode = Utils::String::toEnum(it.value().toString(), BitTorrent::ShareLimitsMode::MatchAny);
     if (hasKey(u"max_ratio_act"_s))
@@ -1209,6 +1217,9 @@ void AppController::setPreferencesAction()
         session->setOutgoingPortsMin(it.value().toInt());
     if (hasKey(u"outgoing_ports_max"_s))
         session->setOutgoingPortsMax(it.value().toInt());
+    // Override default NAT-PMP gateway
+    if (hasKey(u"natpmp_gateway"_s))
+        Net::PortForwarder::instance()->setNATPMPGateway(it.value().toString());
     // UPnP lease duration
     if (hasKey(u"upnp_lease_duration"_s))
         session->setUPnPLeaseDuration(it.value().toInt());
@@ -1306,11 +1317,13 @@ void AppController::getDirectoryContentAction()
     if (dirPath.isEmpty() || dirPath.startsWith(u':'))
         throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
 
-    const QDir dir {dirPath};
-    if (!dir.isAbsolute())
+    const QFileInfo dirInfo {dirPath};
+    if (!dirInfo.isAbsolute())
         throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
-    if (!dir.exists())
+    if (!dirInfo.isDir())
         throw APIError(APIErrorType::NotFound, tr("Directory does not exist"));
+    if (!dirInfo.isReadable())
+        throw APIError(APIErrorType::AccessDenied, tr("Directory is not readable"));
 
     const QString visibility = params().value(u"mode"_s, u"all"_s);
 
