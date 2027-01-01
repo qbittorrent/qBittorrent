@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2014-2026  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2014-2027  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2018  Mike Tzou (Chocobo1)
  * Copyright (C) 2006  Ishan Arora and Christophe Dumez <chris@qbittorrent.org>
  *
@@ -68,14 +68,6 @@ Http::Connection::Connection(QTcpSocket *socket, IRequestHandler *requestHandler
     });
 
     connect(&m_responseWriter, &ResponseWriter::failed, m_socket, &QAbstractSocket::abort);
-    connect(&m_responseWriter, &ResponseWriter::finished, this, [this]
-    {
-        m_isProcessingRequest = false;
-        if (!m_receivedData.isEmpty())
-            processRequest(); // try to fetch next request
-        else if (m_isReadyRead)
-            read();
-    }, Qt::QueuedConnection); // need to use `Qt::QueuedConnection` to avoid possible recursion
 }
 
 void Http::Connection::read()
@@ -127,7 +119,29 @@ bool Http::Connection::processRequest()
             m_responseWriter.prepare(result.request);
             m_requestHandler->processRequest(result.request, env, m_responseWriter);
             if (!m_responseWriter.isFinished())
+            {
                 m_isProcessingRequest = true;
+                // need to use `Qt::QueuedConnection` to avoid possible recursion
+                const auto connectionType = static_cast<Qt::ConnectionType>(Qt::QueuedConnection | Qt::SingleShotConnection);
+                connect(&m_responseWriter, &ResponseWriter::finished, this, [this]
+                {
+                    Q_ASSERT(m_isProcessingRequest);
+                    if (!m_isProcessingRequest) [[unlikely]]
+                        return;
+
+                    m_isProcessingRequest = false;
+
+                    while (!m_receivedData.isEmpty() && !m_isProcessingRequest)
+                    {
+                        // try to fetch next request
+                        if (!processRequest())
+                            return;
+                    }
+
+                    if (m_isReadyRead)
+                        read();
+                }, connectionType);
+            }
         }
         return true;
 
