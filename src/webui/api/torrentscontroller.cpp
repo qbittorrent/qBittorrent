@@ -593,6 +593,57 @@ namespace
         return priority;
     }
 
+    nonstd::expected<PathList, QString> parseFilePaths(const QString &filePathsParam)
+    {
+        QString normalizedPaths = filePathsParam;
+        normalizedPaths.replace(u"\r\n"_s, u"\n"_s);
+
+        const QStringList pathStrings = normalizedPaths.split(u'\n', Qt::KeepEmptyParts);
+        PathList filePaths;
+        filePaths.reserve(pathStrings.size());
+        QSet<Path> uniquePaths;
+        uniquePaths.reserve(pathStrings.size());
+
+        for (const QString &pathStr : pathStrings)
+        {
+            if (pathStr.isEmpty() || pathStr.contains(u'\\') || pathStr.startsWith(u'/') || pathStr.startsWith(u':'))
+                return nonstd::unexpected(TorrentsController::tr("Invalid file path: '%1'").arg(pathStr));
+
+            const QStringList pathComponents = pathStr.split(u'/');
+            if (std::ranges::any_of(pathComponents, [](const QString &component)
+            {
+                return !Utils::Fs::isValidFileName(component);
+            }))
+            {
+                return nonstd::unexpected(TorrentsController::tr("Invalid file path: '%1'").arg(pathStr));
+            }
+
+            const Path filePath {pathStr};
+            if (!filePath.isValid() || !filePath.isRelative())
+                return nonstd::unexpected(TorrentsController::tr("Invalid file path: '%1'").arg(pathStr));
+
+            if (uniquePaths.contains(filePath))
+                return nonstd::unexpected(TorrentsController::tr("Duplicate file path: '%1'").arg(pathStr));
+
+            uniquePaths.insert(filePath);
+            filePaths.append(filePath);
+        }
+
+        for (const Path &filePath : filePaths)
+        {
+            Path parentPath = filePath.parentPath();
+            while (!parentPath.isEmpty())
+            {
+                if (uniquePaths.contains(parentPath))
+                    return nonstd::unexpected(TorrentsController::tr("File path conflicts with another file path: '%1'").arg(filePath.toString()));
+
+                parentPath = parentPath.parentPath();
+            }
+        }
+
+        return filePaths;
+    }
+
     TorrentFilter::Status parseTorrentStatus(const QString &statusStr)
     {
         if (statusStr == u"downloading")
@@ -1214,6 +1265,22 @@ void TorrentsController::addAction()
         }
     }
 
+    PathList filePaths;
+    const QString filePathsParam = params()[u"filePaths"_s];
+    if (!filePathsParam.isEmpty())
+    {
+        if (urls.size() > 1)
+            throw APIError(APIErrorType::BadParams, tr("Cannot specify filePaths when adding multiple torrents"));
+        if (!torrents.isEmpty())
+            throw APIError(APIErrorType::BadParams, tr("Cannot specify filePaths when uploading torrent files"));
+
+        const nonstd::expected<PathList, QString> result = parseFilePaths(filePathsParam);
+        if (!result)
+            throw APIError(APIErrorType::BadParams, result.error());
+
+        filePaths = result.value();
+    }
+
     const QString downloaderParam = params()[u"downloader"_s];
     if (!downloaderParam.isEmpty() && !SearchPluginManager::instance()->allPlugins().contains(downloaderParam))
         throw APIError(APIErrorType::BadParams, tr("`downloader` must be a valid search plugin"));
@@ -1285,6 +1352,15 @@ void TorrentsController::addAction()
                 addTorrentParams.filePriorities = filePriorities;
             }
 
+            if (!filePaths.isEmpty())
+            {
+                const BitTorrent::TorrentInfo &info = torrentDescr.info().value();
+                if (filePaths.size() != info.filesCount())
+                    throw APIError(APIErrorType::BadParams, tr("Length of filePaths must equal number of files in torrent"));
+
+                addTorrentParams.filePaths = filePaths;
+            }
+
             if (BitTorrent::Session::instance()->addTorrent(torrentDescr, addTorrentParams))
             {
                 addedTorrentIDs.append(torrentID);
@@ -1298,6 +1374,8 @@ void TorrentsController::addAction()
         {
             if (!filePriorities.isEmpty())
                 throw APIError(APIErrorType::BadParams, tr("`filePriorities` may only be specified when metadata has already been fetched"));
+            if (!filePaths.isEmpty())
+                throw APIError(APIErrorType::BadParams, tr("`filePaths` may only be specified when metadata has already been fetched"));
 
             SearchDownloadHandler *downloadHandler = SearchPluginManager::instance()->downloadTorrent(downloaderParam, url);
             connect(downloadHandler, &SearchDownloadHandler::downloadFinished
@@ -1313,6 +1391,8 @@ void TorrentsController::addAction()
         {
             if (!filePriorities.isEmpty())
                 throw APIError(APIErrorType::BadParams, tr("`filePriorities` may only be specified when metadata has already been fetched"));
+            if (!filePaths.isEmpty())
+                throw APIError(APIErrorType::BadParams, tr("`filePaths` may only be specified when metadata has already been fetched"));
 
             if (app()->addTorrentManager()->addTorrent(url, addTorrentParams))
             {
