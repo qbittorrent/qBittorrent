@@ -74,6 +74,9 @@ window.qBittorrent.DynamicTable ??= (() => {
 
     class DynamicTable {
         #DynamicTableHeaderContextMenuClass = null;
+        // Opt in only when column dependencies cover all changes. Other tables
+        // rebuild row classes (RSS) or read state outside the sync data (files).
+        supportsPartialUpdates = false;
 
         setup(dynamicTableDivId, dynamicTableFixedHeaderDivId, contextMenu) {
             this.dynamicTableDivId = dynamicTableDivId;
@@ -409,7 +412,7 @@ window.qBittorrent.DynamicTable ??= (() => {
         showColumn(columnName, show) {
             this.columns[columnName].visible = show ? "1" : "0";
             localPreferences.set(`column_${columnName}_visible_${this.dynamicTableDivId}`, show ? "1" : "0");
-            this.updateColumn(columnName);
+            this.updateColumn(columnName, show && this.columns[columnName].refreshOnTick);
             this.columns[columnName].onVisibilityChange?.(columnName);
         }
 
@@ -600,6 +603,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             };
             column["onResize"] = null;
             column["onVisibilityChange"] = null;
+            column["refreshOnTick"] = false;
             column["staticWidth"] = null;
             column["calculateBuffer"] = () => 0;
             this.columns.push(column);
@@ -704,8 +708,11 @@ window.qBittorrent.DynamicTable ??= (() => {
             for (const tr of this.getTrs()) {
                 const td = this.getRowCells(tr)[pos];
                 td.classList[action]("invisible");
-                if (updateCellData)
-                    column.updateTd(td, this.rows.get(tr.rowId));
+                if (updateCellData) {
+                    const row = this.rows.get(tr.rowId);
+                    if (row !== undefined)
+                        column.updateTd(td, row);
+                }
             }
         }
 
@@ -875,7 +882,8 @@ window.qBittorrent.DynamicTable ??= (() => {
                 row = this.rows.get(rowId);
             }
 
-            row["data"] = data;
+            // Keep pending changes if several updates arrive before the next render.
+            row["data"] = this.supportsPartialUpdates ? Object.assign(row.data ?? {}, data) : data;
             for (const x in data) {
                 if (!Object.hasOwn(data, x))
                     continue;
@@ -939,7 +947,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             window.qBittorrent.Misc.filterInPlace(this.selectedRows, (selectedRow => rowIds.has(selectedRow)));
 
             // rerender on table update
-            this.rerender(rows);
+            this.rerender(rows, fullUpdate);
         }
 
         scheduleRerender() {
@@ -951,7 +959,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             });
         }
 
-        rerender(rows = this.getFilteredAndSortedRows()) {
+        rerender(rows = this.getFilteredAndSortedRows(), fullUpdate = false) {
             if (this.rerenderRequestId !== undefined) {
                 cancelAnimationFrame(this.rerenderRequestId);
                 this.rerenderRequestId = undefined;
@@ -1002,18 +1010,18 @@ window.qBittorrent.DynamicTable ??= (() => {
             const tableRows = this.tableBody.children;
             for (const [index, element] of elements.entries()) {
                 const current = tableRows[index];
-                if (element !== current)
+                const needsInsert = element !== current;
+                if (needsInsert)
                     this.tableBody.insertBefore(element, (current ?? null));
+
+                // Newly attached and recycled rows need all cells populated.
+                this.updateRow(element, fullUpdate || needsInsert || !this.supportsPartialUpdates);
             }
             while (tableRows.length > elements.length)
                 this.tableBody.lastElementChild.remove();
 
             // update row classes
             this.setRowClass();
-
-            // update visible rows
-            for (const row of this.tableBody.children)
-                this.updateRow(row, true);
 
             // restore focus so keyboard navigation continues working
             if (hadFocus)
@@ -1041,10 +1049,11 @@ window.qBittorrent.DynamicTable ??= (() => {
         }
 
         updateRowElement(tr, rowId, top) {
-            tr.dataset.rowId = rowId;
-            tr.rowId = rowId;
-
-            tr.className = "";
+            if (!this.supportsPartialUpdates || (tr.rowId !== rowId)) {
+                tr.dataset.rowId = rowId;
+                tr.rowId = rowId;
+                tr.className = "";
+            }
 
             tr.style.position = "absolute";
             tr.style.top = `${top}px`;
@@ -1061,11 +1070,25 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             const tds = this.getRowCells(tr);
             for (let i = 0; i < this.columns.length; ++i) {
-                // required due to position: absolute breaks table layout
-                tds[i].style.width = `${this.columns[i].width}px`;
-                tds[i].style.maxWidth = `${this.columns[i].width}px`;
-                if (this.columns[i].dataProperties.some(prop => Object.hasOwn(data, prop)))
-                    this.columns[i].updateTd(tds[i], row);
+                const column = this.columns[i];
+                const td = tds[i];
+                // Absolute positioning breaks the normal table layout.
+                const width = `${column.width}px`;
+                if (td.style.width !== width)
+                    td.style.width = width;
+                if (td.style.maxWidth !== width)
+                    td.style.maxWidth = width;
+
+                // A replacement torrent may reuse the same ID before the next frame.
+                if (this.supportsPartialUpdates && !Object.hasOwn(row.full_data, column.dataProperties[0])) {
+                    if (td.hasChildNodes() || td.hasAttribute("title")) {
+                        td.replaceChildren();
+                        td.removeAttribute("title");
+                    }
+                }
+                else if (column.refreshOnTick ? column.isVisible() : column.dataProperties.some(prop => Object.hasOwn(data, prop))) {
+                    column.updateTd(td, row);
+                }
             }
             row.data = {};
         }
@@ -1134,6 +1157,8 @@ window.qBittorrent.DynamicTable ??= (() => {
     }
 
     class TorrentsTable extends DynamicTable {
+        supportsPartialUpdates = true;
+
         setupVirtualList() {
             super.setupVirtualList();
             this.rowHeight = (clientData.get("display_density") === "compact") ? 18 : 22;
@@ -1187,6 +1212,8 @@ window.qBittorrent.DynamicTable ??= (() => {
             this.columns["num_seeds"].dataProperties.push("num_complete");
             this.columns["num_leechs"].dataProperties.push("num_incomplete");
             this.columns["time_active"].dataProperties.push("seeding_time");
+            this.columns["private"].dataProperties.push("has_metadata");
+            this.columns["super_seeding"].dataProperties.push("has_metadata");
 
             this.initColumnsFunctions();
         }
@@ -1243,10 +1270,17 @@ window.qBittorrent.DynamicTable ??= (() => {
                 return `stateIcon ${stateClass}`;
             };
 
+            // Small changes in counters may round to the same displayed value.
+            const setCellText = (td, text) => {
+                if (td.textContent !== text) {
+                    td.textContent = text;
+                    td.title = text;
+                }
+            };
+
             const displaySize = function(td, row) {
                 const size = window.qBittorrent.Misc.friendlyUnit(this.getRowValue(row), false);
-                td.textContent = size;
-                td.title = size;
+                setCellText(td, size);
             };
 
             const displaySeeds = function(td, row) {
@@ -1255,8 +1289,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                 let value = num_seeds;
                 if (num_complete !== -1)
                     value += ` (${num_complete})`;
-                td.textContent = value;
-                td.title = value;
+                setCellText(td, String(value));
             };
 
             const compareSeeds = function(row1, row2) {
@@ -1274,22 +1307,19 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             const displaySpeed = function(td, row) {
                 const speed = window.qBittorrent.Misc.friendlyUnit(this.getRowValue(row), true);
-                td.textContent = speed;
-                td.title = speed;
+                setCellText(td, speed);
             };
 
             const displaySpeedOrInfinity = function(td, row) {
                 const speed = this.getRowValue(row);
                 const formattedSpeed = (speed === 0) ? "∞" : window.qBittorrent.Misc.friendlyUnit(speed, true);
-                td.textContent = formattedSpeed;
-                td.title = formattedSpeed;
+                setCellText(td, formattedSpeed);
             };
 
             const displayRatio = function(td, row) {
                 const ratio = this.getRowValue(row);
                 const string = (ratio === -1) ? "∞" : window.qBittorrent.Misc.toFixedPointString(ratio, 2);
-                td.textContent = string;
-                td.title = string;
+                setCellText(td, string);
             };
 
             const displayDate = function(td, row) {
@@ -1488,8 +1518,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             // eta
             this.columns["eta"].updateTd = function(td, row) {
                 const eta = window.qBittorrent.Misc.friendlyDuration(this.getRowValue(row), window.qBittorrent.Misc.MAX_ETA, window.qBittorrent.Misc.TIME_RESOLUTION.Seconds);
-                td.textContent = eta;
-                td.title = eta;
+                setCellText(td, eta);
             };
 
             // ratio
@@ -1535,8 +1564,7 @@ window.qBittorrent.DynamicTable ??= (() => {
                         .replace("%1", window.qBittorrent.Misc.friendlyDuration(activeTime))
                         .replace("%2", window.qBittorrent.Misc.friendlyDuration(seedingTime)))
                     : window.qBittorrent.Misc.friendlyDuration(activeTime);
-                td.textContent = time;
-                td.title = time;
+                setCellText(td, time);
             };
 
             // completed
@@ -1548,25 +1576,20 @@ window.qBittorrent.DynamicTable ??= (() => {
             // seen_complete
             this.columns["seen_complete"].updateTd = displayDate;
 
-            // last_activity
+            // Relative time advances even if the timestamp is unchanged.
+            this.columns["last_activity"].refreshOnTick = true;
             this.columns["last_activity"].updateTd = function(td, row) {
                 const val = this.getRowValue(row);
-                if (val < 1) {
-                    td.textContent = "∞";
-                    td.title = "∞";
-                }
-                else {
-                    const formattedVal = "QBT_TR_JS(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]".replace("%1", window.qBittorrent.Misc.friendlyDuration((Date.now() / 1000) - val));
-                    td.textContent = formattedVal;
-                    td.title = formattedVal;
-                }
+                const text = (val > 0)
+                    ? "QBT_TR_JS(%1 ago)QBT_TR[CONTEXT=TransferListDelegate]".replace("%1", window.qBittorrent.Misc.friendlyDuration((Date.now() / 1000) - val))
+                    : "∞";
+                setCellText(td, text);
             };
 
             // availability
             this.columns["availability"].updateTd = function(td, row) {
                 const value = window.qBittorrent.Misc.toFixedPointString(this.getRowValue(row), 3);
-                td.textContent = value;
-                td.title = value;
+                setCellText(td, value);
             };
 
             // infohash_v1, infohash_v2
@@ -1576,8 +1599,7 @@ window.qBittorrent.DynamicTable ??= (() => {
             // reannounce
             this.columns["reannounce"].updateTd = function(td, row) {
                 const time = window.qBittorrent.Misc.friendlyDuration(this.getRowValue(row));
-                td.textContent = time;
-                td.title = time;
+                setCellText(td, time);
             };
 
             // private, super_seeding
