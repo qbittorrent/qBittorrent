@@ -87,17 +87,41 @@ const QString KEY_FILE_METADATA_CREATION_DATE = u"creation_date"_s;
 const QString KEY_FILE_METADATA_LAST_ACCESS_DATE = u"last_access_date"_s;
 const QString KEY_FILE_METADATA_LAST_MODIFICATION_DATE = u"last_modification_date"_s;
 
-void AppController::webapiVersionAction()
+AppController::AppController(IApplication *app, QObject *parent)
+    : APIController(app, parent)
 {
-    setResult(API_VERSION.toString());
+    registerActions({
+        {u"webapiVersion"_s, makeActionDescriptor(this, &AppController::webapiVersionAction)},
+        {u"version"_s, makeActionDescriptor(this, &AppController::versionAction)},
+        {u"buildInfo"_s, makeActionDescriptor(this, &AppController::buildInfoAction)},
+        {u"processInfo"_s, makeActionDescriptor(this, &AppController::processInfoAction)},
+        {u"shutdown"_s, makeActionDescriptor(this, &AppController::shutdownAction)},
+        {u"preferences"_s, makeActionDescriptor(this, &AppController::preferencesAction)},
+        {u"setPreferences"_s, makeActionDescriptor(this, &AppController::setPreferencesAction, {u"json"_s})},
+        {u"defaultSavePath"_s, makeActionDescriptor(this, &AppController::defaultSavePathAction)},
+        {u"sendTestEmail"_s, makeActionDescriptor(this, &AppController::sendTestEmailAction)},
+        {u"getDirectoryContent"_s, makeActionDescriptor(this, &AppController::getDirectoryContentAction, {u"dirPath"_s})},
+        {u"getFreeSpaceAtPath"_s, makeActionDescriptor(this, &AppController::getFreeSpaceAtPathAction, {u"path"_s})},
+        {u"cookies"_s, makeActionDescriptor(this, &AppController::cookiesAction)},
+        {u"setCookies"_s, makeActionDescriptor(this, &AppController::setCookiesAction, {u"cookies"_s})},
+        {u"rotateAPIKey"_s, makeActionDescriptor(this, &AppController::rotateAPIKeyAction)},
+        {u"deleteAPIKey"_s, makeActionDescriptor(this, &AppController::deleteAPIKeyAction)},
+        {u"networkInterfaceList"_s, makeActionDescriptor(this, &AppController::networkInterfaceListAction)},
+        {u"networkInterfaceAddressList"_s, makeActionDescriptor(this, &AppController::networkInterfaceAddressListAction, {u"iface"_s})},
+    });
 }
 
-void AppController::versionAction()
+APIResult AppController::webapiVersionAction(const APIParams &)
 {
-    setResult(QStringLiteral(QBT_VERSION));
+    return makeAPIResult(API_VERSION.toString());
 }
 
-void AppController::buildInfoAction()
+APIResult AppController::versionAction(const APIParams &)
+{
+    return makeAPIResult(QStringLiteral(QBT_VERSION));
+}
+
+APIResult AppController::buildInfoAction(const APIParams &)
 {
     const QString platformName =
 #ifdef Q_OS_LINUX
@@ -120,19 +144,19 @@ void AppController::buildInfoAction()
         {u"bitness"_s, (QT_POINTER_SIZE * 8)},
         {u"platform"_s, platformName}
     };
-    setResult(versions);
+    return makeAPIResult(versions);
 }
 
-void AppController::processInfoAction()
+APIResult AppController::processInfoAction(const APIParams &)
 {
     const QJsonObject info =
     {
         {u"launch_time"_s, app()->launchTimeSecsSinceEpoch()}
     };
-    setResult(info);
+    return makeAPIResult(info);
 }
 
-void AppController::shutdownAction()
+APIResult AppController::shutdownAction(const APIParams &)
 {
     // Special handling for shutdown, we
     // need to reply to the WebUI before
@@ -141,10 +165,10 @@ void AppController::shutdownAction()
     {
         QCoreApplication::exit();
     });
-    setResult(QString());
+    return makeAPIResult(u""_s);
 }
 
-void AppController::preferencesAction()
+APIResult AppController::preferencesAction(const APIParams &)
 {
     const auto *pref = Preferences::instance();
     const auto *session = BitTorrent::Session::instance();
@@ -542,16 +566,14 @@ void AppController::preferencesAction()
     // STUN server for WebTorrent NAT traversal
     data[u"webtorrent_stun_server"_s] = session->getWebTorrentSTUNServer();
 
-    setResult(data);
+    return makeAPIResult(data);
 }
 
-void AppController::setPreferencesAction()
+APIResult AppController::setPreferencesAction(const APIParams &params)
 {
-    requireParams({u"json"_s});
-
     auto *pref = Preferences::instance();
     auto *session = BitTorrent::Session::instance();
-    const QVariantHash m = QJsonDocument::fromJson(params()[u"json"_s].toUtf8()).toVariant().toHash();
+    const QVariantHash m = QJsonDocument::fromJson(params[u"json"_s].toUtf8()).toVariant().toHash();
 
     QVariantHash::ConstIterator it;
     const auto hasKey = [&it, &m](const QString &key) -> bool
@@ -961,16 +983,16 @@ void AppController::setPreferencesAction()
     {
         const QString username = it.value().toString();
         if (username.length() < 3)
-            throw APIError(APIErrorType::BadParams, tr("WebUI username must be at least 3 characters long"));
+            return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("WebUI username must be at least 3 characters long")));
         if (username.contains(u":"))
-            throw APIError(APIErrorType::BadParams, tr("WebUI username cannot contain a colon"));
+            return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("WebUI username cannot contain a colon")));
         pref->setWebUIUsername(username);
     }
     if (hasKey(u"web_ui_password"_s))
     {
         const QString password = it.value().toString();
         if (password.length() < 6)
-            throw APIError(APIErrorType::BadParams, tr("WebUI password must be at least 6 characters long"));
+            return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("WebUI password must be at least 6 characters long")));
         pref->setWebUIPassword(Utils::Password::PBKDF2::generate(it.value().toByteArray()));
     }
     if (hasKey(u"bypass_local_auth"_s))
@@ -1292,37 +1314,35 @@ void AppController::setPreferencesAction()
     // Save preferences
     pref->apply();
 
-    setResult(QString());
+    return makeAPIResult(u""_s);
 }
 
-void AppController::defaultSavePathAction()
+APIResult AppController::defaultSavePathAction(const APIParams &)
 {
-    setResult(BitTorrent::Session::instance()->savePath().toString());
+    return makeAPIResult(BitTorrent::Session::instance()->savePath().toString());
 }
 
-void AppController::sendTestEmailAction()
+APIResult AppController::sendTestEmailAction(const APIParams &)
 {
     app()->sendTestEmail();
-    setResult(QString());
+    return makeAPIResult(u""_s);
 }
 
-void AppController::getDirectoryContentAction()
+APIResult AppController::getDirectoryContentAction(const APIParams &params)
 {
-    requireParams({u"dirPath"_s});
-
-    const QString dirPath = params().value(u"dirPath"_s);
+    const QString dirPath = params.value(u"dirPath"_s);
     if (dirPath.isEmpty() || dirPath.startsWith(u':'))
-        throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("Invalid directory path")));
 
     const QFileInfo dirInfo {dirPath};
     if (!dirInfo.isAbsolute())
-        throw APIError(APIErrorType::BadParams, tr("Invalid directory path"));
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("Invalid directory path")));
     if (!dirInfo.isDir())
-        throw APIError(APIErrorType::NotFound, tr("Directory does not exist"));
+        return nonstd::unexpected(APIError(APIErrorType::NotFound, tr("Directory does not exist")));
     if (!dirInfo.isReadable())
-        throw APIError(APIErrorType::AccessDenied, tr("Directory is not readable"));
+        return nonstd::unexpected(APIError(APIErrorType::AccessDenied, tr("Directory is not readable")));
 
-    const QString visibility = params().value(u"mode"_s, u"all"_s);
+    const QString visibility = params.value(u"mode"_s, u"all"_s);
 
     const auto parseDirectoryContentMode = [](const QString &visibility) -> QDir::Filters
     {
@@ -1332,13 +1352,18 @@ void AppController::getDirectoryContentAction()
             return QDir::Files;
         if (visibility == u"all")
             return (QDir::Dirs | QDir::Files);
-        throw APIError(APIErrorType::BadParams, tr("Invalid mode, allowed values: %1").arg(u"all, dirs, files"_s));
+
+        return {};
     };
 
-    const bool withMetadata {Utils::String::parseBool(params()[u"withMetadata"_s]).value_or(false)};
+    const QDir::Filters directoryContentMode = parseDirectoryContentMode(visibility);
+    if (!directoryContentMode)
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("Invalid mode, allowed values: %1").arg(u"all, dirs, files"_s)));
+
+    const bool withMetadata {Utils::String::parseBool(params[u"withMetadata"_s]).value_or(false)};
 
     QJsonArray ret;
-    QDirIterator it {dirPath, (QDir::NoDotAndDotDot | parseDirectoryContentMode(visibility))};
+    QDirIterator it {dirPath, (QDir::NoDotAndDotDot | directoryContentMode)};
     while (it.hasNext())
     {
         if (withMetadata)
@@ -1369,18 +1394,17 @@ void AppController::getDirectoryContentAction()
             ret.append(Path(it.next()).toString());
         }
     }
-    setResult(ret);
+    return makeAPIResult(ret);
 }
 
-void AppController::getFreeSpaceAtPathAction()
+APIResult AppController::getFreeSpaceAtPathAction(const APIParams &params)
 {
-    requireParams({u"path"_s});
-    const Path path {params().value(u"path"_s)};
+    const Path path {params.value(u"path"_s)};
     const qint64 freeSpace = Utils::Fs::freeDiskSpaceOnPath(path);
-    setResult(QString::number(freeSpace));
+    return makeAPIResult(QString::number(freeSpace));
 }
 
-void AppController::cookiesAction()
+APIResult AppController::cookiesAction(const APIParams &)
 {
     const QList<QNetworkCookie> cookies = Net::DownloadManager::instance()->allCookies();
     QJsonArray ret;
@@ -1395,20 +1419,19 @@ void AppController::cookiesAction()
         };
     }
 
-    setResult(ret);
+    return makeAPIResult(ret);
 }
 
-void AppController::setCookiesAction()
+APIResult AppController::setCookiesAction(const APIParams &params)
 {
-    requireParams({u"cookies"_s});
-    const QString cookiesParam {params()[u"cookies"_s].trimmed()};
+    const QString cookiesParam {params[u"cookies"_s].trimmed()};
 
     QJsonParseError jsonError;
     const auto cookiesJsonDocument = QJsonDocument::fromJson(cookiesParam.toUtf8(), &jsonError);
     if (jsonError.error != QJsonParseError::NoError)
-        throw APIError(APIErrorType::BadParams, jsonError.errorString());
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, jsonError.errorString()));
     if (!cookiesJsonDocument.isArray())
-        throw APIError(APIErrorType::BadParams, tr("cookies must be array"));
+        return nonstd::unexpected(APIError(APIErrorType::BadParams, tr("cookies must be array")));
 
     const QJsonArray cookiesJsonArr = cookiesJsonDocument.array();
     QList<QNetworkCookie> cookies;
@@ -1416,7 +1439,7 @@ void AppController::setCookiesAction()
     for (const QJsonValue &jsonVal : cookiesJsonArr)
     {
         if (!jsonVal.isObject())
-            throw APIError(APIErrorType::BadParams);
+            return nonstd::unexpected(APIError(APIErrorType::BadParams));
 
         QNetworkCookie cookie;
         const QJsonObject jsonObj = jsonVal.toObject();
@@ -1436,10 +1459,10 @@ void AppController::setCookiesAction()
 
     Net::DownloadManager::instance()->setAllCookies(cookies);
 
-    setResult(QString());
+    return makeAPIResult(u""_s);
 }
 
-void AppController::rotateAPIKeyAction()
+APIResult AppController::rotateAPIKeyAction(const APIParams &)
 {
     const QString key = Utils::APIKey::generate();
 
@@ -1447,17 +1470,19 @@ void AppController::rotateAPIKeyAction()
     preferences->setWebUIApiKey(key);
     preferences->apply();
 
-    setResult(QJsonObject {{u"apiKey"_s, key}});
+    return makeAPIResult(QJsonObject {{u"apiKey"_s, key}});
 }
 
-void AppController::deleteAPIKeyAction()
+APIResult AppController::deleteAPIKeyAction(const APIParams &)
 {
     auto *preferences = Preferences::instance();
     preferences->setWebUIApiKey({});
     preferences->apply();
+
+    return {};
 }
 
-void AppController::networkInterfaceListAction()
+APIResult AppController::networkInterfaceListAction(const APIParams &)
 {
     QJsonArray ifaceList;
     for (const QNetworkInterface &iface : asConst(QNetworkInterface::allInterfaces()))
@@ -1472,14 +1497,12 @@ void AppController::networkInterfaceListAction()
         }
     }
 
-    setResult(ifaceList);
+    return makeAPIResult(ifaceList);
 }
 
-void AppController::networkInterfaceAddressListAction()
+APIResult AppController::networkInterfaceAddressListAction(const APIParams &params)
 {
-    requireParams({u"iface"_s});
-
-    const QString ifaceName = params().value(u"iface"_s);
+    const QString ifaceName = params.value(u"iface"_s);
     QJsonArray addressList;
 
     const auto appendAddress = [&addressList](const QHostAddress &addr)
@@ -1502,5 +1525,5 @@ void AppController::networkInterfaceAddressListAction()
             appendAddress(entry.ip());
     }
 
-    setResult(addressList);
+    return makeAPIResult(addressList);
 }

@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2018  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2018-2026  Vladimir Golovnev <glassez@yandex.ru>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -36,20 +36,20 @@ class TransferController : public APIController
     Q_DISABLE_COPY_MOVE(TransferController)
 
 public:
-    using APIController::APIController;
+    explicit TransferController(IApplication *app, QObject *parent = nullptr);
 
-private slots:
-    void infoAction();
-    void speedLimitsModeAction();
-    void setSpeedLimitsModeAction();
-    void toggleSpeedLimitsModeAction();
-    void uploadLimitAction();
-    void downloadLimitAction();
-    void setUploadLimitAction();
-    void setDownloadLimitAction();
-    void getSpeedLimitsAction();
-    void setSpeedLimitsAction();
-    void banPeersAction();
-    void pauseSessionAction();
-    void resumeSessionAction();
+private:
+    APIResult infoAction(const APIParams &params);
+    APIResult speedLimitsModeAction(const APIParams &params);
+    APIResult setSpeedLimitsModeAction(const APIParams &params);
+    APIResult toggleSpeedLimitsModeAction(const APIParams &params);
+    APIResult uploadLimitAction(const APIParams &params);
+    APIResult downloadLimitAction(const APIParams &params);
+    APIResult setUploadLimitAction(const APIParams &params);
+    APIResult setDownloadLimitAction(const APIParams &params);
+    APIResult getSpeedLimitsAction(const APIParams &params);
+    APIResult setSpeedLimitsAction(const APIParams &params);
+    APIResult banPeersAction(const APIParams &params);
+    APIResult pauseSessionAction(const APIParams &params);
+    APIResult resumeSessionAction(const APIParams &params);
 };
