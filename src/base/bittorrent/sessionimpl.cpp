@@ -2685,7 +2685,7 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     {
         // MinSeeders: keep contributing past share limits if the swarm still needs seeders
         const int totalSeeders = torrent->totalSeedsCount();
-        if (minSeeders > 0 && totalSeeders >= 0 && totalSeeders < minSeeders)
+        if (minSeeders > 0 && totalSeeders >= 0 && totalSeeders <= minSeeders)
             return;
 
         const QString torrentName = tr("Torrent: \"%1\".").arg(torrent->name());
