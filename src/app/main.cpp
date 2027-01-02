@@ -65,6 +65,19 @@ Q_IMPORT_PLUGIN(QICOPlugin)
 
 #else // DISABLE_GUI
 #include <cstdio>
+
+#ifdef Q_OS_MACOS
+#include <cstring>
+
+#include <crt_externs.h>
+#include <fcntl.h>
+#include <spawn.h>
+
+#include <QByteArray>
+#include <QFile>
+#include <QList>
+#include <QScopeGuard>
+#endif
 #endif // DISABLE_GUI
 
 #include "base/preferences.h"
@@ -173,11 +186,54 @@ namespace
             qputenv("LANG", "C.UTF-8");
     }
 #endif
+
+#if defined(Q_OS_MACOS) && defined(DISABLE_GUI)
+    constexpr char DAEMON_CHILD_ARG[] = "--internal-daemon-child";
+
+    int startDaemon(const QByteArray &executable, const int argc, char *const argv[])
+    {
+        posix_spawnattr_t attributes {};
+        if (const int error = ::posix_spawnattr_init(&attributes); error != 0)
+            return error;
+        [[maybe_unused]] const auto attributesGuard = qScopeGuard([&attributes] { ::posix_spawnattr_destroy(&attributes); });
+
+        constexpr short flags = POSIX_SPAWN_SETSID | POSIX_SPAWN_CLOEXEC_DEFAULT;
+        if (const int error = ::posix_spawnattr_setflags(&attributes, flags); error != 0)
+            return error;
+
+        posix_spawn_file_actions_t actions {};
+        if (const int error = ::posix_spawn_file_actions_init(&actions); error != 0)
+            return error;
+        [[maybe_unused]] const auto actionsGuard = qScopeGuard([&actions] { ::posix_spawn_file_actions_destroy(&actions); });
+
+        for (const int fd : {STDIN_FILENO, STDOUT_FILENO, STDERR_FILENO})
+        {
+            if (const int error = ::posix_spawn_file_actions_addopen(&actions, fd, "/dev/null", O_RDWR, 0); error != 0)
+                return error;
+        }
+
+        // Keep the daemon options so the child also rejects a competing instance.
+        QByteArray childArg {DAEMON_CHILD_ARG};
+        QList<char *> childArgs {argv, argv + argc};
+        childArgs.append(childArg.data());
+        childArgs.append(nullptr);
+
+        pid_t pid = 0;
+        return ::posix_spawn(&pid, executable.constData(), &actions, &attributes, childArgs.data(), *_NSGetEnviron());
+    }
+#endif
 }
 
 // Main
 int main(int argc, char *argv[])
 {
+#if defined(Q_OS_MACOS) && defined(DISABLE_GUI)
+    // Consume the private argument before Qt or qBittorrent parses the command line.
+    const bool isDaemonChild = (argc > 1) && (std::strcmp(argv[argc - 1], DAEMON_CHILD_ARG) == 0);
+    if (isDaemonChild)
+        argv[--argc] = nullptr;
+#endif
+
 #ifdef DISABLE_GUI
     setvbuf(stdout, nullptr, _IONBF, 0);
 #endif
@@ -276,6 +332,22 @@ int main(int argc, char *argv[])
         }
 
 #ifdef Q_OS_MACOS
+#ifdef DISABLE_GUI
+        // Start a fresh process instead of reinitializing macOS frameworks after fork().
+        if (params.shouldDaemonize && !isDaemonChild)
+        {
+            const QByteArray executable = QFile::encodeName(QCoreApplication::applicationFilePath());
+            app.reset(); // Release the instance lock before starting the daemon
+            if (const int error = startDaemon(executable, argc, argv); error != 0)
+            {
+                throw RuntimeError(QCoreApplication::translate("Main", "Error when daemonizing. Reason: \"%1\". Error code: %2.")
+                    .arg(QString::fromLocal8Bit(std::strerror(error)), QString::number(error)));
+            }
+
+            return EXIT_SUCCESS;
+        }
+#endif
+
         // Since Apple made difficult for users to set PATH, we set here for convenience.
         // Users are supposed to install Homebrew Python for search function.
         // For more info see issue #5571.
@@ -289,7 +361,7 @@ int main(int argc, char *argv[])
             app->setAttribute(Qt::AA_DontShowIconsInMenus);
 #endif
 
-#if defined(DISABLE_GUI) && !defined(Q_OS_WIN)
+#if defined(DISABLE_GUI) && !defined(Q_OS_WIN) && !defined(Q_OS_MACOS)
         if (params.shouldDaemonize)
         {
             app.reset(); // Destroy current application instance
