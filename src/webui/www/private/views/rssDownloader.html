@@ -469,30 +469,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 if (e.target.nodeName === "DIV") {
                     rssDownloaderRulesTable.deselectAll();
                     rssDownloaderRulesTable.deselectRow();
-                    showRule("");
                 }
             });
-            // get all categories and add to combobox
-            fetch("api/v2/torrents/categories", {
-                    method: "GET",
-                    cache: "no-store"
-                })
-                .then(async (response) => {
-                    if (!response.ok)
-                        return;
-
-                    const responseJSON = await response.json();
-
-                    const combobox = document.getElementById("assignCategoryCombobox");
-                    for (const cat in responseJSON) {
-                        if (!Object.hasOwn(responseJSON, cat))
-                            continue;
-
-                        const option = document.createElement("option");
-                        option.text = option.value = cat;
-                        combobox.add(option);
-                    }
-                });
             // get all rss feed
             const url = new URL("api/v2/rss/items", window.location);
             url.search = new URLSearchParams({
@@ -550,6 +528,8 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                     }
                     rssDownloaderRulesTable.updateTable(false);
                     rulesList = responseJSON;
+                    // the selection was cleared along with the table
+                    showRule("");
                 });
         };
 
@@ -658,8 +638,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         };
 
         const saveSettings = () => {
-            const lastSelectedRow = rssDownloaderRulesTable.selectedRows.at(-1);
-            const rule = rssDownloaderRulesTable.getRow(lastSelectedRow).full_data.name;
+            const rule = rssDownloaderRulesTable.getRow(rssDownloaderRulesTable.getSelectedRowId()).full_data.name;
 
             rulesList[rule].useRegex = document.getElementById("useRegEx").checked;
             rulesList[rule].mustContain = document.getElementById("mustContainText").value;
@@ -667,9 +646,12 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
             rulesList[rule].episodeFilter = document.getElementById("episodeFilterText").value;
             rulesList[rule].smartFilter = document.getElementById("useSmartFilter").checked;
             rulesList[rule].ignoreDays = Number(document.getElementById("ignoreDaysValue").value);
-            rulesList[rule].affectedFeeds = [...rssDownloaderFeedSelectionTable.getRowValues()]
-                .filter((row) => row.full_data.checked)
-                .map((row) => row.full_data.url);
+            const feedRows = [...rssDownloaderFeedSelectionTable.getRowValues()];
+            const listedFeeds = new Set(feedRows.map((row) => row.full_data.url));
+            // keep the feeds that aren't listed, they can't have been unchecked
+            rulesList[rule].affectedFeeds = rulesList[rule].affectedFeeds
+                .filter((url) => !listedFeeds.has(url))
+                .concat(feedRows.filter((row) => row.full_data.checked).map((row) => row.full_data.url));
 
             rulesList[rule].torrentParams.category = document.getElementById("assignCategoryCombobox").value;
             rulesList[rule].torrentParams.tags = document.getElementById("ruleAddTags").value.split(",");
@@ -783,7 +765,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 document.getElementById("mustNotContainText").value = "";
                 document.getElementById("episodeFilterText").value = "";
                 document.getElementById("useSmartFilter").checked = false;
-                document.getElementById("assignCategoryCombobox").value = "default";
+                document.getElementById("assignCategoryCombobox").value = "";
                 document.getElementById("ruleAddTags").value = "";
                 document.getElementById("savetoDifferentDir").checked = false;
                 document.getElementById("saveToText").value = "";
@@ -820,7 +802,16 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 document.getElementById("episodeFilterText").value = rulesList[ruleName].episodeFilter;
                 document.getElementById("useSmartFilter").checked = rulesList[ruleName].smartFilter;
 
-                document.getElementById("assignCategoryCombobox").value = rulesList[ruleName].torrentParams.category ? rulesList[ruleName].torrentParams.category : "default";
+                const category = rulesList[ruleName].torrentParams.category ?? "";
+                const categoryCombobox = document.getElementById("assignCategoryCombobox");
+                categoryCombobox.replaceChildren();
+                // the rule may refer to a category that doesn't exist
+                for (const name of new Set(["", ...window.parent.qBittorrent.Client.categoryMap.keys(), category])) {
+                    const option = document.createElement("option");
+                    option.text = option.value = name;
+                    categoryCombobox.add(option);
+                }
+                categoryCombobox.value = category;
                 document.getElementById("ruleAddTags").value = rulesList[ruleName].torrentParams.tags.join(",");
                 document.getElementById("savetoDifferentDir").checked = rulesList[ruleName].torrentParams.save_path !== "";
                 document.getElementById("saveToText").disabled = !document.getElementById("savetoDifferentDir").checked;
