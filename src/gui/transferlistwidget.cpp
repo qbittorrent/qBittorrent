@@ -31,10 +31,12 @@
 
 #include <algorithm>
 
+#include <QAccessible>
 #include <QClipboard>
 #include <QDebug>
 #include <QFileDialog>
 #include <QHeaderView>
+#include <QKeyEvent>
 #include <QList>
 #include <QMenu>
 #include <QMessageBox>
@@ -445,6 +447,11 @@ void TransferListWidget::deleteSelectedTorrents(const bool deleteLocalFiles)
             // Some torrents might be removed when waiting for user input, so refetch the torrent list
             // NOTE: this will only work when dialog is modal
             removeTorrents(getSelectedTorrents(), dialog->isRemoveContentSelected());
+
+            // If the list regains focus from the dialog before QTreeView resets its accessible items, screen readers lose
+            // the focused item. So run the pending layout now, which queues that reset, and report the focus again after it.
+            executeDelayedItemsLayout();
+            QMetaObject::invokeMethod(this, &TransferListWidget::reportAccessibleFocus, Qt::QueuedConnection);
         });
         dialog->open();
     }
@@ -1412,6 +1419,34 @@ void TransferListWidget::saveSettings()
 bool TransferListWidget::loadSettings()
 {
     return header()->restoreState(Preferences::instance()->getTransHeaderState());
+}
+
+void TransferListWidget::reportAccessibleFocus()
+{
+    if (hasFocus())
+    {
+        QAccessibleEvent event {this, QAccessible::Focus};
+        QAccessible::updateAccessibility(&event);
+    }
+}
+
+void TransferListWidget::keyPressEvent(QKeyEvent *event)
+{
+    QTreeView::keyPressEvent(event);
+
+    if (!selectionModel()->hasSelection() && currentIndex().isValid())
+    {
+        // Qt ignores Up/Down at the edge of the list, so an unselected current torrent would stay unselected
+        const bool isUpDown = (event->key() == Qt::Key_Up) || (event->key() == Qt::Key_Down);
+        const bool hasModifiers = (event->modifiers() & ~Qt::KeypadModifier);
+        if (isUpDown && !hasModifiers)
+        {
+            selectionModel()->select(currentIndex(), (QItemSelectionModel::Select | QItemSelectionModel::Rows));
+            // Screen readers might still refer to an accessible item that was reset after a deletion
+            reportAccessibleFocus();
+            event->accept();
+        }
+    }
 }
 
 void TransferListWidget::dragEnterEvent(QDragEnterEvent *event)
