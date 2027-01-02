@@ -29,10 +29,9 @@
 
 #pragma once
 
-#ifndef Q_MOC_RUN
-#include <boost/circular_buffer.hpp>
-#endif
+#include <chrono>
 
+#include <QQueue>
 #include <QtTypes>
 
 template<typename T>
@@ -70,14 +69,17 @@ using SpeedSampleAvg = Sample<qreal>;
 class SpeedMonitor
 {
 public:
-    SpeedMonitor();
-
     void addSample(const SpeedSample &sample);
     SpeedSampleAvg average() const;
     void reset();
 
 private:
-    static const int MAX_SAMPLES = 30;
-    boost::circular_buffer<SpeedSample> m_speedSamples;
+    struct TimedSample
+    {
+        SpeedSample speed;
+        std::chrono::steady_clock::time_point time;
+    };
+
+    QQueue<TimedSample> m_speedSamples;
     SpeedSample m_sum;
 };
