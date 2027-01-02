@@ -39,6 +39,7 @@
 #include <QLocale>
 #include <QMenu>
 #include <QMessageBox>
+#include <QPointer>
 #include <QShortcut>
 #include <QStringList>
 #include <QTreeWidgetItem>
@@ -259,9 +260,6 @@ void TrackerListWidget::deleteSelectedTrackers()
 
 void TrackerListWidget::editSelectedTracker()
 {
-    if (!torrent())
-        return;
-
     const QModelIndexList selectedTrackerIndexes = getSelectedTrackerRows();
     if (selectedTrackerIndexes.isEmpty())
         return;
@@ -269,52 +267,57 @@ void TrackerListWidget::editSelectedTracker()
     // During multi-select only process item selected last
     const QUrl trackerURL = selectedTrackerIndexes.last().siblingAtColumn(TrackerListModel::COL_URL).data().toString();
 
-    bool ok = false;
-    const QUrl newTrackerURL = AutoExpandableDialog::getText(this
-            , tr("Tracker editing"), tr("Tracker URL:")
-            , QLineEdit::Normal, trackerURL.toString(), &ok).trimmed();
-    if (!ok)
-        return;
-
-    if (!newTrackerURL.isValid())
+    auto onAccept = [this, torrent = QPointer(torrent()), trackerURL](const QString &input) -> bool
     {
-        QMessageBox::warning(this, tr("Tracker editing failed"), tr("The tracker URL entered is invalid."));
-        return;
-    }
+        if (!torrent)
+            return true;
 
-    if (newTrackerURL == trackerURL)
-        return;
-
-    const QList<BitTorrent::TrackerEntryStatus> trackers = torrent()->trackers();
-    QList<BitTorrent::TrackerEntry> entries;
-    entries.reserve(trackers.size());
-
-    bool match = false;
-    for (const BitTorrent::TrackerEntryStatus &status : trackers)
-    {
-        const QUrl url {status.url};
-
-        if (newTrackerURL == url)
+        const QUrl newTrackerURL {input.trimmed()};
+        if (!newTrackerURL.isValid())
         {
-            QMessageBox::warning(this, tr("Tracker editing failed"), tr("The tracker URL already exists."));
-            return;
+            QMessageBox::warning(this, tr("Tracker editing failed"), tr("The tracker URL entered is invalid."));
+            return false;
         }
 
-        BitTorrent::TrackerEntry entry
-        {
-            .url = status.url,
-            .tier = status.tier
-        };
+        if (newTrackerURL == trackerURL)
+            return true;
 
-        if (!match && (trackerURL == url))
+        const QList<BitTorrent::TrackerEntryStatus> trackers = torrent->trackers();
+        QList<BitTorrent::TrackerEntry> entries;
+        entries.reserve(trackers.size());
+
+        bool match = false;
+        for (const BitTorrent::TrackerEntryStatus &status : trackers)
         {
-            match = true;
-            entry.url = newTrackerURL.toString();
+            const QUrl url {status.url};
+            if (newTrackerURL == url)
+            {
+                QMessageBox::warning(this, tr("Tracker editing failed"), tr("The tracker URL already exists."));
+                return false;
+            }
+
+            BitTorrent::TrackerEntry entry
+            {
+                .url = status.url,
+                .tier = status.tier
+            };
+            if (!match && (trackerURL == url))
+            {
+                match = true;
+                entry.url = newTrackerURL.toString();
+            }
+
+            entries.append(std::move(entry));
         }
-        entries.append(entry);
-    }
 
-    torrent()->replaceTrackers(entries);
+        torrent->replaceTrackers(entries);
+
+        return true;
+    };
+    auto *dialog = new AutoExpandableDialog(this, tr("Tracker editing"), tr("Tracker URL:"), std::move(onAccept));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setText(trackerURL.toString());
+    dialog->open();
 }
 
 void TrackerListWidget::reannounceSelected()

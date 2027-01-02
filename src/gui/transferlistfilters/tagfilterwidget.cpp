@@ -104,8 +104,7 @@ void TagFilterWidget::showMenu()
     QMenu *menu = new QMenu(this);
     menu->setAttribute(Qt::WA_DeleteOnClose);
 
-    menu->addAction(UIThemeManager::instance()->getIcon(u"list-add"_s), tr("Add tag...")
-        , this, &TagFilterWidget::addTag);
+    menu->addAction(UIThemeManager::instance()->getIcon(u"list-add"_s), tr("Add tag..."), this, &TagFilterWidget::addTag);
 
     const auto selectedRows = selectionModel()->selectedRows();
     if (!selectedRows.empty() && !TagFilterModel::isSpecialItem(selectedRows.first()))
@@ -158,41 +157,34 @@ void TagFilterWidget::rowsInserted(const QModelIndex &parent, int start, int end
     updateGeometry();
 }
 
-Tag TagFilterWidget::askTagName()
-{
-    bool ok = false;
-    Tag tag;
-    bool invalid = true;
-    while (invalid)
-    {
-        invalid = false;
-        tag = Tag(AutoExpandableDialog::getText(this, tr("Add tag"), tr("Tag:")
-                , QLineEdit::Normal, tag.toString(), &ok));
-        if (ok && !tag.isEmpty())
-        {
-            if (!tag.isValid())
-            {
-                QMessageBox::warning(
-                    this, tr("Invalid tag name")
-                    , tr("Tag name '%1' is invalid").arg(tag.toString()));
-                invalid = true;
-            }
-        }
-    }
-
-    return ok ? tag : Tag();
-}
-
 void TagFilterWidget::addTag()
 {
-    const Tag tag = askTagName();
-    if (tag.isEmpty())
-        return;
+    auto onAccept = [this](const QString &input) -> bool
+    {
+        if (input.isEmpty())
+            return true;
 
-    if (BitTorrent::Session::instance()->tags().contains(tag))
-        QMessageBox::warning(this, tr("Tag exists"), tr("Tag name already exists."));
-    else
-        BitTorrent::Session::instance()->addTag(tag);
+        const Tag tag {input};
+        if (!tag.isValid())
+        {
+            QMessageBox::warning(this, tr("Invalid tag name"), tr("Tag name '%1' is invalid").arg(input));
+            return false;
+        }
+
+        auto *session = BitTorrent::Session::instance();
+        if (session->tags().contains(tag))
+        {
+            QMessageBox::warning(this, tr("Tag exists"), tr("Tag name already exists."));
+            return false;
+        }
+
+        session->addTag(tag);
+        return true;
+    };
+
+    auto *dialog = new AutoExpandableDialog(this, tr("Add tag"), tr("Tag:"), std::move(onAccept));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->open();
 }
 
 void TagFilterWidget::removeTag()
