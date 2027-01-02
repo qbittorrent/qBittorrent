@@ -961,6 +961,17 @@ void MainWindow::createKeyboardShortcuts()
     const auto *switchSearchFilterShortcutAlternative = new QShortcut((Qt::CTRL | Qt::Key_E), m_transferListWidget);
     connect(switchSearchFilterShortcutAlternative, &QShortcut::activated, this, &MainWindow::toggleFocusBetweenLineEdits);
 
+    auto *filesList = m_propertiesWidget->getFilesList();
+    new QShortcut(Qt::Key_F6, m_transferListWidget, filesList, [filesList]
+    {
+        if (filesList->isVisible() && filesList->isEnabled())
+            filesList->setFocus(Qt::ShortcutFocusReason);
+    }, Qt::WidgetShortcut);
+    new QShortcut(Qt::Key_F6, filesList, this, [this]
+    {
+        m_transferListWidget->setFocus(Qt::ShortcutFocusReason);
+    }, Qt::WidgetShortcut);
+
     m_ui->actionDocumentation->setShortcut(QKeySequence::HelpContents);
     m_ui->actionOptions->setShortcut(Qt::ALT | Qt::Key_O);
     m_ui->actionStatistics->setShortcut(Qt::CTRL | Qt::Key_I);
