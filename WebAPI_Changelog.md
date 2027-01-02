@@ -37,6 +37,8 @@
   * `torrents/categories` and `sync/maindata` endpoints include `min_seed_count_limit` (int) category data
   * `torrents/add`, `torrents/createCategory` and `torrents/editCategory` endpoints accept `minSeedCountLimit` (int) parameter
   * `torrents/setShareLimits` endpoint requires `minSeedCountLimit` (int) parameter
+* [#25386](https://github.com/qbittorrent/qBittorrent/pull/25386)
+  * Unauthenticated requests on the `torrents/downloadFile` endpoint respond with `401` and a `WWW-Authenticate` challenge instead of `403`
 
 ## 2.16.2
 
