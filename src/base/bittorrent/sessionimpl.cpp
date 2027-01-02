@@ -633,6 +633,7 @@ SessionImpl::SessionImpl(QObject *parent)
     , m_isExcludeFilesWithoutExtensionEnabled(BITTORRENT_SESSION_KEY(u"ExcludeFilesWithoutExtension"_s), false)
     , m_bannedIPs(u"State/BannedIPs"_s, QStringList(), Algorithm::sorted<QStringList>)
     , m_resumeDataStorageType(BITTORRENT_SESSION_KEY(u"ResumeDataStorageType"_s), ResumeDataStorageType::Legacy)
+    , m_resumeDataPreloadLimit(BITTORRENT_SESSION_KEY(u"ResumeDataPreloadLimit"_s), -1, lowerLimited(-1))
     , m_isMergeTrackersEnabled(BITTORRENT_KEY(u"MergeTrackersEnabled"_s), false)
     , m_isI2PEnabled {BITTORRENT_SESSION_KEY(u"I2P/Enabled"_s), false}
     , m_I2PAddress {BITTORRENT_SESSION_KEY(u"I2P/Address"_s), u"127.0.0.1"_s}
@@ -1490,7 +1491,7 @@ void SessionImpl::prepareStartup()
 
     if (context->currentStorageType == ResumeDataStorageType::SQLite)
     {
-        m_resumeDataStorage = new DBResumeDataStorage(dbPath, this);
+        m_resumeDataStorage = new DBResumeDataStorage(dbPath, resumeDataPreloadLimit(), this);
 
         if (!dbStorageExists)
         {
@@ -1504,7 +1505,7 @@ void SessionImpl::prepareStartup()
         m_resumeDataStorage = new BencodeResumeDataStorage(dataPath, this);
 
         if (dbStorageExists)
-            context->startupStorage = new DBResumeDataStorage(dbPath, this);
+            context->startupStorage = new DBResumeDataStorage(dbPath, resumeDataPreloadLimit(), this);
     }
 
     if (!context->startupStorage)
@@ -4545,6 +4546,16 @@ ResumeDataStorageType SessionImpl::resumeDataStorageType() const
 void SessionImpl::setResumeDataStorageType(const ResumeDataStorageType type)
 {
     m_resumeDataStorageType = type;
+}
+
+int SessionImpl::resumeDataPreloadLimit() const
+{
+    return m_resumeDataPreloadLimit;
+}
+
+void SessionImpl::setResumeDataPreloadLimit(const int limit)
+{
+    m_resumeDataPreloadLimit = std::max(limit, -1);
 }
 
 bool SessionImpl::isMergeTrackersEnabled() const

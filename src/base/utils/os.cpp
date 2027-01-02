@@ -42,6 +42,7 @@
 #include <Carbon/Carbon.h>
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreServices/CoreServices.h>
+#include <mach/mach.h>
 #endif // Q_OS_MACOS
 
 #include <QScopeGuard>
@@ -53,6 +54,12 @@
 #ifdef Q_OS_WIN
 #include <QCoreApplication>
 #endif // Q_OS_WIN
+
+#ifdef Q_OS_LINUX
+#include <QByteArray>
+#include <QFile>
+#include <QList>
+#endif // Q_OS_LINUX
 
 #include "base/global.h"
 #include "base/types.h"
@@ -223,6 +230,36 @@ void Utils::OS::shutdownComputer([[maybe_unused]] const ShutdownDialogAction &ac
         halIface.call(u"Reboot"_s);
     }
 #endif
+}
+
+qint64 Utils::OS::availableMemory()
+{
+#if defined(Q_OS_WIN)
+    MEMORYSTATUSEX status {};
+    status.dwLength = sizeof(status);
+    if (::GlobalMemoryStatusEx(&status))
+        return static_cast<qint64>(status.ullAvailPhys);
+#elif defined(Q_OS_MACOS)
+    vm_statistics64_data_t info {};
+    mach_msg_type_number_t count = HOST_VM_INFO64_COUNT;
+    const mach_port_t host = ::mach_host_self();
+    const kern_return_t result = ::host_statistics64(host, HOST_VM_INFO64, reinterpret_cast<host_info64_t>(&info), &count);
+    ::mach_port_deallocate(::mach_task_self(), host);
+    if (result == KERN_SUCCESS)
+        return (static_cast<qint64>(info.free_count) + info.external_page_count) * static_cast<qint64>(vm_kernel_page_size);
+#elif defined(Q_OS_LINUX)
+    QFile file {u"/proc/meminfo"_s};
+    if (file.open(QIODevice::ReadOnly))
+    {
+        for (const QByteArray &line : asConst(file.readAll().split('\n')))
+        {
+            // "MemAvailable:    1234 kB"
+            if (line.startsWith("MemAvailable:"))
+                return line.simplified().split(' ').value(1).toLongLong() * 1024;
+        }
+    }
+#endif
+    return 0;
 }
 
 #ifdef Q_OS_WIN

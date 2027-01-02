@@ -28,6 +28,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <QReadWriteLock>
 
 #include "base/pathfwd.h"
@@ -43,7 +45,8 @@ namespace BitTorrent
         Q_DISABLE_COPY_MOVE(DBResumeDataStorage)
 
     public:
-        explicit DBResumeDataStorage(const Path &dbPath, QObject *parent = nullptr);
+        // `preloadLimit` is in MiB, 0 disables preloading, -1 means that the limit depends on the available memory
+        DBResumeDataStorage(const Path &dbPath, int preloadLimit, QObject *parent = nullptr);
         ~DBResumeDataStorage() override;
 
         QList<TorrentID> registeredTorrents() const override;
@@ -63,6 +66,9 @@ namespace BitTorrent
 
         class Worker;
         Worker *m_asyncWorker = nullptr;
+
+        class FilePreloader;
+        mutable std::unique_ptr<FilePreloader> m_filePreloader;
 
         mutable QReadWriteLock m_dbLock;
     };

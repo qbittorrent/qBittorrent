@@ -86,6 +86,7 @@ namespace
         // qBittorrent section
         QBITTORRENT_HEADER,
         RESUME_DATA_STORAGE,
+        RESUME_DATA_PRELOAD_LIMIT,
         TORRENT_CONTENT_REMOVE_OPTION,
 #if defined(QBT_USES_LIBTORRENT2) && !defined(Q_OS_LINUX) && !defined(Q_OS_MACOS)
         MEMORY_WORKING_SET_LIMIT,
@@ -258,6 +259,7 @@ void AdvancedSettings::saveAdvancedSettings() const
     BitTorrent::Session *const session = BitTorrent::Session::instance();
 
     session->setResumeDataStorageType(m_comboBoxResumeDataStorage.currentData().value<BitTorrent::ResumeDataStorageType>());
+    session->setResumeDataPreloadLimit(m_spinBoxResumeDataPreloadLimit.value());
 #if defined(QBT_USES_LIBTORRENT2) && !defined(Q_OS_LINUX) && !defined(Q_OS_MACOS)
     // Physical memory (RAM) usage limit
     app()->setMemoryWorkingSetLimit(m_spinBoxMemoryWorkingSetLimit.value());
@@ -561,6 +563,14 @@ void AdvancedSettings::loadAdvancedSettings()
     m_comboBoxResumeDataStorage.addItem(tr("SQLite database (experimental)"), QVariant::fromValue(BitTorrent::ResumeDataStorageType::SQLite));
     m_comboBoxResumeDataStorage.setCurrentIndex(m_comboBoxResumeDataStorage.findData(QVariant::fromValue(session->resumeDataStorageType())));
     addRow(RESUME_DATA_STORAGE, tr("Resume data storage type (requires restart)"), &m_comboBoxResumeDataStorage);
+
+    m_spinBoxResumeDataPreloadLimit.setMinimum(-1);
+    m_spinBoxResumeDataPreloadLimit.setMaximum(std::numeric_limits<int>::max());
+    m_spinBoxResumeDataPreloadLimit.setValue(session->resumeDataPreloadLimit());
+    m_spinBoxResumeDataPreloadLimit.setSuffix(tr(" MiB"));
+    m_spinBoxResumeDataPreloadLimit.setSpecialValueText(tr("-1 (auto)"));
+    m_spinBoxResumeDataPreloadLimit.setToolTip(tr("Loads the database into memory at startup, up to this size, which is much faster on HDD. Auto: half of the available memory."));
+    addRow(RESUME_DATA_PRELOAD_LIMIT, tr("SQLite database preload limit (requires restart) [0: disabled, -1: auto]"), &m_spinBoxResumeDataPreloadLimit);
 
     m_comboBoxTorrentContentRemoveOption.addItem(tr("Delete files permanently"), QVariant::fromValue(BitTorrent::TorrentContentRemoveOption::Delete));
     m_comboBoxTorrentContentRemoveOption.addItem(tr("Move files to trash (if possible)"), QVariant::fromValue(BitTorrent::TorrentContentRemoveOption::MoveToTrash));

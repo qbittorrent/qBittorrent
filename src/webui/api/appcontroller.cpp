@@ -398,6 +398,8 @@ void AppController::preferencesAction()
     // qBitorrent preferences
     // Resume data storage type
     data[u"resume_data_storage_type"_s] = Utils::String::fromEnum(session->resumeDataStorageType());
+    // SQLite database preload limit
+    data[u"resume_data_preload_limit"_s] = session->resumeDataPreloadLimit();
     // Torrent content removing mode
     data[u"torrent_content_remove_option"_s] = Utils::String::fromEnum(session->torrentContentRemoveOption());
     // Physical memory (RAM) usage limit
@@ -1046,6 +1048,9 @@ void AppController::setPreferencesAction()
     // Resume data storage type
     if (hasKey(u"resume_data_storage_type"_s))
         session->setResumeDataStorageType(Utils::String::toEnum(it.value().toString(), BitTorrent::ResumeDataStorageType::Legacy));
+    // SQLite database preload limit
+    if (hasKey(u"resume_data_preload_limit"_s))
+        session->setResumeDataPreloadLimit(it.value().toInt());
     // Torrent content removing mode
     if (hasKey(u"torrent_content_remove_option"_s))
         session->setTorrentContentRemoveOption(Utils::String::toEnum(it.value().toString(), BitTorrent::TorrentContentRemoveOption::MoveToTrash));
