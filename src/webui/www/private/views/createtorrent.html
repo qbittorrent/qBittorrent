@@ -33,7 +33,7 @@
         <legend>QBT_TR_HTML(Select file/folder to share:)QBT_TR[CONTEXT=TorrentCreator]</legend>
         <div id="sourcePathBox">
             <label for="sourcePath">QBT_TR_HTML(Path:)QBT_TR[CONTEXT=TorrentCreator]</label>
-            <input type="text" id="sourcePath" name="sourcePath" class="pathDirectory">
+            <input type="text" id="sourcePath" name="sourcePath" class="pathFile">
         </div>
     </fieldset>
     <fieldset class="settings">
@@ -164,6 +164,7 @@
 
             loadPreference();
             window.qBittorrent.pathAutofill.attachPathAutofill();
+            window.qBittorrent.PathBrowser.attachPathBrowser();
         };
 
         const submit = () => {
