@@ -1734,6 +1734,19 @@ void Preferences::setPeerListState(const QByteArray &state)
     setValue(u"GUI/Qt6/TorrentProperties/PeerListState"_s, state);
 }
 
+QByteArray Preferences::getGlobalPeerListState() const
+{
+    return value<QByteArray>(u"GUI/Qt6/GlobalPeerList/HeaderState"_s);
+}
+
+void Preferences::setGlobalPeerListState(const QByteArray &state)
+{
+    if (state == getGlobalPeerListState())
+        return;
+
+    setValue(u"GUI/Qt6/GlobalPeerList/HeaderState"_s, state);
+}
+
 QString Preferences::getPropSplitterSizes() const
 {
     return value<QString>(u"TorrentProperties/SplitterSizes"_s);

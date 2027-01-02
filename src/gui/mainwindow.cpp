@@ -83,14 +83,15 @@
 #include "desktopintegration.h"
 #include "downloadfromurldialog.h"
 #include "executionlogwidget.h"
+#include "globalpeerlistwidget.h"
 #include "hidabletabwidget.h"
 #include "interfaces/iguiapplication.h"
 #include "lineedit.h"
 #include "optionsdialog.h"
 #include "powermanagement/powermanagement.h"
-#include "properties/peerlistwidget.h"
 #include "properties/propertieswidget.h"
 #include "properties/proptabbar.h"
+#include "properties/torrentpeerlistwidget.h"
 #include "rss/rsswidget.h"
 #include "search/searchwidget.h"
 #include "speedlimitdialog.h"
@@ -148,6 +149,7 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     , m_preventTimer {new QTimer(this)}
     , m_storeExecutionLogEnabled {EXECUTIONLOG_SETTINGS_KEY(u"Enabled"_s)}
     , m_storeDownloadTrackerFavicon {SETTINGS_KEY(u"DownloadTrackerFavicon"_s)}
+    , m_storeAllPeersTabEnabled {SETTINGS_KEY(u"AllPeersTabEnabled"_s)}
     , m_storeExecutionLogTypes {EXECUTIONLOG_SETTINGS_KEY(u"Types"_s), Log::MsgType::ALL}
 #ifdef Q_OS_MACOS
     , m_badger {std::make_unique<MacUtils::Badger>()}
@@ -407,6 +409,7 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
     m_ui->actionRSSReader->setChecked(pref->isRSSWidgetEnabled());
     m_ui->actionSearchWidget->setChecked(pref->isSearchEnabled());
     m_ui->actionExecutionLogs->setChecked(isExecutionLogEnabled());
+    m_ui->actionAllPeers->setChecked(m_storeAllPeersTabEnabled);
 
     const Log::MsgTypes flags = executionLogMsgTypes();
     m_ui->actionNormalMessages->setChecked(flags.testFlag(Log::NORMAL));
@@ -416,6 +419,7 @@ MainWindow::MainWindow(IGUIApplication *app, const WindowState initialState, con
 
     displayRSSTab(m_ui->actionRSSReader->isChecked());
     on_actionExecutionLogs_triggered(m_ui->actionExecutionLogs->isChecked());
+    on_actionAllPeers_triggered(m_ui->actionAllPeers->isChecked());
     on_actionNormalMessages_triggered(m_ui->actionNormalMessages->isChecked());
     on_actionInformationMessages_triggered(m_ui->actionInformationMessages->isChecked());
     on_actionWarningMessages_triggered(m_ui->actionWarningMessages->isChecked());
@@ -864,6 +868,10 @@ void MainWindow::tabChanged([[maybe_unused]] const int newTab)
         qDebug("Changed tab to search engine, giving focus to search input");
         m_searchWidget->giveFocusToSearchInput();
     }
+    else if (m_globalPeerList && (m_tabs->currentWidget() == m_globalPeerList))
+    {
+        m_globalPeerList->loadPeers();
+    }
 }
 
 void MainWindow::saveSettings() const
@@ -956,6 +964,8 @@ void MainWindow::createKeyboardShortcuts()
     connect(switchRSSShortcut, &QShortcut::activated, this, qOverload<>(&MainWindow::displayRSSTab));
     const auto *switchExecutionLogShortcut = new QShortcut((Qt::ALT | Qt::Key_4), this);
     connect(switchExecutionLogShortcut, &QShortcut::activated, this, &MainWindow::displayExecutionLogTab);
+    const auto *switchAllPeersShortcut = new QShortcut((Qt::ALT | Qt::Key_5), this);
+    connect(switchAllPeersShortcut, &QShortcut::activated, this, &MainWindow::displayAllPeersTab);
     const auto *switchSearchFilterShortcut = new QShortcut(QKeySequence::Find, m_transferListWidget);
     connect(switchSearchFilterShortcut, &QShortcut::activated, this, &MainWindow::toggleFocusBetweenLineEdits);
     const auto *switchSearchFilterShortcutAlternative = new QShortcut((Qt::CTRL | Qt::Key_E), m_transferListWidget);
@@ -1015,6 +1025,17 @@ void MainWindow::displayExecutionLogTab()
     }
 
     m_tabs->setCurrentWidget(m_executionLog);
+}
+
+void MainWindow::displayAllPeersTab()
+{
+    if (!m_globalPeerList)
+    {
+        m_ui->actionAllPeers->setChecked(true);
+        on_actionAllPeers_triggered(true);
+    }
+
+    m_tabs->setCurrentWidget(m_globalPeerList);
 }
 
 // End of keyboard shortcuts slots
@@ -1160,6 +1181,8 @@ void MainWindow::showEvent(QShowEvent *e)
 
         if (currentTabWidget() == m_transferListWidget)
             m_propertiesWidget->loadDynamicData();
+        else if (m_globalPeerList && (currentTabWidget() == m_globalPeerList))
+            m_globalPeerList->loadPeers();
 
         // Make sure the window is initially centered
         if (!m_posInitialized)
@@ -1459,6 +1482,12 @@ void MainWindow::loadPreferences()
     m_propertiesWidget->getFilesList()->setAlternatingRowColors(pref->useAlternatingRowColors());
     m_propertiesWidget->getTrackerList()->setAlternatingRowColors(pref->useAlternatingRowColors());
     m_propertiesWidget->getPeerList()->setAlternatingRowColors(pref->useAlternatingRowColors());
+    if (m_globalPeerList)
+    {
+        m_globalPeerList->setAlternatingRowColors(pref->useAlternatingRowColors());
+        m_globalPeerList->updatePeerHostNameResolutionState();
+        m_globalPeerList->updatePeerCountryResolutionState();
+    }
 
     // Queueing System
     if (BitTorrent::Session::instance()->isQueueingSystemEnabled())
@@ -1538,6 +1567,9 @@ void MainWindow::loadSessionStats()
 #endif  // Q_OS_MACOS
 
     refreshWindowTitle();
+
+    if (m_globalPeerList && (currentTabWidget() == m_globalPeerList))
+        m_globalPeerList->loadPeers();
 }
 
 void MainWindow::reloadTorrentStats(const QList<BitTorrent::Torrent *> &torrents)
@@ -1648,6 +1680,28 @@ void MainWindow::on_actionRSSReader_triggered()
 {
     Preferences::instance()->setRSSWidgetVisible(m_ui->actionRSSReader->isChecked());
     displayRSSTab(m_ui->actionRSSReader->isChecked());
+}
+
+void MainWindow::on_actionAllPeers_triggered(const bool checked)
+{
+    if (checked)
+    {
+        Q_ASSERT(!m_globalPeerList);
+        m_globalPeerList = new GlobalPeerListWidget(m_tabs);
+        m_globalPeerList->setAlternatingRowColors(Preferences::instance()->useAlternatingRowColors());
+#ifdef Q_OS_MACOS
+        m_tabs->addTab(m_globalPeerList, tr("All Peers"));
+#else
+        const int indexTab = m_tabs->addTab(m_globalPeerList, tr("All Peers"));
+        m_tabs->setTabIcon(indexTab, UIThemeManager::instance()->getIcon(u"peers"_s));
+#endif
+    }
+    else
+    {
+        delete m_globalPeerList;
+    }
+
+    m_storeAllPeersTabEnabled = checked;
 }
 
 void MainWindow::on_actionSearchWidget_triggered()

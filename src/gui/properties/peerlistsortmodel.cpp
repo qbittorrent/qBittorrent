@@ -55,6 +55,7 @@ bool PeerListSortModel::lessThan(const QModelIndex &left, const QModelIndex &rig
         }
 
     case PeerListWidget::CLIENT:
+    case PeerListWidget::TORRENT:
         {
             const QString strL = left.data(UnderlyingDataRole).toString();
             const QString strR = right.data(UnderlyingDataRole).toString();

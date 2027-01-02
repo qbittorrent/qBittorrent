@@ -40,9 +40,9 @@ class QTreeView;
 
 class DownloadedPiecesBar;
 class LineEdit;
-class PeerListWidget;
 class PieceAvailabilityBar;
 class PropTabBar;
+class TorrentPeerListWidget;
 class TrackerListWidget;
 
 namespace BitTorrent
@@ -72,7 +72,7 @@ public:
 
     BitTorrent::Torrent *getCurrentTorrent() const;
     TrackerListWidget *getTrackerList() const;
-    PeerListWidget *getPeerList() const;
+    TorrentPeerListWidget *getPeerList() const;
     QTreeView *getFilesList() const;
     PropTabBar *tabBar() const;
     LineEdit *contentFilterLine() const;
@@ -111,7 +111,7 @@ private:
     Ui::PropertiesWidget *m_ui = nullptr;
     BitTorrent::Torrent *m_torrent = nullptr;
     SlideState m_state;
-    PeerListWidget *m_peerList = nullptr;
+    TorrentPeerListWidget *m_peerList = nullptr;
     TrackerListWidget *m_trackerList = nullptr;
     QWidget *m_speedWidget = nullptr;
     QList<int> m_slideSizes;

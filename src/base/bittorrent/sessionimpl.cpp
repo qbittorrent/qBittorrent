@@ -112,6 +112,7 @@
 #include "loadtorrentparams.h"
 #include "lttypecast.h"
 #include "nativesessionextension.h"
+#include "peerinfo.h"
 #include "portforwarderimpl.h"
 #include "resumedatastorage.h"
 #include "torrentcontentremover.h"
@@ -3229,6 +3230,43 @@ bool SessionImpl::addTorrent_impl(const TorrentDescriptor &torrentDescr, const A
     });
 
     return true;
+}
+
+QFuture<QHash<TorrentID, QList<PeerInfo>>> SessionImpl::fetchPeerInfo() const
+{
+    struct TorrentData
+    {
+        TorrentID id;
+        lt::torrent_handle nativeHandle;
+        QBitArray pieces;
+    };
+
+    QList<TorrentData> torrents;
+    torrents.reserve(m_torrents.size());
+    for (const TorrentImpl *torrent : asConst(m_torrents))
+    {
+        if (!torrent->isStopped() && !torrent->isQueued())
+            torrents.append({torrent->id(), torrent->nativeHandle(), torrent->pieces()});
+    }
+
+    QPromise<QHash<TorrentID, QList<PeerInfo>>> promise;
+    const auto future = promise.future();
+    promise.start();
+    m_asyncWorker->start([torrents = std::move(torrents), promise = std::move(promise)]() mutable
+    {
+        QHash<TorrentID, QList<PeerInfo>> result;
+        for (const TorrentData &torrent : asConst(torrents))
+        {
+            const QList<PeerInfo> peers = TorrentImpl::retrievePeerInfo(torrent.nativeHandle, torrent.pieces);
+            if (!peers.isEmpty())
+                result.insert(torrent.id, peers);
+        }
+
+        promise.addResult(std::move(result));
+        promise.finish();
+    });
+
+    return future;
 }
 
 QFuture<FileSearchResult> SessionImpl::findIncompleteFiles(const Path &savePath, const Path &downloadPath, const PathList &filePaths) const
