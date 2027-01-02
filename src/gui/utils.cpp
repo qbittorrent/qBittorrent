@@ -39,7 +39,9 @@
 
 #include <QApplication>
 #include <QDesktopServices>
+#include <QFocusEvent>
 #include <QGroupBox>
+#include <QLabel>
 #include <QPixmap>
 #include <QPixmapCache>
 #include <QPoint>
@@ -69,6 +71,27 @@
 
 namespace
 {
+    class LabelSelectionFilter final : public QObject
+    {
+    public:
+        using QObject::QObject;
+
+    private:
+        bool eventFilter(QObject *watched, QEvent *event) override
+        {
+            if ((event->type() != QEvent::FocusOut)
+                || (static_cast<const QFocusEvent *>(event)->reason() != Qt::PopupFocusReason))
+            {
+                return false;
+            }
+
+            // Opening the label's context menu would switch the selection to inactive
+            // colors, which can make it indistinguishable from the label background.
+            const QWidget *popup = QApplication::activePopupWidget();
+            return popup && (popup->parentWidget() == watched) && static_cast<const QLabel *>(watched)->hasSelectedText();
+        }
+    };
+
     QUrl toURL(const Path &path)
     {
         // Hack to access samba shares with QDesktopServices::openUrl
@@ -323,5 +346,15 @@ void Utils::Gui::nameNestedGroupBoxes(QWidget *widget)
     {
         if (groupBox->accessibleName().isEmpty() && qobject_cast<QGroupBox *>(groupBox->parentWidget()))
             groupBox->setAccessibleName(groupBox->title().remove(u'&'));
+    }
+}
+
+void Utils::Gui::keepLabelSelectionVisible(QWidget *widget)
+{
+    auto *filter = new LabelSelectionFilter(widget);
+    for (QLabel *label : asConst(widget->findChildren<QLabel *>()))
+    {
+        if (label->textInteractionFlags().testFlag(Qt::TextSelectableByMouse))
+            label->installEventFilter(filter);
     }
 }

@@ -58,4 +58,5 @@ namespace Utils::Gui
     Tag widgetTextToTag(const QString &text);
 
     void nameNestedGroupBoxes(QWidget *widget);
+    void keepLabelSelectionVisible(QWidget *widget);
 }
