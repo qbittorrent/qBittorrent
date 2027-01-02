@@ -68,6 +68,7 @@
 #include "api/synccontroller.h"
 #include "api/torrentcreatorcontroller.h"
 #include "api/torrentscontroller.h"
+#include "api/torrentserializer.h"
 #include "api/transfercontroller.h"
 #include "clientdatastorage.h"
 #include "requestorigin.h"
@@ -188,6 +189,7 @@ WebApplication::WebApplication(IApplication *app, QObject *parent)
     , m_torrentCreationManager {new BitTorrent::TorrentCreationManager(app, this)}
     , m_searchJobManager {new SearchJobManager(this)}
     , m_clientDataStorage {new ClientDataStorage(this)}
+    , m_torrentSerializer {new TorrentSerializer(this)}
 {
     configure();
     connect(Preferences::instance(), &Preferences::changed, this, &WebApplication::configure);
@@ -1006,7 +1008,11 @@ void WebApplication::createSession(const QString &sessionId, const WebSessionTyp
     m_currentSession->registerAPIController(u"app"_s, [app = app(), parent = m_currentSession] { return new AppController(app, parent); });
     m_currentSession->registerAPIController(u"log"_s, [app = app(), parent = m_currentSession] { return new LogController(app, parent); });
     m_currentSession->registerAPIController(u"rss"_s, [app = app(), parent = m_currentSession] { return new RSSController(app, parent); });
-    m_currentSession->registerAPIController(u"torrents"_s, [app = app(), parent = m_currentSession] { return new TorrentsController(app, parent); });
+    m_currentSession->registerAPIController(u"torrents"_s
+            , [app = app(), parent = m_currentSession, torrentSerializer = m_torrentSerializer]
+    {
+        return new TorrentsController(torrentSerializer, app, parent);
+    });
     m_currentSession->registerAPIController(u"transfer"_s, [app = app(), parent = m_currentSession] { return new TransferController(app, parent); });
     m_currentSession->registerAPIController(u"clientdata"_s
             , [app = app(), parent = m_currentSession, clientDataStorage = m_clientDataStorage]
