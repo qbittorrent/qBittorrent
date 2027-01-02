@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2014-2026  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2014-2027  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2006  Ishan Arora and Christophe Dumez <chris@qbittorrent.org>
  *
  * This program is free software; you can redistribute it and/or
@@ -55,9 +55,11 @@ namespace Http
         void closed();
 
     private:
-        void abort(const ResponseStatus &responseStatus);
-        bool processRequest();
+        void abort(const ResponseStatus &responseStatus, const QString &debugMessage);
         void read();
+        void dispatchPendingRequests();
+        void processRequest(const Http::Request &request);
+        void onAsyncResponseProcessingFinished();
 
         QTcpSocket *m_socket = nullptr;
         IRequestHandler *m_requestHandler = nullptr;
