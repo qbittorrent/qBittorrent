@@ -73,6 +73,7 @@ void ArticleListWidget::setRSSItem(RSS::Item *rssItem, bool unreadOnly, const QS
         m_rssItem->disconnect(this);
 
     m_unreadOnly = unreadOnly;
+    m_filter = filter;
     m_rssItem = rssItem;
     if (m_rssItem)
     {
@@ -82,7 +83,7 @@ void ArticleListWidget::setRSSItem(RSS::Item *rssItem, bool unreadOnly, const QS
 
         for (auto *article : asConst(rssItem->articles()))
         {
-            if (!(m_unreadOnly && article->isRead()) && (filter.isEmpty() || article->title().contains(filter, Qt::CaseInsensitive)))
+            if (acceptsArticle(article))
             {
                 auto *item = createItem(article);
                 addItem(item);
@@ -96,7 +97,7 @@ void ArticleListWidget::setRSSItem(RSS::Item *rssItem, bool unreadOnly, const QS
 
 void ArticleListWidget::handleArticleAdded(RSS::Article *rssArticle)
 {
-    if (!(m_unreadOnly && rssArticle->isRead()))
+    if (acceptsArticle(rssArticle))
     {
         auto *item = createItem(rssArticle);
         insertItem(0, item);
@@ -126,6 +127,12 @@ void ArticleListWidget::handleArticleAboutToBeRemoved(RSS::Article *rssArticle)
 void ArticleListWidget::checkInvariant() const
 {
     Q_ASSERT(count() == m_rssArticleToListItemMapping.count());
+}
+
+bool ArticleListWidget::acceptsArticle(const RSS::Article *article) const
+{
+    return (!m_unreadOnly || !article->isRead())
+        && (m_filter.isEmpty() || article->title().contains(m_filter, Qt::CaseInsensitive));
 }
 
 QListWidgetItem *ArticleListWidget::createItem(RSS::Article *article) const
