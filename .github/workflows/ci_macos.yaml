@@ -147,7 +147,7 @@ jobs:
             -DCMAKE_CXX_STANDARD=20 \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
             -DCMAKE_OSX_ARCHITECTURES="${{ env.osx_architectures }}" \
-            -DBOOST_ROOT="${{ env.boost_path }}/lib/cmake" \
+            -DBoost_ROOT="${{ env.boost_path }}" \
             -DOpenSSL_ROOT="${{ env.openssl_path }}" \
             -Ddeprecated-functions=OFF \
             ${{ matrix.libtorrent.libt_build_flags }}
@@ -164,8 +164,8 @@ jobs:
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
             -DCMAKE_OSX_ARCHITECTURES="${{ env.osx_architectures }}" \
-            -DBOOST_ROOT="${{ env.boost_path }}/lib/cmake" \
-            -DOpenSSL_ROOT="${{ env.openssl_path }}" \
+            -DBOOST_ROOT="${{ env.boost_path }}" \
+            -DOPENSSL_ROOT="${{ env.openssl_path }}" \
             -DTESTING=ON \
             -DVERBOSE_CONFIGURE=ON \
             -D${{ matrix.qbt_gui }}
