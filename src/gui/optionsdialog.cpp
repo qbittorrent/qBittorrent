@@ -73,6 +73,7 @@
 #include "base/utils/sslkey.h"
 #include "advancedsettings.h"
 #include "banlistoptionsdialog.h"
+#include "dialoggeometry.h"
 #include "interfaces/iguiapplication.h"
 #include "ipsubnetwhitelistoptionsdialog.h"
 #include "rss/automatedrssdownloader.h"
@@ -161,7 +162,6 @@ namespace
 OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
     : GUIApplicationComponent(app, parent)
     , m_ui {new Ui::OptionsDialog}
-    , m_storeDialogSize {SETTINGS_KEY(u"Size"_s)}
     , m_storeHSplitterSize {SETTINGS_KEY(u"HorizontalSplitterSizes"_s)}
     , m_storeLastViewedPage {SETTINGS_KEY(u"LastViewedPage"_s)}
 {
@@ -237,14 +237,13 @@ OptionsDialog::OptionsDialog(IGUIApplication *app, QWidget *parent)
 
     m_ui->tabSelection->setCurrentRow(m_storeLastViewedPage);
 
-    if (const QSize dialogSize = m_storeDialogSize; dialogSize.isValid())
-        resize(dialogSize);
+    DialogGeometry::restore(this, SETTINGS_KEY(u"Geometry"_s), SETTINGS_KEY(u"Size"_s));
 }
 
 OptionsDialog::~OptionsDialog()
 {
     // save dialog states
-    m_storeDialogSize = size();
+    DialogGeometry::save(this, SETTINGS_KEY(u"Geometry"_s));
 
     QStringList hSplitterSizes;
     for (const int size : asConst(m_ui->hsplitter->sizes()))

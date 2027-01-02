@@ -263,10 +263,9 @@ bool GUIAddTorrentManager::processTorrent(const QString &source
     // By not setting a parent to the "AddNewTorrentDialog", all those dialogs
     // will be displayed on top and will not overlap with the main window.
     auto *dlg = new AddNewTorrentDialog(torrentDescr, params, (attached ? app()->mainWindow() : nullptr));
-    // Qt::Window is required to avoid showing only two dialog on top (see #12852).
-    // Also improves the general convenience of adding multiple torrents.
-    if (!attached)
-        dlg->setWindowFlags(Qt::Window);
+    // Qt::Window is required to avoid showing only two dialogs on top (see #12852)
+    // and for general convenience when adding multiple torrents. It is set in the
+    // AddNewTorrentDialog constructor so it is applied before geometry restore.
 
     dlg->setAttribute(Qt::WA_DeleteOnClose);
     m_dialogs[infoHash] = dlg;
@@ -290,7 +289,8 @@ bool GUIAddTorrentManager::processTorrent(const QString &source
         m_dialogs.remove(infoHash);
     });
 
-    adjustDialogGeometry(dlg, app()->mainWindow());
+    if (!dlg->hasRestoredGeometry())
+        adjustDialogGeometry(dlg, app()->mainWindow());
     dlg->show();
 
     return true;

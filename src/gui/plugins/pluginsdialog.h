@@ -92,7 +92,6 @@ private:
     Ui::PluginsDialog *m_ui = nullptr;
     PluginsEngine *m_pluginsEngine = nullptr;
 
-    SettingValue<QSize> m_storeDialogSize;
     SettingValue<QByteArray> m_storeHeaderState;
     SettingValue<QString> m_storeLastPath;
 
