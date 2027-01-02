@@ -40,6 +40,7 @@
 #include "base/path.h"
 #include "base/preferences.h"
 #include "base/profile.h"
+#include "base/rss/smartepisodefiltersutils.h"
 #include "base/settingsstorage.h"
 #include "base/settingvalue.h"
 #include "base/utils/io.h"
@@ -49,7 +50,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-    const int MIGRATION_VERSION = 12;
+    const int MIGRATION_VERSION = 13;
     const QString MIGRATION_VERSION_KEY = u"Meta/MigrationVersion"_s;
 
     void exportWebUIHttpsFiles()
@@ -638,6 +639,23 @@ namespace
             settingsStorage->removeValue(oldKey2);
         }
     }
+
+    void migrateSmartEpisodeFilters()
+    {
+        auto *settingsStorage = SettingsStorage::instance();
+
+        const QString key = u"RSS/AutoDownloader/SmartEpisodeFilter"_s;
+        if (!settingsStorage->hasKey(key))
+            return;
+
+        // The previous release shipped four default patterns (the first four of
+        // the current defaults). Installations that never customized the filters
+        // still have that list stored; migrate them to the current defaults.
+        // Any other stored list is a user customization and is left untouched.
+        const QStringList storedFilters = settingsStorage->loadValue<QVariant>(key).toStringList();
+        if (storedFilters == RSS::defaultSmartEpisodeFilters().first(4))
+            settingsStorage->storeValue(key, QVariant {RSS::defaultSmartEpisodeFilters()});
+    }
 }
 
 bool upgrade()
@@ -698,6 +716,9 @@ bool upgrade()
 
         if (version < 12)
             migrateSearchSettingKeys();
+
+        if (version < 13)
+            migrateSmartEpisodeFilters();
 
         version = MIGRATION_VERSION;
     }

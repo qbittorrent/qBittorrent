@@ -17,6 +17,7 @@ set(testFiles
     testorderedset.cpp
     testpath.cpp
     testrssautodownloadrule.cpp
+    testsmartepisodefilters.cpp
     testutilsbytearray.cpp
     testutilscompare.cpp
     testutilsdatetime.cpp
