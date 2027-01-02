@@ -1781,6 +1781,8 @@ void TorrentImpl::forceRecheck()
         start();
         m_stopCondition = StopCondition::FilesChecked;
     }
+
+    updateState();
 }
 
 void TorrentImpl::setSequentialDownload(const bool enable)
