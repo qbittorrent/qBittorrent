@@ -69,6 +69,7 @@ namespace Utils::Fs
     bool rmdir(const Path &dirPath);
     void removeDirRecursively(const Path &path);
     bool smartRemoveEmptyFolderTree(const Path &path);
+    PathList findExclusiveFolders(const Path &basePath, const PathList &fileNames);
 
     Path homePath();
     Path tempPath();
