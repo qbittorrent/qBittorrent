@@ -332,12 +332,16 @@ Path Utils::Fs::tempPath()
     return path;
 }
 
-bool Utils::Fs::isRegularFile(const Path &path)
+nonstd::expected<void, QString> Utils::Fs::isRegularFile(const Path &path)
 {
-    // Do not follow symlink
     std::error_code ec;
-    const std::filesystem::file_status status = std::filesystem::symlink_status(path.toStdFsPath(), ec);
-    return std::filesystem::is_regular_file(status);
+    // Do not follow symlinks
+    const auto status = std::filesystem::symlink_status(path.toStdFsPath(), ec);
+    if (ec)
+        return nonstd::make_unexpected(QString::fromStdString(ec.message()));
+    if (!std::filesystem::is_regular_file(status))
+        return nonstd::make_unexpected(QString("Not a regular file"));
+    return {};
 }
 
 bool Utils::Fs::isNetworkFileSystem(const Path &path)
