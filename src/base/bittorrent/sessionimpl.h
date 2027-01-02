@@ -617,6 +617,7 @@ namespace BitTorrent
         void handleStateUpdateAlert(const lt::state_update_alert *alert);
         void handleMetadataReceivedAlert(const lt::metadata_received_alert *alert);
         void handleFileErrorAlert(const lt::file_error_alert *alert);
+        void handleTorrentErrorAlert(const lt::torrent_error_alert *alert);
         void handleTorrentRemovedAlert(const lt::torrent_removed_alert *alert);
         void handleTorrentDeletedAlert(const lt::torrent_deleted_alert *alert);
         void handleTorrentDeleteFailedAlert(const lt::torrent_delete_failed_alert *alert);
