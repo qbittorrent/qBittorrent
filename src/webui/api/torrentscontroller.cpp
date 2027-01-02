@@ -2389,11 +2389,9 @@ void TorrentsController::cancelFetchMetadataAction()
 {
     requireParams({u"source"_s});
 
-    const QString sourceParam = params()[u"source"_s].trimmed();
-    if (sourceParam.isEmpty())
+    const QString source = params()[u"source"_s].trimmed();
+    if (source.isEmpty())
         throw APIError(APIErrorType::BadParams, tr("Must specify URI or hash"));
-
-    const QString source = QUrl::fromPercentEncoding(sourceParam.toLatin1());
 
     // a URL still being downloaded: its result is dropped when it arrives
     if (m_requestedTorrentSource.contains(source))
