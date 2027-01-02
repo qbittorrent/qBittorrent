@@ -59,10 +59,10 @@
 #include "gui/utils.h"
 #include "gui/utils/keysequence.h"
 #include "downloadedpiecesbar.h"
-#include "peerlistwidget.h"
 #include "pieceavailabilitybar.h"
 #include "proptabbar.h"
 #include "speedwidget.h"
+#include "torrentpeerlistwidget.h"
 #include "ui_propertieswidget.h"
 
 PropertiesWidget::PropertiesWidget(QWidget *parent)
@@ -125,7 +125,7 @@ PropertiesWidget::PropertiesWidget(QWidget *parent)
     connect(m_ui->trackerDownButton, &QPushButton::clicked, m_trackerList, &TrackerListWidget::increaseSelectedTrackerTiers);
     m_ui->hBoxLayoutTrackers->insertWidget(0, m_trackerList);
     // Peers list
-    m_peerList = new PeerListWidget(this);
+    m_peerList = new TorrentPeerListWidget(this);
     m_ui->vBoxLayoutPeerPage->addWidget(m_peerList);
     // Tab bar
     m_tabBar = new PropTabBar(nullptr);
@@ -254,7 +254,7 @@ TrackerListWidget *PropertiesWidget::getTrackerList() const
     return m_trackerList;
 }
 
-PeerListWidget *PropertiesWidget::getPeerList() const
+TorrentPeerListWidget *PropertiesWidget::getPeerList() const
 {
     return m_peerList;
 }
