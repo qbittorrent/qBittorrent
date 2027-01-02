@@ -50,8 +50,10 @@ namespace Http
         QString version;
         QString method;
         QString path;
+        bool hasEncodedPath = false;
         HeaderMap headers;
         QHash<QString, QByteArray> query;
+        bool hasDuplicateQueryParameters = false;
         QHash<QString, QString> posts;
         QList<UploadedFile> files;
     };

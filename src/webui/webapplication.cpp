@@ -74,10 +74,14 @@
 #include "searchjobmanager.h"
 #include "translationutils.h"
 #include "websession.h"
+#ifdef QBT_OIDC
+#include "oidc.h"
+#endif
 
 const int MAX_ALLOWED_FILESIZE = 10 * 1024 * 1024;
 const int MAX_LOGGED_CLIENT_DIAGNOSTICS = 128;  // distinct client addresses reported per diagnostic before further reports are suppressed
 const QString SESSION_COOKIE_NAME_PREFIX = u"QBT_SID_"_s;
+const QString SIGNED_OUT_COOKIE_PREFIX = u"signed-out-"_s;  // outside the Base64 session ID alphabet
 
 const QString WWW_FOLDER = u":/www"_s;
 const QString PUBLIC_FOLDER = u"/public"_s;
@@ -184,6 +188,7 @@ namespace
 WebApplication::WebApplication(IApplication *app, QObject *parent)
     : ApplicationComponent(app, parent)
     , m_cacheID {QString::number(Utils::Random::rand(), 36)}
+    , m_isOidcRequired {qgetenv("QBT_OIDC_REQUIRED") == "1"}
     , m_trRegex {u"QBT_TR_(HTML|JS)\\((([^\\)]|\\)(?!QBT_TR))+)\\)QBT_TR\\[CONTEXT=([a-zA-Z_][a-zA-Z0-9_]*)\\]"_s}
     , m_torrentCreationManager {new BitTorrent::TorrentCreationManager(app, this)}
     , m_searchJobManager {new SearchJobManager(this)}
@@ -265,6 +270,12 @@ void WebApplication::sendWebUIFile(const Http::HeaderMap &commonHeaders, Http::R
 
 void WebApplication::translateDocument(QString &data) const
 {
+    QString login;
+#ifdef QBT_OIDC
+    if (m_oidc->isEnabled())
+        login = u"<a href=\"api/v2/auth/oidc\">QBT_TR_HTML(Sign in with OpenID Connect)QBT_TR[CONTEXT=Login]</a>"_s;
+#endif
+    data.replace(u"${OIDC_LOGIN}"_s, login);
     data.replace(u"${LANG}"_s, m_currentLocale.left(2));
     data.replace(u"${CACHEID}"_s, m_cacheID);
 
@@ -475,6 +486,9 @@ void WebApplication::processAuthRequest(const QString &action, const QHash<QStri
 {
     if (action == u"login")
     {
+        if (m_isOidcRequired)
+            throw ForbiddenHTTPError();
+
         if (m_currentSession)
         {
             responseWriter.setResponse({.status = {.code = 204}, .headers = commonHeaders});
@@ -498,12 +512,26 @@ void WebApplication::processAuthRequest(const QString &action, const QHash<QStri
 
         // TODO: Should return 204.
         Http::Response response {.status = {.code = 200}, .headers = commonHeaders};
-
         if (m_currentSession->type() == WebSessionType::CookieBased)
         {
             QNetworkCookie cookie {m_sessionCookieName.toLatin1()};
             cookie.setPath(u"/"_s);
-            cookie.setExpirationDate(QDateTime::currentDateTime().addDays(-1));
+            if (m_isOidcRequired)
+            {
+                // Suppress automatic sign-in after logout, even if the provider session is still active.
+#ifdef QBT_OIDC
+                m_oidc->cancelBrowserAttempts(parseCookie(request().headers.value(Http::HEADER_COOKIE)));
+#endif
+                cookie.setValue((SIGNED_OUT_COOKIE_PREFIX + generateSid()).toLatin1());
+                cookie.setSecure(true);
+                cookie.setHttpOnly(true);
+                cookie.setSameSitePolicy(QNetworkCookie::SameSite::Lax);
+            }
+            else
+            {
+                cookie.setSecure(m_isSecureCookieEnabled && isOriginTrustworthy());
+                cookie.setExpirationDate(QDateTime::currentDateTime().addDays(-1));
+            }
             response.headers.insert(Http::HEADER_SET_COOKIE, QString::fromLatin1(cookie.toRawForm()));
         }
 
@@ -520,6 +548,13 @@ void WebApplication::processAuthRequest(const QString &action, const QHash<QStri
 void WebApplication::configure()
 {
     const auto *pref = Preferences::instance();
+#ifdef QBT_OIDC
+    // Invalidate pending logins when their security settings change.
+    if (m_oidc)
+        m_oidc->cancel();
+    else
+        m_oidc = new Oidc(this);
+#endif
 
     const bool isAltUIUsed = pref->isAltWebUIEnabled();
     const Path rootFolder = (!isAltUIUsed ? Path(WWW_FOLDER) : pref->getWebUIRootFolder());
@@ -754,10 +789,15 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
     try
     {
         // block suspicious requests
-        // CSRF check is skipped for the webroot so that cross-origin hyperlinks to
-        // the WebUI succeed; the root document is static and has no side effects.
+        // Allow cross-origin hyperlinks to load the root document. Starting OIDC
+        // from the root requires a separate origin check.
         const bool isWebRoot = (request.path == u"/") || (request.path == INDEX_HTML);
-        if ((!isUsingApiKey && m_isCSRFProtectionEnabled && !isWebRoot && isCrossSiteRequest(m_request))
+        bool isOidcCallback = false;
+#ifdef QBT_OIDC
+        const bool oidcEnabled = m_oidc->isEnabled();
+        isOidcCallback = oidcEnabled && (request.path == u"/api/v2/auth/oidcCallback");
+#endif
+        if ((!isUsingApiKey && m_isCSRFProtectionEnabled && !isWebRoot && !isOidcCallback && isCrossSiteRequest(m_request))
             || (m_isHostHeaderValidationEnabled && !validateHostHeader()))
         {
             throw UnauthorizedHTTPError();
@@ -773,6 +813,75 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
                 logUntrustedReverseProxy();
         }
 
+        const bool requiredOidcRoot = m_isOidcRequired && isWebRoot && !isUsingApiKey;
+        if (requiredOidcRoot)
+            cookieSessionInitialize(authScheme, authData);
+        const bool needsOidcRedirect = requiredOidcRoot && !m_currentSession;
+
+#ifdef QBT_OIDC
+        if (oidcEnabled && (needsOidcRedirect || isOidcCallback || (request.path == u"/api/v2/auth/oidc")))
+        {
+            if (request.hasEncodedPath)
+                throw ForbiddenHTTPError();
+
+            const QString prefix = m_isReverseProxySupportEnabled
+                ? request.headers.value(u"x-forwarded-prefix"_s, u"/"_s)
+                : u"/"_s;
+            const bool https = m_isReverseProxySupportEnabled
+                ? (request.headers.value(Http::HEADER_X_FORWARDED_PROTO).compare(u"https", Qt::CaseInsensitive) == 0)
+                : m_isHttpsEnabled;
+            if (isUsingApiKey || !authHeader.isEmpty() || (request.method != Http::HEADER_REQUEST_METHOD_GET)
+                || !m_isCSRFProtectionEnabled || !m_isHostHeaderValidationEnabled || !m_isSecureCookieEnabled
+                || (m_isReverseProxySupportEnabled && !Utils::Net::isIPInSubnets(m_env.clientAddress, m_trustedReverseProxyList))
+                || !https || !m_oidc->matchesOrigin(requestTargetOrigin(request), prefix))
+                throw ForbiddenHTTPError();
+
+            Http::Response response {.status = {403, u"Forbidden"_s}, .headers = commonHeaders};
+            response.headers.insert(Http::HEADER_CACHE_CONTROL, u"no-store"_s);
+            response.headers.insert(Http::HEADER_REFERRER_POLICY, u"no-referrer"_s);
+            const auto cookies = parseCookie(request.headers.value(Http::HEADER_COOKIE));
+            const QString sessionId = cookies.value(m_sessionCookieName);
+            const QString logoutMarker = (m_isOidcRequired && sessionId.startsWith(SIGNED_OUT_COOKIE_PREFIX))
+                ? sessionId
+                : QString();
+            if (isOidcCallback)
+            {
+                m_oidc->callback(request, cookies, logoutMarker, response, responseWriter,
+                        [this, sessionId](Http::HeaderMap &headers)
+                {
+                    if (const auto *previous = m_sessions.value(sessionId);
+                        previous && (previous->type() == WebSessionType::CookieBased))
+                    {
+                        delete m_sessions.take(sessionId);
+                    }
+                    createSession(generateSid(), WebSessionType::CookieBased);
+                    setSessionCookie(headers, true);
+                    m_currentSession = nullptr;
+                });
+            }
+            else if (needsOidcRedirect && ((RequestOrigin::classify(request, requestTargetOrigin(request)).type
+                    == RequestOrigin::Type::CrossOrigin) || !logoutMarker.isEmpty()))
+            {
+                response.status = {.code = 200};
+                response.headers.insert(Http::HEADER_CONTENT_TYPE, u"text/html; charset=utf-8"_s);
+                response.content = u"<!DOCTYPE html><html><meta charset=\"utf-8\"><title>%1</title>"
+                        "<p><a href=\"api/v2/auth/oidc\">%1</a></p></html>"_s
+                        .arg(tr("Sign in with OpenID Connect").toHtmlEscaped()).toUtf8();
+                responseWriter.setResponse(response);
+            }
+            else
+            {
+                m_oidc->start(clientId(), logoutMarker, response, responseWriter);
+            }
+            return;
+        }
+#endif
+        if (needsOidcRedirect)
+        {
+            commonHeaders.insert(Http::HEADER_CACHE_CONTROL, u"no-store"_s);
+            throw HTTPError({503, u"Service Unavailable"_s}, tr("OpenID Connect sign-in is unavailable."));
+        }
+
         if (isUsingApiKey)
         {
             apiKeySessionInitialize(!apiKeyHeader.isEmpty() ? apiKeyHeader : authData);
@@ -784,8 +893,10 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
         }
         else
         {
-            cookieSessionInitialize(authScheme, authData);
-            if (m_currentSession)
+            if (!requiredOidcRoot)
+                cookieSessionInitialize(authScheme, authData);
+            // A delayed response must not replace the required-mode logout cookie.
+            if (m_currentSession && !m_isOidcRequired)
                 setSessionCookie(commonHeaders);
         }
 
@@ -802,6 +913,8 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
         {
             if (isUsingApiKey)
                 throw NotFoundHTTPError();
+            if (m_isOidcRequired && !m_currentSession)
+                throw ForbiddenHTTPError();
 
             sendWebUIFile(commonHeaders, responseWriter);
         }
@@ -821,26 +934,29 @@ QString WebApplication::clientId() const
     return m_clientAddress.toString();
 }
 
-void WebApplication::setSessionCookie(Http::HeaderMap &headers)
+void WebApplication::setSessionCookie(Http::HeaderMap &headers, const bool secure)
 {
     Q_ASSERT(m_currentSession && (m_currentSession->type() == WebSessionType::CookieBased));
 
     auto *currentSession = static_cast<CookieBasedWebSession *>(m_currentSession);
     if (currentSession->shouldRefreshCookie())
     {
-        // 'Permanent Cookie' still require an expiration date so set it to a date in the distant future
-        const std::chrono::seconds cookieExpireDuration = (m_sessionTimeout > 0s) ? m_sessionTimeout : std::chrono::years(1);
         QNetworkCookie cookie {m_sessionCookieName.toLatin1(), currentSession->id().toLatin1()};
-        cookie.setExpirationDate(QDateTime::currentDateTime().addDuration(cookieExpireDuration));
+        if (!m_isOidcRequired)
+        {
+            // Persist legacy cookies between browser sessions, even when the server session has no timeout.
+            const std::chrono::seconds cookieExpireDuration = (m_sessionTimeout > 0s) ? m_sessionTimeout : std::chrono::years(1);
+            cookie.setExpirationDate(QDateTime::currentDateTime().addDuration(cookieExpireDuration));
+            currentSession->setCookieRefreshTime(cookieExpireDuration);
+        }
         cookie.setHttpOnly(true);
-        cookie.setSecure(m_isSecureCookieEnabled && isOriginTrustworthy());  // [rfc6265] 4.1.2.5. The Secure Attribute
+        cookie.setSecure(secure || (m_isSecureCookieEnabled && isOriginTrustworthy()));  // [rfc6265] 4.1.2.5. The Secure Attribute
         cookie.setPath(u"/"_s);
         if (m_isCSRFProtectionEnabled)
             cookie.setSameSitePolicy(QNetworkCookie::SameSite::Lax);
         else if (cookie.isSecure())
             cookie.setSameSitePolicy(QNetworkCookie::SameSite::None);
         headers.insert(Http::HEADER_SET_COOKIE, QString::fromLatin1(cookie.toRawForm()));
-        currentSession->setCookieRefreshTime(cookieExpireDuration);
     }
 }
 
@@ -850,7 +966,7 @@ void WebApplication::cookieSessionInitialize(const QString &authScheme, const QS
 
     bool hasStaleSessionCookie = false;
     if (const QString sessionId = parseCookie(m_request.headers.value(Http::HEADER_COOKIE)).value(m_sessionCookieName);
-        !sessionId.isEmpty())
+        !sessionId.isEmpty() && !sessionId.startsWith(SIGNED_OUT_COOKIE_PREFIX))
     {
         if (WebSession *session = m_sessions.value(sessionId))
         {
@@ -873,7 +989,7 @@ void WebApplication::cookieSessionInitialize(const QString &authScheme, const QS
         hasStaleSessionCookie = !m_currentSession;
     }
 
-    if (!m_currentSession)
+    if (!m_currentSession && !m_isOidcRequired)
     {
         if (!isAuthNeeded())
         {
