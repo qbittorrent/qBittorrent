@@ -191,7 +191,10 @@ int main(int argc, char *argv[])
     std::unique_ptr<Application> app;
     try
     {
-        // Create Application
+        // Set the application name before constructing Application to ensure
+        // that the KDE platform plugin and Breeze share a KSharedConfig instance.
+        QCoreApplication::setApplicationName(u"qBittorrent"_s);
+        QCoreApplication::setOrganizationDomain(u"qbittorrent.org"_s);
         app = std::make_unique<Application>(argc, argv);
 
 #ifdef Q_OS_WIN
