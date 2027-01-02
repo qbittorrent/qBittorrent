@@ -63,6 +63,9 @@ signals:
     void searchFinished(bool failed);
 
 private:
+#ifdef Q_OS_MACOS
+    bool event(QEvent *event) override;
+#endif
     bool eventFilter(QObject *object, QEvent *event) override;
 
     void onPreferencesChanged();
