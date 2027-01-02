@@ -2195,6 +2195,9 @@ lt::settings_pack SessionImpl::loadLTSettings() const
         settingsPack.set_int(lt::settings_pack::active_downloads, -1);
         settingsPack.set_int(lt::settings_pack::active_seeds, -1);
         settingsPack.set_int(lt::settings_pack::active_limit, -1);
+        // libtorrent enables it by default. Inactive torrents without connections
+        // stop being ticked, so their seeding time is no longer saved or updated.
+        settingsPack.set_bool(lt::settings_pack::dont_count_slow_torrents, false);
     }
     settingsPack.set_int(lt::settings_pack::active_tracker_limit, -1);
     settingsPack.set_int(lt::settings_pack::active_dht_limit, -1);
