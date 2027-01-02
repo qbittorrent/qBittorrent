@@ -94,6 +94,7 @@ public:
 signals:
     void resultsCountUpdated();
     void statusChanged();
+    void statusTipChanged();
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;
@@ -117,7 +118,7 @@ private:
     void searchFailed(const QString &errorMessage);
     void appendSearchResults(const QList<SearchResult> &results);
     void updateResultsCount();
-    void setStatus(Status value);
+    void setStatus(Status value, const QString &customStatusTip = {});
     void downloadTorrent(const QModelIndex &rowIndex, AddTorrentOption option = AddTorrentOption::Default);
     void fillFilterComboBoxes();
     QHeaderView *header() const;

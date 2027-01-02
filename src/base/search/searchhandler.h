@@ -73,6 +73,8 @@ public:
 
     void cancelSearch();
 
+    static bool isUntrustedSSLIssuerError(const QString &errorMessage);
+
 signals:
     void searchFinished(bool cancelled = false);
     void searchFailed(const QString &errorMessage);

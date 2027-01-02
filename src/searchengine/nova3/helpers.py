@@ -1,4 +1,4 @@
-# VERSION: 1.61
+# VERSION: 1.62
 
 # Author:
 #  Christophe DUMEZ (chris@qbittorrent.org)
@@ -36,6 +36,7 @@ import logging
 import os
 import socket
 import ssl
+import sys
 import tempfile
 import urllib.error
 import urllib.parse
@@ -46,6 +47,11 @@ from typing import Any, Optional, cast
 import socks
 
 _logger = logging.getLogger(__name__)
+_UNTRUSTED_ISSUER_MARKER = "Certificate issuer not trusted:"
+# OpenSSL codes 2/20 indicate an untrusted/missing issuer (missing CA bundle,
+# incomplete server chain, or private CA). Note: an empty trust store against
+# a server sending its root certificate can yield code 19 instead.
+_UNTRUSTED_ISSUER_VERIFY_CODES = (2, 20)  # unable to get [local] issuer certificate
 
 
 def _getBrowserUserAgent() -> str:
@@ -104,6 +110,19 @@ def retrieve_url(url: str, custom_headers: Mapping[str, str] = {}, request_data:
             data: bytes = response.read()
     except urllib.error.URLError as errno:
         _logger.warning(f"Retrieve URL error. Reason: '{errno.reason}'. URL: '{url}'.")
+        if isinstance(errno.reason, ssl.SSLCertVerificationError):
+            if errno.reason.verify_code in _UNTRUSTED_ISSUER_VERIFY_CODES:
+                hint = (
+                    f"{_UNTRUSTED_ISSUER_MARKER} SSL certificate verification failed using Python '{sys.executable}'. "
+                    "Python's CA certificate bundle may be missing or misconfigured (SSL_CERT_FILE/SSL_CERT_DIR), "
+                    "or the site may send an incomplete certificate chain or use a private CA."
+                )
+                if sys.platform == "darwin":
+                    hint += f" If Python's certificate bundle is missing (common with python.org installers on macOS), run '/Applications/Python {sys.version_info.major}.{sys.version_info.minor}/Install Certificates.command'."
+                _logger.warning(hint)
+            else:
+                reasonText = errno.reason.verify_message or errno.reason
+                _logger.warning(f"SSL certificate verification failed: {reasonText}")
         return ""
 
     # Check if it is gzipped
