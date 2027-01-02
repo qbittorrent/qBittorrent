@@ -2955,7 +2955,7 @@ bool SessionImpl::addTorrent_impl(const TorrentDescriptor &torrentDescr, const A
 {
     Q_ASSERT(isRestored());
 
-    const bool hasMetadata = (torrentDescr.info().has_value());
+    const bool hasMetadata = (torrentDescr.torrentInfo().has_value());
     const auto infoHash = torrentDescr.infoHash();
     const auto id = TorrentID::fromInfoHash(infoHash);
 
@@ -2969,7 +2969,7 @@ bool SessionImpl::addTorrent_impl(const TorrentDescriptor &torrentDescr, const A
         if (hasMetadata)
         {
             // Trying to set metadata to existing torrent in case if it has none
-            torrent->setMetadata(*torrentDescr.info());
+            torrent->setMetadata(*torrentDescr.torrentInfo());
         }
 
         if (!isMergeTrackersEnabled())
@@ -2981,7 +2981,7 @@ bool SessionImpl::addTorrent_impl(const TorrentDescriptor &torrentDescr, const A
             return false;
         }
 
-        const bool isPrivate = torrent->isPrivate() || (hasMetadata && torrentDescr.info()->isPrivate());
+        const bool isPrivate = torrent->isPrivate() || (hasMetadata && torrentDescr.torrentInfo()->isPrivate());
         if (isPrivate)
         {
             const QString message = tr("Trackers cannot be merged because it is a private torrent");
@@ -3030,14 +3030,14 @@ bool SessionImpl::addTorrent_impl(const TorrentDescriptor &torrentDescr, const A
             loadTorrentParams.stopCondition = Torrent::StopCondition::None;
         }
 
-        const TorrentInfo &torrentInfo = *torrentDescr.info();
+        const TorrentInfo &torrentInfo = *torrentDescr.torrentInfo();
 
         Q_ASSERT(addTorrentParams.filePaths.isEmpty() || (addTorrentParams.filePaths.size() == torrentInfo.filesCount()));
 
         filePaths = addTorrentParams.filePaths;
         if (filePaths.isEmpty())
         {
-            filePaths = torrentInfo.filePaths();
+            filePaths = torrentDescr.filePaths();
             if (loadTorrentParams.contentLayout != TorrentContentLayout::Original)
             {
                 const Path originalRootFolder = Path::findRootFolder(filePaths);
@@ -3382,8 +3382,8 @@ void SessionImpl::removeMappedPorts(const QSet<quint16> &ports)
 // and force it to download its metadata
 bool SessionImpl::downloadMetadata(const TorrentDescriptor &torrentDescr)
 {
-    Q_ASSERT(!torrentDescr.info().has_value());
-    if (torrentDescr.info().has_value()) [[unlikely]]
+    Q_ASSERT(!torrentDescr.torrentInfo().has_value());
+    if (torrentDescr.torrentInfo().has_value()) [[unlikely]]
         return false;
 
     const InfoHash infoHash = torrentDescr.infoHash();

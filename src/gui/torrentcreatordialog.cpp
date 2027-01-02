@@ -376,7 +376,12 @@ void TorrentCreatorDialog::handleCreationSuccess(const BitTorrent::TorrentCreato
                 };
             }
 
-            BitTorrent::Session::instance()->addTorrent(loadResult.value(), params);
+            const BitTorrent::TorrentDescriptor &torrentDescriptor = loadResult.value();
+            // Prevents unexpected cleanups of file names since we are sure the original
+            // file names are correct (we just have created this torrent out from them).
+            params.filePaths = torrentDescriptor.torrentInfo()->filePaths();
+
+            BitTorrent::Session::instance()->addTorrent(torrentDescriptor, params);
         }
         else
         {

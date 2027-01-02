@@ -292,7 +292,7 @@ void AddNewTorrentDialog::saveState()
         return;
 
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
 
     m_storeDialogSize = size();
     m_storeSplitterState = m_ui->splitter->saveState();
@@ -368,7 +368,7 @@ void AddNewTorrentDialog::setCurrentContext(const std::shared_ptr<Context> conte
 
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
     const BitTorrent::InfoHash infoHash = torrentDescr.infoHash();
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
 
     if (hasMetadata)
         m_ui->stopConditionComboBox->removeItem(m_ui->stopConditionComboBox->findData(QVariant::fromValue(BitTorrent::Torrent::StopCondition::MetadataReceived)));
@@ -472,13 +472,13 @@ void AddNewTorrentDialog::updateDiskSpaceLabel()
         return;
 
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
 
     // Determine torrent size
     qlonglong torrentSize = 0;
     if (hasMetadata)
     {
-        const auto torrentInfo = *torrentDescr.info();
+        const auto torrentInfo = *torrentDescr.torrentInfo();
         const QList<BitTorrent::DownloadPriority> &priorities = m_contentAdaptor->filePriorities();
         Q_ASSERT(priorities.size() == torrentInfo.filesCount());
         for (qsizetype i = 0; i < priorities.size(); ++i)
@@ -542,7 +542,7 @@ void AddNewTorrentDialog::contentLayoutChanged()
         return;
 
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
 
     if (!hasMetadata)
         return;
@@ -558,13 +558,13 @@ void AddNewTorrentDialog::saveTorrentFile()
         return;
 
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
 
     Q_ASSERT(hasMetadata);
     if (!hasMetadata) [[unlikely]]
         return;
 
-    const auto torrentInfo = *torrentDescr.info();
+    const auto torrentInfo = *torrentDescr.torrentInfo();
 
     const QString filter {tr("Torrent file (*%1)").arg(TORRENT_FILE_EXTENSION)};
 
@@ -716,7 +716,7 @@ void AddNewTorrentDialog::reject()
     emit torrentRejected(m_currentContext->torrentDescr);
 
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
     if (!hasMetadata)
     {
         setMetadataProgressIndicator(false);
@@ -743,7 +743,7 @@ void AddNewTorrentDialog::updateMetadata(const BitTorrent::TorrentInfo &metadata
         return;
 
     BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
-    if (torrentDescr.info())
+    if (torrentDescr.torrentInfo())
         return;
 
     Q_ASSERT(metadata.matchesInfoHash(torrentDescr.infoHash()));
@@ -791,7 +791,7 @@ void AddNewTorrentDialog::setupTreeview()
         return;
 
     const BitTorrent::TorrentDescriptor &torrentDescr = m_currentContext->torrentDescr;
-    const bool hasMetadata = torrentDescr.info().has_value();
+    const bool hasMetadata = torrentDescr.torrentInfo().has_value();
 
     Q_ASSERT(hasMetadata);
     if (!hasMetadata) [[unlikely]]
@@ -804,11 +804,11 @@ void AddNewTorrentDialog::setupTreeview()
     m_ui->labelCommentData->setText(Utils::Misc::parseHtmlLinks(torrentDescr.comment().toHtmlEscaped()));
     m_ui->labelDateData->setText(!torrentDescr.creationDate().isNull() ? QLocale().toString(torrentDescr.creationDate(), QLocale::ShortFormat) : tr("Not available"));
 
-    const auto &torrentInfo = *torrentDescr.info();
+    const auto &torrentInfo = *torrentDescr.torrentInfo();
 
     BitTorrent::AddTorrentParams &addTorrentParams = m_currentContext->torrentParams;
     if (addTorrentParams.filePaths.isEmpty())
-        addTorrentParams.filePaths = torrentInfo.filePaths();
+        addTorrentParams.filePaths = torrentDescr.filePaths();
 
     if (addTorrentParams.filePriorities.isEmpty())
     {

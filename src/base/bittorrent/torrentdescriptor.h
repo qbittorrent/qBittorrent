@@ -61,10 +61,11 @@ namespace BitTorrent
         QString comment() const;
         QList<TrackerEntry> trackers() const;
         QList<QUrl> urlSeeds() const;
-        const std::optional<TorrentInfo> &info() const;
+        PathList filePaths() const;
 
         QString source() const;
 
+        const std::optional<TorrentInfo> &torrentInfo() const;
         void setTorrentInfo(TorrentInfo torrentInfo);
 
         static nonstd::expected<TorrentDescriptor, QString> load(const QByteArray &data) noexcept;

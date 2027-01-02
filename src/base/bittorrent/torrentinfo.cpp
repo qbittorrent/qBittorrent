@@ -166,10 +166,14 @@ Path TorrentInfo::filePath(const int index) const
 
 PathList TorrentInfo::filePaths() const
 {
+    if (!isValid())
+        return {};
+
     PathList list;
     list.reserve(filesCount());
+    const lt::file_storage &ltFileStorage = getFileStorage(*m_nativeInfo);
     for (int i = 0; i < filesCount(); ++i)
-        list << filePath(i);
+        list.append(Path(ltFileStorage.file_path(m_nativeIndexes[i])));
 
     return list;
 }
