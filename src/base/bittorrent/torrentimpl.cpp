@@ -574,9 +574,10 @@ void TorrentImpl::setDownloadPath(const Path &path)
         return;
 
     const bool isIncomplete = !(isFinished() || m_hasFinishedStatus);
-    if (isIncomplete)
+    const Path targetPath = resolvedPath.isEmpty() ? savePath() : resolvedPath;
+    if (isIncomplete && ((targetPath != actualStorageLocation()) || isMoveInProgress()))
     {
-        moveStorage((resolvedPath.isEmpty() ? savePath() : resolvedPath), MoveStorageContext::ChangeDownloadPath);
+        moveStorage(targetPath, MoveStorageContext::ChangeDownloadPath);
     }
     else
     {
@@ -2136,7 +2137,7 @@ void TorrentImpl::moveStorage(const Path &newPath, const MoveStorageContext cont
         }
         else if (context == MoveStorageContext::ChangeDownloadPath)
         {
-            m_downloadPath = newPath;
+            m_downloadPath = (newPath != m_savePath) ? newPath : Path();
             m_session->handleTorrentSavePathChanged(this);
         }
 
@@ -2181,7 +2182,7 @@ void TorrentImpl::handleMoveStorageJobFinished(const Path &path, const MoveStora
     if (context == MoveStorageContext::ChangeSavePath)
         m_savePath = path;
     else if (context == MoveStorageContext::ChangeDownloadPath)
-        m_downloadPath = path;
+        m_downloadPath = (path != m_savePath) ? path : Path(); // moving to the save path means the download path is disabled
     m_storageIsMoving = hasOutstandingJob;
     m_nativeStatus.save_path = path.toString().toStdString();
 
