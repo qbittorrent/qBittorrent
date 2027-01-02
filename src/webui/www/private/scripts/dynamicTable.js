@@ -172,17 +172,6 @@ window.qBittorrent.DynamicTable ??= (() => {
                 }
             }, true);
 
-            this.dynamicTableDiv.addEventListener("touchstart", (e) => {
-                const tr = e.target.closest("tr");
-                if ((tr === null) || (tr.rowId === undefined))
-                    return;
-
-                if (!this.isRowSelected(tr.rowId)) {
-                    this.deselectAll();
-                    this.selectRow(tr.rowId);
-                }
-            }, { passive: true });
-
             this.dynamicTableDiv.addEventListener("keydown", (e) => {
                 const tr = e.target.closest("tr");
                 if (!tr)

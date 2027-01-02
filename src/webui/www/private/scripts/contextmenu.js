@@ -192,7 +192,10 @@ window.qBittorrent.ContextMenu ??= (() => {
                     // and the menu of an enclosing element would replace it
                     e.preventDefault();
                     e.stopPropagation();
-                    this.triggerMenu(touchStartEvent, elem);
+                    // like a right-click, for which a list selects the row
+                    const { clientX, clientY } = e.changedTouches[0];
+                    document.elementFromPoint(clientX, clientY)?.dispatchEvent(
+                        new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: clientX, clientY: clientY }));
                 }
             });
         }
