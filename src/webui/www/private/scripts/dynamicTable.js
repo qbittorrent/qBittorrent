@@ -1173,6 +1173,7 @@ window.qBittorrent.DynamicTable ??= (() => {
 
             this.columns["state_icon"].dataProperties[0] = "state";
             this.columns["name"].dataProperties.push("state");
+            this.columns["status"].dataProperties.push("error");
             this.columns["num_seeds"].dataProperties.push("num_complete");
             this.columns["num_leechs"].dataProperties.push("num_incomplete");
             this.columns["time_active"].dataProperties.push("seeding_time");
@@ -1397,9 +1398,13 @@ window.qBittorrent.DynamicTable ??= (() => {
                     case "missingFiles":
                         status = "QBT_TR_JS(Missing Files)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
-                    case "error":
-                        status = "QBT_TR_JS(Errored)QBT_TR[CONTEXT=TransferListDelegate]";
+                    case "error": {
+                        const error = this.getRowValue(row, 1);
+                        status = error
+                            ? "QBT_TR_JS(Errored: %1)QBT_TR[CONTEXT=TransferListDelegate]".replace("%1", error)
+                            : "QBT_TR_JS(Errored)QBT_TR[CONTEXT=TransferListDelegate]";
                         break;
+                    }
                     default:
                         status = "QBT_TR_JS(Unknown)QBT_TR[CONTEXT=HttpServer]";
                 }
