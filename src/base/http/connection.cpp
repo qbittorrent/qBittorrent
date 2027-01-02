@@ -94,92 +94,82 @@ void Http::Connection::read()
             m_receivedData.chop(bytesAvailable - bytesRead);
     }
 
-    while (!m_receivedData.isEmpty() && !m_isProcessingRequest)
-    {
-        if (!processRequest())
-            return;
-    }
+    dispatchPendingRequests();
 }
 
-bool Http::Connection::processRequest()
+void Http::Connection::dispatchPendingRequests()
 {
     Q_ASSERT(!m_isProcessingRequest);
     if (m_isProcessingRequest) [[unlikely]]
-        return false;
+        return;
 
-    const RequestParser::ParseResult result = RequestParser::parse(m_receivedData);
-    switch (result.status)
+    while (!m_receivedData.isEmpty() && !m_isProcessingRequest)
     {
-    case RequestParser::ParseStatus::OK:
+        const RequestParser::ParseResult parseResult = RequestParser::parse(m_receivedData);
+        switch (parseResult.status)
         {
-            m_receivedData.slice(result.frameSize);
+        case RequestParser::ParseStatus::OK:
+            m_receivedData.slice(parseResult.frameSize);
+            processRequest(parseResult.request);
+            break;
 
-            const Environment env {m_socket->localAddress(), m_socket->localPort(), m_socket->peerAddress(), m_socket->peerPort()};
-
-            m_responseWriter.prepare(result.request);
-            m_requestHandler->processRequest(result.request, env, m_responseWriter);
-            if (!m_responseWriter.isFinished())
+        case RequestParser::ParseStatus::Incomplete:
+            if (const long bufferLimit = RequestParser::MAX_CONTENT_SIZE * 1.1; m_receivedData.size() > bufferLimit)  // some margin for headers
             {
-                m_isProcessingRequest = true;
-                // need to use `Qt::QueuedConnection` to avoid possible recursion
-                const auto connectionType = static_cast<Qt::ConnectionType>(Qt::QueuedConnection | Qt::SingleShotConnection);
-                connect(&m_responseWriter, &ResponseWriter::finished, this, [this]
-                {
-                    Q_ASSERT(m_isProcessingRequest);
-                    if (!m_isProcessingRequest) [[unlikely]]
-                        return;
-
-                    m_isProcessingRequest = false;
-
-                    while (!m_receivedData.isEmpty() && !m_isProcessingRequest)
-                    {
-                        // try to fetch next request
-                        if (!processRequest())
-                            return;
-                    }
-
-                    if (m_isReadyRead)
-                        read();
-                }, connectionType);
+                abort({413, u"Payload Too Large"_s}, tr("Http request size exceeds limitation, closing socket. Limit: %1, IP: %2")
+                        .arg(QString::number(bufferLimit), m_socket->peerAddress().toString()));
+                return;
             }
+            break;
+
+        case RequestParser::ParseStatus::BadMethod:
+            abort({501, u"Not Implemented"_s}, tr("Bad Http request method, closing socket. IP: %1. Method: \"%2\"")
+                    .arg(m_socket->peerAddress().toString(), parseResult.request.method));
+            return;
+
+        case RequestParser::ParseStatus::BadRequest:
+            abort({400, u"Bad Request"_s}, tr("Bad Http request, closing socket. IP: %1")
+                    .arg(m_socket->peerAddress().toString()));
+            return;
         }
-        return true;
-
-    case RequestParser::ParseStatus::Incomplete:
-        if (const long bufferLimit = RequestParser::MAX_CONTENT_SIZE * 1.1; m_receivedData.size() > bufferLimit)  // some margin for headers
-        {
-            qWarning("%s", qUtf8Printable(tr("Http request size exceeds limitation, closing socket. Limit: %1, IP: %2")
-                    .arg(QString::number(bufferLimit), m_socket->peerAddress().toString())));
-
-            abort({413, u"Payload Too Large"_s});
-        }
-        else if (m_isReadyRead)
-        {
-            // need to use `Qt::QueuedConnection` to avoid possible recursion
-            QMetaObject::invokeMethod(this, &Connection::read, Qt::QueuedConnection);
-        }
-        break;
-
-    case RequestParser::ParseStatus::BadMethod:
-        qWarning("%s", qUtf8Printable(tr("Bad Http request method, closing socket. IP: %1. Method: \"%2\"")
-                .arg(m_socket->peerAddress().toString(), result.request.method)));
-
-        abort({501, u"Not Implemented"_s});
-        break;
-
-    case RequestParser::ParseStatus::BadRequest:
-        qWarning("%s", qUtf8Printable(tr("Bad Http request, closing socket. IP: %1")
-                .arg(m_socket->peerAddress().toString())));
-
-        abort({400, u"Bad Request"_s});
-        break;
     }
 
-    return false;
+    if (m_isReadyRead)
+    {
+        // need to use `Qt::QueuedConnection` to avoid possible recursion
+        QMetaObject::invokeMethod(this, &Connection::read, Qt::QueuedConnection);
+    }
 }
 
-void Http::Connection::abort(const ResponseStatus &responseStatus)
+void Http::Connection::processRequest(const Request &request)
 {
+    const Environment env {m_socket->localAddress(), m_socket->localPort(), m_socket->peerAddress(), m_socket->peerPort()};
+
+    m_responseWriter.prepare(request);
+    m_requestHandler->processRequest(request, env, m_responseWriter);
+    if (!m_responseWriter.isFinished())
+    {
+        m_isProcessingRequest = true;
+        // need to use `Qt::QueuedConnection` to avoid possible recursion
+        connect(&m_responseWriter, &ResponseWriter::finished, this, &Connection::onAsyncResponseProcessingFinished
+                , static_cast<Qt::ConnectionType>(Qt::QueuedConnection | Qt::SingleShotConnection));
+    }
+}
+
+void Http::Connection::onAsyncResponseProcessingFinished()
+{
+    Q_ASSERT(m_isProcessingRequest);
+    if (!m_isProcessingRequest) [[unlikely]]
+        return;
+
+    m_isProcessingRequest = false;
+    dispatchPendingRequests();
+}
+
+void Http::Connection::abort(const ResponseStatus &responseStatus, const QString &debugMessage)
+{
+    qWarning("%s", qUtf8Printable(debugMessage));
+
     ResponseWriterImpl(m_socket, {}).setResponse({.status = responseStatus, .headers = {{HEADER_CONNECTION, u"close"_s}}});
     m_socket->close();
 }

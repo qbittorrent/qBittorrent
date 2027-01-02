@@ -55,9 +55,11 @@ namespace Http
         void closed();
 
     private:
-        void abort(const ResponseStatus &responseStatus);
-        bool processRequest();
+        void abort(const ResponseStatus &responseStatus, const QString &debugMessage);
         void read();
+        void dispatchPendingRequests();
+        void processRequest(const Http::Request &request);
+        void onAsyncResponseProcessingFinished();
 
         QTcpSocket *m_socket = nullptr;
         IRequestHandler *m_requestHandler = nullptr;
