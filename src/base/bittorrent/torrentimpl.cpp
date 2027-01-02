@@ -65,6 +65,7 @@
 #include "base/types.h"
 #include "base/utils/fs.h"
 #include "base/utils/io.h"
+#include "base/utils/random.h"
 #include "base/utils/string.h"
 #include "common.h"
 #include "downloadpriority.h"
@@ -419,6 +420,9 @@ TorrentImpl::TorrentImpl(SessionImpl *session, const lt::torrent_handle &nativeH
         m_completedTime = QDateTime::fromSecsSinceEpoch(m_nativeStatus.completed_time);
     if (m_nativeStatus.last_seen_complete > 0)
         m_lastSeenComplete = QDateTime::fromSecsSinceEpoch(m_nativeStatus.last_seen_complete);
+
+    // Transient state: spread the first throttled scrape over the next interval
+    m_lastScrapeRequested = QDateTime::currentSecsSinceEpoch() - Utils::Random::rand(0, 900); // 15 minutes
 
     if (hasMetadata())
         updateProgress();
@@ -1041,6 +1045,16 @@ QDateTime TorrentImpl::completedTime() const
 QDateTime TorrentImpl::lastSeenComplete() const
 {
     return m_lastSeenComplete;
+}
+
+qint64 TorrentImpl::lastScrapeRequested() const
+{
+    return m_lastScrapeRequested;
+}
+
+void TorrentImpl::setLastScrapeRequested(const qint64 secs)
+{
+    m_lastScrapeRequested = secs;
 }
 
 qlonglong TorrentImpl::activeTime() const

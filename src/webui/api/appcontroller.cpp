@@ -335,6 +335,8 @@ void AppController::preferencesAction()
     data[u"min_seed_count"_s] = shareLimits.minSeedCountLimit;
     data[u"share_limits_mode"_s] = Utils::String::fromEnum(shareLimits.mode);
     data[u"max_ratio_act"_s] = static_cast<int>(shareLimits.action);
+    // MinSeeders
+    data[u"min_seeders"_s] = session->minSeeders();
     // Add trackers
     data[u"add_trackers_enabled"_s] = session->isAddTrackersEnabled();
     data[u"add_trackers"_s] = session->additionalTrackers();
@@ -930,6 +932,9 @@ void AppController::setPreferencesAction()
         }
     }
     session->setShareLimits(std::move(shareLimits));
+    // MinSeeders
+    if (hasKey(u"min_seeders"_s))
+        session->setMinSeeders(it.value().toInt());
     // Add trackers
     if (hasKey(u"add_trackers_enabled"_s))
         session->setAddTrackersEnabled(it.value().toBool());
