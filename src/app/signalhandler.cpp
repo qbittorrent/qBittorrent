@@ -33,10 +33,16 @@
 #include <QtSystemDetection>
 
 #include <algorithm>
+#include <atomic>
 #include <csignal>
+#include <cstdlib>
 
 #ifdef Q_OS_UNIX
+#include <signal.h>
 #include <unistd.h>
+#ifdef Q_OS_MACOS
+#include <fcntl.h>
+#endif
 #elif defined Q_OS_WIN
 #include <io.h>
 #endif
@@ -45,13 +51,23 @@
 #include <QMetaObject>
 #include <QSysInfo>
 
+#if defined(STACKTRACE) && defined(Q_OS_MACOS)
+#include <QDateTime>
+#endif
+
 #include "base/version.h"
 
 #ifdef STACKTRACE
 #include "base/utils/misc.h"
 #include "stacktrace.h"
 
-#ifndef DISABLE_GUI
+#ifdef Q_OS_MACOS
+#include "base/path.h"
+#include "base/profile.h"
+#include "base/utils/fs.h"
+#endif
+
+#if !defined(DISABLE_GUI) && !defined(Q_OS_MACOS)
 #include "gui/stacktracedialog.h"
 #endif
 #endif //STACKTRACE
@@ -62,6 +78,10 @@ namespace
 {
 #ifdef STACKTRACE
     QByteArray abnormalExitMessage;
+    std::atomic_flag isHandlingAbnormalExit {};
+#ifdef Q_OS_MACOS
+    QByteArray crashReportPath;
+#endif
 #endif
 
     // sys_signame[] is only defined in BSD
@@ -80,15 +100,35 @@ namespace
 #endif
     };
 
+#ifdef Q_OS_UNIX
+    bool safeWrite(const int fd, const char *str)
+    {
+        if ((fd < 0) || !str)
+            return false;
+
+        size_t remaining = strlen(str);
+        const char *ptr = str;
+        while (remaining > 0)
+        {
+            const ssize_t written = write(fd, ptr, remaining);
+            if (written <= 0)
+                return false;
+            ptr += written;
+            remaining -= static_cast<size_t>(written);
+        }
+        return true;
+    }
+#endif
+
     void safePrint(const char *str)
     {
-        const size_t strLen = strlen(str);
 #ifdef Q_OS_WIN
+        const size_t strLen = strlen(str);
         if (_write(_fileno(stderr), str, static_cast<unsigned int>(strLen)) < static_cast<int>(strLen))
             std::ignore = _write(_fileno(stdout), str, static_cast<unsigned int>(strLen));
 #else
-        if (write(STDERR_FILENO, str, strLen) < static_cast<ssize_t>(strLen))
-            std::ignore = write(STDOUT_FILENO, str, strLen);
+        if (!safeWrite(STDERR_FILENO, str))
+            std::ignore = safeWrite(STDOUT_FILENO, str);
 #endif
     }
 
@@ -101,22 +141,75 @@ namespace
     }
 
 #ifdef STACKTRACE
+    [[noreturn]] void terminateWithDefaultSignal(const int signum)
+    {
+        signal(signum, SIG_DFL);
+#ifdef Q_OS_UNIX
+        // Unblock signum so raise() delivers the fatal signal immediately
+        // instead of leaving it pending while executing inside the handler.
+        sigset_t set;
+        sigemptyset(&set);
+        sigaddset(&set, signum);
+        pthread_sigmask(SIG_UNBLOCK, &set, nullptr);
+#endif
+        raise(signum);
+#ifdef Q_OS_UNIX
+        _exit(128 + signum);
+#else
+        std::_Exit(128 + signum);
+#endif
+    }
+
     void abnormalExitHandler(const int signum)
     {
+        signal(SIGABRT, SIG_DFL);
+        signal(SIGSEGV, SIG_DFL);
+
+        if (isHandlingAbnormalExit.test_and_set(std::memory_order_acq_rel))
+            terminateWithDefaultSignal(signum);
+
+#ifdef Q_OS_MACOS
+        const int crashFd = !crashReportPath.isEmpty()
+            ? open(crashReportPath.constData(), (O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC), 0600)
+            : -1;
+        if (crashFd >= 0)
+        {
+            const char *pathMsgs[] = {"\nCrash report written to: ", crashReportPath.constData(), "\n"};
+            std::ranges::for_each(pathMsgs, safePrint);
+        }
+#endif
+
         const char *sigName = sysSigName[signum];
+        // Write the pre-allocated header before calling getStacktrace(), which
+        // may allocate memory and deadlock if the crash held an allocator lock.
+        const char *headerMsgs[] = {abnormalExitMessage.constData(), sigName, "\n```\n"};
+        std::ranges::for_each(headerMsgs, safePrint);
+#ifdef Q_OS_MACOS
+        if (crashFd >= 0)
+            std::ranges::for_each(headerMsgs, [crashFd](const char *str) { safeWrite(crashFd, str); });
+#endif
+
         const std::string stacktrace = getStacktrace();
+        const char *bodyMsgs[] = {stacktrace.c_str(), "```\n\n"};
+        std::ranges::for_each(bodyMsgs, safePrint);
+#ifdef Q_OS_MACOS
+        if (crashFd >= 0)
+        {
+            std::ranges::for_each(bodyMsgs, [crashFd](const char *str) { safeWrite(crashFd, str); });
+            close(crashFd);
+        }
+#endif
 
-        const char *msgs[] = {abnormalExitMessage.constData(), sigName, "\n```\n", stacktrace.c_str(), "```\n\n"};
-        std::ranges::for_each(msgs, safePrint);
-
-#ifndef DISABLE_GUI
+        // Skip the in-signal modal dialog on macOS because running a nested
+        // Cocoa/AppKit event loop inside a POSIX signal handler can re-trigger
+        // accessibility IPC or fault handlers and hang the process.
+#if !defined(DISABLE_GUI) && !defined(Q_OS_MACOS)
         StacktraceDialog dlg;  // unsafe
         dlg.setText(QString::fromLatin1(sigName), QString::fromStdString(stacktrace));
         dlg.exec();
 #endif
 
-        signal(signum, SIG_DFL);
-        raise(signum);
+        terminateWithDefaultSignal(signum);
     }
 #endif // STACKTRACE
 }
@@ -153,6 +246,20 @@ void registerSignalHandlers()
                 , Utils::Misc::zlibVersionString()
                 , Utils::Misc::osName())
             .toUtf8();
+
+#ifdef Q_OS_MACOS
+    if (Profile::instance())
+    {
+        const Path logsDir = specialFolderLocation(SpecialFolder::Data) / Path(u"logs"_s);
+        if (Utils::Fs::mkpath(logsDir))
+        {
+            const QString fileName = u"crash_started_%1_%2.log"_s.arg(
+                QDateTime::currentDateTimeUtc().toString(u"yyyyMMdd_HHmmss"_s),
+                QString::number(QCoreApplication::applicationPid()));
+            crashReportPath = (logsDir / Path(fileName)).data().toUtf8();
+        }
+    }
+#endif
 
     signal(SIGABRT, abnormalExitHandler);
     signal(SIGSEGV, abnormalExitHandler);
